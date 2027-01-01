@@ -1,6 +1,6 @@
 # Reproducing Kelvin Atlas
 
-[Return to the investigation](README.md) · [Mathematical proofs](proofs) · [Verification record](reviews/README.md)
+[Return to the investigation](README.md) · [AMS manuscripts and source ZIPs](paper/README.md) · [Verification record](reviews/README.md)
 
 Run from a writable extraction of the research ZIP or from `problems/kelvin/`. Keep one copy pristine. Several discovery programs deliberately overwrite data in their working copy. The replay uses the distributed coefficients and does not run a solver.
 
@@ -42,9 +42,27 @@ python3 -B verify.py --group smooth
 
 Read [the source audit](references/jeong.md), [doubled comparison](proofs/double.md), [long waves](proofs/acoustic.md), [axial argument](proofs/axis.md), [outer cube](proofs/zone.md) and [resolved directions](proofs/directions.md) alongside these checks. In particular the outer output concatenates [local quantities](results/grid-local.txt) with [the node transcript](results/grid.txt). The [radial output](results/radial.txt) is an integer lower-matrix calculation. The [uniform estimate](proofs/strain_uniform.md), [change of topology](proofs/selection.md) and [affine extension](proofs/affine.md) are mathematical arguments. They are outside the arithmetic replay.
 
+## Additional checks for the later results
+
+The original joint replay predates the strengthened contact comparison, the finite-graph theorem and the later local calculations. Run the following checks as well. The recorded values are under [results](results). The geometric certificates in the last row of the list are consistency checks on external data.
+
+```sh
+python3 -B proofs/tilt.py
+python3 -B proofs/cluster.py
+python3 -B investigations/correlations/verify.py
+python3 -B investigations/correlations/sharp.py
+python3 -B investigations/defects/certify.py
+python3 -B checks/bridge.py
+python3 -B investigations/geometry/check.py
+```
+
+The radial test reads [four arrays](proofs/shell.json) selected by a numerical search. It validates the entire interval of radii and both angular variables by integer bounds. The [finite-cluster calculation](proofs/cluster.py) assumes the rational radial integral from that run. Independent inspection of the underlying transport and density theorems is recorded in [the source check](investigations/sources/audit.md). For the [graph argument](investigations/correlations/README.md), the test includes a cubic grid and an A15 instance with 4,096 sites. This checks the finite examples, without computing a globally optimal graph at high resolution.
+
+Four optional numerical checks use the packages in `requirements.txt`. Run `./run checks/star_diagnostic.py`, `./run checks/film_diagnostic.py`, `./run checks/incidence.py` and `./run investigations/defects/crosscheck.py`. These compare the coefficients in a skew repeat, integrate the quadratic films independently, reconstruct marked junctions and check 748 internal facets while rejecting ten damaged records.
+
 ## Discovery experiments
 
-These sections require a separate working copy. Numerical candidates do not alter the area claim until the reconstructed input passes exact verification. Hardware, linear algebra libraries, timings, eigensolver choices and least-squares fits can change floating-point output. Use an environment with the optional packages in [requirements.txt](requirements.txt). The local discovery run used Python 3.12.16. The `run` wrapper selects single-threaded kernels, sets `PYTHONPATH` and keeps intermediate states in `.scratch`.
+These sections require a separate working copy. Numerical candidates do not alter the area claim until the reconstructed input passes exact verification. Hardware, linear algebra libraries, timings, eigensolver choices and least-squares fits can change floating-point output. Use an environment with the optional packages in [requirements.txt](requirements.txt). The original discovery run used Python 3.12.16. The `run` wrapper selects single-threaded kernels, sets `PYTHONPATH` and keeps intermediate states in `.scratch`.
 
 ```sh
 export KELVIN_PYTHON="$(command -v python3)"
@@ -85,7 +103,7 @@ To see a conservative lower comparison fail at the axial phase, run `./run src/c
 
 ## Lean
 
-The [formal directory](formal) pins Lean 4.35.0 and mathlib at `56a005855ea17e0b0958f73ec801ae140b0a1679`. With the pinned dependencies available, run `lake build` inside `formal`. See the recorded [basic](results/lean.txt) and [collective](results/lean-collective.txt) axiom lists. The formal work covers individual algebraic implications. The geometry, regularity, external theorems and full numerical certification remain outside Lean.
+The [formal directory](formal) pins Lean 4.35.0 and mathlib at `56a005855ea17e0b0958f73ec801ae140b0a1679`. With the pinned dependencies available, run `lake build` inside `formal`. See the recorded [basic](results/lean.txt) and [collective](results/lean-collective.txt) axiom lists. The [reciprocal lemma](results/lean-reciprocal.txt) checks one discarded integration approach. The formal work covers individual algebraic implications. The geometry, regularity, external theorems and full numerical certification remain outside Lean.
 
 ## Atlas and cover
 

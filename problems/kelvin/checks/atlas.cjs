@@ -67,7 +67,7 @@ document.hidden=true;listeners.visibilitychange();assert(!app.cfg.playing);
 console.log('OK offline script, selection, export, guide, cuts, four geometry views, nine wave lengths and frame advance');
 click('stacks');
 for(let k of Object.keys(app.payload)){set('stack',k);assert.equal(frame(),app.payload[k].sites.length)}
-click('proof');assert(!el.proof.hidden&&el.work.hidden&&el.save.hidden);assert(el.proof.innerHTML.includes('5.288338993419210015'));
+click('proof');assert(el.proof.innerHTML.includes('4.8609')&&el.proof.innerHTML.includes('1,402')&&el.proof.innerHTML.includes('3,079'));assert(!el.proof.hidden&&el.work.hidden&&el.save.hidden);assert(el.proof.innerHTML.includes('5.288338993419210015'));
 el.proof.onclick({target:{dataset:{near:'1'}}});assert(el.proof.innerHTML.includes('5.28833000000'));assert(el.proof.innerHTML.includes('5.28833899342'));
 for(let i=0;i<5;i++){
  el['anchor'+i].onclick();assert(el.zoneMap.innerHTML.includes('<svg'));

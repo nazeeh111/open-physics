@@ -8,7 +8,7 @@ lake build Q733
 lake env lean -DwarningAsError=true Acceptance.lean
 ```
 
-The first command obtains compiled dependencies and may be skipped with a matching cache. The acceptance file prints the types and axiom dependencies of 640 declarations. The checked build used only Lean's standard `propext`, `Classical.choice` and `Quot.sound`. There are no admissions, new axioms or native decision procedures in these proofs. Small finite identities use kernel reduction.
+The first command obtains compiled dependencies and may be skipped with a matching cache. The acceptance file prints the types and axiom dependencies of 653 declarations. The checked build used only Lean's standard `propext`, `Classical.choice` and `Quot.sound`. There are no admissions, new axioms or native decision procedures in these proofs. Small finite identities use kernel reduction.
 
 ## From complex columns to spin reversal
 
@@ -63,6 +63,12 @@ Five modules add 40 checked declarations. The [acceptance file](Acceptance.lean)
 - [GateGroup](Q733/GateGroup.lean) checks consequences of the order exclusions, commutation in an exponent-two group and bounds of eight or four given the logical labels and fiber bound.
 
 The [paper](../orders/orders.pdf) supplies the spectral reductions, the identification and positivity of the tests and the common local basis argument. The [programs](../orders/checks/README.md) verify all finite signed expansions and the assignment of the moments. These steps and the link from the actual tables to the hypotheses in Lean remain outside the formalization.
+
+## Pair ranks and cuts
+
+[CutTests](Q733/CutTests.lean) supplies 13 theorems for the [pair and cut paper](../cuts/cuts.pdf). With two independent coefficient rows it proves both directions of the common-root test for an arbitrary family of complex binary quadratics. It includes a zero at infinity. It also proves nonvanishing of the complementary factor, the quartic sign, equal mixed entries, the three-leaf Vandermonde step, the four-equation cancellation, the determination of the three pair entries and the five-site kernel shift. Six applications in [Acceptance.lean](Acceptance.lean) check the statements at their use sites.
+
+The geometry of the tensor spaces, passage to a product cut, graph and normalization arguments, rank table and software verifiers are separate. The full pair theorem and the code-existence question are outside this formal coverage.
 
 ## Local fields and pair constraints
 

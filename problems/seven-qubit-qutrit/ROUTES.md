@@ -22,6 +22,14 @@ The question is whether all 210 nonnegative defects can vanish at one isometry. 
 - The two-check argument uses the commutation form on a quotient by two Pauli checks. Additional support and moment tests give the product-unitary restrictions. In particular averaging a proposed solution over a large transversal group could erase the very solutions one wishes to test.
 - The spin-reversal calculation applies without purity. With zero expectations at weights one and two it implies orthogonality to the spin-reversed space and gives additional constraints on the weight sums. The lower bounds on incident pairs also apply with a logical two-plane fixed. The calculation keeps the plane projector and the remaining one-dimensional projector separate, using only site permutations which preserve the distinguished sites. In particular it does not replace all planes by an average plane. No contradiction follows from the displayed range for the weight-three sum.
 
+## Pair ranks and cuts
+
+Use the [two restriction bounds](cuts/inputs.tex) on rows that annihilate the error images of one proposed missing vector. If an entire three-versus-four array were supported on a selected row and column, the [three-site skew forms](cuts/cut.tex) would force equations on the remaining four sites. The continuous normalizations leave [285 integer cases](cuts/finite.tex), with every rank certified from both sides.
+
+If every pair had a vanishing outcome, entangled outcomes give symmetric coordinates on the corresponding connected components. Between distinct active components the product outcomes are unique up to scale. Their [directions](cuts/center.tex) yield a forbidden cut or a component with small exterior groups. The [last three center sizes](cuts/small.tex) handle repeated directions and the possible fixed bit explicitly. This symmetry reduction is applied to the proposed missing vector only.
+
+A pair of [binary quadratic tests](cuts/span.tex) on opposite sides of a cut lets the product lines depend on the input. Closedness covers the exceptional combinations where a chosen minor vanishes. The entire pair kernel could be zero, so this route alone leaves the unrestricted existence problem open.
+
 ## Local fields and pair constraints
 
 After measuring one qubit, spin reversal on the second outcome turns the single means into pair means on the original seven sites. For a complex field the [two squares and the commutator](fields/control.tex) all use the same budget of squared pair means. Centering the squared lengths at the seven sites gives a sufficiently sharp estimate for the [strict field bound](fields/scalar.tex).

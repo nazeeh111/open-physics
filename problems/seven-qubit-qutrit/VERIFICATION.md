@@ -4,6 +4,20 @@ The manuscript and the exact proof data travel together in [qutrit.tar.gz](paper
 
 The [companion verification record](leakage/README.md#reproduction) covers a second paper and its six certificates. Its independent calculation checks all 2,880 lower coefficients and 166 upper coefficients. The original paper and the archive listed below are unchanged.
 
+## Pair ranks and cuts
+
+The [paper](cuts/cuts.pdf) gives two necessary conditions on any nonzero vector in the pair kernel. At least one pair has rank four. No choice of one row and one column supports all its amplitudes on a three-versus-four cut in any local product basis. The kernel could be zero. The existence of a code remains open.
+
+* The [23-file archive](cuts/arxiv/cuts.tar.gz) was extracted and compiled. A second build reproduced all PDF bytes. Visual inspection covered all 22 pages, seven diagrams and two tables. All 29 fonts are embedded and all 13 references have links. Six project manuscripts are pinned to the same commit.
+* [Integer elimination](cuts/checks/ranks.py) excluded all 285 finite cases. An independent [checker](cuts/audit/ranks.py) certified the 570 ranks using modular lower bounds and matching integer relations. The two records have SHA-256 `4bf84f916c61893a3d5c222f733a7323efa1ad3c1db92f49a887b3fd619057ca`. The [coefficient tests](cuts/audit/identities.py) cover all 64 three-site bracket entries, 192 four-site coefficients, 624 layer contributions and a four-term cancellation. A fixed-site example checks the need to restrict the row claims to active sites.
+* The [span calculator](cuts/checks/span.py) and [independent verifier](cuts/audit/span.py) were tested on the entire ambient space, a 23-dimensional cut space, a moving example and a dense input after seven nonunitary local changes. The [controls](cuts/checks/controls.py) include altered certificates and malformed data. The two 128-by-three examples that each fail one Pauli equation are inconclusive under these separate tests of candidate missing vectors.
+* The [Lean module](lean/README.md#pair-ranks-and-cuts) adds 13 theorems and six applications. The full acceptance run checked 653 declarations in 99 modules and reported only `propext`, `Classical.choice` and `Quot.sound`. It rejected the reversed sign in the quartic equation. The arbitrary-tensor reductions and full pair and cut theorems are outside the formal coverage.
+
+| Artifact | SHA256 |
+| --- | --- |
+| [Paper](cuts/cuts.pdf) | `d2224e142d658c7e4c978f08d4494ffcc8333ec747911046bf3316aa5b0c2004` |
+| [Source and checks](cuts/arxiv/cuts.tar.gz) | `bfcabf040489d5b4039047a60dc85aef56140f5535bf25edcb87924c2327246f` |
+
 ## Local fields and pair constraints
 
 The [paper](fields/fields.pdf) proves a strict $1/40$ bound on the squared response after conditioning on a qubit. It also proves that a nonzero missing vector cannot have connected pair constraints and that a six-site component requires all six joining pairs to have rank four. The original code question remains open.

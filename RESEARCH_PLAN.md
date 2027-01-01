@@ -55,6 +55,16 @@ The construction milestone is an independently certified upper endpoint below 5.
 
 The starting points are [Weaire and Phelan](https://doi.org/10.1080/09500839408241577), [Jeong on discrete repeats](https://hexagonmath.org/2612.00384v1) and [Jeong on the fixed torus](https://hexagonmath.org/2612.02396v2).
 
+<a id="quantum-ruler"></a>
+
+## Spatial entanglement in quantum magnets
+
+[Quantum Ruler](problems/quantum-ruler/README.md) asks which spatial restrictions on a pure-state decomposition survive a measurement. Allow arbitrary entanglement within a permitted group, arbitrary classical correlations between groups and different partitions for different members of the mixture. In the ladder problem test even the null that only the two entire legs are required.
+
+The [first paper](problems/quantum-ruler/docs/quantum-ruler.pdf) bounds complete rectangles and two-spin marginals separately. A [physical counterexample](problems/quantum-ruler/docs/limits.md) leaves the data-only question open for the selected DIMPY peaks. The target for a direct test is a [calibrated odd-to-even contrast](problems/quantum-ruler/docs/experiments.md) with a simultaneous upper limit on all missing even weight. The uniform gap question in [P16](#p16) is separate.
+
+The [second paper](problems/quantum-ruler/docs/bonds.pdf) asks which of the same physical spin pairs must have lost entanglement on warming. A reduction needs their sampling weights and either a warm measurement of variation or controlled thermal interactions. [Verify the cases](problems/quantum-ruler/docs/reproduce.md) from `problems/quantum-ruler/`.
+
 <a id="parallel-qsp"></a>
 
 ## Optimal direct factorization for parallel QSP
@@ -593,6 +603,8 @@ The [pair spectrum](problems/seven-qubit-qutrit/spectrum/spectrum.pdf) bounds ho
 [Tensor border rank in the pair kernel of a seven-qubit code](problems/seven-qubit-qutrit/border/border.pdf) rules out any nonzero limit of sums of three product states among directions missed by the code, its spin reversal and their weight-two Pauli images. The [plane test](problems/seven-qubit-qutrit/border/checks/README.md) can exclude all complex superpositions of three specified states. Code existence remains open. [Illustrated guide](problems/seven-qubit-qutrit/border/README.md) · [Source and checks](problems/seven-qubit-qutrit/border/arxiv/border.tar.gz)
 
 [Local fields and pair constraints for a qutrit in seven qubits](problems/seven-qubit-qutrit/fields/fields.pdf) proves a lower bound after measuring one qubit and gives a graph test for states the error images could miss. The [calculator](problems/seven-qubit-qutrit/fields/checks/README.md) can exclude a whole complex span. The code question remains open. [Illustrated guide](problems/seven-qubit-qutrit/fields/README.md) · [Source and checks](problems/seven-qubit-qutrit/fields/arxiv/fields.tar.gz)
+
+[A full-rank pair in the error kernel of a seven-qubit code](problems/seven-qubit-qutrit/cuts/cuts.pdf) proves two necessary conditions. Every nonzero state missed by the pair images has a full-rank two-qubit reduction. Its amplitudes cannot fit in one row and one column of any three-versus-four cut. The code question remains open. [Guide](problems/seven-qubit-qutrit/cuts/README.md) · [Test a span](problems/seven-qubit-qutrit/cuts/checks/README.md) · [Source and checks](problems/seven-qubit-qutrit/cuts/arxiv/cuts.tar.gz)
 
 **Resolution.** An exact isometry with all tests certified settles existence. A negative proof must cover every complex rank-three subspace, including degenerate and non-codeword-stabilized codes. A small numerical residual or a search limited to one encoding family cannot decide between dimensions two and three.
 

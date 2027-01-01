@@ -2,19 +2,31 @@
 
 Public research notes on physics, with the papers, calculations and checks behind each stated result.
 
+## How can a spin ladder need 386 spins if only neighbors are entangled as pairs?
+
+**[Quantum Ruler](problems/quantum-ruler/README.md)** · [Try the two-spin map](https://nazeeh111.github.io/quantum-ruler/#pair-map) · [Ladder preprint](problems/quantum-ruler/docs/quantum-ruler.pdf) · [Heating preprint](problems/quantum-ruler/docs/bonds.pdf)
+
+[![In the ideal fitted ladder, pair entanglement stops at one bond. A group spanning at least 193 complete rungs is unavoidable.](problems/quantum-ruler/docs/two-ranges.svg)](https://nazeeh111.github.io/quantum-ruler/#pair-map)
+
+At 70 mK in the **ideal zero-field model of DIMPY**, every nearest-neighbor pair is entangled. Every more distant pair is separable. Still, every decomposition of the full state into pure products must put positive weight on a group containing **193 consecutive complete rungs**, a nominal span of 144.08 nm. The [two published peak constraints](problems/quantum-ruler/docs/limits.md) admit an explanation with separate legs. A [matched neutron measurement](problems/quantum-ruler/docs/experiments.md) could rule out every such explanation in the material.
+
+A second [paper by Nazeeh Abdul-Hadi](problems/quantum-ruler/docs/bonds.pdf) asks how many of the same copper bonds must lose entanglement on warming. A falling average can leave every entangled bond entangled. The paper identifies the extra measurement that would settle the difference.
+
+[Reproduce the calculations](problems/quantum-ruler/docs/reproduce.md) · [Experimental sources](problems/quantum-ruler/docs/evidence.md) · [LaTeX and arXiv source archives](problems/quantum-ruler/paper/README.md) · [Offline instrument](https://github.com/nazeeh111/quantum-ruler/releases/tag/v0.6.0)
+
 **[Can a magnet remember a qubit?](problems/quantum-magnet/README.md)** A four-spin Ising ring relaxes 552 times more slowly than a tetrahedral memory in a [matched test](problems/quantum-magnet/paper/criterion.pdf#page=19). Yet at time 40 the tetrahedron recovers a Bell overlap of 0.992586 while every ring readout scores at most one half plus $3.19\times10^{-18}$. The [main preprint](problems/quantum-magnet/paper/screening.pdf) gives a polynomial lifetime bound for periodic three-dimensional commuting Pauli crystals under specified thermal noise. The general question remains open.
 
 ## Can a wave through thousands of cells improve the Weaire–Phelan foam?
 
-**[Kelvin Atlas](https://nazeeh111.github.io/open-physics/)** · [Kelvin’s problem](problems/kelvin/README.md) · [What the proofs assume](problems/kelvin/references/jeong.md)
+**[Explore Kelvin Atlas](https://nazeeh111.github.io/open-physics/)** · [Research paper](problems/kelvin/output/pdf/Collective-stability.pdf) · [Proof companion](problems/kelvin/output/pdf/Proof-companion.pdf) · [LaTeX sources](problems/kelvin/paper/README.md)
 
 [![Kelvin Atlas. The eight cells of a Weaire–Phelan repeat separated to show their shared walls.](problems/kelvin/visual/kelvin-atlas.png)](https://nazeeh111.github.io/open-physics/)
 
-A wave can hide from every test on a single repeating block. A [conditional stability argument](problems/kelvin/proofs/directions.md) covers every wavelength, including waves that never repeat. The [interactive atlas](https://nazeeh111.github.io/open-physics/) lets you separate the cells, change the wavelength and inspect the bounds between samples.
+A long wave can hide from every test on a single repeating block. The [all-frequency comparison](problems/kelvin/proofs/directions.md) rules out an infinitesimal instability at any wavelength under the [stated smooth geometry assumptions](problems/kelvin/investigations/geometry/README.md). The [interactive atlas](https://nazeeh111.github.io/open-physics/) lets you separate the cells, change the wavelength and inspect the bounds between samples.
 
-[Two area calculations](problems/kelvin/checks/area.md) enclose a curved construction. The tighter interval gives **5.28833899341920939565678…** per unit-volume cell. A [finite approximation theorem](problems/kelvin/proofs/finite.md) also applies to nonperiodic partitions. The construction misses 5.28833 and the global minimum remains open.
+For the **unrestricted Kelvin problem**, the [finite-cluster theorem](problems/kelvin/output/pdf/Collective-stability.pdf#page=16) gives an equivalent test of how shared wall area can be allocated. A [finite graph](problems/kelvin/investigations/correlations/README.md) also brackets the optimum to any chosen positive tolerance. The current bounds are **4.8609 to 5.28833899341921**, rounded outward. The [explicit construction](problems/kelvin/checks/area.md) misses 5.28833. Global optimality remains open.
 
-[Proofs and calculations](problems/kelvin/README.md) · [Verification record](problems/kelvin/reviews/README.md) · [Reproduce the results](problems/kelvin/REPRODUCE.md) · [Download the research files](https://github.com/nazeeh111/open-physics/raw/refs/heads/main/problems/kelvin/output/Kelvin-research.zip)
+[Results and limits](problems/kelvin/README.md) · [Volume penalty paper](problems/kelvin/investigations/profile/profile.pdf) · [Verification record](problems/kelvin/reviews/README.md) · [Replay the calculations](problems/kelvin/REPRODUCE.md) · [Download the research files](https://github.com/nazeeh111/open-physics/raw/refs/heads/main/problems/kelvin/output/Kelvin-research.zip)
 
 ---
 
@@ -198,6 +210,8 @@ The [pair spectrum](problems/seven-qubit-qutrit/spectrum/spectrum.pdf) bounds ho
 
 [Local fields and pair constraints for a qutrit in seven qubits](problems/seven-qubit-qutrit/fields/fields.pdf) proves a lower bound after measuring one qubit and gives a graph test for states the error images could miss. The [calculator](problems/seven-qubit-qutrit/fields/checks/README.md) can exclude a whole complex span. The code question remains open. [Illustrated guide](problems/seven-qubit-qutrit/fields/README.md) · [Source and checks](problems/seven-qubit-qutrit/fields/arxiv/fields.tar.gz)
 
+[A full-rank pair in the error kernel of a seven-qubit code](problems/seven-qubit-qutrit/cuts/cuts.pdf) proves two necessary conditions. Every nonzero state missed by the pair images has a full-rank two-qubit reduction. Its amplitudes cannot fit in one row and one column of any three-versus-four cut. The code question remains open. [Guide](problems/seven-qubit-qutrit/cuts/README.md) · [Test a span](problems/seven-qubit-qutrit/cuts/checks/README.md) · [Source and checks](problems/seven-qubit-qutrit/cuts/arxiv/cuts.tar.gz)
+
 [P14 · Statement](RESEARCH_PLAN.md#p14) · [Paper](problems/seven-qubit-qutrit/paper/qutrit.pdf) · [Exact checks](problems/seven-qubit-qutrit/checks/README.md) · [Lean 4 coverage](problems/seven-qubit-qutrit/lean/README.md) · [LaTeX and certificates](problems/seven-qubit-qutrit/paper/arxiv/qutrit.tar.gz)
 
 [Complementary quantum correlations on a qubit and a qutrit](problems/cqc-2x3/paper/cover.pdf) gives a **computer-assisted proof for every state and every allowed pair of bases**. The two classical mutual informations sum to at most the quantum mutual information. The preprint characterizes equality and bounds the gap from below by an explicit positive fraction of quantum mutual information when both qubit readouts are biased. The earlier bounds below remain available.
@@ -274,6 +288,7 @@ The public arguments below cover the stated questions. The links distinguish the
 
 ## What is here
 
+- `problems/quantum-ruler/` contains the [spatial entanglement instrument](problems/quantum-ruler/README.md), two preprints, eleven material studies and the numerical proofs.
 - [Quantum magnet](problems/quantum-magnet/README.md) studies passive quantum memory in three dimensions, with [reproducible simulations](problems/quantum-magnet/REPRODUCE.md), proof files and arXiv source bundles.
 - [`problems/kelvin/`](problems/kelvin/README.md) holds Kelvin Atlas, the all-frequency comparison, finite-perimeter bounds and reproducible certificates.
 - [Saari’s conjecture](problems/saari/README.md) includes the proposed spatial four-body proof, a validated near miss, exact algebraic calculations and Lean 4 theorems.
