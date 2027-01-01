@@ -26,7 +26,7 @@ def closure(data, ids, sides=("Matrix","Disk")):
                 visit(dep)
             else:
                 check(dep in ("RowIntervals","RowParts","ActiveMatrix","SplitBlocks","ParsedDisk","ReadChunks",
-                              "SeriesCheckpoint","SingleTail","ContactCheckpoint","ProbeSplit"), dep)
+                              "SeriesCheckpoint","SingleTail","ContactCheckpoint","ProbeSplit","MovingKeys"), dep)
         picked[n]=entry["artifact"]
     for i in ids:
         for name in sides:

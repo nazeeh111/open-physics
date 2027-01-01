@@ -27,6 +27,38 @@ def cost(row):
     return 8
 
 
+def projected(i,entry,base,path):
+    """Assign ledger-compatible filenames without changing any proof term.
+
+    The physical session contributed MovingCheckpoint, MovingKeys and
+    motion.modules. The two recurrences start at zero and stop at
+    the two orders specified in the original ticket.
+    """
+    import motion
+    parts=list(motion.modules(i,entry,path,size=64,group=2))
+    require(2<len(parts)<1000 and len(dict(parts))==len(parts),i)
+    rename={n:base+str(70000+j) for j,(n,_) in enumerate(parts)}
+    known={base+"50000","MovingKeys","ProbeSplit"}
+    for old,src in parts:
+        deps=re.findall(r"^import CQC\.(\w+)$",src,re.M)
+        require(deps and set(deps)<=known,(i,old,deps))
+        known.add(old)
+        def convert(match):
+            n=match[1]
+            return "import CQC."+rename.get(n,n)
+        text=re.sub(r"^import CQC\.(\w+)$",convert,src,flags=re.M)
+        require(text.split("noncomputable section")[1]==src.split("noncomputable section")[1],old)
+        yield rename[old],text
+
+
+def special(i,cells):
+    if i not in (1012,1013,1014,1267,1268,1270):
+        return None
+    paths=[p for p,row in cells.items() if row[2]=="M" and max(map(int,row[4:6]))>240]
+    require(len(paths)==1,(i,paths))
+    return paths[0]
+
+
 def split(i,entry,original):
     label,plan,text,other=entry
     require(other is None and label.startswith("rT") and i!=1190,i)
@@ -58,11 +90,22 @@ def split(i,entry,original):
     require(all(sum(p.startswith(b) for _,b,_ in pending)==1 for p in cells),i)
     yield from original[:-2]
     imports=[]
+    focus=special(i,cells)
+    moving=None
+    if focus is not None:
+        steps=list(projected(i,entry,base,focus))
+        yield from steps
+        moving=steps[-1][0]
     for j,(_,bits,name) in enumerate(sorted(pending)):
         part=base+str(60000+j)
         imports.append(part)
         body=f"theorem {name} : {root}.checked {k.path(bits)} := by\n  unfold Fragments.Test.checked\n  decide +kernel"
-        yield part,series_contact.module(ns,[header,"ProbeSplit"],body,[name])
+        if bits==focus:
+            require(moving is not None,i)
+            body=f"theorem {name} : {root}.checked {k.path(bits)} := Move{i}Path{bits}.checked"
+            yield part,series_contact.module(ns,[moving],body,[name])
+        else:
+            yield part,series_contact.module(ns,[header,"ProbeSplit"],body,[name])
     result="\n".join(parents)+f"""
 theorem result : probes proposed = true :=
   Sweep.Contact.of_checked {last}"""

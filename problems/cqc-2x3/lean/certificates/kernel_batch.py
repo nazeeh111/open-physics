@@ -465,6 +465,9 @@ def main():
         from horizontal_split import resume
         import sector_replay
         sector_replay.build("ProbeSplit",(HERE/"CQC/ProbeSplit.lean").read_text(),out,lib)
+        if config.get("moving"):
+            for m in ("MovingCheckpoint","MovingKeys"):
+                sector_replay.build(m,(HERE/"CQC"/(m+".lean")).read_text(),out,lib)
         previous=resume(out,group)
     if config.get("reuse") == "typed":
         from typed_frontier import install

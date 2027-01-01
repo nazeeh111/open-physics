@@ -50,7 +50,7 @@ def inspect(archive=None):
                                r"\[propext(?:, Classical.choice)?(?:, Quot.sound)?\]", line), n)
         for imp in re.findall(r"^import CQC\.(\w+)$", body, re.M):
             check(imp in {"RowIntervals", "RowParts", "ActiveMatrix", "SplitBlocks", "ParsedDisk", "ReadChunks",
-                          "SeriesCheckpoint", "SingleTail", "ContactCheckpoint", "ProbeSplit"} or imp in entries, imp)
+                          "SeriesCheckpoint", "SingleTail", "ContactCheckpoint", "ProbeSplit", "MovingKeys"} or imp in entries, imp)
         if m[3] or m[1] == "RowDone":
             continue
         side = m[1][5:]
@@ -130,7 +130,10 @@ def readers(data,names):
     direct={n for text in docs for n in re.findall(r"^import CQC\.(\w+)$",text,re.M)}
     if "ReadChunks" in direct:
         direct.add("ParsedDisk")
-    return [m for m in ("ParsedDisk","ReadChunks","SeriesCheckpoint","SingleTail","ContactCheckpoint","ProbeSplit")
+    if "MovingKeys" in direct:
+        direct.add("MovingCheckpoint")
+    return [m for m in ("ParsedDisk","ReadChunks","SeriesCheckpoint","SingleTail","ContactCheckpoint","ProbeSplit",
+                         "MovingCheckpoint","MovingKeys")
             if m in direct]
 
 
