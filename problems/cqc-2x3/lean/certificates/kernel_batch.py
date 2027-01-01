@@ -219,6 +219,11 @@ def stages(i, entry, *, original=False, previous_plan=False, single_step=False, 
     """
     for stage, (name, source) in enumerate(unsplit(i, entry, previous_plan=previous_plan)):
         if stage == 1 and single_step and repair:
+            from typed_frontier import ACTIVE, make as typed_make
+            if i in ACTIVE:
+                for unit,text in typed_make(i,entry):
+                    yield 1,unit,text
+                continue
             from disk_frontier import OPEN, make
             if i in OPEN:
                 for unit,text in make(i,entry):
@@ -446,6 +451,9 @@ def main():
             "side selection")
     print("ASSIGNED", json.dumps(group), flush=True)
     previous = None
+    if config.get("reuse") == "typed":
+        from typed_frontier import install
+        previous = install(lib,out,[(i,rows[i]) for i in group])
     if config.get("reuse") == "frontier":
         from disk_frontier import link
         previous = link(out, group)

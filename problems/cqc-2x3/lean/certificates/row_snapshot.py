@@ -49,7 +49,7 @@ def inspect(archive=None):
                   re.fullmatch(re.escape("'"+n+"' depends on axioms: ")+
                                r"\[propext(?:, Classical.choice)?(?:, Quot.sound)?\]", line), n)
         for imp in re.findall(r"^import CQC\.(\w+)$", body, re.M):
-            check(imp in {"RowIntervals", "RowParts", "ActiveMatrix", "SplitBlocks"} or imp in entries, imp)
+            check(imp in {"RowIntervals", "RowParts", "ActiveMatrix", "SplitBlocks", "ParsedDisk"} or imp in entries, imp)
         if m[3] or m[1] == "RowDone":
             continue
         side = m[1][5:]
