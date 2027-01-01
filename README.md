@@ -6,15 +6,15 @@ Public research notes on physics, with the papers, calculations and checks behin
 
 ## Can a wave through thousands of cells improve the Weaire–Phelan foam?
 
-**[Kelvin Atlas](https://nazeeh111.github.io/open-physics/)** · [Kelvin’s problem](problems/kelvin/README.md) · [What the proofs assume](problems/kelvin/references/jeong.md)
+**[Explore Kelvin Atlas](https://nazeeh111.github.io/open-physics/)** · [Research paper](problems/kelvin/output/pdf/Collective-stability.pdf) · [Proof companion](problems/kelvin/output/pdf/Proof-companion.pdf) · [LaTeX sources](problems/kelvin/paper/README.md)
 
 [![Kelvin Atlas. The eight cells of a Weaire–Phelan repeat separated to show their shared walls.](problems/kelvin/visual/kelvin-atlas.png)](https://nazeeh111.github.io/open-physics/)
 
-A wave can hide from every test on a single repeating block. A [conditional stability argument](problems/kelvin/proofs/directions.md) covers every wavelength, including waves that never repeat. The [interactive atlas](https://nazeeh111.github.io/open-physics/) lets you separate the cells, change the wavelength and inspect the bounds between samples.
+A long wave can hide from every test on a single repeating block. The [all-frequency comparison](problems/kelvin/proofs/directions.md) rules out an infinitesimal instability at any wavelength under the [stated smooth geometry assumptions](problems/kelvin/investigations/geometry/README.md). The [interactive atlas](https://nazeeh111.github.io/open-physics/) lets you separate the cells, change the wavelength and inspect the bounds between samples.
 
-[Two area calculations](problems/kelvin/checks/area.md) enclose a curved construction. The tighter interval gives **5.28833899341920939565678…** per unit-volume cell. A [finite approximation theorem](problems/kelvin/proofs/finite.md) also applies to nonperiodic partitions. The construction misses 5.28833 and the global minimum remains open.
+For the **unrestricted Kelvin problem**, the [finite-cluster theorem](problems/kelvin/output/pdf/Collective-stability.pdf#page=16) gives an equivalent test of how shared wall area can be allocated. A [finite graph](problems/kelvin/investigations/correlations/README.md) also brackets the optimum to any chosen positive tolerance. The current bounds are **4.8609 to 5.28833899341921**, rounded outward. The [explicit construction](problems/kelvin/checks/area.md) misses 5.28833. Global optimality remains open.
 
-[Proofs and calculations](problems/kelvin/README.md) · [Verification record](problems/kelvin/reviews/README.md) · [Reproduce the results](problems/kelvin/REPRODUCE.md) · [Download the research files](https://github.com/nazeeh111/open-physics/raw/refs/heads/main/problems/kelvin/output/Kelvin-research.zip)
+[Results and limits](problems/kelvin/README.md) · [Volume penalty paper](problems/kelvin/investigations/profile/profile.pdf) · [Verification record](problems/kelvin/reviews/README.md) · [Replay the calculations](problems/kelvin/REPRODUCE.md) · [Download the research files](https://github.com/nazeeh111/open-physics/raw/refs/heads/main/problems/kelvin/output/Kelvin-research.zip)
 
 ---
 
