@@ -123,13 +123,19 @@ def write(p, text):
         stream.write(text)
 
 
+def readers(data,names):
+    """Optional reading lemmas required by the selected numerical proofs."""
+    return ["ParsedDisk"] if any(
+        "import CQC.ParsedDisk\n" in data["proofs"][n]["source"] for n in names) else []
+
+
 def render(data, saved, dest):
     dest.mkdir()
     for name, entry in data["proofs"].items():
         f = dest/(name+".lean")
         write(f, entry["source"])
         validate_report(f, entry["report"])
-    for n in ("RowParts", "ActiveMatrix", "SplitBlocks"):
+    for n in ("RowParts", "ActiveMatrix", "SplitBlocks", *readers(data,data["proofs"])):
         write(dest/(n+".lean"), (HERE/"CQC"/(n+".lean")).read_text())
     write(dest/"CachedRows.lean", joined(saved, "CachedRows"))
     write(dest/"AllReportedRows.lean", joined(data["pairs"], "AllReportedRows"))
@@ -168,6 +174,9 @@ def restore(data, saved, lib, storage, out):
     if any("import CQC.SplitBlocks" in data["proofs"][n]["source"] for n in loaded):
         from kernel_batch import load_blocks
         load_blocks(out,lib)
+    for helper in readers(data,loaded):
+        from sector_replay import build
+        build(helper,(HERE/"CQC"/(helper+".lean")).read_text(),out,lib)
     target = package/"CachedRows.lean"
     write(target, joined(saved, "CachedRows"))
     cmd = ["lean","-j1","-s131072","-DElab.async=false",

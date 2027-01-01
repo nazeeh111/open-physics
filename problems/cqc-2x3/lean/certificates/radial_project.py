@@ -95,7 +95,7 @@ def prepare(dest):
         ledger.write(path,q["source"])
         require(digest(path)==q["sha256"],n)
         k.cap_replay.validate_report(path,q["report"])
-    for n in modules(packet["ids"]):
+    for n in [*ledger.readers(data,files), *modules(packet["ids"])]:
         sector.put(HERE/"CQC"/(n+".lean"),src/(n+".lean"))
     record = graph(src, "RadialRelease")
     require(set(files)<=set(record) and set(modules(packet["ids"]))<=set(record),"missing dependency")
@@ -156,9 +156,12 @@ def join(temp,pin):
     imports.install(temp,pin)
     work,lib=temp/"integration",temp/"library"
     link(data,files,caches,temp/"cached",work/"CQC")
+    readers=ledger.readers(data,files)
+    for n in readers:
+        common.build(n,(HERE/"CQC"/(n+".lean")).read_text(),work,lib)
     for n in sources:
         common.build(n,sources[n],work,lib)
-    imports.audit(work,lib,list(sources))
+    imports.audit(work,lib,readers+list(sources))
     print("Accepted",len(packet["ids"]),"distinct rows together.")
     print("Purity at most",packet["purity"],"including all ranks and arbitrary local frames.")
     print("Remaining rows",1753-len(packet["ids"]))
