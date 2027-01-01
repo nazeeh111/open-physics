@@ -1,3 +1,5 @@
+if not __debug__:
+    raise RuntimeError('Verification requires assertions. Disable Python optimization.')
 from fractions import Fraction as Q
 from itertools import product
 from pathlib import Path

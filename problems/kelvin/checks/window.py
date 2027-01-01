@@ -49,7 +49,8 @@ def verify_cube(d):
     assert 2**d*(1-F(1,2**d))>0
     return exact,total
 if __name__=='__main__':
-    assert __debug__
+    if not __debug__:
+        raise RuntimeError('Verification requires assertions. Disable Python optimization.')
     for d in (2,3,4):
         m=supply([F(5,6),F(1),F(7,11),F(35,41),F(1,17)],1000)
         a,b=verify_cube(d)

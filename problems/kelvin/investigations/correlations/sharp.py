@@ -3,7 +3,8 @@ from fractions import Fraction as F
 from itertools import combinations
 from verify import H, surplus
 
-assert __debug__
+if not __debug__:
+    raise RuntimeError('Verification requires assertions. Disable Python optimization.')
 Y = ((0, 0), (3, 0), (0, 3))
 G = (1, 1)
 X = tuple((3-2*a, 3-2*b) for a, b in Y)

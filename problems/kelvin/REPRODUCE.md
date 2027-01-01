@@ -23,7 +23,40 @@ The first command verifies the [manifest](MANIFEST.sha256) for the individual fi
 | `--group smooth` | Primitive, doubled and axial comparisons followed by the full frequency calculation |
 | `--group zone` | Only the additional outer and radial checks, assuming earlier inputs |
 
-### Follow one exact result
+## Newer comparisons
+
+The original joint run above uses the earlier partition. The following checks cover later results. Start with the [global tensor bound](investigations/stronger/tensor.pdf). Its short rational calculation needs only Python’s standard library. The [transcript](investigations/stronger/tensor.txt) reports two positive margins. It verifies the numerical inequalities in the paper, whose analytic argument is also needed.
+
+```sh
+python3 -B investigations/stronger/tensor.py
+python3 -B checks/extended.py
+```
+
+The second command runs the graph, tilt, geometric and control checks, including the compiler test of the interval primitives. Use `python3 -B checks/extended.py --long` to include the five curved competitors, an independent check of four of them, the radial tilt computation and the 8,192-interval sweeps.
+
+For the [exposed-cluster estimate](investigations/stronger/README.md) and [graded construction](investigations/refinement/README.md) with its fixed and moving curve comparisons, use the following commands. The two area checks read the same integers, then use different geometric and integration procedures.
+
+```sh
+mkdir -p .scratch/stronger
+c++ -O2 -std=c++17 investigations/stronger/caps.cpp -o .scratch/stronger/caps
+.scratch/stronger/caps
+python3 -B investigations/stronger/endpoint.py --radial
+python3 -B proofs/curved.py investigations/refinement/graded66.json 8
+python3 -B investigations/refinement/audit.py
+python3 -B investigations/refinement/dual.py
+python3 -B investigations/refinement/junctions.py
+```
+
+For the conditional comparison start with the [signed edge calculation](investigations/robin/README.md), then [reconstruct the triangle bounds](investigations/rebuild/README.md) while withholding the original triangle and speed tables. These tests have separate inputs and can run independently.
+
+```sh
+python3 -B investigations/robin/check.py --all --speeds
+python3 -B investigations/rebuild/replay.py --control --challenge \
+  --surrogate references/s20v2_a15_rect48_y3reg_surrogate.json \
+  --bulk references/c1_bulk_cert.json
+```
+
+### Follow the earlier exact result
 
 ```sh
 python3 -B proofs/curved.py results/fans64.json 8
@@ -56,6 +89,8 @@ python3 -B checks/bridge.py
 python3 -B investigations/geometry/check.py
 ```
 
+For the [cubic search](investigations/lattices/README.md), follow its [replay instructions](investigations/lattices/REPLAY.md). These include the rational 40-cell construction, the two interval proofs on the allowed tilts and the floating-point film comparisons. The latter record one rejected step.
+
 The radial test reads [four arrays](proofs/shell.json) selected by a numerical search. It validates the entire interval of radii and both angular variables by integer bounds. The [finite-cluster calculation](proofs/cluster.py) assumes the rational radial integral from that run. Independent inspection of the underlying transport and density theorems is recorded in [the source check](investigations/sources/audit.md). For the [graph argument](investigations/correlations/README.md), the test includes a cubic grid and an A15 instance with 4,096 sites. This checks the finite examples, without computing a globally optimal graph at high resolution.
 
 Four optional numerical checks use the packages in `requirements.txt`. Run `./run checks/star_diagnostic.py`, `./run checks/film_diagnostic.py`, `./run checks/incidence.py` and `./run investigations/defects/crosscheck.py`. These compare the coefficients in a skew repeat, integrate the quadratic films independently, reconstruct marked junctions and check 748 internal facets while rejecting ten damaged records.
@@ -73,6 +108,8 @@ python3 -B proofs/curved.py .scratch/new64.json 8
 ```
 
 A pair gives the polynomial degree and the number of subdivisions per fan edge. The 6,4 model has 4,416 patches. Rounding the controls separately can break a shared edge. The welding step makes common controls agree exactly, after which the verifier computes a symmetry-preserving volume correction.
+
+To repeat the proposal stage for the radial loss estimate, use `./run src/shell_search.py .66 10 abce .scratch/profiles.json`. This numerical program selects four candidate profiles. The [integer verification](proofs/tilt.py) uses the archived profiles in `proofs/shell.json`. Changes to numerical optimization may produce different proposals.
 
 To regenerate local model certificates, first create the 2,1 film state above. In the working copy run
 
@@ -103,11 +140,11 @@ To see a conservative lower comparison fail at the axial phase, run `./run src/c
 
 ## Lean
 
-The [formal directory](formal) pins Lean 4.35.0 and mathlib at `56a005855ea17e0b0958f73ec801ae140b0a1679`. With the pinned dependencies available, run `lake build` inside `formal`. See the recorded [basic](results/lean.txt) and [collective](results/lean-collective.txt) axiom lists. The [reciprocal lemma](results/lean-reciprocal.txt) checks one discarded integration approach. The formal work covers individual algebraic implications. The geometry, regularity, external theorems and full numerical certification remain outside Lean.
+The [formal directory](formal) pins Lean 4.35.0 and mathlib at `56a005855ea17e0b0958f73ec801ae140b0a1679`. With the pinned dependencies available, run `lake build` inside `formal`. See the recorded [basic](results/lean.txt) and [collective](results/lean-collective.txt) axiom lists. The [reciprocal lemma](results/lean-reciprocal.txt) checks one discarded integration approach. [Chords.lean](formal/Chords.lean) uses only the Lean distribution. From `formal/` run `lean -DwarningAsError=true Chords.lean` to check the six-chord implication and the classification of linear bounds on those seven points. Its [transcript](results/lean-chords.txt) records the axiom dependencies. The formal work covers individual algebraic implications. The geometry, regularity, external theorems and full numerical certification remain outside Lean.
 
 ## Atlas and cover
 
-The offline atlas includes the data, typefaces, WebGL renderer and a CPU fallback. `python3 -B visual/build.py` rebuilds the HTML file. In a separate working copy regenerate the payloads first with `./run visual/prepare.py`, `python3 -B visual/layer_data.py` and `./run visual/long.py` if desired. Use the film states above.
+The offline atlas includes the data, typefaces, WebGL renderer and a CPU fallback. `python3 -B visual/build.py` rebuilds the HTML file. In a separate working copy regenerate the payloads first with `./run visual/prepare.py`, `python3 -B visual/layer_data.py` and `./run visual/long.py` if desired. Use the film states above. To refresh the graded geometry alone run `./run visual/prepare.py --geometry` with NumPy and SciPy. To rebuild the parallel and crossed controls use `python3 -B visual/crossings.py`. Then rebuild the HTML.
 
 For the optional JavaScript checks, provide Node with `@napi-rs/canvas` 0.1.100. The wide cover and page contact sheets also use `sharp` 0.35.6. Resolve them locally with Node’s standard module lookup or `NODE_PATH`. The cover renders the actual triangulated model with a C++17 program. The tests run against the built HTML with a DOM adapter and CPU rendering. They do not test an end-user browser or GPU.
 

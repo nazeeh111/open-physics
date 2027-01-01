@@ -19,3 +19,28 @@ Relevant primary inputs are the [material estimates and spectral proof in Sectio
 ## Beyond the doubled cube
 
 The subsequent [outer comparison](../proofs/zone.md) and [directional argument](../proofs/directions.md) retain local inputs from the source and replace the primitive spectral test with their own inequalities. The [nonlinear extension](../proofs/strain_uniform.md), [selection argument](../proofs/selection.md) and [affine extension](../proofs/affine.md) require additional regularity assumptions. None of these implications verifies the external existence result.
+
+## A second route to the geometry
+
+The [signed edge calculation](../investigations/robin/README.md)
+uses the original coefficients and scalar hypotheses to check every
+regular edge coefficient and speed over 1,092 panels. The [chart
+reconstruction](../investigations/rebuild/README.md) derives all 2,400
+triangles from incidence, scalar bounds and 73 of the regular coefficient
+ranges, withholding the original chart metrics and speeds. The remaining
+assumptions include the weighted derivative estimates, welding bounds,
+continuation and geometry of the center, and the stationary solution
+near the center. This route does not reproduce the full Arb computation.
+
+The following three additional unmodified data files are from the
+same commit of Mingyu Jeong's Project Kelvin. See the [license](Jeong-LICENSE.txt)
+and [code notice](Jeong-LICENSE-CODE.txt). The corresponding SHA-256
+values are pinned in the original certificate.
+
+| Local file | Path in the pinned project |
+| --- | --- |
+| [Surrogate](s20v2_a15_rect48_y3reg_surrogate.json) | `structures/certificates/s20v2_a15_rect48_y3reg_surrogate.json` |
+| [Corner expansion](s20v2_a15_rect48_y3reg_ltps.json) | `structures/certificates/s20v2_a15_rect48_y3reg_ltps.json` |
+| [Bulk record](c1_bulk_cert.json) | `research_v2/cert/c1_bulk_cert.json` |
+
+For the newer explicit construction see the [graded certificate](../investigations/refinement/README.md). It uses a separate polynomial partition with exact volumes and does not take an equilibrium area from Jeong as input.

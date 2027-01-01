@@ -1,0 +1,532 @@
+% Compile twice with pdfLaTeX. All references are contained in the source.
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs}
+\usepackage[letterpaper,textwidth=6.22in,textheight=8.88in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Signed edge terms in the Weaire--Phelan comparison},pdfauthor={Open Physics}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\HH}{\widetilde h}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\e}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\DeclareMathOperator{\dist}{dist}
+\raggedbottom
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\title[Signed edge terms]{Signed edge terms in the Weaire--Phelan comparison\\ from interior point evaluations}
+\author{Open Physics}
+\date{1 January 2027}
+\thanks{AI-assisted research draft. The theorem is conditional on the geometric and scalar hypotheses in Section~1.}
+\subjclass[2020]{49Q20, 53A10, 65G20}
+\keywords{Kelvin problem, second variation, triple junction, interval arithmetic}
+\begin{document}
+\begin{abstract}
+A signed edge term can stabilize one sheet of a foam while destabilizing
+its neighbor. We test the individual intervals used for this term in
+Jeong's fixed-torus comparison. A trial point on an implicit seam may
+project outside the face. Moving its projection towards a disk in the
+star kernel allows a Taylor estimate on the actual face. Solving three
+linear equations then reduces the spatial uncertainty quadratically,
+up to the error of the weld. We apply this procedure to the original
+coefficients of the two graph functions. Uniform bounds through the
+fourth derivative control the intervals between samples. Under the
+stated scalar hypotheses this gives all 128 regular Robin enclosures
+and the associated speeds. A separate reconstruction uses 73 of these
+signed intervals.
+\end{abstract}
+\maketitle
+
+\section{Scope and data}
+The second variation of a cluster includes a term supported on the
+curves where three films meet. If $n_i$ are cyclic normals and
+$\kappa_i$ the signed normal curvatures in the conormal directions,
+the coefficient on sheet $i$ is
+\begin{equation}\label{cycle}
+ q_i=\sigma(\kappa_{i+1}-\kappa_{i-1})/\sqrt3 .
+\end{equation}
+The sign $\sigma$ records the orientation of the conormal cycle
+\cite[\S3]{J}. A negative lower endpoint of a range for $q_i$ costs
+energy in the comparison. Hence control of its absolute value alone
+can be costly. In particular the planar hexagon has zero second
+fundamental form and can still have a large negative edge coefficient.
+
+We use the \emph{center} in \cite[\S2]{J}, the network made from two
+graph types with small corrections for common incidence. Throughout,
+$h$ is the raw graph, $\HH$ the corrected graph and $W=\HH-h$ its
+correction. We distinguish the corrected center from the stationary
+solution sought near it. Only the former enters the finite test.
+
+Use Jeong's commit in \cite{data}. Take the first five locked parameters
+$(a,b,s_0,\omega,\phi)$ and the pressure jump $p$ from the four-limb
+file named in Section~\ref{computation}. Put
+\[
+ A=(0,b,a),\quad U=(s_0,s_0,s_0),\quad D=(0,1/2,1),
+ \quad h_0=3/2-a-b,\quad d_0=U-A.
+\]
+The orthonormal graph frames have rows
+\begin{align*}
+ F_1&=\big((-2,0,1)/\sqrt5,\ (0,1,0),\ (1,0,2)/\sqrt5\big),\\
+ F_2&=\big((-1,0,1)/\sqrt2,\ (-1,-1,-1)/\sqrt3,\ (-1,2,-1)/\sqrt6\big).
+\end{align*}
+The origins are zero and $(1,1,1)/2$ respectively. Write $P$ for
+the first two coordinates in a frame and $H_0$ for the third, with
+unit vertical vector $N$. Use $b$ also as the label of the $F_1$ film
+in its original position and $a$ as the label of its copy evaluated
+after $(x,y,z)\mapsto(z,x,y)$. Their roles are unambiguous below.
+
+The three families of arcs run along the mirror $x=0$ from the
+midpoint to $A$ (12), along that mirror from $D$ to $A$ (24), and
+from $A$ to $U$ (48). Use the original parameter $t\in[0,1]$ for
+the tests. For continuation put $s=1-t$ on 12 and $s=t$ on 24 and
+48. Thus every starting point $P_0$ is a locked vertex. Define
+$\lambda=m\cdot(G-P_0)$ for the spatial curve $G$, where
+\begin{equation}\label{gauge}
+ m_{12}=(0,-1/b,0),\qquad m_{24}=(0,-1,-1)/h_0,\qquad
+ m_{48}=d_0/|d_0|^2.
+\end{equation}
+On both mirrors $\lambda=s$. On 48 the unshifted point $X$ has
+chord coordinate $s$. The correction on the second graph at the
+free foot is $W_2=-2g/3$, and $G=X+gN_2/3$. Thus
+$G=X-W_2 N_2/2$ with $P_2X=P_2G$.
+
+\subsection*{Hypotheses}
+Use the labels, locked tangents, common traces, reflection symmetries,
+regular arcs and graph formulae of \cite[\S2 and Appendix B]{J}.
+Use the scalar corner branch obtained by continuation from zero, as
+specified in Section~\ref{computation}. The following conditions on
+this center are inputs.
+\begin{enumerate}
+\item Each projected pentagon is star-shaped about every point in
+a disk of radius $.23$ centered at
+$(-.018\sqrt5,0)$ or $(.212\sqrt2,0)$ respectively. Distances from
+vertices to nonincident projected edges exceed $.21$. These conditions
+follow, for example, from the chord geometry and tangent deviation
+bound $.05$ in \cite{geometry}.
+\item The slopes of $\HH$ are at most $.11$ on $F_1$ and $.175$
+on $F_2$. With $d=\min(.14,\dist(y,\mathcal V))$ for the set of
+projected vertices $\mathcal V$, use the bounds
+\begin{equation}\label{scalar}
+ \norm{D^2\HH}\le .23d^{-.36},\qquad
+ \norm{D^3\HH}\le .11d^{-1.36},\qquad
+ \norm{D^4\HH}\le .243d^{-2.36}.
+\end{equation}
+Frobenius bounds suffice. Derivatives are taken up to open edges.
+One-sided bounds suffice at formula changes with matching lower jets.
+\item For the complete weld use the componentwise ceilings
+\begin{equation}\label{weld}
+ |W|\le \e_0=10^{-14},\qquad
+ |\partial_i W|\le\e_1=10^{-14},\qquad
+ |\partial_{ij} W|\le\e_2=10^{-11}.
+\end{equation}
+\end{enumerate}
+The reported third and fourth derivative bounds on both faces
+in \file{c1_bulk_cert.json} are below $.110$ and $.243$ respectively.
+The rejection in that file concerns earlier derivative bounds for
+\emph{mean curvature}, which are unused here.
+The gradient and Hessian ceilings in \eqref{weld} are weaker than
+the regular bounds reported in \file{c1_charts_report.md}
+and used through the ends in \file{verify_goal_b_coercivity.py}.
+The height bound also follows by integrating the reported component
+bound $4.573\cdot10^{-15}$ from a zero at a vertex via the star center
+when the two segments have total length at most $.90$.
+Reading these values does not verify their proofs.
+
+\begin{theorem}\label{result}
+Under these hypotheses, every regular interval for the signed coefficient
+in the \file{robin} records of \file{goal_b_coercivity_cert.json} in
+\cite{data} encloses the specified center coefficient everywhere on
+its closed parameter segment. Every corresponding speed range also
+contains the spatial speed on that segment. The signed ranges include
+all 73 coefficients retained in \cite{rebuild}. The proof uses no tabulated chart metrics,
+curve speed enclosures as premises or internal boundary panels.
+\end{theorem}
+
+For precision, the first half of the mesh in thousandths is
+\[
+ 0,\ 6,\ 18,\ 38,\ 66,\ 110,\ 166,\ 230,\ 312,\ 405,\ 500 ,
+\]
+followed by reflection about $1/2$. Both receivers on 12 use
+zero-based intervals $0$ through $18$. Both receivers on 24 and the
+three on 48 use $1$ through $18$. Singular terminal segments have
+different estimates. The theorem does not supply a stationary solution,
+a spectral gap by itself or a global area bound from below.
+
+\section{Arclength estimates}
+Write $\ell$ for center arclength increasing in $s$ and $T$ for the
+unit tangent. Set $v=\dd\ell/\dd\lambda=1/(m\cdot T)$.
+We give the a priori estimates used before computing any sample.
+
+\begin{lemma}\label{motion}
+In the stated orientations $\lambda$ is increasing. Both $v$ and
+$\dd\ell/\dd s$ are at most $.51$, or $.30$ on 12. On 48,
+$|\lambda-s|\le2\e_0$ and $|\dd\lambda/\dd s-1|\le3\e_1$.
+The angle between the two normals used to determine $T$ has absolute
+cosine below $.6$. Throughout an interval $[s_1,s_2]$ one can use
+the common lower bound
+\begin{equation}\label{dmin}
+ d\ge .28\min(1/2,s_1,1-s_2)
+\end{equation}
+with $1-s_2$ omitted for 12.
+\end{lemma}
+\begin{proof}
+On a mirror use the curved normal and $e_x$. Write $u,w$ for the two
+planar coordinates. The equations $\HH_1=2u$ and
+$\HH_2+\sqrt3u+\sqrt2 w=\sqrt6/2$ give the bounds
+\[
+ \left|\frac{\dd u}{\dd w}\right|\le
+ \frac{.11}{2-.11}\quad\text{or}\quad
+ \frac{\sqrt2+.175}{\sqrt3-.175}.
+\]
+Here $|\dd w/\dd s|=b$ or $h_0/\sqrt3$.
+Multiplication by the planar and graph length factors gives the stated
+speed bounds. The respective absolute $x$ components of the normals
+are at most $1/\sqrt5+.11$ and $1/\sqrt6+.175$. The known coordinate
+$w$ gives \eqref{dmin} at incident ends, including the reflected arm
+on 12. The nonincident separation covers all other vertices.
+
+On 48 use the two $F_1$ normals. The reference normals have dot
+product $.4$. Each turns by at most $\arctan(.11)$. Thus the absolute
+dot product is at most $\cos(\arccos(.4)-2\arctan(.11))<.6$.
+Put $Z=(4,1,-2)/\sqrt{21}$. The squared projection of $T$ onto
+the plane of the two reference normals is at most
+$2(.11)^2/(1-.4)$ by their Gram matrix. This leaves two disjoint
+cones. The total displacement $d_0$ selects the positive one.
+In particular $|T-Z|<.203$. The locked coordinates give
+$.48<|d_0|<.484$ and $|Z-d_0/|d_0||<.056$, so
+$T\cdot d_0/|d_0|>.96$. Consequently $v<.505$.
+The shift formula following \eqref{gauge} gives the position bound and
+\[
+ |\lambda_s-1|\le |m|\e_1\,|\partial_s G|/\sqrt2
+                 =|m|\e_1 v|\lambda_s|/\sqrt2 .
+\]
+This proves the asserted derivative and speed bounds without data
+from the tables. The projected displacement from either incident vertex
+has length at least $(|d_0|-.175\cdot.505)$ times the corresponding
+difference in $\lambda$. Indeed the height variation is bounded by
+$.175$ times the spatial length. This proves \eqref{dmin} even on the
+terminal pieces. The same bound with the corresponding $\lambda$
+differences will be useful at the starting tip.
+\end{proof}
+
+Write $H,B,C$ for the three right sides of \eqref{scalar} evaluated
+at a common lower bound for $d$. Primes in the next lemma denote
+arclength derivatives.
+\begin{lemma}\label{variation}
+On every regular subarc,
+\begin{align}
+ |T'|&\le3H,\qquad |T''|\le3B+45H^2,\label{turn}\\
+ |q_i''|&\le1.16(C+30HB+168H^3),\label{charge}\\
+ |v''|&\le18 V^3 |m|^2 H^2+V^2 |m|(3B+45H^2),\label{speed}
+\end{align}
+where $V$ is the speed ceiling of Lemma~\ref{motion}.
+\end{lemma}
+\begin{proof}
+For each incident sheet the unit normal $n$ has $|n'|\le H$ by
+differentiating its normalized graph normal. The planar sheet satisfies
+the same inequality. Since $T'\perp T$ and $|T'\cdot n|\le H$,
+the two determining normals and their Gram matrix give
+$|T'|\le\sqrt{2/(1-.6)}H$. The second derivative of normalization
+on vectors of norm at least one has operator norm at most three.
+Thus $|n''|\le B+6H^2$, allowing $3H$ for the acceleration of the
+projected foot. Differentiating $T\cdot n=0$ twice bounds each
+normal component of $T''$ by $B+12H^2$. The component along $T$
+has magnitude $|T'|^2$. This proves \eqref{turn} and differentiation
+of $v=1/(m\cdot T)$ gives \eqref{speed}.
+
+The conormal $\eta=\pm n\times T$ satisfies
+$|\eta'|\le4H$, $|\eta''|\le4B+57H^2$.
+Put $A_2=D^2\HH$ at the projected foot. Then
+$|A_2'|\le B$ and $|A_2''|\le C+3HB$.
+For $L=A_2[P\eta,P\eta]$, with $P$ acting linearly on vectors,
+the product rule gives
+\[
+ |L'|\le B+8H^2,\qquad |L''|\le C+27HB+146H^3.
+\]
+The signed curvature is $(n\cdot N)L$. Two differentiations now
+give the parenthesis in \eqref{charge} as a bound for $|\kappa_i''|$.
+Apply \eqref{cycle} and $2/\sqrt3<1.16$.
+\end{proof}
+
+\section{Locating a sample from within the face}
+
+A successive approximation to a spatial seam point need not project
+into the face. Evaluating the graph across that boundary and invoking
+interior derivative bounds would be unjustified. The next argument
+avoids this extrapolation.
+
+\begin{lemma}\label{inward}
+Suppose the true spatial point $G$ lies within $r$ of $a_0$. Let
+$c$ be the projected star center, $p=P a_0$,
+$\theta=4.5r<1$ and $y=(1-\theta)p+\theta c$. Then
+$[PG,y]$ lies inside the closed projected face. Put
+$\rho=r+\theta|p-c|$. If the tip distance at $PG$ is at least $d$
+and $\rho<d$, evaluate $H,B$ at $d-\rho$. For $\Delta=G-a_0$,
+\begin{align}
+ (N-P^T\nabla h(y))\cdot\Delta
+ &=h(y)-H_0a_0+\nabla h(y)\cdot(p-y)+E,\label{foot}\\
+ |E|&\le\e_0+2\e_1\rho+H\rho^2/2.\nonumber
+\end{align}
+At $PG$ each first and second partial of $\HH$ differs from the
+corresponding partial of $h$ at $y$ by at most
+$\e_1+H\rho$ and $\e_2+B\rho$, respectively.
+\end{lemma}
+\begin{proof}
+Write $y=(1-\theta)PG+\theta c'$.
+Then $|c'-c|\le(1-\theta)r/\theta<.23$, as needed.
+Every point of the segment is within $\rho$ of $PG$.
+Apply Taylor's theorem to $\HH$ from $y$ to $PG$ and use
+\eqref{weld} at $y$. The same segment gives the partial estimates.
+\end{proof}
+
+Use \eqref{foot} for both $F_1$ copies on 48, or for one curved graph
+and the exact mirror equation on 12 or 24. The third row of the
+linear system is
+\[
+ m\cdot\Delta=s-m\cdot(a_0-P_0)+E_0,\qquad
+ |E_0|\le 2\e_0
+\]
+with zero error on mirrors. Interval Cramer's rule gives a box for
+$\Delta$. Move to the midpoint of $a_0+\Delta$ and use twice the
+largest coordinate radius as the new Euclidean radius. Iterate until
+$r\le10^{-12}$. Use the partial estimates of Lemma~\ref{inward}
+also on the third incident graph. The system bounds an existing
+incidence point. It makes no new existence assumption about the trial
+points.
+
+For the first step use the locked outgoing tangents
+\begin{align*}
+ T_{12}&=(0,\cos\omega,\sin\omega),\qquad
+ T_{24}=(0,-1/\sqrt3,-\sqrt{2/3}),\\
+ T_{48}&=(\sqrt{2/3},-\cos(\omega-\alpha/2)/\sqrt3,
+                      -\sin(\omega-\alpha/2)/\sqrt3),
+ \qquad \alpha=\arccos(-1/3).
+\end{align*}
+At later points the cross product of the two determining normals,
+oriented by $m$, gives $T$. Predict the next position by $G+\delta vT$
+for a step $\delta$ in $s$. Since $|m|<3.5$,
+\[
+ |G_{\lambda\lambda}|\le 3V^2(1+V|m|)H<2.18H .
+\]
+The displacement in $\lambda$ differs from $\delta$ by at most
+$4\e_0$. All tested steps exceed $10^{-9}$. Thus a radius
+$2.2H\delta^2/2+4\e_0$ around the interval prediction suffices.
+From the initial tip to $\delta=.006$ replace the denominator $2$
+by $.64\cdot1.64$ and use $H$ evaluated at $.28\delta$.
+This integrates the singular bound exactly as an upper estimate,
+since $\int_0^1(1-u)u^{-.36}\dd u=1/(.64\cdot1.64)$ and the lower
+distance along this step is at least $.28\delta u$ at fraction $u$
+of the $\lambda$ increment. A trial radius too large relative to the
+tip distance calls for a shorter step.
+
+\section{Finite certificate}\label{computation}
+\subsection*{Graph evaluation}
+In \file{structures/certificates} of \cite{data} the two data files
+share the stem \file{s20v2_a15_rect48_y3reg_} and have suffixes
+\file{surrogate.json} and \file{ltps.json}.
+The formulas are those defining the reference center. The implementation
+here imports no code from that repository.
+
+Write $\nu=\pi/\alpha$. At each of the six corners the scalar series
+has terms
+\[
+ c\,r^{a+b\nu}(\log r)^p\vartheta^q
+ \begin{cases}
+ \cos((j+k\nu)\vartheta),\\
+ \sin((j+k\nu)\vartheta).
+ \end{cases}
+\]
+Above exponent $2.75$ the stored dyadics are used directly. At lower
+exponents the exact basis in \cite{data} is essential.
+For transparency, the unit quadratic correction at exponent $2\nu-1$
+has sine vector
+\[
+ \frac{3\nu^2/2-\nu}{2\nu-1}(0,1,-1,-1,1,0).
+\]
+The mixed correction at exponent $\nu+1$, before multiplying by
+the locked amplitude and pressure, has cosine and sine vectors
+\[
+ \frac{2-\nu-\nu^2}{4(1+\nu)}
+ \big((0,0,0,1,-1,0),\
+     (0,1,-1,1,-1,0)/\sqrt2\big).
+\]
+The file \file{modes.py} checks these reductions by rational elimination.
+In coordinates $(x,\sqrt3 y)$ in the plane of a junction, all three
+inward conormals and the normals multiplied by $\sqrt3$ have rational
+coordinate pairs. For the quadratic system scale cosine unknowns by
+$\sqrt2$, and for the mixed system scale sine unknowns by $1/\sqrt2$.
+After row scaling the matrices are rational. Their ranks are nine and
+twelve. In the first case the displayed pure sine vector is tested
+against every equation and against the kernel. The other low terms
+are the locked homogeneous modes and the pressure polynomial.
+All eighteen active low entries are within $2^{-140}$ of the stored
+dyadics. The program inflates them by a full unit of $2^{-80}$.
+
+For the scalar implicit graph write $w=L(x-a_x w,y-a_y w)$, where
+$L$ is the corner series in its tangent frame. A floating iteration
+only proposes a dyadic center $w_0$. On the hull of zero and the
+radius $10^{-9}$ interval about $w_0$, the program requires the first
+argument positive and $|a_xL_x+a_yL_y|<.9$. It divides the point
+residual by the interval for $1+a_xL_x+a_yL_y$ and checks that
+the result lies strictly in the proposed radius. Monotonicity proves
+existence and uniqueness there, with no other root between that
+interval and zero. This selects the specified branch. Implicit
+differentiation gives the first and second derivatives. The tensor
+Chebyshev polynomials are evaluated by the doubling identity
+$T_{i+j}=2T_iT_j-T_{|i-j|}$. Differentiation in the two reference
+variables precedes composition with the graph coordinates.
+Every possible side of a radial switch contributes to the interval
+hull. The generated lists of modes, scales, rotations and knots must
+match the two original specification hashes.
+
+\subsection*{Signed comparison}
+Use $\kappa_a,\kappa_b,\kappa_2$ relative to the positive graph normals.
+In cyclic order $(b,2,-a)$ the three Robin values are
+\[
+ (q_b,q_2,q_a)=
+ (\kappa_2+\kappa_a,-\kappa_b-\kappa_a,\kappa_b-\kappa_2)/\sqrt3 .
+\]
+The curved values on 12 and 24 are respectively
+$\kappa_{12}/\sqrt3$ and $-\kappa_{24}/\sqrt3$.
+The corresponding planar coefficient equals minus twice the curved
+one. To check orientation, project the planar outward normal onto the
+graph tangent space and normalize. The signed dot with the next cyclic
+normal minus the preceding one must exceed $1.7$ in magnitude with the
+prescribed sign at the checked endpoints. This fixes the sign
+on an entire accepted panel. In fact the proof of
+Lemma~\ref{variation} gives $|\eta_i'|\le4H$ and $|n_j'|\le H$.
+Thus the absolute arclength derivative of
+$\eta_i\cdot(n_{i+1}-n_{i-1})$ is at most $10H$.
+On a regular segment \eqref{dmin} gives $d\ge.00168$, so $H<2.3$.
+Each accepted panel has parameter width at most $.04$ and speed
+at most $.51$. The change from the nearer parameter endpoint is
+at most $10\cdot2.3\cdot.51\cdot.02=.2346$.
+In the mirror test reverse the continuation direction
+on 12 to restore increasing $t$. The sign agrees with the nearby
+balanced cycle under the small frame drift in \cite[\S3]{J}.
+Equivalently one can take the displayed signed convention as defining
+the center comparison without assuming a stationary solution.
+
+\begin{proof}[Proof of the coefficient assertion of Theorem~\ref{result}]
+Apply the preceding point solve to both ends of a parameter interval
+of width $\delta$. Take the hull of its two value intervals and enlarge
+by the right side of \eqref{charge} times $(V\delta)^2/8$. The second
+derivative interpolation inequality in arclength proves inclusion
+everywhere. Indeed the graph of the difference from its secant line
+is bounded between the two parabolas with endpoint values zero and
+second derivatives equal to the signed ceilings. For the planar
+receivers the program allows twice this price. Bisect an interval
+until the enlarged range lies strictly inside its prescribed target.
+The recursion uses the exact parameter endpoints and covers both
+closed halves. It never interpolates with the unknown speed treated
+as constant.
+
+The accompanying program \file{check.py} with option \file{--all}
+executes these finite inequalities. The three families have respectively
+38, 36 and 54 target ranges. The narrower input to \cite{rebuild}
+uses $19+18+2\cdot18=73$ of them.
+The orientation test also rejects reversal of every receiver type at
+one or more of its checked samples. A run with all signed targets and
+no speed tests gave the following margins. Each is a lower bound on
+the smallest distance from an enlarged interval to either target
+endpoint over all accepted panels.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Family & Receivers times segments & Panels & Margin\\
+\midrule
+12 & $2\times19$ & 216 & $2.307\cdot10^{-9}$\\
+24 & $2\times18$ & 229 & $1.408082\cdot10^{-6}$\\
+48 & $3\times18$ & 419 & $2.568535\cdot10^{-6}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{proof}
+
+\begin{proof}[Proof of the speed assertion of Theorem~\ref{result}]
+Include the speed targets in the same arclength interpolation using
+\eqref{speed}. The speed on the free
+junction is $v\lambda_s$, and the endpoint intervals include both
+$v$ and the actual speed since they allow the factor
+$1\pm3\e_1$. At an interior point add $10\e_1$ to the interpolation
+error to pay the change from $v$ to $v\lambda_s$. This argument
+requires no pointwise second derivative estimate on the speed of
+the shifted parametrization. The run with both \file{--all} and
+\file{--speeds} accepted 313, 236 and 543 panels respectively.
+The simultaneous margins for the three families were greater than
+$3.76\cdot10^{-10}$, $1.408082\cdot10^{-6}$ and
+$9.4552\cdot10^{-8}$.
+\end{proof}
+
+\subsection*{Arithmetic and reproducibility}
+The proof arithmetic uses integer intervals at scale $2^{-80}$
+with outward rounding. The fixed-point product splits its operands
+into 64-bit limbs. Their magnitudes are checked below $2^{103}$,
+so after the shift the result fits in 126 magnitude bits. The
+division algorithm appends four 20-bit blocks. The square root
+starts from an arbitrary positive guess $z$ and uses an upper bound
+for $(z+x/z)/2$, followed by division for the lower endpoint.
+No accuracy of the floating guess is required.
+
+For logarithms and arctangents the reduced series ends at degree 61
+with argument of magnitude below $.334$. For the exponential, reduce
+by a multiple of $\log 2$ to magnitude at most $1/2$ and retain
+degree 22. For sine and cosine reduce the midpoint by multiples of
+$\pi/2$ to magnitude below one and use degrees 27 and 26, allowing
+the argument radius by the Lipschitz bound. Each omitted remainder
+before rescaling is smaller than one fixed-point unit. The constants
+use Machin's formula for $\pi$ and
+$\alpha=\pi/2+\arctan(\sqrt2/4)$, with 100 alternating terms and
+252-bit downward rounding in the inner recurrence. The accumulated
+error is below $2^{-230}$. In the low modes the rational coefficients
+are bounded by 100, the varying denominators exceed one, and the
+error remains below $2^{-200}$.
+
+\section{What remains to certify}
+The uniform bounds on the center are analytic hypotheses.
+Their precise use in the argument is local. The fourth derivative bound
+is needed only on the regular edges in the interpolation estimate.
+For the point solves one uses the second and third derivative bounds
+on the short segments from Lemma~\ref{inward}. The tangent predictions
+also need the Hessian bound up to the starting tips. These distinctions
+permit verification on smaller sets than the complete pentagons.
+The graph formulae need only be evaluated at interior points, and no
+sample presupposes a continuation of a chart into the neighboring
+chamber.
+
+One can now replace the 73 local assumptions in \cite{rebuild} by
+the scalar conditions in Section~1. The output consists of the same
+signed intervals, so no downstream matrix change is needed.
+The independent proof of these scalar conditions, the existence of the
+nearby stationary foam and comparison with other incidence types are
+separate questions. The command line and the full digests of the
+inputs are supplied with the program.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{J}
+M.~Jeong, \emph{Existence and quantitative local minimality of the
+Weaire--Phelan foam on a fixed cubic torus}, version 2,
+December 2026, \href{https://hexagonmath.org/2612.02396v2}{2612.02396v2}.
+\bibitem{data}
+M.~Jeong, \emph{Project Kelvin},
+\href{https://github.com/rathmango/project-kelvin/tree/6cf9bf96f940d0af0a2868072ed8fb23b8de515f}{commit 6cf9bf9}.
+The numerical comparison is in \file{research_v2/goal_b}.
+The graph and comparison conventions are in
+\file{research_v2/cert/c1_curves_and_traces.py} and
+\file{research_v2/goal_b/verify_goal_b_coercivity.py}.
+\bibitem{geometry}
+Open Physics, \emph{From a small material solution to the geometric
+estimates for every wavelength}, accompanying note in
+\file{investigations/geometry}.
+\bibitem{rebuild}
+Open Physics, \emph{Reconstructing the comparison charts from edge
+data}, accompanying note in \file{investigations/rebuild}.
+\end{thebibliography}
+\end{document}

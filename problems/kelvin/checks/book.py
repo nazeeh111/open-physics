@@ -1,10 +1,22 @@
 """Check the actual typeset papers and match the extracted sources in each ZIP."""
 from pathlib import Path
-import pypdf,zipfile,hashlib,re
+import pypdf,zipfile,hashlib,re,sys
 root=Path(__file__).resolve().parents[1]
 papers={
 'kelvin':('paper/tex','output/pdf/Collective-stability.pdf',26),
 'companion':('paper/appendix','output/pdf/Proof-companion.pdf',73),
+'chords':('investigations/correlations','investigations/correlations/chords.pdf',15),
+'saturation':('investigations/profile','investigations/profile/saturation.pdf',8),
+'rounding':('investigations/profile','investigations/profile/rounding.pdf',5),
+'uniform':('investigations/profile','investigations/profile/uniform.pdf',6),
+'periodic':('investigations/profile','investigations/profile/periodic.pdf',4),
+'minimizers':('investigations/correlations/optimized','investigations/correlations/optimized/minimizers.pdf',10),
+'endpoint':('investigations/correlations/optimized','investigations/correlations/optimized/endpoint.pdf',9),
+'sampling':('investigations/sampling','investigations/sampling/sampling.pdf',10),
+'tensor':('investigations/stronger','investigations/stronger/tensor.pdf',7),
+'paired':('investigations/stronger','investigations/stronger/paired.pdf',8),
+'refinement':('investigations/refinement','investigations/refinement/refinement.pdf',6),
+'robin':('investigations/robin','investigations/robin/robin.pdf',6),
 'profile':('investigations/profile','investigations/profile/profile.pdf',9),
 'alternatives':('investigations/profile','investigations/profile/alternatives.pdf',2)}
 def verify(name,folder,path,floor):
@@ -26,4 +38,5 @@ def verify(name,folder,path,floor):
 
 if __name__=='__main__':
     if not __debug__:raise ValueError('Assertions required')
-    for name,fields in papers.items():verify(name,*fields)
+    for name in sys.argv[1:] or papers:
+        verify(name,*papers[name])
