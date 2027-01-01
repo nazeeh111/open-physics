@@ -1,0 +1,49 @@
+name: CQC physical import closure
+on:
+  push:
+    branches: [codex/cqc-row-kernel]
+    paths:
+      - .github/workflows/cqc-physics.yml
+permissions:
+  contents: read
+
+jobs:
+  physics:
+    if: github.repository == 'nazeeh111/open-physics'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    env:
+      LEAN_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/cqc-2x3/lean
+            problems/cqc-2x3/checks/cover
+      - name: Install the pinned Lean toolchain
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o elan.tar.gz
+          echo '797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  elan.tar.gz' | sha256sum -c -
+          tar -xzf elan.tar.gz elan-init
+          ./elan-init -y --default-toolchain none --no-modify-path
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Restore the checked import library
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ${{ runner.temp }}/library
+          key: cqc-lean-4.19.0-bb1821930bd4bce9d8e05009f8454e54f750e665
+          fail-on-cache-miss: true
+      - name: Check the 77 fixed comparisons and sector implication
+        run: |
+          set -euo pipefail
+          cd problems/cqc-2x3/lean
+          python3 -IBu certificates/sector_dependencies.py "$RUNNER_TEMP"
+      - name: Keep successful objects and their checked dependency reports
+        if: always() && !cancelled()
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ${{ runner.temp }}/physics
+          key: cqc-physics-${{ github.run_id }}-${{ github.run_attempt }}

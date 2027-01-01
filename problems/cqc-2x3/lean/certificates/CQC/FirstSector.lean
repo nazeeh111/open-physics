@@ -1,4 +1,4 @@
-import CQC.StripUnion
+import CQC.SectorCore
 
 /-! The 80 consecutive addresses of U01 have a rectangular union.
 All endpoints in Band are integers measured in units of 10⁻⁸.
@@ -274,7 +274,7 @@ theorem product (s : Segment 1272 1352) (hp : paired Q R) (hs : State M)
       defect Q R M := by
   rw [show (1:ℝ)/6400000000 = 1/400000000 * (1/16) by norm_num]
   exact product_at hs (by norm_num) (quantitative s hp hs hx hz).1
-    (Combined.weight (Bloch.mean_bound hp.1 hs) hz.1)
+    (weight hz)
 
 theorem relative (s : Segment 1272 1352) (hp : paired Q R) (hs : State M)
     (hx : smallMean Q R M ≤ 4/25)
