@@ -43,7 +43,7 @@ def generate_square(temp):
     return names, directory/"CQC"
 
 
-def conclude(temp, work, lib):
+def conclude(temp, work, lib, additional=()):
     """Complete the purity criterion using the same numerical theorem as RestoredApplication."""
     import re
     pkg=work/"CQC"
@@ -64,7 +64,7 @@ def conclude(temp, work, lib):
         common.build(name,body,work,lib)
         active.remove(name)
         made.append(name)
-    for name in BRIDGE:
+    for name in [*BRIDGE,*additional]:
         visit(name)
     require(set(square)<=set(made),"uncompiled square sources")
     print("Complete union and purity criterion verified with",len(made),"additional modules.")
@@ -106,7 +106,7 @@ def prepare(dest):
     print("Prepared all inputs. Typecheck CQC.JoinedPurity in the new Lake project.")
 
 
-def restore(temp, physics_digest):
+def restore(temp, physics_digest, additional=()):
     lib=temp/"library"
     cfg=json.loads((HERE/"batches/cuts.json").read_bytes())
     verify(lib,cfg["revision"],cfg["digest"])
@@ -145,7 +145,7 @@ def restore(temp, physics_digest):
         common.build(n,s,work,lib)
     print("Verified the all-rank measurement bound over 327 closed rectangles.")
     print("The full table still has 1426 addresses outside that set.")
-    conclude(temp, work, lib)
+    conclude(temp, work, lib, additional)
 
 
 if __name__=="__main__":

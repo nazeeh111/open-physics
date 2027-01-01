@@ -2,6 +2,8 @@
 
 [Purity theorem](CheckedRows.md) · [Theorem source](certificates/hosted/RestoredRows.lean) · [Successful build](https://github.com/nazeeh111/open-physics/actions/runs/53086465131) · [Full preprint](../paper/cover.pdf) · [Reproduce the smaller region](Filled.md)
 
+**Larger verification.** The [456-row proof](Selection.md) includes this entire list and reaches qubit purity $9/16$. The counts below refer to the earlier 327-row proof.
+
 The preprint gives a computer-assisted proof for all qubit–qutrit states. Its Lean formalization has one finite test left. A single [Lean 4.19.0 build](https://github.com/nazeeh111/open-physics/actions/runs/53086465131/job/164387888201) checks both inequalities at **327 distinct addresses** and joins them in one theorem. Subtracting these addresses from the 1,753 in the original table leaves **1,426**.
 
 A [second build](https://github.com/nazeeh111/open-physics/actions/runs/53112064691) verifies the sign and equality conditions on the whole union. It proves the inequality for **all choices of bases** when Alice’s two eigenvalues lie between 0.34 and 0.66. The [seven-page paper](../paper/rows.pdf) includes a diagram of all 80 central rectangles and an entangled example. The [proof and reproduction guide](CheckedRows.md) gives the exact purity threshold.

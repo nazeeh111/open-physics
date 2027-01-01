@@ -83,8 +83,13 @@ def cost(tag):
 
 
 def make(i, entry, *, restored=None, budget=100, prefix=20000):
-    require(i in OPEN and entry[0][1]=="U",i)
-    old=prior() if restored is None else restored
+    if restored is None:
+        require(i in OPEN and entry[0][1]=="U",i)
+        old=prior()
+    else:
+        require((i in OPEN and entry[0][1]=="U") or (0<=i<992 and entry[0][1]=="B"),i)
+        old=restored
+    require(type(budget) is int and budget>=1 and type(prefix) is int and prefix>=0,i)
     name=f"ProofDisk{i:04d}"
     sig=f"disk{i}at"
     node=f"(work ({i} : Address))"

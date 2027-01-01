@@ -224,6 +224,13 @@ def stages(i, entry, *, original=False, previous_plan=False, single_step=False, 
                 for unit,text in make(i,entry):
                     yield 1,unit,text
                 continue
+            # Preserve the original proofs for the first two B rows and
+            # the nine entries around the 9/16 purity disk. Later bounded
+            # rows can have many mixed probes on the same short subtree.
+            if i < 992 and i not in {0,4,5,8,24,25,31,35,72,983,984,985}:
+                for unit,text in make(i,entry,restored={},budget=164,prefix=30000):
+                    yield 1,unit,text
+                continue
             from disk_repair import COVERED, proof
             if i in COVERED:
                 old = {n:s for j,n,s in stages(i,entry,previous_plan=True,repair=False) if j==1}

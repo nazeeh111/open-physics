@@ -2,6 +2,8 @@
 
 For the unrestricted theorem, see the [replay guide for *Complementary quantum correlations on a qubit and a qutrit*](cover/README.md). It explains the complete archive, independently checked parts and remaining formalization work.
 
+For [*Complementary correlations at fixed measurement data on a qubit and a qutrit*](../paper/verification.pdf), see the [figures, exact gap calculation and reproduction commands](preparation/README.md).
+
 For [*A sharp bound for the more biased of two complementary qubit readouts*](../paper/readout.pdf), run the following commands from this directory. The two exact checks require Python 3.10 or newer and only its standard library.
 
 ~~~sh

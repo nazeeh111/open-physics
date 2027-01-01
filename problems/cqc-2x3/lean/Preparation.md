@@ -2,6 +2,8 @@
 
 [Statement in Lean](certificates/CQC/SignalFiber.lean) · [Rank-two theorem](certificates/CQC/SignalPair.lean) · [Sign comparison](certificates/CQC/SignalMixed.lean) · [Reproduce the proof](#reproduction)
 
+[Illustrated paper](../paper/verification.pdf) · [Contour plot and exact values](../checks/preparation/README.md) · [Source with checks](../paper/arxiv/verification.tar.gz). The interval and sign comparisons are formalized here. The two-thirds bound in Section 6 has a separate analytic proof.
+
 Suppose Alice and Bob know every cell in both probability tables. Can they recover their quantum mutual information? Even in the following two-signal experiment the answer is no. Two rank-two states give exactly
 
 $$
