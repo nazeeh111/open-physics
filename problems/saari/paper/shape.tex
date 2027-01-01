@@ -1,0 +1,1169 @@
+\documentclass[10pt,reqno]{amsart}
+% Omit the path-dependent PDF trailer identifier for clean builds.
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,graphicx,booktabs,array,longtable,microtype,xcolor}
+\usepackage[letterpaper,top=28mm,bottom=29mm,left=29mm,right=29mm,headheight=12pt]{geometry}
+\definecolor{deep}{RGB}{9,82,80}
+\definecolor{dim}{RGB}{54,74,79}
+\usepackage[unicode,bookmarksnumbered,colorlinks,linkcolor=deep,urlcolor=deep,citecolor=deep]{hyperref}
+\hypersetup{pdftitle={How slowly can a Newtonian system change shape?},
+ pdfauthor={Open Physics research notes},pdfsubject={Research draft, 1 January 2027}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newcommand{\fileref}[1]{\texttt{\small #1}}
+\newcommand{\stage}[1]{\clearpage\phantomsection
+ \pdfbookmark[0]{#1}{stage\thepage}
+ \noindent{\color{deep}\sffamily\small\bfseries\MakeUppercase{#1}}\par
+ \vspace{3pt}{\color{deep}\hrule height .55pt}\medskip}
+\newsavebox{\eqbox}
+\newcommand{\block}[3]{%
+ \par\addvspace{6pt}\begingroup
+ \sbox{\eqbox}{$\displaystyle #3$}%
+ \dimen0=\linewidth\relax
+ \if\relax\detokenize{#2}\relax\else\advance\dimen0 by -43pt\fi
+ \noindent\hbox to \linewidth{\hfil
+ \ifdim\wd\eqbox>\dimen0
+ \typeout{FIT #1 width=\the\wd\eqbox, available=\the\dimen0}%
+ \resizebox{\dimen0}{!}{\usebox{\eqbox}}%
+ \else\usebox{\eqbox}\fi
+ \hfil\if\relax\detokenize{#2}\relax\else\llap{\normalfont(#2)}\fi}\par
+ \endgroup\addvspace{6pt}\noindent\ignorespaces}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2.5pt plus 1pt}
+\setlength{\parindent}{12pt}
+\allowdisplaybreaks
+\raggedbottom
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\title[How slowly can a Newtonian system change shape?]{How slowly can a Newtonian system change shape?}
+\author{Open Physics research notes}
+\date{1 January 2027. Research manuscript for independent review.}
+\subjclass[2020]{70F10, 70F15, 30D35, 34M35}
+\keywords{relative equilibrium, Saari's conjecture, mutual distances, angular momentum, complex time}
+\begin{document}
+\begin{abstract}
+For positive Newtonian masses in three dimensions, the first four derivatives of all squared distances at a single instant vanish exactly on relative equilibria. This test is sharp and its sufficiency is verified in Lean~4. Under the additional assumption of constant scalar inertia we prove that three derivatives suffice, two suffice at a coplanar instant, and at zero angular momentum the first derivatives cannot all vanish. A quantitative estimate controls the angular momentum deficit without a lower bound on any volume. We then bound the distance to a complex singularity for a hypothetical nonrigid constant-inertia orbit. For planar motion at generic masses a force estimate across cuts rules out cancellation at a regular point of the distance record. Entire Cartesian positions in that case imply circular rotation even without a constant-inertia hypothesis.
+\end{abstract}
+\maketitle
+
+\noindent\textbf{A triangle that passes three tests.}
+Three bodies start with velocities perpendicular to their plane.
+The plane tilts immediately. At the initial instant the first, second
+and third derivatives of each side length are exactly zero. The first
+change in length occurs at order four, and in scalar inertia at order eight.
+
+
+\begin{center}\setlength{\unitlength}{1pt}\begin{picture}(414,128)
+\color{dim}\put(66,77){\makebox(0,0){\small $+$}}
+\color{dim!70}\linethickness{.6pt}
+\qbezier(54.112,90.082)(34.478,72.768)(14.843,55.455)
+\qbezier(54.112,90.082)(89.825,70.241)(125.538,50.400)
+\color[RGB]{161,60,27}\linethickness{1.5pt}
+\qbezier(14.843,55.455)(70.191,52.927)(125.538,50.400)
+\color{deep}
+\put(54.112,90.082){\circle*{7}}
+\color[RGB]{161,60,27}
+\put(14.843,55.455){\circle*{5}}
+\color[RGB]{161,60,27}
+\put(125.538,50.400){\circle*{6}}
+\color{deep}\put(66,20){\makebox(0,0){\small $t=0$}}
+\put(66,6){\makebox(0,0){\small $r_{23}=7.0000$}}
+\color{dim}\put(205,77){\makebox(0,0){\small $+$}}
+\color{dim!70}\linethickness{.6pt}
+\qbezier(191.943,77.312)(216.194,70.972)(240.444,64.633)
+\qbezier(191.943,77.312)(208.261,79.802)(224.579,82.293)
+\color[RGB]{161,60,27}\linethickness{1.5pt}
+\qbezier(240.444,64.633)(232.511,73.463)(224.579,82.293)
+\color{deep}
+\put(191.943,77.312){\circle*{7}}
+\color[RGB]{161,60,27}
+\put(240.444,64.633){\circle*{5}}
+\color[RGB]{161,60,27}
+\put(224.579,82.293){\circle*{6}}
+\color{deep}\put(205,20){\makebox(0,0){\small $t=2$}}
+\put(205,6){\makebox(0,0){\small $r_{23}=6.7148$}}
+\color{dim}\put(344,77){\makebox(0,0){\small $+$}}
+\color{dim!70}\linethickness{.6pt}
+\qbezier(351.783,59.644)(349.600,81.498)(347.417,103.352)
+\qbezier(351.783,59.644)(335.920,86.525)(320.058,113.406)
+\color[RGB]{161,60,27}\linethickness{1.5pt}
+\qbezier(347.417,103.352)(333.737,108.379)(320.058,113.406)
+\color{deep}
+\put(351.783,59.644){\circle*{7}}
+\color[RGB]{161,60,27}
+\put(347.417,103.352){\circle*{5}}
+\color[RGB]{161,60,27}
+\put(320.058,113.406){\circle*{6}}
+\color{deep}\put(344,20){\makebox(0,0){\small $t=4$}}
+\put(344,6){\makebox(0,0){\small $r_{23}=4.9867$}}
+\end{picture}
+\par\smallskip
+\begin{minipage}{.93\linewidth}\small\color{dim}
+The orange side shortens by more than 28 percent while inertia rises by less than 0.22 percent. Each cross marks the center of mass. The fixed orthographic projection can foreshorten the triangle. The lengths below the frames use all three coordinates. Section~\ref{sec:example} certifies the motion. \href{https://github.com/nazeeh111/open-physics/blob/main/problems/saari/visualization/three.gif}{Watch the orbit.}
+\end{minipage}\end{center}
+
+
+\clearpage
+\section{Measuring motion at one instant}
+
+Let $N\ge2$. For positive masses $m_i$ and gravitational constant $G>0$ write $q_i$ for positions in a barycentric inertial frame, $v_i=\dot q_i$ and $s_{ij}=|q_i-q_j|^2$. The equations and two measures of spread are
+\[
+ \ddot q_i=G\sum_{j\ne i}m_j\frac{q_j-q_i}{s_{ij}^{3/2}},\qquad
+ I=\sum_i m_i |q_i|^2=\frac1M\sum_{i<j}m_i m_j s_{ij},\qquad M=\sum_i m_i .
+\]
+We study collision-free motion on a real interval of positive length. A relative equilibrium means $v_i=\Omega\times q_i$ for one fixed vector $\Omega$ throughout the interval.
+
+\begin{theorem}[Four derivatives]\label{four}
+A motion is a relative equilibrium if and only if, at one interior instant,
+\[
+                 s_{ij}^{(k)}=0\qquad(i<j,\ 1\le k\le4).
+\]
+No smaller order works uniformly over all such motions.
+\end{theorem}
+
+The criterion is local in time and uses the \emph{whole array}. Saari's conjecture asks whether constancy of just the weighted sum $I$ forces the same conclusion. This remains open here. That hypothesis does sharpen the criterion. For instance, if the positions are coplanar at one instant then the first two derivative arrays at that instant suffice under the constant-inertia assumption. There is no hypothesis of planarity at other times.
+
+Let $K=\sum m_i |v_i|^2$, $U=G\sum_{i<j}m_i m_j/\sqrt{s_{ij}}$ and $L=\sum m_i q_i\times v_i$. Pair cancellation conserves $L$ and energy $E=K/2-U$. The virial identity $I''=2K-2U=4E+2U$ shows that constant $I$ forces $K=U=-2E>0$. Then every distance is at least $Gm_i m_j/U$ for its own pair. The two fixed norms bound both positions and velocities. Real analyticity and continuation yield a complete real orbit with compact collision-free closure. The same levels hold on the closure. The number
+\[
+                           d=1-\frac{|L|^2}{IK}
+\]
+is the fraction of twice the kinetic energy left over after accounting for the angular momentum bound. On a nonrigid constant-inertia orbit it is a strictly positive constant.
+
+\begin{theorem}[Nearby singularities]\label{radius}
+Suppose a nonrigid constant-inertia motion exists. In time units $\tau=t\sqrt{K/I}$, at every real instant the common Taylor radius of $(s_{ij},1/s_{ij})_{i<j}$ is bounded above by a finite constant depending only on $N,G,I,K,d$ and the masses. For motion in a fixed plane it is at most
+\[
+        \frac{4}{\sqrt d}\left(\frac{\Gamma(1/4)^4}{4\pi^2}
+                  +\frac{1}{2}\log\frac{M}{2\min_i m_i}\right).
+\]
+For generic masses in the planar case one can discard the reciprocals.
+\end{theorem}
+
+The radius in Theorem~\ref{radius} concerns analytic continuation. It does not bound the time to a real collision. A complex squared distance can vanish between two distinct complex positions. The reciprocal detects such an event even if the squared distance itself is regular. We use the complex bilinear extension of the spatial dot product.
+
+\subsection*{Reading the proofs}
+Section~\ref{sec:turn} gives the one-instant argument. With the first two arrays stationary, the force matrix is constant to second order in time. This leaves just enough information to compare the next two derivatives with a linear system. For the stronger tests, one coefficient from the dynamics must agree with a binomial coefficient from the potential. Section~\ref{sec:imag} supplies an imaginary-time restriction, motivated by Jandhyala \cite{vj}. Section~\ref{sec:gram} makes the four-derivative argument quantitative. Section~\ref{sec:example} proves sharpness.
+
+Sections~\ref{sec:cut}--\ref{sec:spin} transfer the depth argument of Liu and Liu \cite{liu} to accelerating planar bodies. We use semialgebraic projection and curve selection as in \cite{bcr}. The problem of Liu and Liu concerns finiteness of central configurations. The estimate here bounds the force between complementary groups, for arbitrary configurations with a choice of sign for each complex length. Section~\ref{sec:rad} uses a theorem of Cartan \cite{cartan,ext} and the angular momentum estimate to prove Theorem~\ref{radius}. It also gives a restriction on the frequencies of any invariant probability on the orbit closure.
+
+The elementary formal proof in Section~\ref{sec:formal} takes a different route through the real dynamics. It works directly with ordinary derivatives of the measured squared distances. It does not rely on a classification of constant-inertia solutions, on the complex arguments, or on numerical integration. Symbols and equation numbers are local to each section.
+
+\tableofcontents
+
+
+\section{How slowly can the shape change?}\label{sec:turn}
+
+\textbf{Theorem.} Suppose the barycentric scalar inertia of a collision-free spatial Newtonian solution is constant on a real interval of positive length. For $N\ge2$ positive masses each of the following tests at one instant forces a relative equilibrium.
+
+\noindent\hangindent=1.5em\hbox to1.5em{\hfil 1.\enspace}Every squared distance has zero derivatives through order three.
+
+\noindent\hangindent=1.5em\hbox to1.5em{\hfil 2.\enspace}The positions are coplanar at that instant and every squared distance has zero first and second derivatives.
+
+\noindent\hangindent=1.5em\hbox to1.5em{\hfil 3.\enspace}The angular momentum is zero and every squared distance has zero first derivative. In this case the instant is impossible.
+
+These are derivatives of positive order. The tests apply also if the physical plane changes or is present only at the instant. The argument uses a sixth-order calculation with the real equations and a rank test on an imaginary-time continuation. It is independent of the four-body classification.
+
+Without any assumption on scalar inertia there is also an exact fourth derivative criterion. Vanishing of the first four derivatives of every squared distance at one instant is equivalent to relative equilibrium. Three do not suffice in general, even for three bodies.
+
+\subsection{The label space occupied by the bodies}
+
+Take the instant at time zero. Work in a barycentric inertial frame, $G=1$, with mass-weighted position matrix $X$ whose columns are $\sqrt{m_i}q_i$. Write $V=X'$ and use the centered label space perpendicular to $(\sqrt{m_i})_i$. In this note primes and superscripts in parentheses refer to ordinary time. For the coordinate vectors $e_i$ put $b_{ij}=e_i/\sqrt{m_i}-e_j/\sqrt{m_j}$, and use
+
+\block{shape-turn-1}{}{
+\begin{aligned}
+ Q&=X^{\mathsf T}X,\qquad P=X^{\mathsf T}V,\qquad C=V^{\mathsf T}V,\\
+ s_{ij}&=b_{ij}^{\mathsf T}Q b_{ij},\quad
+ A=\sum_{i<j}m_i m_j s_{ij}^{-3/2}b_{ij}b_{ij}^{\mathsf T},\qquad X''=-X A .
+ \end{aligned}
+}
+
+Thus $s_{ij}=|q_i-q_j|^2$. By double centering, a derivative of $Q$ vanishes exactly when the same derivative vanishes on all $s_{ij}$. Here and below, matrices without time argument in identities at zero refer to their initial values. The matrix $A$ is positive definite on centered lists.
+
+Suppose $Q'=Q''=0$. Then $P$ is skew and $2C=AQ+QA$. For $b\in\ker X$ this last equation gives $|Vb|^2=0$, hence $Vb=0$ and $Q A b=0$. Thus $A$ preserves $W=(\ker X)^\perp$ as well as its orthogonal complement. There is one linear map $T$ on the physical position span with $V=T X$, and the projection of $T$ back onto that span is skew by $Q'=0$. For a second useful test, in any eigenbasis of $A$ with frequencies squared $\alpha_i$ one has
+
+\block{shape-turn-2}{1}{
+|v_i|^2=\alpha_i |x_i|^2,\qquad x_i\cdot v_i=0,
+}
+
+where $x_i,v_i$ now denote columns in that basis.
+
+On the physical position span define $D$ by $X A=D X$, possible by kernel invariance. Its eigenvalues are those of $A$ on $W$, and it is diagonalizable. The equation for $C$ gives
+
+\block{shape-turn-3}{}{
+\tfrac12(D+D^{\mathsf T})=T^{\mathsf T}T .
+}
+
+Here $T$ takes values in the whole physical space.
+
+\subsection{Three or four zero derivatives}
+
+Consider the frozen equation $Y''=-Y A(0)$ through the same initial positions and velocities. In the eigenbasis just chosen, every column of $Y$ has constant length by (1). In particular $Q_0(t)=Y(t)^{\mathsf T}Y(t)$ has constant diagonal in that basis. The subscript denotes the frozen solution. All derivatives of the true $Q$ through order four agree with those of $Q_0$ at zero since $A'=A''=0$. By direct differentiation,
+
+\block{shape-turn-4}{2}{
+Q^{(3)}=2[P,A],\qquad Q^{(4)}=-[A,[A,Q]],\qquad [A,B]=AB-BA .
+}
+
+These identities also follow from (6) of the quantitative calculation of Section 4.
+
+If both matrices in (2) vanish, $P$ and $Q$ commute with $A$, as seen entrywise in the eigenbasis. So does $C$. The column pairs $(x_i,v_i)$ for different eigenvalues occupy orthogonal physical subspaces. Each occupied pair spans a plane by (1). Thus in three dimensions $A$ acts by just one positive eigenvalue $\alpha$ on $W$. The map $T/\sqrt\alpha$ is an isometry of the position span into physical space with skew projection back onto that span. Rank three is impossible since a skew map of odd dimension is singular. At rank two the image plane meets the starting plane in a line, so one singular value of the projected isometry is one. Both singular values of a skew map of a plane coincide. Thus the image is the same plane and the isometry is a quarter turn. At rank one the velocity is perpendicular to the position. In either case rotation at rate $\sqrt\alpha$ in a common plane solves the equations through the data since $X A=\alpha X$. Uniqueness proves the fourth derivative criterion. This proof so far never uses constancy of scalar inertia.
+
+Now impose constant inertia. If the rank is one, $A$ is already scalar on $W$. Suppose $Q^{(3)}=0$ at rank two. If $P\ne0$, it is a nonzero skew map on the two-plane $W$. Commutation forces $A$ to be scalar there, as required. If $P=0$, all velocities are normal to the position plane, impossible by the imaginary-time rank theorem of Section 3. Indeed reflection in the plane negates those velocities, so the squared distances are even in time. The rank theorem gives equality of initial position and velocity ranks, whereas these are two and at most one.
+
+For rank three, $T$ is a nonzero skew map of physical space. Write $T u=\omega\times u$ and $\lambda=|\omega|^2>0$. Then $P=X^{\mathsf T}T X$ is nonzero on $W$. Commutation would give a repeated eigenvalue of $A$ on $W$, since a skew matrix commuting with a simple real diagonal matrix is zero. But no eigenvalue of $D$ can have two independent eigenvectors. Their plane would meet $\omega^\perp$ in a nonzero vector, so their eigenvalue would be $\lambda$ by the symmetric part of $D$. Every eigenvector for $\lambda$ lies in $\omega^\perp$ by the same quadratic form. Thus the skew part of $D$ would kill two independent vectors. It would be zero, making $D=T^{\mathsf T}T$ singular. This contradicts positivity of the eigenvalues. This proves test 1.
+
+\subsection{Two zero derivatives at a planar instant}
+
+Only rank two with $B=Q^{(3)}\ne0$ remains for test 2. The frozen Gram matrix varies only in the off-diagonal entry of its two-dimensional active block. Thus $Q^{(4)}=c B$ for a real scalar $c$. Also $\operatorname{tr}(A Q_0^{(k)})=0$ for every $k\ge1$ by the constant diagonal.
+
+Write $H=A^{(3)}$. Since $Q'=Q''=0$ we have $H=D_Q A[B]$ and $A^{(4)}=c H$. The strict sign in the following formula will be decisive.
+
+\block{shape-turn-5}{3}{
+\operatorname{tr}(H B)=-\tfrac32\sum_{i<j}m_i m_j
+              \frac{(b_{ij}^{\mathsf T}B b_{ij})^2}{s_{ij}^{5/2}}<0 .
+}
+
+Indeed the centered matrix $B$ cannot vanish on all edge squares by double centering.
+
+Subtract the frozen derivatives from the actual ones, denoting this subtraction by $\delta$. The first differences are
+
+\block{shape-turn-6}{}{
+\delta X^{(5)}=-X H,\qquad \delta X^{(6)}=-c X H-4 V H .
+}
+
+Taking the Gram derivatives, with $\{A,H\}=AH+HA$, gives
+
+\block{shape-turn-7}{4}{
+\delta Q^{(5)}=-\{Q,H\},\qquad
+         \delta Q^{(6)}=-c\{Q,H\}+2[P,H] .
+}
+
+For the second identity the sixth position derivatives contribute $-4[P,H]$ besides the term in $c$. Pairing the fifth derivatives with first derivatives contributes $6[P,H]$. Here $P$ is skew.
+
+The positive potential $U$ is constant by the virial and energy identities, with $2U'=-\operatorname{tr}(A(t)Q'(t))$. Differentiating four times gives $\operatorname{tr}(A Q^{(5)})=0$, hence $\operatorname{tr}(A\{Q,H\})=0$ by (4). Therefore the actual sixth derivative satisfies
+
+\block{shape-turn-8}{}{
+\operatorname{tr}(A Q^{(6)})=2\operatorname{tr}(A[P,H])
+                      =-\operatorname{tr}(B H).
+}
+
+Differentiating the potential identity five times instead gives
+
+\block{shape-turn-9}{}{
+\operatorname{tr}(A Q^{(6)})=-\binom53\operatorname{tr}(H B).
+}
+
+Only the product of the two third derivatives survives besides the displayed sixth derivative. The coefficients $1$ and $10$ cannot agree by (3). This proves test 2.
+
+At full spatial rank the off-diagonal block need no longer be one-dimensional. The step $Q^{(4)}=c B$ is then unavailable in general. A necessary condition for failure of the two-derivative conclusion at full rank is a simple spectrum of $A$ on $W$ by the argument about $D$ above. We do not assert test 2 there.
+
+\subsection{A zero angular momentum orbit has no stationary shape}
+
+Assume just $Q'=0$ at an instant and zero angular momentum. If the position rank is three, a vector $b\in\ker X$ has $X^{\mathsf T}V b=0$ by skew symmetry of $P$, hence $Vb=0$. Thus $V=T X$ for a skew $T$, and angular momentum paired with its rotation vector is the squared mass norm of the velocity. This is impossible since twice the kinetic energy equals the positive potential.
+
+At rank two the same argument after projecting the velocities onto the plane gives a planar rotation as their planar part. Its contribution to the normal angular momentum forces that rotation to vanish. All velocities are normal, already excluded in Subsection 2.2. At rank one all relative velocities are perpendicular to the line by $Q'=0$, hence so are all centered velocities. The transverse collinearity bound of Section 3 forces nonzero angular momentum. This proves test 3.
+
+\subsection{A sharpness example and a consequence on short intervals}
+
+For the criterion \textbf{without} the constant-inertia hypothesis take three bodies in a plane with distances $r_{12}=2,r_{13}=6,r_{23}=7$. Give them parallel normal velocities of signed magnitudes $0,2,-1$ and masses
+
+\block{shape-turn-10}{}{
+(94068,16464,32928)/13849 .
+}
+
+Subtract common translation and boost if needed. All odd distance derivatives vanish by reflection. For each side, $(q_i-q_j)\cdot(q_i''-q_j'')$ is the negative of its squared relative speed. This gives the second derivatives too. The velocities are normal to a noncollinear plane, so no relative equilibrium passes through these data. The fourth derivative criterion now shows that a fourth derivative is nonzero. The exact calculation (\fileref{check\_four.py}) verifies this directly and also tests the two different coefficients in Subsection 2.3 with tilted velocities.
+
+On the compact phase closure of any nonrigid constant-inertia solution, test 1 gives a uniform lower bound greater than zero on the largest absolute component of the first three distance-array derivatives. Every point of the closure has the same positive angular momentum deficit and generates a constant-inertia orbit by continuous dependence. The same reasoning uses just the first derivatives at zero angular momentum. Consequently there is a duration $\delta>0$ such that on every interval of duration $\delta$ no four distinct instants have identical labeled distance arrays. At zero angular momentum two distinct instants already cannot have identical arrays on such an interval. To see this choose at the left endpoint a component and derivative attaining the bound. It keeps strict sign on a sufficiently short uniform interval by compactness and continuity. Apply Rolle's theorem repeatedly to that component. This reasoning does not select one component for the whole trajectory.
+
+\section{Even distance histories and imaginary time}\label{sec:imag}
+
+The imaginary-time method in section 5 of \href{https://hexagonmath.org/pdf/2612.09343v1}{Jandhyala's 27 December 2026 preprint} starts at a collinear crossing with transverse velocities. Here the assumption is a symmetry of the distances in \textbf{time}. There is no imposed line or label permutation. The comparison uses real three-space, but its rank step works in any Euclidean dimension.
+
+\textbf{Theorem.} Consider a collision-free positive-mass Newtonian solution of constant centered scalar inertia. Suppose that for some interior instant, taken as zero, every labeled squared distance is even in a neighborhood of zero. In a barycentric inertial frame the spans of the initial positions and velocities have equal dimension. In three dimensions there are just two possibilities.
+
+\noindent\hangindent=1.5em\hbox to1.5em{\hfil 1.\enspace}The initial positions have rank two and the orbit is a relative equilibrium.
+
+\noindent\hangindent=1.5em\hbox to1.5em{\hfil 2.\enspace}The initial positions have rank one, the velocities span a perpendicular line and the entire orbit is contained in a fixed plane.
+
+Thus no genuinely spatial counterexample can have a reversible distance history. Under the same constant-inertia hypothesis a noncollinear planar configuration with all centered velocities perpendicular to its plane cannot even occur once, regardless of any symmetry assumption on the later real motion. The theorem does not settle the rank-one planar alternative.
+
+\subsection{Continuing along the imaginary axis}
+
+Use $G=1$ and positive potential. In complex time the squared distance uses the bilinear dot product. Local analyticity and evenness imply that $q_i(is)=x_i(s)+i y_i(s)$ for real $s$ has real positive squared distances initially. At zero
+
+\block{shape-imag-1}{}{
+x_i=q_i(0),\quad x_i'=0,\quad y_i=0,\quad y_i'=v_i(0).
+}
+
+With centered coordinates and primes referring to $s$, we have
+
+\block{shape-imag-2}{}{
+x_i''=\sum_{j\ne i}m_j(x_i-x_j)/r_{ij}^3,\qquad
+ y_i''=\sum_{j\ne i}m_j(y_i-y_j)/r_{ij}^3,\qquad
+ r_{ij}^2=|x_i-x_j|^2-|y_i-y_j|^2.
+}
+
+Continue this real analytic system on the region of positive differences of squares. The equations $(x_i-x_j)\cdot(y_i-y_j)=0$, $I=\sum_{i<j}m_i m_j r_{ij}^2/M$ and $U=\sum_{i<j}m_i m_j/r_{ij}$ hold at first, hence throughout that continuation by analyticity. Here $M$ denotes total mass. The last two constants give uniform positive lower and finite upper bounds on each $r_{ij}$. Thus the equations for the individual coordinates are linear equations with coefficients bounded along this orbit. Gr\"onwall's inequality precludes a finite-time blowup of those coordinates or velocities. This proves continuation for all real $s$, without an assumption about other rays in complex time.
+
+Let $X,Y$ have columns $\sqrt{m_i}x_i,\sqrt{m_i}y_i$. By double centering,
+
+\block{shape-imag-3}{1}{
+X^{\mathsf T}X-Y^{\mathsf T}Y=O(1),\qquad
+ X^{\mathsf T}Y+Y^{\mathsf T}X=0 .
+}
+
+Indeed the centered Gram matrix of the complex positions is recovered linearly from the real bounded array of squared distances. Let $P,V$ be the real initial spans of $x$ and $y'$ in physical space. The columns of $X$ remain in $P$ and those of $Y$ in $V$, by uniqueness for the linear equations.
+
+\subsection{Every nonzero singular value grows}
+
+Both matrices satisfy $Z''=ZA(s)$, with the same real symmetric matrix on labels. On the centered label space it satisfies
+
+\block{shape-imag-4}{}{
+\alpha^2\mathrm{Id}\le A(s)\le\beta^2\mathrm{Id},\qquad
+ \alpha^2=M/\sup_{s,i\ne j}r_{ij}^3,\quad
+ \beta^2=M/\inf_{s,i\ne j}r_{ij}^3 .
+}
+
+This follows from the pair form and the weighted variance identity. For every scalar row combination $u$ of $Z$, $f=|u|$ obeys $f''\ge\alpha^2 f$ wherever positive, by Cauchy--Schwarz. For $X$ the initial derivative is zero, so $f(s)\ge f(0)\cosh(\alpha s)$ for $s\ge0$. For $Y$ it is $f(s)\ge |u'(0)|\sinh(\alpha s)/\alpha$. Compare on the initial positive interval; a first later zero would contradict the respective bound. The second comparison uses the right derivative at zero.
+
+On the unit spheres in $P,V$ the respective initial norms on the right are bounded below by positive numbers whenever the sphere is nonempty. Hence all nonzero singular values of each matrix go to infinity, with ranks $\dim P,\dim V$ for $s>0$. The bounded difference in (1) forces the ranks to match. If the larger rank exceeded the smaller, a unit vector in the larger row space orthogonal to the smaller row space would contradict (1).
+
+\subsection{Why three dimensions matter}
+
+For $s>0$ let $J_s:P\to\mathbb R^N$ be the right inverse of $X$ taking values in its row space. The singular value estimates give $\|J_s\|\to0$. Multiply (1) on both sides by this inverse and its transpose. The maps $YJ_s:P\to V$ have Gram matrices tending to the identity, while the projection of each $YJ_s$ onto $P$ is skew-symmetric. A subsequence therefore converges to an isometry $T:P\to V$ whose projection onto $P$ is skew. Equal dimensions make this isometry onto.
+
+Dimension three would give an invertible skew map in odd dimension. In dimension two the two planes share a nonzero vector. The projected isometry then attains norm one. A skew map of a real Euclidean two-plane has its two singular values equal. Hence projection loses no norm at all, so $P=V$. In dimension one the skew map is zero and the lines are perpendicular. Both surviving cases place all initial positions and velocities in one fixed plane, which is preserved by Newton's equation.
+
+In the dimension-two case, the derivative of each squared distance at zero is zero. By centering this gives $X(0)^{\mathsf T}Y'(0)+Y'(0)^{\mathsf T}X(0)=0$. Every linear dependence of the columns of $X(0)$ also annihilates $Y'(0)$ since the latter takes values in the same plane. Thus $v_i(0)=\omega Jq_i(0)$ for a quarter turn $J$ of that plane and a scalar $\omega$. Write $a$ for the vector of accelerations and use the mass inner product. With $K=\sum_i m_i|v_i|^2$ twice the kinetic energy, $K=\omega^2 I=U$ and
+
+\block{shape-imag-5}{}{
+0=U''(0)=\|a\|_m^2-\omega^2 U,\qquad \langle a,q\rangle_m=-U .
+}
+
+The Hessian term is $-\omega^2 U$ by the pair formula and vanishing first length derivatives. Equality in Cauchy--Schwarz forces $a=-\omega^2 q$. The uniform rotation is a solution through the data and uniqueness proves the claim.
+
+For the asserted perpendicular-velocity consequence, reflection in the plane fixes the positions and negates the velocities. Uniqueness then makes every distance even. The ranks would be two and at most one, a contradiction. Similarly, a collinear instant at which every velocity is transverse must have all velocities on a single perpendicular line. In the latter assertion centering removes the common translation and boost.
+
+\subsection{A quantitative restriction at a collinear transverse instant}
+
+There is also a direct bound on angular momentum in the rank-one alternative. Write the planar imaginary solution as scalar lists $x,y$ on the two perpendicular axes and use light-cone coordinates $p=x+y$, $q=x-y$. Order the labels by the initial $x$. For every ordered edge $i<j$, the differences $p_e=p_j-p_i$ and $q_e=q_j-q_i$ remain positive since $p_e q_e=r_e^2$ never vanishes. Define
+
+\block{shape-imag-6}{}{
+\theta_e=\tfrac12\log(p_e/q_e),\qquad
+ W_e=(p_e' q_e-p_e q_e')/2=r_e^2\theta_e',\qquad
+ w_{ij}=m_i m_j/M .
+}
+
+The sum $C=\sum w_e W_e$ is constant by symmetry of the common force matrix. At zero its absolute value equals the physical angular momentum magnitude. The continued kinetic identity is
+
+\block{shape-imag-7}{}{
+\sum w_e\big(r_e^2(\theta_e')^2-(r_e')^2\big)=U.
+}
+
+For $F=\sum w_e W_e\theta_e$ one has $F'\ge U$. To see the sign of the force part, group by triples $i<j<k$ and put $a=ij,b=jk,c=ik$. Let $k_e=r_e^{-3}$. The sum of their three contributions to $\sum w_e W_e'\theta_e$ is
+
+\block{shape-imag-8}{}{
+\frac{m_i m_j m_k}{2M}(p_a q_b-p_b q_a)
+ \left[(k_b-k_c)(\theta_a-\theta_c)+(k_a-k_c)(\theta_c-\theta_b)\right].
+}
+
+Both differences in the $k$ variables are positive. The rapidity $\theta_c$ lies between $\theta_a,\theta_b$ since $p_c/q_c$ is a weighted average of their two ratios. Thus this expression is nonnegative. The kinetic identity gives the rest of the estimate.
+
+Let $\beta=\sqrt{M/\inf r_{ij}^3}$ on the imaginary axis. Each scalar list and its derivative is $O(e^{\beta s})$ for $s\ge0$ by the first-order norm estimate on $(\beta p,p')$ and $(\beta q,q')$. Since the products of gaps are bounded above and below and all gaps add positively, the ratios of any two $p$ gaps are bounded above and below by positive constants. The same holds for $q$. Indeed the longest gap times the other list's longest gap is bounded, whereas the product on any shorter gap is bounded below. Hence all $\theta_e$ differ by bounded amounts, and $|\theta_e|\le\beta s+O(1)$.
+
+Each $W_e$ is bounded too. To see this, let $P=p_N-p_1>0$. The endpoint forces give $0<P''\le C_1 P$ for some fixed $C_1$ since the coefficients are bounded. Any positive function on the full line with $P''\le C_1P$ satisfies $|P'|\le\sqrt{C_1}P$, by forward and backward comparison with the constant-coefficient equation. In particular $\sup_{|t-s|\le1}P(t)\le C_2 P(s)$. The equations for each gap now give $|p_e''(t)|\le C_3P(s)$ over this unit interval. A unit-time difference bounds $|p_e'(s)|$ by $C_4 P(s)$. The same holds for $q$, proving the claim.
+
+It follows that $F=C\theta_{12}+O(1)$, so integrating $F'\ge U$ yields
+
+\block{shape-imag-9}{}{
+|L|=|C|\ \ge\ U/\beta>0 .
+}
+
+This excludes a collinear transverse instant altogether at zero angular momentum. Since $\inf r_{ij}\ge\min_{i<j}m_i m_j/U$, the lower bound can also be written solely in terms of the masses and $U$. This inequality alone does not force equality in the angular momentum bound $|L|^2\le IU$.
+
+\clearpage
+
+\section{A quantitative test in three dimensions}\label{sec:gram}
+
+Let $N\ge2$ Newtonian bodies have arbitrary positive masses. Suppose the barycentric scalar inertia is constant on a collision-free real interval of positive length. In three physical dimensions the following alternative holds at \textbf{every} instant.
+
+\noindent\hangindent=1.5em\hbox to1.5em{\hfil$\bullet$\enspace}The motion is a relative equilibrium.
+
+\noindent\hangindent=1.5em\hbox to1.5em{\hfil$\bullet$\enspace}At least one of the first four derivatives of at least one squared distance is nonzero.
+
+The four derivatives here are of the \textbf{full distance array}. Scalar inertia alone can stay flat through many more orders. We prove a quantitative estimate, uniform in the number of bodies when expressed in terms of the extremal force eigenvalues and one geometric factor. It allows coplanar and collinear instants. All quantities in it can be obtained from one state.
+
+\subsection{Units and result}
+
+Work in the barycentric inertial frame. Denote twice the kinetic energy by $K$, scalar inertia by $I$, angular momentum by $L$ and total mass by $M$. They are constant, with $I>0$ and $K=U>0$ for positive Newtonian potential $U$, by the virial identity and energy conservation. Put
+
+\block{shape-gram-1}{}{
+\tau=t\sqrt{K/I},\qquad d=1-\frac{|L|^2}{I K}.
+}
+
+Primes denote $\tau$ derivatives. Write $X$ for the matrix with columns $\sqrt{m_i/I}\,q_i$ where $q_i$ are the centered physical positions. Put $V=X'$. The squared Frobenius norms of $X,V$ both equal one. Both annihilate the mass vector with entries $\sqrt{m_i/M}$. Restrict all label matrices to its orthogonal complement using one fixed real orthonormal basis. With $s_{ij}=|q_i-q_j|^2$ in the original length units,
+
+\block{shape-gram-2}{}{
+X''=-X A,\qquad A=\frac{GI}{K}\sum_{i<j}
+        m_i m_j s_{ij}^{-3/2} b_{ij}b_{ij}^{\mathsf T},
+ \qquad b_{ij}=e_i/\sqrt{m_i}-e_j/\sqrt{m_j}.
+}
+
+The letter $G$ denotes the physical gravitational constant. Write $a,b$ for the minimum and maximum eigenvalues of $A$ on the centered space at the instant tested. The matrix is positive definite there. The trace of $X A X^{\mathsf T}$ is $U/K=1$, so $0<a\le1\le b$.
+
+Put
+
+\block{shape-gram-3}{}{
+D_0=\max\left(1,\frac{(\sum_{i,j}m_i m_j s_{ij}^2)^{1/2}}{2I}\right),\qquad
+   x=\max_{\substack{i<j\\1\le k\le4}}
+           \left(\frac{|s_{ij}^{(k)}|}{s_{ij}}\right)^{1/k}.
+}
+
+\textbf{Theorem.} At every instant
+
+\block{shape-gram-4}{1}{
+\boxed{\quad d\le\frac{19 D_0 b}{a^2}\,x .\quad}
+}
+
+No separation of eigenvalues is required. One may use $D_0\le\sqrt{M/m_{\min}}$, since $s_{ij}\le 2I/m_{\min}$ by weighted Cauchy--Schwarz and $\sum m_i m_j s_{ij}=2MI$. The identity
+
+\block{shape-gram-5}{}{
+I K-|L|^2=I\sum_i m_i
+    \big(|\dot q_i-\Omega\times q_i|^2+(\Omega\cdot q_i)^2\big),
+                 \qquad \Omega=L/I
+}
+
+in physical time shows that $d=0$ forces rotation with this one constant vector. Conversely the centrifugal acceleration has no axial component, so on a relative equilibrium the extreme axial position has to equal every other one by strict attraction. Centering puts the motion in the plane through zero perpendicular to the axis. Thus $d=0$.
+
+\subsection{A matrix estimate with no equations of motion}
+
+For this part assume only the three norm and trace conditions on real three-row matrices $X,V$ and a real positive definite symmetric matrix $A$. Write
+
+\block{shape-gram-6}{}{
+\begin{aligned}
+  Q&=X^{\mathsf T}X,& P&=X^{\mathsf T}V,& C&=V^{\mathsf T}V,\\
+  E&=P+P^{\mathsf T},& S&=(P-P^{\mathsf T})/2,&
+  F&=C-(AQ+QA)/2.
+ \end{aligned}
+}
+
+Use $\|\,\cdot\,\|$ for the Frobenius norm, $[A,B]=AB-BA$, and put
+
+\block{shape-gram-7}{}{
+e=\|\sqrt A E\|,\quad f=\|F\|,\quad
+   h=\|[A,S]\|,\quad j=\|[A,[A,Q]]\| .
+}
+
+Let $x_i,v_i$ now be the columns of $X,V$ in an eigenbasis of $A$, with eigenvalues $\alpha_i$. Put $\ell=\sum_i x_i\times v_i$. The sum is independent of the label basis and in the physical application equals $L/\sqrt{IK}$. Then
+
+\block{shape-gram-8}{2}{
+1-|\ell|^2\ \le\ \frac{13 f}{4a}+\frac{2e}{a}
+                    +\frac{9 h}{8 a^{3/2}}+\frac{11 j}{32a^2}.
+}
+
+To prove it set $Z=X\sqrt A+\mathrm i V$, $B=Z^* Z$, $R=\|Z^{\mathsf T}Z\|$. The star means conjugate transpose and the transpose has no conjugation. First,
+
+\block{shape-gram-9}{3}{
+R\ \le\ f+e+h/(2\sqrt a)+j/(8a).
+}
+
+Indeed the real part is $-F$ minus the matrix with entries $(\sqrt{\alpha_i}-\sqrt{\alpha_j})^2 Q_{ij}/2$. The imaginary part is $(\sqrt A E+E\sqrt A)/2+[\sqrt A,S]$. Divide eigenvalue differences by $\sqrt{\alpha_i}+\sqrt{\alpha_j}\ge2\sqrt a$ to obtain (3).
+
+Define $l_i=\sqrt{\alpha_i}\,x_i\times v_i$, $s_i=B_{ii}/2$ and $D=1-|\sum_i l_i|^2$. Here the single-index $s_i$ is a weight, distinct from the squared distances. We have $|l_i|\le s_i$ and $\sum s_i=1$. The three-dimensional step gives
+
+\block{shape-gram-10}{4}{
+0\le D\le R,\qquad
+           \sum_{i,j}(B_{ii}B_{jj}-|B_{ij}|^2)=4D-R^2 .
+}
+
+In fact $ZZ^*=T+\mathrm i[\sum l_i]_\times$ for a real positive semidefinite symmetric matrix $T$ of trace 2, with the bracket denoting cross product. Taking traces gives $R^2=\operatorname{tr}(T^2)-2|\sum l_i|^2$ and $\operatorname{tr}(B^2)=\operatorname{tr}(T^2)+2|\sum l_i|^2$. Choose the third physical axis along $\sum l_i$, arbitrary if zero, and put $c=T_{33}$. Positivity of the upper principal block of $ZZ^*$ gives $T_{11}T_{22}-T_{12}^2\ge|\sum l_i|^2$, hence $R^2\ge c^2$. Also
+
+\block{shape-gram-11}{}{
+R^2\ge (2-c)^2/2+c^2-2|\textstyle\sum l_i|^2
+               =2D-2c+3c^2/2 .
+}
+
+For $R\le1$ this yields $D\le c+(R^2-c^2)/2\le R$, using $0\le c\le R$. For $R\ge1$ it is automatic. This proves (4).
+
+To remove the unequal frequencies write $p_i=1/\sqrt{\alpha_i}$, $W=\operatorname{diag}(p_i)$, and $\mu=\sum p_i s_i$. Then
+
+\block{shape-gram-12}{}{
+\begin{aligned}
+ \mu^2-|\ell|^2
+    &=\sum_{i,j} p_i p_j(s_i s_j-l_i\cdot l_j)\le D/a,\\
+ 1-\mu^2
+    &=-\tfrac12\operatorname{tr}(A^{-1}F)
+                +\tfrac12\sum_{i,j}(p_i-p_j)^2s_i s_j .
+ \end{aligned}
+}
+
+For the second identity use $\sum p_i^2 s_i=1+\operatorname{tr}(A^{-1}F)/2$ and the pair formula for variance. Since $F$ has rank at most nine, the absolute value of its trace pairing with $A^{-1}$ is at most $3f/a$, by summing on an eigenbasis of $F$ and using Cauchy--Schwarz. In the variance replace $4s_i s_j$ by $|B_{ij}|^2$ plus the nonnegative minor in (4). Since $(p_i-p_j)^2\le1/a$, the total minor contribution is at most $D/(2a)$. The rest is at most $\|[W,[W,B]]\|/4$ by Cauchy--Schwarz and $\|B\|\le\operatorname{tr}B=2$. Consequently
+
+\block{shape-gram-13}{5}{
+1-|\ell|^2\le\frac{3f}{2a}+\frac{3D}{2a}+\tfrac14\|[W,[W,B]]\| .
+}
+
+Finally,
+
+\block{shape-gram-14}{}{
+B=2\sqrt A Q\sqrt A-2\mathrm i P^{\mathsf T}\sqrt A
+                         -\overline{Z^{\mathsf T} Z}.
+}
+
+The operation $[W,[W,\cdot]]$ multiplies entry $ij$ by $(p_i-p_j)^2$. Use
+
+\block{shape-gram-15}{}{
+\begin{aligned}
+ (p_i-p_j)^2\sqrt{\alpha_i\alpha_j}&\le(\alpha_i-\alpha_j)^2/(4a^2),\\
+ (p_i-p_j)^2\sqrt{\alpha_j}&\le|\alpha_i-\alpha_j|/(2a^{3/2}).
+ \end{aligned}
+}
+
+The second follows by bounding one difference by $1/\sqrt a$. Split $2P^{\mathsf T}=E-2S$, using the crude multiplier bound $1/a$ on $E\sqrt A$. This gives
+
+\block{shape-gram-16}{}{
+\|[W,[W,B]]\|\le j/(2a^2)+e/a+h/a^{3/2}+R/a .
+}
+
+Substitute in (5), use $D\le R$ and then (3). Collecting terms proves (2).
+
+\subsection{Reading the four derivatives}
+
+Now impose $X''=-X A$. Write $\{B,C\}=BC+CB$. Differentiating the Gram matrix gives
+
+\block{shape-gram-17}{6}{
+\begin{aligned}
+    Q'&=E,\qquad Q''=2F,\\
+    Q'''&=2[S,A]-2\{E,A\}-\{Q,A'\},\\
+    Q^{(4)}&=-[A,[A,Q]]+2[S,A']-2\{Q'',A\}
+                      -3\{E,A'\}-\{Q,A''\}.
+ \end{aligned}
+}
+
+Indeed $P'=C-QA$, $C'=-AP-P^{\mathsf T}A$ and $2S'=[A,Q]$.
+
+We may suppose $x\le1$, since otherwise (1) follows from $d\le1$. By double centering, $Q$ is the compression of the matrix $(-\sqrt{m_i m_j}\,s_{ij}/(2I))_{ij}$ to the centered label space. Hence $\|Q^{(k)}\|\le D_0 x^k$ for $1\le k\le4$. Write $\|\,\cdot\,\|_{\rm op}$ for the operator norm. The pair formula for $A$ and the two derivatives of $s^{-3/2}$ give
+
+\block{shape-gram-18}{}{
+\|A'\|_{\rm op}\le\tfrac32 b x,\qquad
+         \|A''\|_{\rm op}\le\tfrac{21}4 b x^2 .
+}
+
+These follow by bounding the absolute value of each scalar coefficient by the given factor times its positive weight, and then testing quadratic forms. Also $\|Q\|,\|S\|\le1$. Using (6) yields
+
+\block{shape-gram-19}{}{
+\begin{aligned}
+ e&\le\sqrt b D_0 x,\qquad f\le D_0 x^2/2,\\
+ h&\le D_0 x^3/2+2 b D_0 x+\tfrac32 b x\le4 D_0 b x,\\
+ j&\le D_0 x^4+6 b x+13 b D_0 x^2+\tfrac{21}2 b x^2
+                         \le\tfrac{61}2 D_0 b x .
+ \end{aligned}
+}
+
+Substitution in (2) proves (1), since
+
+\block{shape-gram-20}{}{
+13/8+2+9/2+(11/32)(61/2)=1191/64<19 .
+}
+
+The estimate uses the full array of pair data. It makes no assumption on the size of a particular tetrahedron or on how close the masses are to equality.
+
+\section{A triangle that passes three derivative tests}\label{sec:example}
+
+The general four derivative criterion of Section 2 is sharp without a hypothesis on scalar inertia. At time zero the positions and velocities in one inertial frame, before centering, are
+
+\block{shape-example-1}{}{
+\begin{array}{c|c|c|c}
+ i & m_i & q_i & v_i \\ \hline
+ 1&94068/13849&(0,0,0)&(0,0,0)\\
+ 2&16464/13849&(2,0,0)&(0,0,2)\\
+ 3&32928/13849&(-9/4,\sqrt{495}/4,0)&(0,0,-1)
+ \end{array}
+}
+
+Use $G=1$. These three bodies always form a triangle or lie on a line. Their plane is free to move. In this example it starts to tilt immediately. The center of mass is at rest.
+
+\subsection{Exact derivatives at zero}
+
+The initial side lengths in the order $12,13,23$ are $2,6,7$. Reflection in the original plane reverses the velocities and fixes the positions. Thus each squared distance $s_{ij}$ is even in time. The initial position differences paired with the corresponding acceleration differences give $-4,-1,-9$, canceling the squared relative speeds. All three first, second and third derivatives vanish on every squared distance. The fourth derivatives are
+
+\block{shape-example-2}{}{
+-\frac{2024380}{52307673},\qquad
+     \frac{24029550}{17435891},\qquad
+     -\frac{135366465}{17435891}.
+}
+
+For the barycentric scalar inertia there is a longer delay. With ordinary Taylor coefficients,
+
+\block{shape-example-3}{}{
+I(t)-I(0)=\frac{190904895935}{53505811913643056}\, t^8 + O(t^{10}).
+}
+
+Thus the motion is not a counterexample. All of these identities use rational arithmetic in the coordinates $(x,\sqrt{495}\,y,z)$. The coefficients for the potential follow by expanding $s^{-1/2}$ using $2(s^{-1/2})'=-s's^{-3/2}$. The inverse cube follows by dividing by $s$. Pair forces give each next position coefficient. Twice kinetic energy initially equals the positive potential. Energy conservation gives $I''=2(U-U(0))$ at all times, so the first potential change, at order six, is divided by 28 to give the first inertia change.
+
+As a separate check of the planar instant calculation, keep the same positions, use the masses in the tilted case of \fileref{check\_four.py}, and add a planar rotation of rate $\sqrt{495}/100$ to the displayed velocities. Here again $Q'=Q''=0$. In the notation of the shape proof $B=Q^{(3)}\ne0$ and $Q^{(4)}=cB$. Exact expansion gives
+
+\block{shape-example-4}{}{
+\begin{aligned}
+ \operatorname{tr}(A Q^{(6)})-c\operatorname{tr}(A Q^{(5)})
+      &=-\operatorname{tr}(H B),\\
+ 2U^{(6)}+\operatorname{tr}(A Q^{(6)})&=-10\operatorname{tr}(H B).
+ \end{aligned}
+}
+
+This tests the coefficients before imposing constant inertia. The same program checks all four Gram derivative identities in 20 examples using the full Cartesian equations.
+
+\subsection{Between the displayed frames}
+
+The program \fileref{three.py} verifies 80 steps of length $1/20$ with outward integer intervals on a grid of spacing $10^{-90}$. It uses the Cartesian series recurrence in \fileref{check.py} on all three pairs, with ordinary orthonormal axes. The initial square root is enclosed by integer square roots.
+
+At each step, for $0\le h\le1/20$ enclose each position coordinate by its initial affine motion plus the interval of radius $2(1/20)^2$. The force on this tube has each acceleration component strictly smaller than 4 in absolute value, and every distance is greater than one. A first exit would contradict the integrated acceleration bound. The tube also bounds the change in each velocity by integrating its force intervals.
+
+The point series gives position coefficients through degree 26 and velocity coefficients through degree 26. Taylor's theorem encloses their remainders by the degree 27 coefficients evaluated on the whole tube of positions and velocities, times $(1/20)^{27}$. These are obtained from a position expansion through degree 28. All lower terms are evaluated at the start of the step.
+
+The same calculation uses potential and $s_{23}'/2$ through degree 25 with the degree 26 coefficient on the whole tube for the remainder. At the initial step we discard the lower terms known to be exactly zero, bounding $(U(t)-U(0))/t^6$ and $s_{23}'(t)/(2t^3)$ by interval evaluation. At every other step we bound the undivided expressions. The first is strictly positive and the second strictly negative throughout each positive-time step. Since $I'(0)=0$, inertia increases strictly and side $23$ shortens strictly for $0<t\le4$.
+
+At time 4 the side length is between 4.9867 and 4.9868. The gain in inertia is between 0.15469 and 0.15470 from an initial value near 72.61412. The 81 samples give centered Cartesian positions, velocities and lengths with absolute rounding error at most $10^{-12}$ and the nonzero gains with relative error at most $10^{-8}$. Projection can foreshorten the triangle. The plotted lengths use all three coordinates.
+
+\section{The complex force across a cut}\label{sec:cut}
+
+\textbf{Question.} Can all the forces stay small when some mutual distances approach zero, if the positions have complex coordinates and the continued lengths can have either sign?
+
+We give a uniform obstruction for any number of planar bodies at generic masses. It also excludes a hidden singularity of a planar constant-inertia solution at a point where all its squared distances are holomorphic. See the complex-time consequences of Section 7. An exceptional mass ratio already occurs with three bodies. The proof uses the two-coordinate valuation argument in Sections 2.4 and 3.1--3.3 of \href{https://arxiv.org/html/2612.21783v1}{Liu and Liu, December 2026}. Their application concerns finiteness of planar central configurations. We use cuts so that the positions can accelerate, with no central configuration equation.
+
+\subsection{The estimate}
+
+Let $N\ge2$, $m_i>0$, and write $z_i=x_i+\mathrm i y_i,\ w_i=x_i-\mathrm i y_i$. In the complexified plane these are two independent complex lists. Use $z_{ij}=z_i-z_j$, likewise for $w$. Suppose
+
+\block{shape-cut-1}{}{
+r_{ij}^2=z_{ij}w_{ij}\ne0,\qquad
+    r_{ji}=r_{ij},\qquad U_{ij}=m_i m_j/r_{ij}.
+}
+
+Either root may be taken independently for each unordered pair. Set $G=1$. For a nonempty proper set $D$ of labels, define
+
+\block{shape-cut-2}{}{
+\begin{aligned}
+  d_z(D)&=\min_{i\in D,\,j\notin D}|z_{ij}|,&
+  F_z(D)&=\sum_{i\in D,\,j\notin D} U_{ij}/z_{ij},\\
+  d_w(D)&=\min_{i\in D,\,j\notin D}|w_{ij}|,&
+  F_w(D)&=\sum_{i\in D,\,j\notin D} U_{ij}/w_{ij}.
+ \end{aligned}
+}
+
+The index on $F$ names the denominator. In an actual motion $F_z(D)=-\sum_{i\in D}m_i w_i''$ by internal force cancellation. The formula for $F_w$ exchanges the two lists.
+
+\textbf{Theorem.} Outside the zero set of a nonzero homogeneous polynomial in the masses, there is a constant $c(m)>0$ such that for \textbf{all} such data
+
+\block{shape-cut-3}{1}{
+\max_D \max\{d_z(D)|F_z(D)|,\ d_w(D)|F_w(D)|\}
+         \ \ge\ c(m)\sum_{i<j}|U_{ij}|.
+}
+
+The polynomial can be chosen nonzero on a relatively open dense subset of each linear hyperplane meeting the positive orthant. In particular one may first fix any two masses at arbitrary positive values and retain the assertion for generic choices of all the others. The constant can be chosen uniformly on compact sets of positive masses off an exceptional set with these same properties.
+
+This is a statement about ordinary absolute values in $\mathbb C$. The constant is independent of how different the length scales are, even if one of the two coordinates on an edge is very small and the other very large. No lower bound for the potential with signed or complex summands is assumed.
+
+\subsection{The graph of leading terms}
+
+First fix the masses. If (1) fails for every $c>0$, there is a sequence on which the quotient of the left side by the sum on the right tends to zero. Treat real and imaginary parts as real coordinates. The square-root equations, nonvanishing, absolute values, finite minima, maxima and this quotient are semialgebraic. Compactify each real coordinate $x$ by $x/\sqrt{1+x^2}$ and take a limit point with quotient zero. Real semialgebraic curve selection and Puiseux parametrization give such a family in a positive parameter $t$ tending to zero. The original coordinates have convergent Laurent series after a finite power substitution. One can allow the masses to vary with the same parameter and tend to specified strictly positive limits. We write $m_i$ also for their limits when discussing the coefficients.
+
+We will rule out these families whenever, after relabeling, there is an additive valuation $\nu$ on the field of the limiting masses, trivial on $\mathbb Q$, such that
+
+\block{shape-cut-4}{2}{
+\nu(m_1)=\nu(m_2)=0,\qquad
+ \nu(m_j)=e_j\quad(3\le j\le N).
+}
+
+Here $e_3,\ldots,e_N$ are independent unit vectors ordered lexicographically, starting at index 3. The value group in the two-label case is trivial. Extend the valuation to the field of complex coefficients. For example give any transcendence basis over the mass field value zero by the Gauss valuation, then extend to the algebraic extension. The algebraic values lie in the divisible hull of the original value group. This uses the usual valuation extension theorem. Equivalently one may restrict throughout to the finitely generated extension containing the leading coefficients used below.
+
+For a nonzero series $f$ put
+
+\block{shape-cut-5}{}{
+v(f)=(\operatorname{ord}_t f,\ \nu(\operatorname{lc}_t f)),
+}
+
+with the time order compared first and $v(0)=+\infty$. This is a valuation. Write $d_i=v(m_i)$ with zero first coordinate, even if the masses vary along the arc. Select the nonempty set $E$ of pairs attaining
+
+\block{shape-cut-6}{}{
+\gamma=\max_{i<j}(-v(U_{ij})),\qquad
+             a_{ij}=v(z_{ij}),\quad b_{ij}=v(w_{ij}).
+}
+
+The letter $E$ denotes an edge set here. For a selected pair $ij$ we have
+
+\block{shape-cut-7}{3}{
+a_{ij}+b_{ij}=2\gamma+2d_i+2d_j.
+}
+
+For every pair the equality becomes an upper bound for the left side.
+
+Choose one selected weight and write $\rho$ for its reciprocal. In the residue field of $v$, put $u_{ij}=\operatorname{res}(\rho U_{ij})\ne0$ for the selected pairs. We claim that
+
+\block{shape-cut-8}{4}{
+\sum_{ij\in E,\ a_{ij}=\ell} u_{ij}=0,\qquad
+ \sum_{ij\in E,\ b_{ij}=\ell} u_{ij}=0
+}
+
+at each depth $\ell$, counting an unordered edge once. Here is where the estimate with cuts enters.
+
+In the $z$ list take a realized depth $\ell=v(\eta)$ with $\eta$ a difference. Group labels by $a_{ij}\ge\ell$ and subdivide by $a_{ij}>\ell$, using infinite self-depth. These are equivalence relations by the valuation inequality. For a subclass $D$ in a class $C$, every difference across $D$ has valuation at most $\ell$. Thus $|\eta|=O(d_z(D))$ in ordinary complex absolute value along the real parameter, because this comparison only uses the first coordinate. Also $|\rho|\sum |U_{ij}|=O(1)$. Our assumed failure gives
+
+\block{shape-cut-9}{}{
+\rho\,\eta\,F_z(D)\longrightarrow0 .
+}
+
+The time order of this expression is strictly positive, or the expression vanishes identically. Hence its residue vanishes even for the refined valuation. In the cut sum every summand after the multiplication has value at least zero. The summands of value zero are exactly the selected edges with $a_{ij}=\ell$ crossing from $D$ to $C\setminus D$. It follows that
+
+\block{shape-cut-10}{}{
+\sum_{\substack{ij\in E,\ i\in D\\ a_{ij}=\ell}}
+                    u_{ij}\operatorname{res}(\eta/z_{ij})=0.
+}
+
+Fix $i_0\in C$. Multiply this equation by the common value of $\operatorname{res}(z_{i i_0}/\eta)$ for $i\in D$, and sum over the subclasses of $C$. The two endpoint terms on each edge combine to $u_{ij}$. Sum over $C$ and repeat with $w$ to obtain (4). A whole-set subclass has no crossing terms and needs no test.
+
+\subsection{Why a cycle is impossible}
+
+Form a bipartite graph with one vertex for each realized $a$ on the left and one for each realized $b$ on the right. Each selected pair joins its two depths. Parallel edges are permitted. By (4) no vertex has degree one, so the graph contains a simple cycle, possibly of length two.
+
+Traverse it giving the steps alternating signs, positive from left to right. The alternating sum of (3) is zero on the left because each vertex occurs with both signs. The $\gamma$ terms also cancel. At least one label greater than two occurs on the cycle, since there is only one pair $12$. Choose the least such label $j$. In its mass coordinate the edges bearing $j$ must occur equally often with each sign. Choose a positive $jh$ followed in cyclic order by a negative $jk$ with no intervening occurrence of $j$. We have $h\ne k$.
+
+Project the values through the mass coordinate of $j$, retaining the time order. Denote this order-preserving projection by $\pi$. On the intervening path each edge has projected depth sum $2\pi(\gamma)$, since none bears $j$ and no smaller label other than 1 and 2 occurs. That path goes from a right vertex to a right vertex. Each two successive steps retain the projected right depth. Thus $\pi(b_{jh})=\pi(b_{jk})$, including the empty-path case. By (3) the two projected left depths also agree.
+
+Take the third edge $hk$, whether selected or not. The valuation inequality gives $\pi(a_{hk})\ge\pi(a_{jh})$ and likewise for $b$. But $\pi(d_h)=\pi(d_k)=0$, so
+
+\block{shape-cut-11}{}{
+2\pi(\gamma)\ \ge\ \pi(a_{hk}+b_{hk})
+            \ \ge\ 2\pi(\gamma)+2\pi(d_j)>2\pi(\gamma).
+}
+
+This contradiction proves the assertion at every mass vector admitting (2). For two labels the graph has only a single edge, which is already impossible.
+
+\subsection{The precise exceptional set}
+
+Let $\mathcal B$ consist of positive mass vectors approached by sequences of positive masses and configurations with the quotient tending to zero. It is relatively closed and semialgebraic by closure and projection, and invariant under common positive scaling. By Subsections 6.2 and 6.3 no vector in $\mathcal B$ admits (2). Its complement has a uniform positive constant on every compact subset, since otherwise one could take a convergent sequence in that subset.
+
+For algebraically independent masses, take $m_1,m_2$ as constants for the valuation and apply the monomial valuation to the others. This proves that $\mathcal B$ has no interior. More generally let $\sum a_i m_i=0$ be any real linear hyperplane meeting the open orthant. Relabel so that $a_1,a_2$ have opposite signs. Over the countable field generated by the coefficients and $\mathbb Q$, choose $m_1,m_3,\ldots,m_N$ algebraically independent in any relatively open patch, and determine $m_2$ from the relation. The same valuation with that coefficient field and $m_1$ held constant gives $\nu(m_2)=0$ because its constant term is $-a_1 m_1/a_2$. Thus $\mathcal B$ has no relative interior there either. For $N=2$ the conclusion follows directly.
+
+For completeness, the Zariski closure $Y$ of $\mathcal B$ is proper because a semialgebraic set with empty interior satisfies a nontrivial polynomial equation. It contains no hyperplane of the stated type. Otherwise such a hyperplane would be an irreducible component of $Y$ and the part of $\mathcal B$ on it would be Zariski dense there, hence have relative interior by semialgebraicity. The ideal of $Y$ is homogeneous by scaling. Take finitely many nonzero homogeneous real generators $p_j$, put $d=\max \deg p_j$, and use
+
+\block{shape-cut-12}{}{
+P(m)=\sum_j (\textstyle\sum_i m_i^2)^{d-\deg p_j}p_j(m)^2 .
+}
+
+For an empty exceptional set take $P=1$. The real zero set on the positive orthant is exactly $Y$ there. Restriction to a hyperplane $m_2=\alpha m_1$, $\alpha>0$, followed by scaling gives the assertion about fixing any two masses.
+
+\subsection{A real check of the need for an exception}
+
+The choices $z=w=(-1,0,1)$, $r_{12}=r_{23}=1,\ r_{13}=-2$, $m=(1,1/4,1)$ give zero force at every vertex. All cut forces vanish while the right-hand sum is one. The negative root is essential to this example. This is a failure of the complex inequality, not a real Newtonian orbit.
+
+For three positive masses one can be more precise. A failure even in the limiting sense implies that the reciprocal square roots of the masses, in some order, satisfy
+
+\block{shape-cut-13}{5}{
+1/\sqrt{m_3}=1/\sqrt{m_1}+1/\sqrt{m_2}.
+}
+
+Indeed use only time order in the argument for (4). There must be at least two leading edges. Their depth graph with at most three edges has all selected pairs at the same two depths, since the two depths have fixed sum and no vertex is a leaf. If only two edges occur, the third side has at least those depths by the valuation inequality, hence is also selected. Both triples of leading differences therefore come from three distinct sites. The subclass balances in each coordinate imply that the three leading differences in that coordinate are proportional to the three signed leading weights in cyclic order. Thus the two lists of differences are proportional to each other. Choose scales so that the leading $z$ differences in cyclic order are $u,v,-u-v$, the $w$ differences are the same up to a common factor, and the lengths are proportional to $\epsilon_1 u,\epsilon_2 v,-\epsilon_3(u+v)$ with signs $\epsilon_i=\pm1$.
+
+The $z$ balance gives
+
+\block{shape-cut-14}{}{
+u^2:v^2:(u+v)^2=\epsilon_1 m_1m_2:\epsilon_2 m_2m_3:\epsilon_3 m_3m_1 .
+}
+
+After a common complex scaling every leading difference is real or purely imaginary. Three nonzero such differences can sum to zero only when all three are on the same axis. Thus the three numbers $\sqrt{m_i m_j}$ have one equal to the sum of the other two, which is (5) up to relabeling. Conversely take signed differences of these three magnitudes summing to zero for $z=w$, and take the signed lengths equal to the differences in cyclic order. This gives exact zero forces. The three-body exceptional set is therefore exactly (5) and its permutations.
+
+\section{Planar orbits with entire distance data}\label{sec:entire}
+
+A real solution in a fixed plane can be studied using complex time. An entire extension is a single-valued holomorphic function on the whole complex plane agreeing with the convergent power series about a regular real instant. Real-time completeness does not supply such an extension.
+
+\textbf{Theorem.} Consider $N\ge2$ positive Newtonian masses satisfying the complex force estimate of Section 6, in particular generic positive masses for each $N$. Suppose a real collision-free solution lies in a fixed plane in an inertial barycentric frame. Each of the following suffices for relative equilibrium.
+
+\noindent\hangindent=1.5em\hbox to1.5em{\hfil 1.\enspace}All Cartesian positions extend to entire functions of complex time. No assumption about inertia is needed here.
+
+\noindent\hangindent=1.5em\hbox to1.5em{\hfil 2.\enspace}All squared distances extend to entire functions, and inertia is constant on a nontrivial real interval.
+
+\noindent\hangindent=1.5em\hbox to1.5em{\hfil 3.\enspace}More generally, all squared distances extend to entire functions, and the entire extension of inertia has no common zero with any of them.
+
+The second hypothesis implies the third since the constant inertia is positive. The proof requires no bound on the growth of the entire functions. The force estimate holds outside a proper real algebraic set, with genericity also on each linear hyperplane meeting the open positive orthant.
+
+\subsection{The signed lengths}
+
+Use $G=1$, centered positions $q_i$, total mass $M$, $s_{ij}=(q_i-q_j)\cdot(q_i-q_j)$ and $r_{ij}^2=s_{ij}$. The dot product is extended bilinearly. The roots start positive on the real interval. Wherever the $s_{ij}$ have a single-valued holomorphic extension to a connected plane domain containing the real germ, so do
+
+\block{shape-entire-1}{}{
+I=\frac1M\sum_{i<j}m_i m_j s_{ij},\qquad
+           U=\tfrac12 I''-2E=\sum_{i<j}m_i m_j/r_{ij},
+}
+
+where $E$ is the constant energy and the last equality is initially one of germs. Around any loop avoiding all distance zeros, the right side must return to its original value. Any nonempty subset of roots changing sign would contradict strict positivity of its original contribution at the real base point. Thus every $r_{ij}$ is single-valued and extends holomorphically at each zero. In particular a zero of $s_{ij}$ has even order.
+
+The inertial positions continue along paths avoiding the discrete zero set by a linear equation. Indeed $q''=-A(t)q$ where
+
+\block{shape-entire-2}{}{
+(A(t)b)_i=\sum_{j\ne i}m_j(b_i-b_j)/r_{ij}(t)^3 .
+}
+
+Along each continuation the prescribed squared distances are still those of the continued positions by analytic identity. The center stays fixed and the signed angular momentum $L=\sum m_i(q_{i,1}q'_{i,2}-q_{i,2}q'_{i,1})$ stays constant.
+
+If the positions are holomorphic at a proposed distance zero, all cut forces in the two coordinates $z=x+\mathrm i y,\ w=x-\mathrm i y$ are bounded by the acceleration equations, and all coordinate differences are bounded. This contradicts (1) of the force estimate since the sum on the right diverges. This argument does not require $I\ne0$ at the event. It handles the local step under hypothesis 1.
+
+\subsection{Local lifting of a regular distance record}
+
+Now assume only that the squared distances are holomorphic on a connected domain as above. We prove that \textbf{any zero of a squared distance is a zero of $I$}. Suppose instead that $t=0$ is such an event with $I(0)\ne0$, after a shift of time. Choose $a,b$ with $r_{ab}(0)\ne0$. Work on a small sector of a punctured disk reached from the base point.
+
+The centered Gram matrix $K_{ij}=q_i\cdot q_j$ is holomorphic at zero by double centering. Explicitly $K_{ii}=M^{-1}(\sum_j m_j s_{ij}-I)$ and $2K_{ij}=K_{ii}+K_{jj}-s_{ij}$. Resolve all positions along the unit vector $(q_a-q_b)/r_{ab}$ and its positive quarter turn. In this moving orthonormal frame the coordinates $X_i,Y_i$ satisfy
+
+\block{shape-entire-3}{}{
+X_i=(K_{ia}-K_{ib})/r_{ab},\qquad Y_iY_j=K_{ij}-X_iX_j .
+}
+
+All $X_i$ are holomorphic. If all $Y_i$ are zero identically the frame coordinates are holomorphic as well. Otherwise choose a nonzero germ $Y_k$ and take a square root of its holomorphic square. Use the products with $Y_k$ to recover the rest. Each is bounded since its square is holomorphic. Thus either all the $Y_i$ are holomorphic or all are $\sqrt{t}$ times holomorphic functions, allowing zero entries. The products exclude a mixture of different parities.
+
+The angular rate $\omega$ of this frame is
+
+\block{shape-entire-4}{}{
+\omega=\frac{L-\sum_i m_i(X_iY_i'-Y_iX_i')}{I}.
+}
+
+It is holomorphic in the first case and $O(|t|^{-1/2})$ in the second. In the latter case it has a convergent series in $\sqrt t$ starting at exponent at least $-1$ in that variable. Its integral is regular in $\sqrt t$. Solving the frame equation by the complex sine and cosine of that integral gives a bounded frame, holomorphic in $t$ or in $\sqrt t$, respectively. This controls the actual inertial positions, without a global choice of orientation for the entire domain.
+
+If the inertial positions are holomorphic at the event, the preceding cut contradiction applies. In the other case their second derivatives are $O(|t|^{-3/2})$. At zero the frame coordinates all have $Y_i(0)=0$. For any collapsing pair we have $X_i-X_j=O(t)$ since its square vanishes at zero. Moreover
+
+\block{shape-entire-5}{}{
+(Y_i-Y_j)^2=s_{ij}-(X_i-X_j)^2=O(t^2)
+}
+
+by the even order proved above. Both differences are $O(|t|)$, and so are the two inertial coordinate differences on such a pair.
+
+For a cut crossed by at least one collapsing pair, both minimum gaps are $O(|t|)$. Each cut force is at worst $O(|t|^{-3/2})$ by the inertial equations. For any other cut, each crossing summand is bounded directly since the positions are bounded and the crossing lengths stay away from zero. Hence the entire left side of the force estimate is $O(|t|^{-1/2})$. Its right side is at least a positive constant times $|t|^{-1}$. This contradiction proves the local assertion.
+
+In conditions 2 and 3 there can thus be no distance zeros anywhere. The linear equation from Subsection 7.1 has entire coefficients and gives entire positions. Indeed continue the solutions along finite paths by successive integrations on disks and apply the monodromy theorem on the simply connected plane.
+
+\subsection{Entire motions without collisions}
+
+Now $z_i=q_{i,1}+\mathrm i q_{i,2}$ and $w_i=q_{i,1}-\mathrm i q_{i,2}$ are entire. Every pair difference in each list is nowhere zero. For $i\ne1,2$, the ratios
+
+\block{shape-entire-6}{}{
+\frac{z_i-z_1}{z_2-z_1}
+}
+
+are entire and omit 0 and 1, hence are constant by the little Picard theorem. The same holds for $w$. For two labels there are no ratios to check. Centering then gives $z_i(t)=a(t)z_i(t_0)$ and $w_i(t)=b(t)w_i(t_0)$, with $t_0$ a real regular time and $a,b$ entire and nowhere zero. The ratio $R=r_{12}(t)/r_{12}(t_0)$ has $R^2=ab$ and starts at one. On the real interval $b=\bar a$ and the motion is a fixed configuration dilated by $R$ and rotated by an angle $\theta$.
+
+Write $I_0=I(t_0)$, $U_0=U(t_0)$. Angular momentum and energy on the real interval give
+
+\block{shape-entire-7}{}{
+L=I_0 R^2\theta',\qquad
+ (R')^2=\frac{2E}{I_0}+\frac{2U_0}{I_0 R}-\frac{L^2}{I_0^2 R^2}.
+}
+
+The second identity holds over the entire time plane. In particular $|R'|$ is uniformly bounded wherever $|R|\ge1$. On the segment from $t_0$ to any complex time where $|R|>1$, integrate after the last point where $|R|=1$. This gives $|R(t)|\le1+C|t-t_0|$. By Cauchy's estimates $R$ is affine. Being nowhere zero, it must be constant. The first identity gives a constant angular velocity, necessarily nonzero by the virial identity. This proves all three assertions.
+
+The step that uses the generic masses is entirely local, excluding a zero at which the force could hide through cancellation. The global step uses only complex analysis and the real conservation laws.
+
+\section{Bounding a hidden rotation at a complex singularity}\label{sec:spin}
+
+A complex rotation can become large without changing a single squared distance. The following argument controls this possibility for the complexification of a planar motion. The conclusion is local. It allows meromorphic poles of the squared distances, which the holomorphic case of Section 7 did not treat.
+
+\subsection{A quantitative estimate allowing a common acceleration factor}
+
+Use the two complex coordinates and cut notation of Section 6, now with a distinguished origin $z_0=w_0=0$. The positions need not be centered for the estimate. For nonempty $D\subseteq\{1,\ldots,N\}$, allowing the full set, let
+
+\block{shape-spin-1}{}{
+\begin{aligned}
+ d_z^0(D)&=\min_{i\in D,\ j\in\{0,\ldots,N\}\setminus D}|z_{ij}|,\\
+ F_z^\lambda(D)&=\sum_{\substack{i\in D,\, j\notin D\\ j\ne0}}
+                           U_{ij}/z_{ij}-\lambda\sum_{i\in D}m_i w_i
+ \end{aligned}
+}
+
+for any $\lambda\in\mathbb C$. Define the other formula by interchanging $z,w$. Set
+
+\block{shape-spin-2}{}{
+T=\sum_{i<j}|U_{ij}|,\qquad B=\sum_i m_i|z_iw_i|,\qquad
+ H=T+|\lambda|B ,
+}
+
+where sums refer only to actual bodies.
+
+\textbf{Theorem.} For generic positive masses there are $c>0$ and $K<\infty$ such that, whenever $H\sqrt B>K$,
+
+\block{shape-spin-3}{1}{
+\max_D \max\{d_z^0(D)|F_z^\lambda(D)|,\
+                      d_w^0(D)|F_w^\lambda(D)|\}\ge c H .
+}
+
+The constants can be chosen uniformly on compact sets outside a proper homogeneous real algebraic set in the positive masses. Here we make no assertion of genericity on every mass hyperplane.
+
+To prove it, suppose there were sequences with $H\sqrt B\to\infty$ and left side divided by $H$ tending to zero. Allow positive masses tending to specified positive limits. Use semialgebraic curve selection on the coordinates and the two quantities $1/(H\sqrt B)$ and the normalized left side as in the cut proof. The stronger expression with the origin has a minor technical issue if an individual $z_i$ or $w_i$ vanishes. We may perturb each member of the sequence by an arbitrarily small amount to avoid all such zeros. All quantities are continuous on the open set of nonzero ordinary pair differences and $B>0$, after continuously choosing the original local square roots. No lower bound on an individual $z_i$ or $w_i$ is needed. We can also arrange $\lambda\ne0$.
+
+For algebraically independent limiting masses use a separate valuation coordinate for \textbf{every} mass, ordered from 1 to $N$. As before prepend time order and denote the resulting valuation by $v$. On adjoining the auxiliary edges
+
+\block{shape-spin-4}{}{
+U_{i0}=U_{0i}=-\lambda m_i z_i w_i
+}
+
+let $\gamma$ be the maximum of $-v(U_e)$ and $\gamma_0$ its first coordinate. Thus $\operatorname{ord} H=-\gamma_0$, using real absolute values along the arc. With $\beta=\operatorname{ord}B$ and $\kappa=\operatorname{ord}\lambda$,
+
+\block{shape-spin-5}{2}{
+2\gamma_0>\beta,\qquad
+          \kappa+\beta\ge-\gamma_0,\qquad
+          3\gamma_0+\kappa>0.
+}
+
+These use only the divergence of $H\sqrt B$ and $H\ge|\lambda|B$.
+
+The depth balances (4) of the cut proof hold on the enlarged graph. For a cut containing the origin sum from its complement instead. The denominators change sign, and both the minimum gap and the absolute value of the test stay the same. An auxiliary edge contributes exactly the added term in $F_z^\lambda$ or $F_w^\lambda$. The argument with subclasses therefore applies with no other change.
+
+For a selected edge, put $a_{ij}=v(z_{ij}),\ b_{ij}=v(w_{ij})$ and $d_i=v(m_i)$. Its depth sum is
+
+\block{shape-spin-6}{}{
+a_{ij}+b_{ij}=
+    \begin{cases}
+        2\gamma+2d_i+2d_j,& i,j\ne0,\\
+        -\gamma-v(\lambda)-d_i,&j=0 .
+    \end{cases}
+}
+
+In a simple cycle the alternating sums of these depths vanish. By (2) the ordinary and auxiliary time-coordinate sums are distinct. Therefore there are equally many positive and negative steps of each kind. In particular the entire term $-\gamma-v(\lambda)$ cancels, including its mass coordinates. Each auxiliary label $i0$ can occur just once, contributing an odd number in the mass coordinate of $i$ while all ordinary contributions are even. Thus no auxiliary edge occurs. The ordinary-edge argument of the cut proof, now taking the least label of the cycle, excludes the rest. This is the parity argument of \href{https://arxiv.org/html/2612.21783v1}{Liu and Liu, Lemma 4} with (2) supplying the needed distinction in time orders.
+
+The set of positive limits of the failing sequences is semialgebraic by projection and closure, misses every algebraically independent list and thus has empty interior. It is invariant under $m_i\mapsto h m_i,\ \lambda\mapsto h\lambda$ for fixed $h>0$, since $H$ and the forces multiply by $h^2$ and $B$ by $h$. Its Zariski closure gives the proper homogeneous exceptional set, and a subsequence argument gives uniform constants on compact subsets of the complement.
+
+A mass exception is essential. For example take $z=w=(R-1,R,R+1)$, $\lambda=0$, $m=(1,1/4,1)$ and signed lengths $1,1,-2$ in the order $12,23,13$. The cut forces are all zero, $H=1$ and $B=9R^2/4+2$ tends to infinity with $R$.
+
+\subsection{The angular rate can have at most a simple pole}
+
+For this section and Subsection 8.3 all inertial coordinates are measured from the center of mass. Suppose a real planar Newtonian solution of constant positive centered inertia admits continuation along a complex path to a sector about a finite time, written $t=0$. Assume each squared distance is meromorphic at zero, or even that all are meromorphic after a common substitution $t=u^l$ with $l$ a positive integer. There is no single-valued hypothesis on the positions. For masses as in (1) the following holds.
+
+\textbf{Theorem.} In a frame along a chosen edge, the angular rate of the frame in physical time is $O(|t|^{-1})$. In inertial planar coordinates the continued functions have the form
+
+\block{shape-spin-7}{3}{
+z_i^{\rm in}=t^\alpha Z_i,\qquad
+       w_i^{\rm in}=t^{-\alpha} W_i
+}
+
+for one complex number $\alpha$ and functions $Z_i,W_i$ meromorphic on a common finite cover. The statement permits algebraic branching of the distance functions and a complex power in the positions. In particular an exponential of a pole cannot be hidden by such a rotation.
+
+To see this, take the frame with one axis along a chosen edge, dividing by its continued signed length. The Gram reconstruction of Subsection 7.2 uses only algebraic operations and square roots, so its coordinates $X_i,Y_i$ and the signed lengths are meromorphic after a further finite power substitution. Write $z_i=X_i+\mathrm iY_i,\ w_i=X_i-\mathrm iY_i$ for these frame lists. The physical inertial lists on the sector have the form $e^f z_i,e^{-f} w_i$ where $f'=\mathrm i\omega$ and $\omega$ is the angular rate. The angular momentum identity of that proof gives a meromorphic $f'$ on the finite cover. The signs of the continued lengths are the original dynamical choices. We need no global continuation around the event.
+
+If $f'$ has order $-h<-1$ in $t$, set $\lambda=-(f')^2$. For every nonzero frame germ $w_i$,
+
+\block{shape-spin-8}{}{
+e^f(e^{-f}w_i)'' =
+       w_i''-2 f' w_i'+((f')^2-f'')w_i
+       =-\lambda w_i+o(|\lambda|\,|w_i|).
+}
+
+Here $w_i'/w_i=O(1/t)$ and $w_i''/w_i=O(1/t^2)$ by its convergent fractional Laurent series. Zero germs contribute exactly zero. Interchanging the lists changes the sign of $f$ and preserves the same estimate. By the acceleration equations, on each cut $F_z^\lambda$ is the negative sum of the corresponding acceleration remainders with mass weights. Since $d_z^0(D)\le|z_i|$ for $i\in D$, the left side of (1) is $o(|\lambda|B)$. But $B\ge|\sum m_i z_i w_i|=I>0$ and $|\lambda|\to\infty$, contradicting (1). This proves the bound. Integrating the remaining Laurent series gives $f=\alpha\log t$ plus a function holomorphic on the cover. Absorb its exponential in the two lists to obtain (3).
+
+\subsection{A restriction on the possible complex power}
+
+One can exclude all algebraic exponents except the resonances of the two time derivatives if the positive masses are algebraically independent over $\mathbb Q$. Equivalently the argument applies when $N-1$ mass ratios are algebraically independent, by multiplying all masses by one positive scalar and rescaling time to realize independence of all $N$ masses. More generally the following statement holds.
+
+\textbf{Proposition.} In (3), let the masses be algebraically independent over $\mathbb Q(\alpha)$. For at least one label with nonzero frame coordinates, the leading exponent of $t^\alpha Z_i$ or $t^{-\alpha}W_i$ is 0 or 1. In particular $\alpha$ is rational. If the masses are algebraically independent over $\mathbb Q$ alone, any irrational or nonreal $\alpha$ therefore has to be algebraic over the field of the masses.
+
+Each leading exponent of $Z_i,W_i$ is rational. For a nonzero body both its inertial germs are nonzero as functions. Indeed an identity in one coordinate continues back to the real motion where the other coordinate is its conjugate. At most one body can be identically at the origin.
+
+Suppose every nonzero leading coefficient survives two time derivatives. In the $z$-denominator cut equations the acceleration term for a nonzero body now has the form
+
+\block{shape-spin-9}{}{
+t^\alpha (t^{-\alpha}W_i)''=
+               t^{-2} W_i \big((b_i-\alpha)(b_i-\alpha-1)+o(1)\big),
+         \qquad b_i=\operatorname{ord}_t W_i .
+}
+
+The $w$-denominator equations use $a_i+\alpha$ for $a_i=\operatorname{ord}_t Z_i$. These parenthesized leading constants are valuation units because the mass valuation can be taken trivial on $\mathbb Q(\alpha)$. Use one new auxiliary edge for each nonzero body, with weight $m_i Z_i W_i/t^2$ multiplied by the indicated coefficient in its respective column, including the higher terms. Ordinary edges have the same weights in both columns. Thus the selected edges and their depths agree for purposes of the two columns, although the nonzero residues of an auxiliary weight may differ. If a body is identically zero, use it as the origin vertex, allowing parallel auxiliary and ordinary edges. The subclass balance for the origin follows by complement, since the non-origin body equations hold. The ordinary edge between a nonzero body and the origin body retains its original two mass factors.
+
+Now $\gamma_0\ge2$ by the nonzero inertia. The two kinds of time sums are $2\gamma_0$ and $2-\gamma_0$, which are distinct. Each vertex of the depth graph still has degree at least two by its column's balance. The parity and cycle proof in Subsection 8.1 works unchanged. This contradiction proves the assertion about the leading exponents. The last implication follows since an $\alpha$ transcendental over the mass field would preserve algebraic independence of all masses over $\mathbb Q(\alpha)$.
+
+The resonance alternative is a genuine limit of this argument. A constant or linear term in an inertial coordinate is killed by differentiation twice. Its contribution can then disappear in one column only, invalidating the inference about the common selected edge set.
+
+\section{Complex disks and real frequencies}\label{sec:rad}
+
+\textbf{Theorem.} Consider any positive masses and any body count $N\ge2$ in three dimensions. On a nonrigid constant-inertia solution, the array consisting of the squared distances and their reciprocals must develop a complex-time singularity within a uniformly bounded distance of \textbf{every} real instant. The bound is quantitative up to a constant from complex analysis that depends only on $N$. Equivalently at every real instant, at least one entry of the array has derivatives of factorial size along a subsequence. A second bound for planar motions is explicit and uses only the mass fractions and angular momentum deficit in orbital time units.
+
+The assertion is conditional on the existence of a nonrigid orbit. We do not infer such an orbit from the complex singularities of a trial solution. The singularities can be zeros of squared distances, including zeros of the complex bilinear square without coincidence of Cartesian coordinates.
+
+\subsection{A consequence of Cartan's theorem}
+
+Suppose $f_1,\ldots,f_k$ are holomorphic on the unit disk, never vanish there, are strictly positive at zero and sum identically to one. For every $0<\rho<1$ there is a bound for all $|f_i|$ on $|z|\le\rho$ depending only on $k,\rho$. No lower bound on the starting values is required.
+
+For $k=1$ this is immediate. For $k\ge2$ apply \href{https://doi.org/10.24033/asens.786}{Henri Cartan's 1928 theorem} to a putative sequence violating boundedness, appending the constant $-1$ to each tuple. The precise classical statement we use appears after Definition 1.1 of \href{https://arxiv.org/html/2609.23674v1}{Eremenko, Xu and Zhang} and on \href{https://www.math.purdue.edu/~eremenko/dvi/cartan5.pdf}{page 2 of Eremenko's earlier paper}. After a subsequence the entire set of indices forms one class, or there are at least two disjoint classes. In a class, division by one fixed member makes the ratios locally uniformly bounded and their sum tend to zero.
+
+Any class must contain the negative term. Otherwise the normalized sum at zero is at least one. Thus only the single class of all indices is possible. If $f$ denotes its chosen divisor, the ratio $-1/f$ is locally uniformly bounded and has absolute value at least one at zero. A further subsequence converges locally uniformly by Montel's theorem. Its limit has no zeros by Hurwitz's theorem. Thus the divisors themselves are uniformly bounded on the smaller disk, and so are all the original functions, a contradiction. This argument uses the classical alternative. It needs no partition of the entire disk into classes.
+
+Fix $k=\binom N2$ and take $B_N\ge1$ to be such a bound for $\rho=1/2$. Given one entry $f$ write $L_f=1+\log(B_N/f(0))$. On $|z|<1/2$ choose $g=\log(f/f(0))$ with $g(0)=0$. Since $\Re g\le L_f-1$, the function $g/(2L_f-g)$ maps into the unit disk. Schwarz's lemma bounds its modulus by $2|z|$. For $|z|\le1/(8L_f)$ this gives $|g|\le 2L_f/(4L_f-1)\le 2/3$. Cauchy's estimates on that circle therefore imply
+
+\block{shape-rad-1}{1}{
+\max_{1\le j\le4}
+        \left(\frac{|f^{(j)}(0)|}{f(0)}\right)^{1/j}
+                    \le 24 L_f .
+}
+
+Indeed $\exp(2/3)<2$ and $(2j!)^{1/j}\le3$ at the four orders.
+
+\subsection{The spatial estimate}
+
+Use the notation of the four derivative inequality of Section 4. In particular, $s_{ij}$ denotes squared physical distance, $I$ inertia, $M$ total mass and $K=U$ twice kinetic energy. Work in time $\tau=t\sqrt{K/I}$ and let $d=1-|L|^2/(IK)>0$ where $L$ is angular momentum. At a fixed real instant define
+
+\block{shape-rad-2}{}{
+p_{ij}=\frac{m_i m_j s_{ij}}{MI},\qquad
+       \Lambda=1+\log(B_N/\min_{i<j} p_{ij}).
+}
+
+Let $R$ be the least Taylor radius of the functions $s_{ij}$ and $1/s_{ij}$ at that instant. On every concentric complex disk of radius $r<R$ the $p_{ij}$ are holomorphic units and sum to one. This uses the real identity for inertia and analytic continuation of the product $s_{ij}(1/s_{ij})=1$. Apply (1) after rescaling that disk. Combining $x\le24\Lambda/r$ with (1) of the four derivative inequality and taking the supremum over $r$ gives
+
+\block{shape-rad-3}{2}{
+R\le \frac{456 D_0 b\,\Lambda}{a^2 d}.
+}
+
+Here $a,b$ are the smallest and largest eigenvalues of the mass-normalized force operator on centered lists, and $D_0$ is the dimensionless distance factor defined in that proof.
+
+For an orbit-wide bound use $m_*=\min m_i$ and
+
+\block{shape-rad-4}{}{
+r_-=\frac{Gm_*^2}{K},\qquad r_+=\sqrt{2I/m_*},\qquad
+ a_-=\frac{G I M}{K r_+^3},\qquad b_+=\frac{G I M}{K r_-^3}.
+}
+
+Every distance is between $r_-$ and $r_+$. The pair form and the weighted variance identity give $a\ge a_-$ and $b\le b_+$. Therefore $R\le R_*$ with
+
+\block{shape-rad-5}{}{
+R_*=\frac{456\sqrt{M/m_*}\, b_+}{a_-^2 d}
+              \left(1+\log\frac{B_N M I}{m_*^2 r_-^2}\right).
+}
+
+This is uniform also on the compact phase closure, which keeps the same levels. Nothing in this estimate requires that all singularities be isolated.
+
+\subsection{A fully explicit planar estimate}
+
+For a fixed-plane motion define $A_0=\Gamma(1/4)^4/(4\pi^2)=4.3768792\ldots$ using Euler's gamma function. Then
+
+\block{shape-rad-6}{3}{
+R\ \le\ \frac{4}{\sqrt d}
+                   \left(A_0+\tfrac12\log\frac{M}{2m_*}\right).
+}
+
+Here $R$ still involves both the squared distances and their reciprocals. For masses satisfying the cut estimate of Section 6, (3) applies to the squared distances alone. Indeed, on any disk of common holomorphy of these distances the local lifting argument of Section 7 excludes zeros under constant inertia.
+
+Use complex planar coordinates $z_i$ for the real positions. On a disk of radius $r<R$ the signed lengths have nonzero holomorphic branches and the linear force equations give holomorphic positions. Every $z_i-z_j$ is nonzero since its product with the opposite coordinate difference is $s_{ij}$. This step uses no genericity.
+
+Consider three labels $i,j,k$ and let $a_T,c_T$ be their shortest and longest distances at the real center. Give them an ordering so that $(z_i-z_j)/(z_k-z_j)$ has modulus $a_T/c_T$ there. This function omits zero and one. By Landau's derivative estimate with Hempel's constant, as stated in \href{https://www.math.purdue.edu/~eremenko/dvi/radial-distr5.pdf\#page=9}{Bergweiler and Eremenko, Lemma 2.4}, the derivative at the center of such a function $f$ is bounded by $2|f(0)|(A_0+|\log|f(0)||)/r$. Consequently the determinant $D_T$ with rows $(1,z_l,z_l')$ for those three labels satisfies
+
+\block{shape-rad-7}{}{
+|D_T|\le \frac{2}{r}\,a_T c_T
+                         (A_0+\log(c_T/a_T)).
+}
+
+Write $m_T=m_i m_j m_k$. Cauchy--Binet gives
+
+\block{shape-rad-8}{4}{
+\sum_T m_T |D_T|^2 = M I^2 d .
+}
+
+Indeed the mass Gram matrix of the three columns has a first diagonal block $M$ by centering. The other two columns both have squared norm $I$ in these time units. Their inner product has zero real part and imaginary part of magnitude $|L|\sqrt{I/K}$.
+
+For the remaining two sums write
+
+\block{shape-rad-9}{}{
+S=\frac{\sum_T m_T a_T^2 c_T^2}{M I^2},\qquad
+        H=\frac{\sum_T m_T c_T^4}{M I^2}.
+}
+
+Then $S\le4$ and $S\le H\le2M/m_*$. To prove the first, order the three squared radii $u\ge v\ge w$ from the center of mass. Then $c_T^2\le4u,\ a_T^2\le2(v+w)$. Sum the resulting bound $8(uv+uw+vw)$ with weights $m_T$. Each weighted pair can be multiplied by at most $M$ from the third label and the sum of weighted pair products is at most $I^2/2$. For the bound on $H$, one factor $c_T^2$ is at most $2I/m_*$ and $\sum m_T c_T^2\le M\sum_{i<j}m_i m_j s_{ij}=M^2 I$.
+
+The case $d>0$ forces $S>0$ by (4). Apply Jensen's inequality to $(A_0+\tfrac12\log x)^2$, increasing and concave for $x\ge1$, with weights proportional to $m_T a_T^2 c_T^2$. Then
+
+\block{shape-rad-10}{}{
+r^2d\le4S(A_0+\tfrac12\log(H/S))^2
+       \le 16(A_0+\tfrac12\log(M/(2m_*)))^2 .
+}
+
+For the second step first increase $H$ to $2M/m_*\ge4$. The resulting function of $S$ increases up to $S=4$ since $A_0>1$. This proves (3).
+
+\subsection{Consequences for a real trajectory and its invariant measures}
+
+Use the finite vector $Y=(s_{ij},1/s_{ij})_{i<j}$. Let $B>0$ be any uniform bound from (2) or (3) for the relevant trajectory and its closure. At every real instant the Cauchy--Hadamard formula gives
+
+\block{shape-rad-11}{5}{
+\limsup_{k\to\infty}
+             \left(\frac{\|Y^{(k)}\|}{k!}\right)^{1/k}\ge 1/B .
+}
+
+Thus some entry has $|Y_l^{(k)}|\ge k!\,b^{-k}$ for infinitely many $k$ whenever $b>B$. The entry may depend on the instant.
+
+For every invariant probability $\mu$ on this compact closure, write $\mathcal D$ for the real flow derivative in the same time units. Then
+
+\block{shape-rad-12}{6}{
+\limsup_{k\to\infty}
+       \left(\int\frac{\|\mathcal D^kY\|^2}{(k!)^2}\,d\mu\right)^{1/(2k)}
+                   \ge 1/B.
+}
+
+Otherwise for some $b>B$ the series of these integrals multiplied by $b^{2k}$ converges. Tonelli gives convergence of the series of nonnegative functions almost everywhere, contradicting (5). This part in fact works for any probability supported on the closure.
+
+For an invariant probability one can interpret (6) in the frequency domain. The unitary group of time translations on $L^2(\mu)$ is strongly continuous by compactness, continuity of the flow and density of continuous functions. Let $\nu$ be the sum of the spectral measures of the components of $Y$, using the convention $e^{\mathrm i\tau\xi}$. By the spectral theorem the integral of $\|\mathcal D^kY\|^2$ equals $\int|\xi|^{2k}\,d\nu(\xi)$. The derivatives lie in the generator domains by uniform differentiation on the compact invariant set. For every $b>B$ we must have
+
+\block{shape-rad-13}{}{
+\int e^{2b|\xi|}\,d\nu(\xi)=\infty .
+}
+
+Otherwise $|\xi|^{2k}\le (2k)!\, e^{2b|\xi|}/(2b)^{2k}$ and $\binom{2k}{k}\le4^k$ contradict (6). This is a constraint on the observable of any putative recurrent counterexample, with no periodicity assumption. It gives no contradiction for a spectrum with a sufficiently long tail.
+
+
+\section{The single-instant test in Lean 4}\label{sec:formal}
+
+Here is a second proof of sufficiency in Theorem~\ref{four}. It describes the proof checked in the ancillary Lean sources. In a finite-dimensional real inner product space take a collision-free solution on a convex time interval with nonempty interior. Center the positions and velocities. Let $x,w$ be those lists at the instant tested, and define a linear operator on lists by
+\[
+    (S y)_i=\sum_j m_j c_{ij}(y_j-y_i),\qquad
+    c_{ij}=G/|x_i-x_j|^3\quad(i\ne j),\quad c_{ii}=0 .
+\]
+Set $a=Sx,\ b=Sw,\ d=Sa$. In this section $d$ denotes a vector list. Vanishing of the first two derivatives of the squared distances implies that the first two derivatives of every coefficient $c_{ij}$ vanish. The first four position derivatives are therefore $w,a,b,d$. In \fileref{DistanceDerivatives.lean} the variable coefficient is differentiated first, including a separate case for diagonal entries. The operator $S$ is frozen only after the two tests have been used.
+
+\subsection*{From pairs to a skew generator}
+Write $(y,z)_{ij}=\langle y_i,z_j\rangle$ for an array of products. The derivatives of the pair squares encode the derivatives of the centered Gram matrix by double centering. The file \fileref{EdgeJets.lean} performs this step. The four vanishing arrays are
+\[
+ \begin{aligned}
+ &(x,w)+(w,x),\\
+ &(x,a)+(a,x)+2(w,w),\\
+ &(x,b)+(b,x)+3(w,a)+3(a,w),\\
+ &(x,d)+(d,x)+4(w,b)+4(b,w)+6(a,a).
+ \end{aligned}
+\]
+Apply $S$ separately to the left and right labels in the first two identities and use the last two. The results are
+\[
+     (w,a)+(a,w)=0,\qquad (w,b)+(b,w)+2(a,a)=0.
+\]
+These are the first two derivatives of the velocity Gram matrix. Weighted summation by parts, using $c_{ij}=c_{ji}$, now gives $(x,a)+(w,w)=0$. To see the last step put $D_{ij}=\langle x_i,a_j\rangle+\langle w_i,w_j\rangle$ and
+\[
+ F_{ij}=\langle x_i,x_j\rangle
+       \big(\langle a_i,a_j\rangle+\langle b_i,w_j\rangle\big)
+        -\langle a_i,x_j\rangle D_{ij}.
+\]
+The two second derivative identities give $F_{ij}+F_{ji}=2D_{ij}^2$.
+For each fixed $j$, self-adjointness in the mass metric gives $\sum_i m_i F_{ij}=0$. Multiply by $m_j$, sum, and use positivity to conclude $D=0$.
+
+Thus the rule on the list $R=(x,w)$ assigning $T=(w,a)$ satisfies
+$\langle T_i,R_j\rangle+\langle R_i,T_j\rangle=0$ for every pair of entries. Each $T_i$ is in the span of $R$. Every dependence among $R_i$ therefore gives the same dependence among $T_i$, by testing against that span. This defines a skew linear map $J$ on the span. Extend by zero on its orthogonal complement. The file \fileref{FourGram.lean} proves the existence of $J$.
+
+\subsection*{Why one instant controls the full interval}
+On the centered phase space write $\mathcal F(x,w)=(w,a(x))$ for the actual Newtonian vector field. Let $\mathcal J$ act by $J$ on each component. Off collisions the field is continuously differentiable. Since $\langle h,Jh\rangle=0$, differentiating the inverse cubes in the direction of $\mathcal J$ gives zero. In particular
+\[
+                  D\mathcal F(y)\mathcal J y=\mathcal J\mathcal F(y).
+\]
+Along the actual trajectory $y$ the vector $z=\mathcal F(y)-\mathcal J y$ satisfies $z'=D\mathcal F(y)z$. It vanishes at the instant tested by $Jx=w,\ Jw=a$. Linear uniqueness propagates this zero forward and backward to every point of the given interval. The proof in \fileref{GeneratorOrbit.lean} bounds the operator on each compact subinterval separately. No global bound on the accelerations is assumed. In three dimensions a skew generator is cross product by a fixed vector.
+
+\subsection*{Replay and boundary of the formal result}
+Use the pinned Lean and Mathlib versions in the ancillary directory \fileref{lean}. After obtaining Mathlib's compiled cache, run \fileref{lake build Saari.DistanceDerivatives} and \fileref{lake env lean Verify.lean}. The theorem takes ordinary derivatives of the actual squared distances at an interior time. The proof does not assume constant scalar inertia. The converse is immediate for a rotation because the pair squares are constant. The numerical example, improvements to the order under extra hypotheses, quantitative bounds and complex continuation arguments are separate from this formalization.
+
+The interval checker in the ancillary directory can be run with \fileref{python3 -B visualization/three.py}. It uses the standard library. The renderer also uses Pillow and Matplotlib. The \href{https://github.com/nazeeh111/open-physics/tree/main/problems/saari}{project page} gives the full verification instructions and the other manuscripts. The unrestricted scalar-inertia conjecture requires an additional argument.
+
+\begin{thebibliography}{9}
+\bibitem{vj} V. Jandhyala, \emph{Saari's conjecture when all bodies but one stay on a moving line}, \href{https://hexagonmath.org/pdf/2612.09343v1}{preprint 2612.09343v1}, December 2026.
+\bibitem{liu} K. Liu and Y. Liu, \emph{Generic finiteness of planar central configurations in the Newtonian $N$-body problem}, \href{https://arxiv.org/abs/2612.21783}{arXiv:2612.21783}, December 2026.
+\bibitem{bcr} J. Bochnak, M. Coste and M.-F. Roy, \emph{Real Algebraic Geometry}, Springer, 1998. \href{https://doi.org/10.1007/978-3-662-03718-8}{DOI}.
+\bibitem{cartan} H. Cartan, \emph{Sur les systèmes de fonctions holomorphes à variétés linéaires lacunaires et leurs applications}, Ann. Sci. École Norm. Sup. (3) \textbf{45} (1928), 255--346. \href{https://doi.org/10.24033/asens.786}{DOI}.
+\bibitem{ext} A. Eremenko, Z. Xu and T. Zhang, \emph{The modified Cartan conjecture}, \href{https://arxiv.org/abs/2609.23674}{arXiv:2609.23674}, 2026.
+\bibitem{be} W. Bergweiler and A. Eremenko, \href{https://www.math.purdue.edu/~eremenko/dvi/radial-distr5.pdf}{\emph{Radially distributed values and normal families}}, Lemma 2.4.
+\end{thebibliography}
+\end{document}

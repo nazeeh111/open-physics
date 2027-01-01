@@ -46,6 +46,8 @@ Two [388-cell foams](problems/kelvin/investigations/alternates/README.md) agree 
 
 The first **19 derivatives** of inertia vanish exactly at the start of this orbit. One edge shrinks by **12.07%**. The twentieth derivative gives away the change. Two independent interval calculations certify that inertia increases throughout the animation.
 
+**A sharp test for rotation.** Look at every pair of bodies. If each squared distance has zero derivatives of orders 1 through 4 at one instant, the whole system rotates rigidly. [Lean 4 verifies this for arbitrary positive masses](problems/saari/lean/Saari/DistanceDerivatives.lean). [Watch three derivatives fail](problems/saari/visualization/three.gif) · [Read the proof](problems/saari/paper/shape.pdf).
+
 **The 32nd derivative.** Seven bodies leave a plane immediately. Their first 31 inertia derivatives vanish exactly. [The next one is negative](problems/saari/checks/contact/turning.md). The [34-page paper](problems/saari/paper/observation.pdf) explains how that same list, completed by the initial value and the 32nd derivative, can locally identify all 33 relative state coordinates up to rotation.
 
 **Can one edge triple?** For every $N\ge3$, the [paper on high-order contact](problems/saari/paper/contact.pdf) constructs nonconstant orbits with zero angular momentum and exactly the same inertia at any $4N-6$ prescribed times. In the [five-body example](problems/saari/checks/contact/README.md) one edge more than triples while relative inertia changes by less than $10^{-20}$.

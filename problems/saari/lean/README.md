@@ -24,8 +24,19 @@ Mathlib modules and asks Lean to check that single file. It also fails on a
 missing source, a nonzero Lean exit, an unexpected report count or an
 unexpected axiom list. It needs no previous build of Saari. The earlier
 build commands separately exercise the ordinary module boundaries.
-[The captured replay](axioms.txt) has 70 reports for 24 input files.
+[The captured replay](axioms.txt) has 82 reports for 28 input files.
 They use propositional extensionality, classical choice and quotient soundness.
+
+## Four derivatives at one time
+
+The [paper on shape](../paper/shape.pdf) gives two proofs of the single-instant criterion. The Lean proof uses double centering and a linear equation along the actual Newtonian motion.
+
+1. [DistanceDerivatives.lean](Saari/DistanceDerivatives.lean) differentiates the pair squares and inverse cubes using the given equations. The first two tests allow the coefficients of the force to be frozen for the remaining two derivatives.
+2. [EdgeJets.lean](Saari/EdgeJets.lean) transfers the four tests to the centered Gram matrix, whose entries are the inner products of centered positions.
+3. [FourGram.lean](Saari/FourGram.lean) proves that one skew map carries every position to its velocity and every velocity to its acceleration.
+4. [GeneratorOrbit.lean](Saari/GeneratorOrbit.lean) propagates the equality in both directions using linear uniqueness. The underlying Newtonian force remains nonlinear.
+
+The interface uses `iteratedDeriv` of the measured squared distances and concludes with the three Cartesian rotation equations. [Isolated replay](../VERIFY.md#four-derivatives-of-every-distance) needs only the files in the source archive. The example showing that three derivatives can fail uses an exact Python calculation. The shorter tests under constant inertia and the quantitative deficit and radius estimates are outside this formalization.
 
 ## Where to start
 
@@ -37,6 +48,7 @@ a doubled universal separation bound by equality in the true estimate.
 | Entry point | Conclusion |
 |---|---|
 | `Saari.Mechanics.Acceptance.reductions` | Affine center motion, constant potential and kinetic energy, virial balance, bounded separated states and compact closure. |
+| `Saari.Mechanics.Acceptance.four_distance_derivatives` | Zero ordinary derivatives of orders one through four on every squared distance at one interior instant imply a common angular velocity throughout. No constant-inertia hypothesis. |
 | `Saari.Mechanics.Acceptance.fixed_spatial` | Fixed distances force a single angular velocity, also through deficient rank. |
 | `Saari.Mechanics.Acceptance.detect_rigidity` | The angular momentum deficit is constant. Zero at one time is equivalent to rigid motion. |
 | `Saari.Mechanics.Acceptance.plane_spatial` | A transverse affine two-plane constraint on the **array of squared distances** suffices. This is different from physical planarity. |

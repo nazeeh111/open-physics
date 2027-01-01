@@ -70,3 +70,19 @@ The [interval certificates](../notes/restricted/sites.md) prove exact equilibria
 python3 -B ../notes/restricted/sites.py --search
 python3 -B rotations.py --check
 ~~~
+
+## Three bodies and a tilting plane
+
+[![The 2–3 side starts at 7 and shortens to 4.987 while inertia increases by less than 0.22 percent.](three.gif)](../notes/continuation/triangle.md)
+
+All three squared distances start with exactly zero derivatives of orders one through three. The side in orange changes at order four. The inertia changes at order eight. The [proof and initial conditions](../notes/continuation/triangle.md) show why these delays differ. This is a sharp example for the [four derivative theorem](../lean/Saari/DistanceDerivatives.lean) that uses every pair.
+
+The fixed orthographic projection shows a plane tilting in three-dimensional space. A plus sign marks the center of mass and trails show recent motion. Marker sizes distinguish the masses. The side length uses all three coordinates. The graphs have different vertical scales and share the time axis. The 81 samples are separated by 0.05 time units. The endpoints pause for viewing.
+
+~~~sh
+python3 -B ../notes/continuation/check_four.py
+python3 -B three.py
+python3 -B render_three.py --check
+~~~
+
+[three.py](three.py) proves strict shortening of side 2–3 and strict increase in inertia over the whole positive-time interval through 4. It verifies [the numerical samples](three.json) against integer intervals. [render_three.py](render_three.py) verifies the camera, center of mass, physical invariants and chart values before comparing each rendered frame and duration. To regenerate, use `python3 -B three.py --write` and then `python3 -B render_three.py`.

@@ -2,7 +2,7 @@
 
 **Can gravity change the shape of a system while keeping its overall spread exactly fixed?**
 
-[Illustrated guide · 26 pages](paper/inertia.pdf) · [The 32nd derivative](paper/observation.pdf) · [Ordered masses](paper/hierarchy.pdf) · [Exact near misses](paper/contact.pdf) · [Four-body manuscript · 160 pages](paper/saari-four.pdf) · [Proof map](notes/geometry/README.md) · [Lean 4](lean/README.md) · [Reproduce the work](VERIFY.md)
+[Illustrated guide · 26 pages](paper/inertia.pdf) · [Four derivatives of shape](paper/shape.pdf) · [The 32nd derivative](paper/observation.pdf) · [Ordered masses](paper/hierarchy.pdf) · [Exact near misses](paper/contact.pdf) · [Four-body manuscript · 160 pages](paper/saari-four.pdf) · [Proof map](notes/geometry/README.md) · [Lean 4](lean/README.md) · [Reproduce the work](VERIFY.md)
 
 [![Four unequal masses moving about their center of mass. The orange edge shortens by 12.07 percent while the change in scalar inertia rises to 1.122 times ten to the minus nine.](visualization/tetrahedron.gif)](visualization/README.md)
 
@@ -15,6 +15,24 @@
 **Proposed proof for independent review.** The argument allows unequal masses, flattened configurations and arbitrary angular momentum. The [manuscript](paper/saari-four.pdf) combines algebraic geometry, local expansions and exact polynomial calculations. Lean verifies the mechanical reductions and several separate theorems. The algebraic argument between those reductions still requires mathematical review and has no complete Lean verification.
 
 **Five or more bodies remain open here.** No counterexample is claimed. The near miss shows why a short sequence of derivatives or a very accurate numerical integration cannot decide the general question.
+
+## A single-instant test in Lean
+
+For any $N\ge2$ and any positive masses in space, look at **every pair**. If all their squared distances have zero first, second, third and fourth time derivatives at one interior instant, the motion is a relative equilibrium throughout the interval. This [Lean theorem](lean/Saari/DistanceDerivatives.lean) does not assume constant inertia.
+
+[![A moving triangle passes the first three distance tests. One side then shrinks by more than 28 percent as inertia rises by less than 0.22 percent.](visualization/three.gif)](notes/continuation/triangle.md)
+
+**Three derivatives can miss a change.** In the example above, a plane starts to tilt while all three side lengths pass the first three tests. The first changes in the side lengths occur at order four. Inertia starts changing at order eight. The [verified trajectory](notes/continuation/triangle.md) gives a sharpness example for the theorem and rules out this orbit as a counterexample to Saari.
+
+[Read the 25-page paper](paper/shape.pdf) · [Download the TeX, Lean and checks](paper/shape-source.zip) · [Replay the proof](VERIFY.md#four-derivatives-of-every-distance) · [Explore the example](visualization/README.md#three-bodies-and-a-tilting-plane)
+
+**What remains for the scalar problem** is to control changes in the individual distances when their weighted sum of squares is constant. We give several mathematical arguments for review.
+
+| Extra information | Consequence under constant scalar inertia |
+| --- | --- |
+| All the squared distances have zero first three derivatives at one time | [Rigid rotation](notes/continuation/shape-turns.md). Two derivatives suffice if the positions are coplanar at that instant. At zero angular momentum even one simultaneous zero derivative is impossible. |
+| A nonrigid motion exists | Its [angular momentum deficit](notes/continuation/four-derivatives.md) bounds how flat the whole array can be. The squared distances or their reciprocals must have [nearby singularities in complex time](notes/continuation/radius.md) at every real instant. |
+| Motion in a fixed plane, generic masses and entire squared distances | [Rigid rotation](notes/continuation/holomorphic.md), by a [force estimate across groups](notes/continuation/force-cuts.md). The continuation hypothesis is substantial. |
 
 ## What the 32nd derivative reveals
 
