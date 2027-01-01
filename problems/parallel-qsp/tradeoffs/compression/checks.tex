@@ -1,7 +1,7 @@
 \section{Interpretation and reproducible checks}
 \label{sec:checks}
 
-\subsection{Two parallel factors}
+\subsection{Parallel factors}
 
 For $n=2q$ consider the normalized response
 $\mathcal R=|P|^2/\|P\|_I^2$. Conversely every real polynomial
@@ -25,18 +25,38 @@ $\epsilon$ and failure probability $\delta$ is
 $O(K^4\epsilon^{-2}\log(2/\delta))$.
 In particular the factor $K^4$ in this guarantee can be at
 most $C_s(1+n/R^2)^2$ for the class in
-Theorem~\ref{thm:radius} at fixed $s$. Muramatsu, Senda and
+Theorem~\ref{thm:radius} at fixed $s$. With clearance
+$\sigma\ge d>0$, this becomes $C_{s,d}(1+n/R^4)$. Muramatsu, Senda and
 Kawachi \cite{MSK} discuss numerical comparisons of measurement
 cost proxies for an entropy approximation. Our lower examples
 concern the normalization. They give no lower bound on the
 variance, necessary sample count or complexity of general
 quantum algorithms.
 
+The same correspondence holds at $n=kq$, using $k$
+factors of degree $q$. With the corresponding signal access
+the ideal expectation is
+$\operatorname{tr}(\rho^k\mathcal R(\rho))$.
+For any $\eta>0$ and all sufficiently large $k$, the
+multiplier in the sufficient count satisfies
+\[
+       K_k(P)^4\le C_\eta^k A^{(2+\eta)k},
+              \qquad A=1+M/k.
+\]
+Use Theorem~\ref{thm:ang} with exponent error $\eta/8$
+and $\nu(k)=O(\log k)$.
+This is an existence result for the normalization. In
+particular bounded $M/k$ gives an exponential upper bound
+in $k$ even when $q$ is arbitrarily large. If $M-1=o(k)$,
+the sorting rule in Section~\ref{sec:thin} gives the
+subexponential multiplier $\exp(O(\sqrt{k(M-1)}))$.
+It tends to one if $M-1=o(1/k)$.
+
 \subsection{Certificates and finite tests}
 
 The accompanying programs use integer and rational arithmetic.
 In \texttt{witness.py} the exact polynomial from
-Section~\ref{sec:efflower} is represented by $n,R$ and the
+Section~\ref{sec:efflower}.1 is represented by $n,R$ and the
 unique solution of \eqref{eq:shift}. For integer $R\ge13$ and
 $B\ge4$ the program isolates $a$ in an interval between adjacent
 dyadics and returns the optimal allocation and the rational
@@ -85,7 +105,256 @@ sign vectors on small Green matrices, check the resulting
 and test 83,652 scalar inequalities for radial clipping.
 \end{itemize}
 
-These finite checks do not formalize the analytic proofs or implement
-the general construction. The argument gives no practical value of
-$c$. Without a restriction on $m$ the sharp power remains open
-between $1/2$ and $1-c$.
+\texttt{shift.py} certifies the example of
+Section~\ref{sec:central}. It isolates $\eta$ using
+\[
+          2p\operatorname{arctanh}\frac{\eta}{2U^2-\eta}
+                               =\log B.
+\]
+For rational $0<\eta\le1/2$ the denominator of the left
+side of \eqref{eq:centralshift} is at least $2^p$, while
+the denominator of $B$ is less than $p$. Thus this calibration
+also terminates. With $R=13$, $p=1838736$, the cost is
+exactly two at degree $3677473$. The program checks
+nine calibrations, five rejected alterations, the scalar
+bounds of Figure~\ref{fig:radial} on 5,006 lists and 1,024
+sign vectors for a shifted Green comparison. Of 32 parity
+patterns, 28 change every optimum for the unshifted
+objective in that test.
+
+\subsection{Equal degrees in the central example}
+The same certificate gives an exact example for the two-thread
+setting. Multiply $P$ in Section~\ref{sec:central} by $x-\ii R$.
+There are now $2p+2$ zeros, still with $m=1$ and $\sigma=1$.
+Both endpoint moduli of the product are still maximal.
+In any split the factor missing zero contains at least $p$
+of the original distant roots. Relative to the geometric mean
+of its endpoint moduli, its value at zero therefore gives
+\[
+             K_2((x-\ii R)P)\ge B^{1/4}\frac{R}{\sqrt{1+R^2}}.
+\]
+Equality holds. In the previous split put the extra root
+in the factor missing zero. At $v=x^2\le1/2$ this factor's
+modulus divided by its central value is at most
+\[
+ \exp\big(-pv/(8U^2)+v/(2R^2)\big)\le1 .
+\]
+This uses $p/U^2\ge B\ge4$. For $v\ge1/2$ it is at most
+its endpoint modulus, which is less than its central value.
+The other factor retains its endpoint maxima. For the
+supplied certificate the exact multiplier $K^4$ in the
+sufficient trial count is $16(169/170)^2$.
+
+\subsection{Verifying the transfer}
+For $h=4096$ the initial log cost $Y$ in
+Proposition~\ref{prop:swap} satisfies
+\[
+     1731212525780555065\le2^{60}Y\le1731212525780555066.
+\]
+The cost falls from about $4.489$ to exactly one. The two
+degrees are $563224831336449$ and only $4096$ pairs move.
+The program \texttt{cubic.py} checks the coefficient and tail
+bounds, bisects the critical point by its rational derivative,
+and uses a tangent upper bound on the final interval. Positive
+series enclose the two log values. The supplied tests exercise
+eight choices of $h$ through $2^{256}$, and eight alterations
+of the stored certificate are rejected. The ordinate checks
+for Figure~\ref{fig:transfer} use the same signed series for
+the logs and a geometric remainder for the exponential.
+
+The independent calculation in \texttt{verify\_cubic.py}
+uses the four logarithmic derivatives. It clears their
+denominators and isolates all roots off zero by Descartes'
+rule after mapping each open rational interval to a half-line.
+It tests endpoints and zero separately. At each candidate
+a rational Taylor bound encloses the log modulus at the
+bracket midpoint, and a derivative bound covers the rest
+of the bracket. At $h=4096$ there are nine interior
+stationary points off zero across the four tests. Their
+comparisons certify the two initial maxima, the supplied
+log bracket and the common endpoint of the final maxima.
+
+The program also illustrates the cancellation term in $E_4$.
+Put $R=6\cdot2^k$, $a=R^3$, $j=\lfloor(\log a)/2\rfloor$.
+At $R\exp(\ii\pi t/6)$ for $0\le t<12$ take multiplicity
+\[
+     2U-U\cos(\pi t/2)+V\cos(\pi t/3),\qquad
+      U=aR^3/2,\quad V=(a+j)R^2/3 .
+\]
+Use also one zero at the origin. By finite Fourier summation
+$L=0$, $q=-(a+j)$, $r=a$ and all terms of orders four to
+eight vanish. Hence $Q_4=12R^2$ grows, while
+$\|G\|_{10}\le 12R^6(10/R)^9/(9(1-10/R))=O(R^{-3})$.
+At $k=20,40,80,160$ the program checks all twelve moments
+through degree twelve by integer arithmetic in
+$\mathbb Z[\sqrt3]$ after clearing a factor two.
+
+The program \texttt{width.py} tests 60,640 count restorations
+at prescribed proportions and degree rounding in 9,752
+trees of Section~\ref{sec:ang}. The finite checks do
+not formalize the analytic proofs. It remains open
+whether the two-factor bound of \cite{Circles} holds with
+an absolute prefactor at the half power for all $M$.
+
+\subsection{A factorizer with continuous norm certificates}
+\label{sec:solver}
+
+\texttt{balance.py} implements the sorted rows of
+Lemma~\ref{lem:scalarthin} for input triples
+$(a,b,m)$ representing $m$ copies of $a+\ii\sqrt b$
+up to conjugation, with $a,b$ rational and $b\ge0$.
+With indexed occurrences the abstract allocation step takes
+$O(n\log n)$ elementary operations on expanded input. For $d$ triples, a run
+of identical full rows adds the same count to every
+factor and can be processed at once. At most $d-1$
+rows straddle a boundary, giving
+$O(d\log(2d)+kd\log k)$ arithmetic operations and
+$O(kd)$ storage in the implementation. These counts
+exclude bit lengths and norm certification.
+
+The output gives an integer matrix with row sums $q$
+and column sums equal to the input multiplicities.
+It includes an enclosure of every monic log norm.
+For each factor put $D_i(x)=(x-a_i)^2+b_i$ and write
+$m_i$ for its allocated counts. The verifier tests a
+rational point for a lower bound and checks a dyadic
+cover of $I$ for the upper bound. On a subinterval
+with midpoint $c$ take $v_i=D_i(c)$ when positive
+and the squared half-length otherwise. Then
+\[
+ \sum_i m_i\log D_i(x)\le
+     \sum_i m_i\big(\log v_i+D_i(x)/v_i-1\big).
+\]
+The right side is a convex quadratic. It suffices to
+test both ends and divide by two for the log modulus.
+A priority queue bisects an interval with the largest
+remaining upper bound. If the interval budget is
+exhausted, the program reports failure. No complexity
+bound on this certification stage is asserted.
+
+The independent \texttt{check\_balance.py} uses the
+recorded interval depths to reconstruct a full cover,
+recomputes all bounds and checks the matrix and scalar
+estimate. To bound natural logs at scale $2^p$ both
+programs reduce to $1\le x\le2$ by powers of two and
+use $2\operatorname{arctanh}((x-1)/(x+1))$. The
+solver rounds down the scaled odd powers after each
+multiplication by the squared argument, costing under
+$9/8$ units per power since the multiplier is at most
+$1/9$. The verifier uses direct integer powers. Fewer
+than four units per term cover all roundings, and
+$\lceil p/3\rceil$ terms leave a tail below one unit.
+The returned enclosure of the natural log of the cost
+has width at most $2^{-48}$.
+
+\input{balanceplot}
+
+For two lists we also enumerate every unlabeled
+partition of the labeled occurrences. Each log distance
+is strictly concave here because $(|a_i|-1)^2>b_i$ and
+$|a_i|>1$. The full maximum is at $-1$, checked by the
+derivative there. A grouping has cost one precisely when
+every group has nonpositive derivative of its log modulus
+there. For the displayed allocations the opposite endpoint
+test also suffices whenever this one fails.
+\begin{center}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Case & Partitions & Cost one & Input order & Sorted rows\\
+\midrule
+\texttt{slopes} & 5775 & 184 & 1.1845 & 1\\
+\texttt{contrast} & 280 & 3 & 1.0088 & 1.0007\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last two columns are costs, rounded to four decimal
+places. Input order means consecutive groups of size $q$.
+Figure~\ref{fig:contrast} shows why the guarantee for
+the sorted rows permits a suboptimal allocation.
+
+For \texttt{large.json}, $k=12$ and $q=10^{12}$.
+The two real locations come from the proof of
+Theorem~\ref{thm:thin} with $a=4$ and $d=1/256$.
+The four rare copies occupy different factors.
+This allocation is optimal by convexity of the factor
+log norm in its count of the first type, as a supremum
+of affine functions. Transferring a copy from a larger
+count to one smaller by at least two cannot increase
+the sum. See also \cite[Sections~4 and~8]{Direct}.
+The certificate gives
+\[
+    1501199875790149\le2^{56}\log K_{12}(P)
+                             \le1501199875790189.
+\]
+The test program exercises 17,659 scalar lists, checks
+400 nonconstant equalities in Lemma~\ref{lem:scalarthin},
+rejects fourteen corruptions and tests three mixed
+inputs, including a case with real roots at $-1,0,1$.
+
+\subsection{Checking the relaxed cap}
+The program \texttt{slack.py} uses the subset construction of
+Section~\ref{sec:slack} on expanded occurrences. The same
+interval verifier checks the norms. For \texttt{slack.json}
+the roots are $-63$ once and $447$ seven times. Each
+factor has degree at most six. The factor missing $-63$
+takes two copies of $447$, which is optimal. Indeed if
+that factor takes $d$ copies, the product of norms is
+\[
+      \max_{-1\le x\le1}|P(x)|\left(\frac{448}{447-x}\right)^d,
+\]
+nondecreasing in $d$. The full modulus peaks at $3/4$.
+The tests also check 6,902 scalar inputs, five invalid
+certificates and an odd-degree complex example.
+
+The optional \texttt{-{}-window} mode of \texttt{slack.py}
+implements the rational choices of Section~\ref{sec:unifslack}.
+Its checker uses the three inequalities on the centered
+sum, energy and size, without replaying the greedy walk.
+The example in \texttt{window.json} has 16,384 roots at
+each of $-4096$ and $4096$ and a common cap of 32,767.
+Here $\alpha=1/32768$, $u'=1/512$ and $R=1/256$.
+The walk selects one pair, leaving 16,383 pairs for the
+other factor. Both moduli peak at zero, so the cost is one.
+
+\subsection{Resource comparison and formal coverage}
+The table gives the largest factor degree and the multiplier
+of the sufficient sample count for the computed allocation.
+The entries use the same normalization as in Section~9.1.
+The program \texttt{resources.py} checks the norm certificates
+and rounds $\exp(4\log K)$ to four places by a rational
+Taylor enclosure. For $0\le t\le1$ the terms of $\exp t$
+after degree sixteen sum to at most
+$(18/17)t^{17}/17!$ by comparison with a geometric series.
+\begin{center}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Case & Factors & Largest degree & $K^4$\\
+\midrule
+\texttt{slopes} & 3 & 4 & 1.0000\\
+\texttt{contrast} & 3 & 3 & 1.0030\\
+\texttt{large} & 12 & $10^{12}$ & 1.0869\\
+\texttt{slack} & 2 & 6 & 1.0364\\
+\texttt{window} & 2 & 32,766 & 1.0000\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular the small multiplier in the third row still
+accompanies a very high degree. None of these entries measures
+the gate count or sampling variance of a physical circuit.
+
+The file \texttt{EffectiveScalar.lean} checks the finite
+algebra in Lemma~\ref{lem:scalarthin} with Lean 4.19.0
+and mathlib. Given the row ordering and opposite-increment
+properties, it proves the bound for a pair of groups and
+the squared absolute-sum bound at the realized numbers
+of groups of either sign. For a list with two values it
+checks the matching count lower bound, equality when the
+rare counts are zero or one, and the identity of the
+two coefficients after squaring. The accompanying audit
+recompiles these statements and checks the axiom reports
+of six public theorems. The construction of the input
+arrays, the equality classification in
+Theorem~\ref{thm:thinexact}, continuous estimates and
+execution of the programs are outside this formalization.

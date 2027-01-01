@@ -94,6 +94,8 @@ With [many factors and real roots](problems/parallel-qsp/tradeoffs/manyreal/many
 
 For [regularly distributed real roots](problems/parallel-qsp/tradeoffs/quantiles/README.md), the cost per factor can stay bounded as degree grows. A thousand roots of modulus 1,000 add less than 0.001 to the [effective count](problems/parallel-qsp/tradeoffs/effective/README.md), which also controls [complex roots](problems/parallel-qsp/tradeoffs/compression/README.md). A [comparison of two solvers](problems/parallel-qsp/tradeoffs/factor/compare/README.md) checks minimizing assignments on heat filters up to amplitude degree 2,046.
 
+How much can [one question about the roots](problems/parallel-qsp/tradeoffs/quota/README.md) prove? With three real locations it can miss a factor of order $\sqrt D$. When [most roots are distant](problems/parallel-qsp/tradeoffs/compression/README.md), a sorting algorithm attains the sharp leading constant at small effective counts. Both studies include example files, verifiers and finite Lean proofs.
+
 [One quartic, four exact costs](problems/parallel-qsp/tradeoffs/comparison/README.md) shows how a positive mixture, a signed sum and an extra slot reduce the weight of the same polynomial approximation task. [A short certificate](problems/parallel-qsp/tradeoffs/twosites/README.md) determines the hardest multiplicity split between two root locations at degree $10^{24}$.
 
 [Results and limits](problems/parallel-qsp/tradeoffs/README.md) · [Factorizer and certificates](problems/parallel-qsp/tradeoffs/software/README.md) · [Formal bounds](problems/parallel-qsp/tradeoffs/bridge/README.md) · [LaTeX and data](problems/parallel-qsp/tradeoffs/paper/arxiv/tradeoffs.tar.gz)

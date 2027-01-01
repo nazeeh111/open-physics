@@ -50,6 +50,8 @@ Start with the [seven-page illustrated guide](guide/guide.pdf). It follows the s
 
 | Question | Result | Check it |
 | --- | --- | --- |
+| How much can one count inequality prove? | [The strongest lower certificate](quota/quota.pdf) can be found in polynomial time for balanced degrees. With three real sites it can still miss a factor of order $\sqrt n$. | [Continuous solvers and Lean](quota/README.md) · [Source](quota/arxiv/quota.tar.gz) |
+| Can we optimize when roots are very far away? | [Small effective counts](compression/compression.pdf) give sharp asymptotics, a sorting rule and a second scale when the cap grows. | [Allocation and verification](compression/README.md) · [Source](compression/arxiv/compression.tar.gz) |
 | When can each factor cost a constant? | [Quantiles and samples](quantiles/quantiles.pdf) · For quantiles the bound per factor is independent of degree. An optional search handles count error and endpoint roots. | [Two algorithms](quantiles/README.md) · [Source](quantiles/arxiv/quantiles.tar.gz) |
 | Can few large peaks determine the power? | [Locations of large values](peaks/peaks.pdf) · The sharp powers follow with at most seven limiting maxima and a condition at the maximizing endpoints. | [Seven peaks](peaks/README.md) · [Source](peaks/arxiv/peaks.tar.gz) |
 | What about a whole interval of maxima? | [Flat maxima](plateau/plateau.pdf) · Extra roots within the plateau help control isolated peaks under the stated rank or separation hypotheses. | [Density checks](plateau/README.md) · [Source](plateau/arxiv/plateau.tar.gz) |

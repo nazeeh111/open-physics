@@ -1,0 +1,167 @@
+\subsection{Two factors with degree slack}
+\label{sec:slack}
+
+The scalar method also determines the first term for
+every pair of equal caps. At degree $n\ge2$ replace the
+balanced constraint by $\deg F,\deg G\le n-m$, where
+$1\le m\le n/2$. In this subsection $m$ denotes a minimum
+degree. Let $\mathcal L_m(n,u)$ denote the supremum,
+under $U(P)\le u$, of the log of the least cost
+with these caps.
+
+\begin{theorem}\label{thm:slack}
+For all the indicated degrees and $0<u<1/169$,
+\[
+ \mathcal L_m(n,u)=\frac{2m\sqrt{u}}{\sqrt{n(n-1)}}+O(u)
+\]
+with an absolute error constant. For fixed degrees this
+determines the leading coefficient. The relative error
+bound need not be small when $m/n$ is very small.
+\end{theorem}
+
+\begin{lemma}\label{lem:subsets}
+If $x_1+\cdots+x_n=0$ for real numbers $x_i$, then
+\[
+  \min_{m\le |A|\le n-m}\left|\sum_{i\in A} x_i\right|
+      \le \frac{m}{\sqrt{n(n-1)}}\left(\sum_i x_i^2\right)^{1/2}.
+\]
+Equality holds for one entry $n-1$ and the others $-1$.
+\end{lemma}
+
+\begin{proof}
+We may rescale to make the minimum on the left one,
+the zero case being immediate. Write $V=\sum_i x_i^2$.
+The mean square of a uniformly random $d$-subset sum is
+$d(n-d)V/(n(n-1))$ by expansion. Taking $d=m$ treats
+$n=2m$.
+
+First consider $m=1$. For any permutation let
+$S_0,\ldots,S_{n-1}$ be its partial sums, starting
+with zero. Any two are at distance at least one, so sorting
+them shows
+\[
+      \sum_{i<j}(S_i-S_j)^2\ge \sum_{d=1}^{n-1}(n-d)d^2.
+\]
+The average left side over all permutations equals
+\[
+       \frac V{n(n-1)}\sum_{d=1}^{n-1}(n-d)^2d .
+\]
+The two sums over $d$ are equal by reversal, giving
+$V\ge n(n-1)$.
+
+Fix $m\ge2$ and induct on $n>2m$. Write $p=\max_i x_i$,
+$-b=\min_i x_i$, reflecting the signs so $b\ge p$.
+If $pb\ge(n-1)/m^2$, replace $p,-b$ by the one entry
+$p-b$. Every allowed subset of the shorter list expands
+to an allowed subset of the original. By induction
+\[
+    V-2pb\ge(n-1)(n-2)/m^2,
+\]
+as required. Otherwise we show that $b\ge(n-1)/m$,
+which suffices since $V\ge b^2+b^2/(n-1)$.
+
+We must have $b\ge2$. If all absolute entries were
+less than two, adding one entry to an allowed subset
+could never reverse its sign while remaining allowed.
+All $m$-subsets communicate by exchanges via $(m+1)$-subsets
+since $n>2m$. They would all have the same sign, contrary
+to their mean zero.
+
+Put $H=\lfloor n/m\rfloor$. Arrange the entries greedily,
+always adding a nonpositive entry to a positive partial sum
+and a nonnegative entry to a negative partial sum. The
+remaining sum makes this possible. At zero either sign is
+allowed. All partial sums belong to $[-b,p]$. Those after
+$0,m,\ldots,(H-1)m$ entries are pairwise at distance at
+least one by the subset constraint. Hence $2b\ge H-1$,
+and
+\[
+       b\ge\max(2,(H-1)/2)\ge(H+1)/3,
+       \qquad p<\frac{n-1}{m^2 b}<3/m.
+\]
+
+Call entries at most $-2$ large, and call the rest small.
+There is at least one large entry and every small entry
+has absolute value less than two. There are at least $m$
+small entries, since otherwise their sum would be below
+three while the large entries would sum to at most $-4$.
+All $m$-subsets of the small entries have the same sign
+by the exchange argument. Their average is positive since
+the large entries are negative. Thus the mean $y$ of the
+small entries satisfies $my\ge1$.
+
+Take $-b$ and any $m-1$ small entries. Their sum is at most
+$-2+(m-1)p<1$, so it is at most $-1$. It stays negative
+as small entries are added up to the cap. If the number
+of small entries were at most $n-m-1$, adding all of
+them would give a nonnegative sum because the omitted
+entries are all negative. Hence there are enough small
+entries to average over all choices of $n-m-1$ of them.
+This gives
+\[
+          -b+(n-m-1)y\le-1,\qquad b\ge(n-1)/m .
+\]
+The equality example follows by using $m$ negative entries.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:slack}]
+All roots now have modulus greater than twelve. Use the
+same slopes as in Section~\ref{sec:thin} and center them.
+For a subset of size $d$ and centered sum $s$, the cost
+in the linear log model is
+\[
+     |dL_0/n+s|+|(1-d/n)L_0-s|-|L_0|\le2|s|.
+\]
+Lemma~\ref{lem:subsets} and the uniform $O(u)$ expansion
+give the upper bound. Scale its equality list to squared
+norm $u$ and realize each value $w$ by the real root
+$-\operatorname{sign}(w)(1/|w|-1)$. The total slope
+vanishes, so the last display is equality for every
+subset. The same expansion proves the lower bound.
+\end{proof}
+
+\paragraph{Finding the subset.}
+Here is a deterministic implementation. Center the data.
+At each step let $T=m\sqrt{V/(n(n-1))}$ for the current list.
+If $n>2m$ and $m>1$, merge when $pb\ge V/n$.
+The shorter target is then at most $T$. In the other
+case the proof gives a search by contradiction. Test
+the exchange path from the smallest $m$ to the largest
+$m$ entries, including the intervening unions, and the
+closest pair of greedy partial sums at multiples of $m$.
+If none has absolute sum at most $T$, then $b\ge2T$, and $p<3T/m$. On the small entries repeat
+the exchange path. If this also fails, append the largest
+available small entries to $-b$, testing each admissible size.
+The last average bound forces success, since failure
+would imply $b>(n-1)T/m$. The program makes all comparisons
+by squaring integers after clearing denominators.
+
+At $n=2m$ choose a uniform $m$-subset by conditional
+expectation, fixing each membership decision to minimize
+the conditional mean of the squared sum. For $r$ remaining
+entries with sum $s$ and centered squared norm $W$, a
+uniform choice of $j$ has mean $js/r$ and variance
+$j(r-j)W/(r(r-1))$ for $r>1$, with zero variance at $r=1$.
+
+For $m=1$ minimize instead the conditional expectation of
+$\sum_{i<j}(S_i-S_j)^2$ over permutations, choosing one
+entry at a time. To see how to compute it, suppose the
+current partial sum is $s$, the number of entries still
+to be placed is $r\ge1$, and $P,Q$ are the sum and sum
+of squares of the partial sums already known, including
+$s$. Write $W$ for the centered squared norm of the
+remaining entries. The conditional expectation is
+\[
+ n\left(Q+\frac{(r-1)(2r-1)s^2}{6r}
+                    +\frac{(r+1)W}{6}\right)
+ -\left(P+\frac{(r-1)s}{2}\right)^2-\frac{r(r+1)W}{12}.
+\]
+Indeed the remaining partial sums have means $s(1-j/r)$
+for $1\le j<r$. Add their variances from the subset
+formula. Their sum has variance $r(r+1)W/12$, since
+it assigns weights $0,\ldots,r-1$ uniformly to the
+remaining entries. This follows by using covariance
+$-W/(r(r-1))$ between two distinct draws for $r>1$.
+The final permutation therefore has two partial sums
+within $T$ by the same spacing argument. The sublist
+between them is the required subset.
