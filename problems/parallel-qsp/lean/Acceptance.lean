@@ -355,3 +355,87 @@ example : ⌈73780 * (3758112881/(3758096384:ℝ))^2⌉₊ = 73781 :=
 #print axioms PQSP.Heat.optimal
 #check PQSP.Heat.continuous_optimum
 #print axioms PQSP.Heat.continuous_optimum
+
+#check PQSP.Circles.median_exists
+#print axioms PQSP.Circles.median_exists
+#check PQSP.Circles.median_slopes
+#print axioms PQSP.Circles.median_slopes
+#check PQSP.Circles.median_gain
+#print axioms PQSP.Circles.median_gain
+#check PQSP.Circles.two_poles
+#print axioms PQSP.Circles.two_poles
+#check PQSP.Circles.order_bound
+#print axioms PQSP.Circles.order_bound
+#check PQSP.Circles.pay_reference
+#print axioms PQSP.Circles.pay_reference
+#check PQSP.Circles.absorb_sample
+#print axioms PQSP.Circles.absorb_sample
+#check PQSP.Circles.outer_bound
+#print axioms PQSP.Circles.outer_bound
+#check PQSP.Circles.inner_bound
+#print axioms PQSP.Circles.inner_bound
+#check PQSP.Circles.regional_estimate
+#print axioms PQSP.Circles.regional_estimate
+#check PQSP.Circles.inward_flux
+#print axioms PQSP.Circles.inward_flux
+#check PQSP.Circles.link_charge
+#print axioms PQSP.Circles.link_charge
+#check PQSP.Circles.flux_sum
+#print axioms PQSP.Circles.flux_sum
+#check PQSP.Circles.telescope
+#print axioms PQSP.Circles.telescope
+#check PQSP.Circles.link_to_region
+#print axioms PQSP.Circles.link_to_region
+#check PQSP.Circles.separated_maxima
+#print axioms PQSP.Circles.separated_maxima
+#check PQSP.Circles.choose_moment
+#print axioms PQSP.Circles.choose_moment
+#check PQSP.Circles.vertical_groups
+#print axioms PQSP.Circles.vertical_groups
+#check PQSP.Circles.step_choice
+#print axioms PQSP.Circles.step_choice
+#check PQSP.Circles.path_range
+#print axioms PQSP.Circles.path_range
+#check PQSP.Circles.path_step
+#print axioms PQSP.Circles.path_step
+#check PQSP.Circles.weighted_shell
+#print axioms PQSP.Circles.weighted_shell
+#check PQSP.Circles.gap_separation
+#print axioms PQSP.Circles.gap_separation
+#check PQSP.Circles.gaps_disjoint
+#print axioms PQSP.Circles.gaps_disjoint
+#check PQSP.Circles.interpolation_variance
+#print axioms PQSP.Circles.interpolation_variance
+#check PQSP.Circles.amplitude_bound
+#print axioms PQSP.Circles.amplitude_bound
+#check PQSP.Circles.measurement_rescaling
+#print axioms PQSP.Circles.measurement_rescaling
+
+-- Exercise the quantifiers on arbitrary finite input types.
+section
+open PQSP.Circles Finset
+variable {α : Type*}
+
+example (s : Finset α) (hs : s.Nonempty) (x : α → ℝ) (d : ℝ) (h : |d| ≤ 1/10) :
+    ∃ c ∈ s.image x, ∃ w : α → ℝ, (∀ i ∈ s, |w i| ≤ 1) ∧
+     (∑ i ∈ s, w i) = s.card * d ∧
+      s.card * d * c + 2/5 * ∑ i ∈ s, |x i - c| ≤ ∑ i ∈ s, w i * x i :=
+  median_gain s hs x d h
+
+example [Fintype α] [DecidableEq α] (parent : α → α) (root : α)
+    (a b cost e : α → ℝ) (h : a root = 0)
+    (hloc : ∀ i, a i - (∑ j ∈ kids parent root i, a j) + cost i ≤
+             b i - (∑ j ∈ kids parent root i, b j) + e i) :
+    ∑ i, cost i ≤ b root + ∑ i, e i :=
+  telescope parent root a b cost e h hloc
+
+example : ∀ j : ℕ, 0 ≤ path 1 (-1) j ∧ path 1 (-1) j ≤ 1 :=
+  path_range 1 (-1) 1 (by decide) (by decide) (by decide) (by decide)
+
+example (x y n u v a b e : ℝ) (hx : 0 ≤ x) (hy : 0 ≤ y)
+    (fx : x ≤ Real.exp u) (fy : y ≤ Real.exp v)
+    (tx : 2*u ≤ 1+a) (ty : 2*v ≤ 1-b)
+    (h : a-b ≤ Real.log n + e) :
+    x*y ≤ Real.exp (1+(Real.log n + e)/2) :=
+  amplitude_bound hx hy fx fy tx ty h
+end

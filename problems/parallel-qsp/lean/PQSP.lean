@@ -1,3 +1,4 @@
+import PQSP.Circles
 import PQSP.Heat
 import PQSP.Lift
 import PQSP.Angles
