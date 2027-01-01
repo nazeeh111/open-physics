@@ -1,6 +1,6 @@
 # A purity test for every choice of bases
 
-[Endpoint theorem](certificates/CQC/RadialClosedRelease.lean) · [599 rectangle proofs](certificates/CQC/CheckedSelection.lean) · [Successful build](https://github.com/nazeeh111/open-physics/actions/runs/53165079321/job/164634151368) · [Unrestricted computer-assisted proof](../paper/cover.pdf)
+[Illustrated proof](../paper/purity.pdf) · [Source and examples](Radial.md) · [Endpoint theorem](certificates/CQC/RadialClosedRelease.lean) · [599 rectangle proofs](certificates/CQC/CheckedSelection.lean) · [Successful build](https://github.com/nazeeh111/open-physics/actions/runs/53165079321/job/164634151368) · [Unrestricted computer-assisted proof](../paper/cover.pdf)
 
 The qubit marginal alone can certify a gap. Write $P=\operatorname{Tr}(\rho_A^2)$ and let $I_Q,I_R$ be the classical mutual informations of the two measurement tables, in bits. The [theorem `CQC.Cover.Support.exact_checked_product`](certificates/CQC/RadialClosedRelease.lean) proves
 
