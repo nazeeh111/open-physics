@@ -36,10 +36,10 @@ def modules(ids):
     return result+["RadialRelease"]
 
 
-def selected():
-    data, _ = ledger.inspect(HERE/"radial-proofs.json.gz")
+def selected(folder=HERE):
+    data, _ = ledger.inspect(folder/"radial-proofs.json.gz")
     base,_,_,_ = first.inspect_rows(None)
-    packet = json.loads((HERE/"radial.json").read_bytes())
+    packet = json.loads((folder/"radial.json").read_bytes())
     ids = packet["ids"]
     require(sorted(set(ids))==ids and set(base) <= set(ids), "selection")
     add = sorted(set(ids)-set(base))
