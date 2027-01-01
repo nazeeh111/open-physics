@@ -13,12 +13,14 @@ lake env lean -DwarningAsError=true Acceptance.lean > audit-output.txt
 python3 -B audit.py audit-output.txt
 ```
 
-[Acceptance.lean](Acceptance.lean) imports the built library, exercises concrete and parameterized claims and prints the axioms of 293 named declarations. The [audit](audit.py) checks every name, rejects duplicates and permits only `propext`, `Classical.choice` and `Quot.sound`. [axioms.txt](axioms.txt) is the local reference output. Rebuild before auditing a changed proof. No project axiom, admission or native proof shortcut is required.
+[Acceptance.lean](Acceptance.lean) imports the built library, exercises concrete and parameterized claims and prints the axioms of 451 named declarations. The [audit](audit.py) checks every name, rejects duplicates and permits only `propext`, `Classical.choice` and `Quot.sound`. [axioms.txt](axioms.txt) is the local reference output. Rebuild before auditing a changed proof. No project axiom, admission or native proof shortcut is required.
 
 ## Boundaries
 
 | Source | What the kernel checks |
 |---|---|
+| [Feedback](QubitCapacity/Feedback.lean) | Prefix weights, two converses for arbitrary reply trees, the one-reply cost identity and the budget exponent with its positivity threshold. The [paper](../feedback/main.pdf) supplies the quantum reduction and the physical closure conditions used by the scalar model. |
+| [Boundary](QubitCapacity/Boundary.lean) | The cubic endpoint, singleton constraints, Gram sums over the reals and integer intervals, and the 136- and 137-site inequalities. The [readout paper](../readout/main.pdf) supplies the physical symmetry reduction, projections and incidence bounds. |
 | [Flagged](QubitCapacity/Flagged.lean) | The moment coefficients, nonnegative slack, strict separation and two exact erasure cutoffs in the [companion paper](../flags/thresholds.pdf). |
 | [Mixture](QubitCapacity/Mixture.lean) | The piecewise greatest lower bound for one multiplier, common scalar transition family, finite-mixture reduction, two quadratic maxima, qubit criterion and exact qutrit sign change. The operator reduction is a written argument. |
 | [PauliFlags](QubitCapacity/PauliFlags.lean) | Scalar Gram and projection identities, positive denominators, contact equations, low ranks, strict erasure interval and depolarizing specialization. The quantum maps, extension test and general capacity implications are in the paper. |

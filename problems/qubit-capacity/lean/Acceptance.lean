@@ -352,3 +352,271 @@ example {n r : ℕ} (he : n = 17 * r) (hl : 10000000000 ≤ n) :
 #print axioms QubitCapacity.PauliFlags.flag_weights
 #print axioms QubitCapacity.PauliFlags.symmetric_odds
 #print axioms QubitCapacity.PauliFlags.target
+
+/- An adaptive protocol, a degenerate list and two physical qubit limits. -/
+open QubitCapacity.Feedback Real Filter Topology
+noncomputable section
+namespace CheckFeedback
+
+def rare : Test := ⟨1/2, 1, by norm_num, by norm_num, by norm_num, by norm_num⟩
+def plain : Test := ⟨1, 1/2, by norm_num, by norm_num, by norm_num, by norm_num⟩
+def adapt : Protocol where
+  tree := .alice (1/2) (by norm_num) (by norm_num)
+    (.bob (.leaf rare) (.leaf rare)) (.leaf plain)
+  normalized := by
+    norm_num [total, Tree.paths, Path.scale, Path.charge, Path.mass, rare, plain]
+
+example : adapt.F = 3/4 ∧ adapt.expected = 1/2 ∧ adapt.A = 3/2 ∧
+    total adapt.tree.paths Path.weight = 1 := by
+  norm_num [adapt, Protocol.F, Protocol.expected, Protocol.A, total, Tree.paths,
+    Path.scale, Path.charge, Path.mass, Path.spent, Path.weight, Path.score, Test.h, rare, plain]
+
+theorem pass_rare : Passes 2 1 rare := by
+  rw [log_criterion (by norm_num) (by norm_num) rare (by norm_num [rare])]
+  norm_num [rare, Test.h, log_div]
+
+theorem pass_plain : Passes 2 1 plain := by
+  rw [ratio_criterion (by norm_num) (by norm_num)]
+  norm_num [plain]
+
+theorem pass_adapt : adapt.Valid 2 1 := by
+  intro i hi
+  simp only [adapt, Tree.paths, List.map_cons, List.map_nil, List.append_nil,
+    List.cons_append, List.nil_append, List.mem_cons, List.not_mem_nil, or_false] at hi
+  rcases hi with rfl | rfl | rfl
+  · exact pass_rare
+  · exact pass_rare
+  · exact pass_plain
+
+example : adapt.F ≤ baseline 2 1 + (1 - baseline 2 1) * (adapt.expected * log 2 / (1 * log 2)) :=
+  adapt.average_case (by norm_num) (by norm_num) pass_adapt
+
+example : value 0 rare = 1/2 ∧ value 1 rare = 1 ∧
+    firstWinner (equalize 1 rare).p (equalize 1 rare).f 2 = 3/4 := by
+  norm_num [value, rare, Test.h, firstWinner_formula, equalize]
+
+def qubit : Test := ⟨1, 1 - 4873/20000, by norm_num, by norm_num, by norm_num, by norm_num⟩
+
+example : Tendsto (fun m => listScore qubit 2 m 0) atTop (𝓝 1) := by
+  apply list_reliable _ (by norm_num) (by norm_num [qubit])
+  exact Eventually.of_forall (fun _ => ⟨le_rfl, by positivity⟩)
+
+example : Tendsto (fun m => (replyBits qubit.h m : ℝ) / outputBits (2 * qubit.f) m)
+    atTop (𝓝 (-log qubit.h / log (2 * qubit.f))) :=
+  list_cost qubit (by norm_num) (by norm_num [qubit])
+
+end CheckFeedback
+
+namespace CheckFeedback
+
+def fallback : Protocol where
+  tree := .leaf plain
+  normalized := by norm_num [total, Tree.paths, Path.mass, plain]
+
+def fixedTests (d : ℝ) : Set Test := {t | d = 2 ∧ t = plain}
+def fixedRuns : Runs := fun d _ => {T | d = 2 ∧ T = fallback}
+
+theorem constant_delivery : Delivery fixedTests fixedRuns where
+  paths := by
+    rintro _ _ _ ⟨rfl, rfl⟩ i hi
+    simp only [fallback, Tree.paths, List.mem_singleton] at hi
+    subst i
+    exact ⟨rfl, rfl⟩
+  cap := by
+    rintro _ _ _ ⟨rfl, rfl⟩ i hi
+    simp only [fallback, Tree.paths, List.mem_singleton] at hi
+    subst i
+    exact Nat.zero_le _
+  project := by
+    rintro _ _ _ ⟨rfl, rfl⟩ hg
+    norm_num [plain] at hg
+  supply := by
+    rintro _ _ _ ⟨rfl, rfl⟩ M _ _ ε hε
+    refine ⟨fallback, ⟨rfl, rfl⟩, ?_⟩
+    rw [firstWinner_formula]
+    have h : (0:ℝ) ≤ (1 - plain.p)^M := pow_nonneg (sub_nonneg.mpr plain.p_le) M
+    have hF : fallback.F = plain.f := by
+      norm_num [fallback, Protocol.F, total, Tree.paths, Path.score, Test.h, plain]
+    rw [hF]
+    exact (mul_le_of_le_one_left plain.f_nonneg (sub_le_self _ h)).trans
+      (le_add_of_nonneg_right hε.le)
+
+theorem no_fixed_rates (peak : Bool) : reliableRates fixedRuns peak = ∅ := by
+  have h : ratios fixedTests = ∅ := by
+    apply Set.Subset.antisymm _ (Set.empty_subset _)
+    rintro _ ⟨_, _, _, ⟨rfl, rfl⟩, hg, _⟩
+    norm_num [plain] at hg
+  apply Set.Subset.antisymm _ (Set.empty_subset _)
+  intro x hx
+  have hb : x + 1 ∈ lowerBounds (reliableRates fixedRuns peak) := by
+    rw [constant_delivery.cost_identity peak, h]
+    intro y hy
+    exact False.elim (Set.not_mem_empty _ hy)
+  have hx' : x + 1 ≤ x := hb hx
+  exfalso
+  linarith only [hx']
+
+example : profile 2 0 plain = 1 := by
+  rw [profile_zero (by norm_num) _ (by norm_num [plain])]
+  norm_num [plain, Test.h, log_div]
+
+end CheckFeedback
+
+#print axioms QubitCapacity.Feedback.Test.h_le
+#print axioms QubitCapacity.Feedback.Test.h_nonneg
+#print axioms QubitCapacity.Feedback.log_criterion
+#print axioms QubitCapacity.Feedback.ratio_criterion
+#print axioms QubitCapacity.Feedback.Path.mass_nonneg
+#print axioms QubitCapacity.Feedback.Path.weight_charge
+#print axioms QubitCapacity.Feedback.Path.weight_scale
+#print axioms QubitCapacity.Feedback.Tree.kraft
+#print axioms QubitCapacity.Feedback.Protocol.one_le_A
+#print axioms QubitCapacity.Feedback.Protocol.A_le
+#print axioms QubitCapacity.Feedback.Protocol.F_le_one
+#print axioms QubitCapacity.Feedback.Protocol.expected_surprise
+#print axioms QubitCapacity.Feedback.Protocol.worst_case
+#print axioms QubitCapacity.Feedback.baseline_lt_one
+#print axioms QubitCapacity.Feedback.branch_chord
+#print axioms QubitCapacity.Feedback.Protocol.average_case
+#print axioms QubitCapacity.Feedback.equalize_thin
+#print axioms QubitCapacity.Feedback.equalize_pad
+#print axioms QubitCapacity.Feedback.Protocol.budget_upper
+#print axioms QubitCapacity.Feedback.firstWinner_formula
+#print axioms QubitCapacity.Feedback.miss_bound
+#print axioms QubitCapacity.Feedback.fraction_lower
+#print axioms QubitCapacity.Feedback.budget_list
+#print axioms QubitCapacity.Feedback.finite_budget
+#print axioms QubitCapacity.Feedback.projection_example
+#print axioms QubitCapacity.Feedback.projection_bounds
+#print axioms QubitCapacity.Feedback.reply_fits
+#print axioms QubitCapacity.Feedback.winner_probability
+#print axioms QubitCapacity.Feedback.output_bound
+#print axioms QubitCapacity.Feedback.projected_bounds
+#print axioms QubitCapacity.Feedback.list_score_bounds
+#print axioms QubitCapacity.Feedback.eventually_fits
+#print axioms QubitCapacity.Feedback.output_rate
+#print axioms QubitCapacity.Feedback.output_grows
+#print axioms QubitCapacity.Feedback.reply_bounds
+#print axioms QubitCapacity.Feedback.reply_rate
+#print axioms QubitCapacity.Feedback.guaranteed_tends_to_one
+#print axioms QubitCapacity.Feedback.list_reliable
+#print axioms QubitCapacity.Feedback.list_cost
+#print axioms QubitCapacity.Feedback.finite_retries
+#print axioms QubitCapacity.Feedback.Protocol.expected_le_cap
+#print axioms QubitCapacity.Feedback.lower_bound_iff
+#print axioms QubitCapacity.Feedback.Protocol.expected_lower
+#print axioms QubitCapacity.Feedback.reliable_converse
+#print axioms QubitCapacity.Feedback.achieve_ratio
+#print axioms QubitCapacity.Feedback.output_dimension
+#print axioms QubitCapacity.Feedback.Delivery.ratios_achievable
+#print axioms QubitCapacity.Feedback.Delivery.cost_identity
+#print axioms QubitCapacity.Feedback.Delivery.charging_equivalence
+#print axioms QubitCapacity.Feedback.value_pos
+#print axioms QubitCapacity.Feedback.log_value
+#print axioms QubitCapacity.Feedback.copies_bounds
+#print axioms QubitCapacity.Feedback.BudgetModel.sandwich
+#print axioms QubitCapacity.Feedback.BudgetModel.repeated_lower
+#print axioms QubitCapacity.Feedback.BudgetModel.exponent_lower
+#print axioms QubitCapacity.Feedback.BudgetModel.repeated_limit
+#print axioms QubitCapacity.Feedback.BudgetModel.budget_limit
+#print axioms QubitCapacity.Feedback.BudgetModel.profiles_glb
+#print axioms QubitCapacity.Feedback.BudgetModel.exponent_formula
+#print axioms QubitCapacity.Feedback.projected_coordinates
+#print axioms QubitCapacity.Feedback.profile_zero
+#print axioms QubitCapacity.Feedback.BudgetModel.exponent_positive
+#print axioms QubitCapacity.Feedback.BudgetModel.cost_line
+#print axioms QubitCapacity.Feedback.BudgetModel.no_gain_upper
+#print axioms QubitCapacity.Boundary.cubic_bracket
+#print axioms QubitCapacity.Boundary.range_cubic
+#print axioms QubitCapacity.Boundary.existsUnique_cubic
+#print axioms QubitCapacity.Boundary.prob_pos
+#print axioms QubitCapacity.Boundary.kappa_square
+#print axioms QubitCapacity.Boundary.singleton_forced
+#print axioms QubitCapacity.Boundary.first_inactive_zero
+#print axioms QubitCapacity.Boundary.ell_W
+#print axioms QubitCapacity.Boundary.mass_W
+#print axioms QubitCapacity.Boundary.W_symmetric
+#print axioms QubitCapacity.Boundary.W_shift
+#print axioms QubitCapacity.Boundary.witness_shift
+#print axioms QubitCapacity.Boundary.sum4_eq
+#print axioms QubitCapacity.Boundary.coeff_eq
+#print axioms QubitCapacity.Boundary.singleton_exact
+#print axioms QubitCapacity.Boundary.singleton_mean
+#print axioms QubitCapacity.Boundary.singleton_centered
+#print axioms QubitCapacity.Boundary.singleton_shift
+#print axioms QubitCapacity.Boundary.shared_singleton
+#print axioms QubitCapacity.Boundary.prob_sum
+#print axioms QubitCapacity.Boundary.projected_two
+#print axioms QubitCapacity.Boundary.projected_three
+#print axioms QubitCapacity.Boundary.projectOne_marginal
+#print axioms QubitCapacity.Boundary.projectZero_mass
+#print axioms QubitCapacity.Boundary.projectOne_contracts
+#print axioms QubitCapacity.Boundary.projectZero_contracts
+#print axioms QubitCapacity.Boundary.centered_mean
+#print axioms QubitCapacity.Boundary.centered_variance
+#print axioms QubitCapacity.Boundary.inactive_orthogonal
+#print axioms QubitCapacity.Boundary.elementary_gram
+#print axioms QubitCapacity.Boundary.expansion_gram
+#print axioms QubitCapacity.Boundary.centered_row
+#print axioms QubitCapacity.Boundary.cross_contraction
+#print axioms QubitCapacity.Boundary.first_moment
+#print axioms QubitCapacity.Boundary.second_moment
+#print axioms QubitCapacity.Boundary.disjoint_contraction
+#print axioms QubitCapacity.Boundary.Fits.add
+#print axioms QubitCapacity.Boundary.Fits.sub
+#print axioms QubitCapacity.Boundary.Fits.mul
+#print axioms QubitCapacity.Boundary.Fits.sum
+#print axioms QubitCapacity.Boundary.Fits.lower
+#print axioms QubitCapacity.Boundary.Fits.upper
+#print axioms QubitCapacity.Boundary.Fits.absolute
+#print axioms QubitCapacity.Boundary.valid
+#print axioms QubitCapacity.Boundary.fit_k
+#print axioms QubitCapacity.Boundary.fit_half
+#print axioms QubitCapacity.Boundary.fit_micro
+#print axioms QubitCapacity.Boundary.fit_fine
+#print axioms QubitCapacity.Boundary.fit_prob
+#print axioms QubitCapacity.Boundary.fit_invp
+#print axioms QubitCapacity.Boundary.agree_witness
+#print axioms QubitCapacity.Boundary.agree_col
+#print axioms QubitCapacity.Boundary.Agree.ell_fit
+#print axioms QubitCapacity.Boundary.Agree.mass_fit
+#print axioms QubitCapacity.Boundary.Agree.q_fit
+#print axioms QubitCapacity.Boundary.Agree.J_fit
+#print axioms QubitCapacity.Boundary.Agree.K_fit
+#print axioms QubitCapacity.Boundary.Agree.lam_fit
+#print axioms QubitCapacity.Boundary.Agree.d_fit
+#print axioms QubitCapacity.Boundary.Agree.c_fit
+#print axioms QubitCapacity.Boundary.Agree.e_fit
+#print axioms QubitCapacity.Boundary.fit_term
+#print axioms QubitCapacity.Boundary.score_symmetric
+#print axioms QubitCapacity.Boundary.Lin.add
+#print axioms QubitCapacity.Boundary.Lin.sub
+#print axioms QubitCapacity.Boundary.Lin.scale
+#print axioms QubitCapacity.Boundary.Lin.left
+#print axioms QubitCapacity.Boundary.Lin.sum
+#print axioms QubitCapacity.Boundary.Lin.pair
+#print axioms QubitCapacity.Boundary.Quad.add
+#print axioms QubitCapacity.Boundary.Quad.sub
+#print axioms QubitCapacity.Boundary.Quad.scale
+#print axioms QubitCapacity.Boundary.Quad.left
+#print axioms QubitCapacity.Boundary.Quad.sum
+#print axioms QubitCapacity.Boundary.Quad.coeff_sum
+#print axioms QubitCapacity.Boundary.Span.ell_lin
+#print axioms QubitCapacity.Boundary.Span.mass_lin
+#print axioms QubitCapacity.Boundary.Span.q_lin
+#print axioms QubitCapacity.Boundary.Span.J_lin
+#print axioms QubitCapacity.Boundary.Span.K_lin
+#print axioms QubitCapacity.Boundary.Span.lam_quad
+#print axioms QubitCapacity.Boundary.Span.d_quad
+#print axioms QubitCapacity.Boundary.Span.c_quad
+#print axioms QubitCapacity.Boundary.Span.e_quad
+#print axioms QubitCapacity.Boundary.score_expand
+#print axioms QubitCapacity.Boundary.comb_last
+#print axioms QubitCapacity.Boundary.comb_surjective
+#print axioms QubitCapacity.Boundary.witness_mass
+#print axioms QubitCapacity.Boundary.certificate136
+#print axioms QubitCapacity.Boundary.incidence136
+#print axioms QubitCapacity.Boundary.square136
+#print axioms QubitCapacity.Boundary.score_eq_Q
+#print axioms QubitCapacity.Boundary.positive137
+#print axioms QubitCapacity.Boundary.obstruction137
