@@ -1907,3 +1907,460 @@ example {s : ℝ} (p : Cloning.Root s) :
 #print axioms Cloning.ResponseSplit.validDecoder
 #print axioms Cloning.ResponseSplit.attained
 #print axioms Cloning.ResponseSplit.uniform
+
+/-- The admissible uniform qubit root is unique. -/
+example {w : ℝ} (h : Cloning.ReuseValue.Root 2 (1/4) (1/4) (1/4) (1/4) w) :
+    w = (5 + Real.sqrt 17)/16 :=
+  Cloning.ReuseValue.unique (by constructor <;> norm_num) h Cloning.ReuseValue.qubit_root
+
+open Cloning.ReuseValue in
+/-- An arbitrary-dimensional admissible array satisfies the same bound as the rational qutrit example. -/
+example {E J : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [NormedAddCommGroup J] [InnerProductSpace ℝ J]
+    {o : Columns E J} (H : Overlap 3 o)
+    (hm : 0 < mass (1026/5331) (1512/5331) (1995/5331) (798/5331) o) :
+    value 3 (1026/5331) (1512/5331) (1995/5331) (798/5331) o ≤ 2660/5331 :=
+  weighted_upper qutrit_root H hm
+
+/-- Every uniform qubit equality tuple uses maximal mixed overlap
+and has both endpoint lengths nonzero. -/
+example {E J : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [NormedAddCommGroup J] [InnerProductSpace ℝ J]
+    {o : Cloning.ReuseValue.Columns E J} (h : Cloning.ReuseValue.Overlap 2 o)
+    (hm : 0 < Cloning.ReuseValue.mass (1/4) (1/4) (1/4) (1/4) o)
+    (hv : Cloning.ReuseValue.value 2 (1/4) (1/4) (1/4) (1/4) o =
+      (5 + Real.sqrt 17)/16) :
+    o.c = 2 ∧ 0 < o.x ∧ 0 < o.y := by
+  obtain ⟨hc,hx,hy,_⟩ := Cloning.ReuseValue.weighted_rigidity
+    Cloning.ReuseValue.qubit_root h hm hv
+  exact ⟨hc,hx,hy⟩
+
+/-- Uniform calibration of the two-dimensional cycle comparison. -/
+example {s : ℝ} (hs : 5 < s) (hz : s^3-2*s^2-17*s+2 = 0) :
+    let w := (4+s)/16
+    let y := 4*w/(1/2-1/4)-6
+    let F := y*(4*w/(1/4)-5)/8
+    Cloning.ReflectionBounds.scaledBlock 1 3 1 (1/3) y F ∧
+      ∀ f : ℝ, Cloning.ReflectionBounds.scaledBlock 1 3 1 (1/3) y f → F ≤ f :=
+  Cloning.ReflectionBounds.uniform_cycle hs hz
+
+/-- A direct interval check on the cycle, including exact equality. -/
+example : Cloning.ReflectionBounds.scaledBlock 1 3 1 (1/3) 3 (5/3) ∧
+    ¬ Cloning.ReflectionBounds.scaledBlock 1 3 1 (1/3) 3 (5/3-1/10^12) := by
+  rw [Cloning.ReflectionBounds.cycle_chart (by norm_num : (0:ℝ) < 3),
+    Cloning.ReflectionBounds.cycle_chart (by norm_num : (0:ℝ) < 3)]
+  norm_num
+
+/-- Every real chart cap in the stated range beats this compression test. -/
+example {F : ℝ} (q : Cloning.ReflectionBounds.RealTests 2 F) :
+    (30+(2:ℝ))/20 < F ∧ Cloning.ReflectionBounds.compressionTrial (2/8) < F :=
+  ⟨q.affine (by norm_num) le_rfl, q.compression_all (by norm_num) (by norm_num)⟩
+
+/- Exact pointwise comparison at a nonzero pair of complementary lengths.
+These polynomial signs are evaluated in Lean, without an external cover. -/
+open Cloning.ReflectionBounds in
+example : EvenBound 2 1 1 1 (8/5) 1 1 ∧ OddBound 2 1 1 1 (8/5) 1 1 := by
+  have p : Slots (room 1) (room 1) (gap 1 1) 1 1 := by
+    refine ⟨1, 0, 0, 1, ?_⟩
+    norm_num [room, gap]
+  constructor
+  · apply p.from_test (T := 5) (s := 5) (i := 1) (k := 1)
+    all_goals norm_num [RankBounds, coeff, mixed, kernel, reuse, test, Cloning.ReflectionBounds.poly, pivotNum,
+      mixedNum, chargeNum, common, room, gap, addition, base, width]
+  · apply p.odd_at (S := 8) (T := 5)
+    all_goals norm_num [OddTests, axisNum, Pairs, clearedRows, Leading, cut,
+      gap, share, room, width, denomY, denomZ]
+
+#print axioms Cloning.ReuseValue.gap
+#print axioms Cloning.ReuseValue.plane
+#print axioms Cloning.ReuseValue.discr
+#print axioms Cloning.ReuseValue.peak
+#print axioms Cloning.ReuseValue.tracePrice
+#print axioms Cloning.ReuseValue.crossPrice
+#print axioms Cloning.ReuseValue.Mixed
+#print axioms Cloning.ReuseValue.Mixed.dim_pos
+#print axioms Cloning.ReuseValue.Mixed.discr_pos
+#print axioms Cloning.ReuseValue.Mixed.peak_pos
+#print axioms Cloning.ReuseValue.Mixed.trace_eq
+#print axioms Cloning.ReuseValue.Mixed.peak_eq
+#print axioms Cloning.ReuseValue.Mixed.peak_det
+#print axioms Cloning.ReuseValue.Mixed.first_minor
+#print axioms Cloning.ReuseValue.Mixed.envelope
+#print axioms Cloning.ReuseValue.Balanced
+#print axioms Cloning.ReuseValue.Mixed.cross_pos
+#print axioms Cloning.ReuseValue.Balanced.ratio
+#print axioms Cloning.ReuseValue.pair
+#print axioms Cloning.ReuseValue.num
+#print axioms Cloning.ReuseValue.block
+#print axioms Cloning.ReuseValue.gap_le
+#print axioms Cloning.ReuseValue.num_split
+#print axioms Cloning.ReuseValue.num_nonneg
+#print axioms Cloning.ReuseValue.num_add
+#print axioms Cloning.ReuseValue.num_polar
+#print axioms Cloning.ReuseValue.adj_pair
+#print axioms Cloning.ReuseValue.adj_block
+#print axioms Cloning.ReuseValue.shifted
+#print axioms Cloning.ReuseValue.schur_identity
+#print axioms Cloning.ReuseValue.schur_lower
+#print axioms Cloning.ReuseValue.schur_equal
+#print axioms Cloning.ReuseValue.Direct
+#print axioms Cloning.ReuseValue.Swapped
+#print axioms Cloning.ReuseValue.direct_of_contraction
+#print axioms Cloning.ReuseValue.swapped_of_insertions
+#print axioms Cloning.ReuseValue.Mixed.trace_pos
+#print axioms Cloning.ReuseValue.Mixed.direct_charge
+#print axioms Cloning.ReuseValue.Mixed.direct_price
+#print axioms Cloning.ReuseValue.Mixed.block_bound
+#print axioms Cloning.ReuseValue.Mixed.swapped_price
+#print axioms Cloning.ReuseValue.Columns
+#print axioms Cloning.ReuseValue.Overlap
+#print axioms Cloning.ReuseValue.loss
+#print axioms Cloning.ReuseValue.endpoint_bound
+#print axioms Cloning.ReuseValue.Overlap.cross
+#print axioms Cloning.ReuseValue.accounting
+#print axioms Cloning.ReuseValue.sharp_upper
+#print axioms Cloning.ReuseValue.upper
+#print axioms Cloning.ReuseValue.Direct.zero
+#print axioms Cloning.ReuseValue.block_zero
+#print axioms Cloning.ReuseValue.Weights
+#print axioms Cloning.ReuseValue.price
+#print axioms Cloning.ReuseValue.Root
+#print axioms Cloning.ReuseValue.total
+#print axioms Cloning.ReuseValue.mass
+#print axioms Cloning.ReuseValue.value
+#print axioms Cloning.ReuseValue.slack_identity
+#print axioms Cloning.ReuseValue.weighted_upper
+#print axioms Cloning.ReuseValue.weighted_equality
+#print axioms Cloning.ReuseValue.weighted_rigidity
+#print axioms Cloning.ReuseValue.Direction
+#print axioms Cloning.ReuseValue.Mixed.direction
+#print axioms Cloning.ReuseValue.Direction.projection
+#print axioms Cloning.ReuseValue.Direction.swapped
+#print axioms Cloning.ReuseValue.Residual
+#print axioms Cloning.ReuseValue.axis
+#print axioms Cloning.ReuseValue.row
+#print axioms Cloning.ReuseValue.row_inner
+#print axioms Cloning.ReuseValue.interchanged
+#print axioms Cloning.ReuseValue.Direction.rows
+#print axioms Cloning.ReuseValue.Direction.cross
+#print axioms Cloning.ReuseValue.Direction.witness
+#print axioms Cloning.ReuseValue.Direction.overlap
+#print axioms Cloning.ReuseValue.Direction.mass_pos
+#print axioms Cloning.ReuseValue.Direction.zero
+#print axioms Cloning.ReuseValue.weighted_lower
+#print axioms Cloning.ReuseValue.scores
+#print axioms Cloning.ReuseValue.greatest
+#print axioms Cloning.ReuseValue.unique
+#print axioms Cloning.ReuseValue.margin
+#print axioms Cloning.ReuseValue.coupling
+#print axioms Cloning.ReuseValue.crossing
+#print axioms Cloning.ReuseValue.coupling_pos
+#print axioms Cloning.ReuseValue.Mixed.coupling_eq
+#print axioms Cloning.ReuseValue.Mixed.margin_eq
+#print axioms Cloning.ReuseValue.balanced_of_crossing
+#print axioms Cloning.ReuseValue.mixed_high
+#print axioms Cloning.ReuseValue.crossing_high
+#print axioms Cloning.ReuseValue.price_nonneg
+#print axioms Cloning.ReuseValue.price_high
+#print axioms Cloning.ReuseValue.start
+#print axioms Cloning.ReuseValue.start_le
+#print axioms Cloning.ReuseValue.search
+#print axioms Cloning.ReuseValue.crossing_low
+#print axioms Cloning.ReuseValue.search_low
+#print axioms Cloning.ReuseValue.continuous_search
+#print axioms Cloning.ReuseValue.root_exists
+#print axioms Cloning.ReuseValue.reuse_value
+#print axioms Cloning.ReuseValue.Realizes
+#print axioms Cloning.ReuseValue.Realizes.denominator
+#print axioms Cloning.ReuseValue.Realizes.numerator
+#print axioms Cloning.ReuseValue.Root.positive
+#print axioms Cloning.ReuseValue.projected_upper
+#print axioms Cloning.ReuseValue.projected_lower
+#print axioms Cloning.ReuseValue.qubit_root
+#print axioms Cloning.ReuseValue.qubit_uniform
+#print axioms Cloning.ReuseValue.qutrit_root
+#print axioms Cloning.ReuseValue.qutrit_weighted
+#print axioms Cloning.ReflectionBounds.room
+#print axioms Cloning.ReflectionBounds.gap
+#print axioms Cloning.ReflectionBounds.amplitude
+#print axioms Cloning.ReflectionBounds.Slots
+#print axioms Cloning.ReflectionBounds.room_amplitude
+#print axioms Cloning.ReflectionBounds.gap_amplitude
+#print axioms Cloning.ReflectionBounds.Slots.of_complex
+#print axioms Cloning.ReflectionBounds.Slots.lengths
+#print axioms Cloning.ReflectionBounds.Slots.overlap
+#print axioms Cloning.ReflectionBounds.ellipse_identity
+#print axioms Cloning.ReflectionBounds.Slots.ellipse
+#print axioms Cloning.ReflectionBounds.Slots.joint
+#print axioms Cloning.ReflectionBounds.Slots.larger_root
+#print axioms Cloning.ReflectionBounds.Slots.cap
+#print axioms Cloning.ReflectionBounds.Slots.cap_strict
+#print axioms Cloning.ReflectionBounds.Slots.tangent
+#print axioms Cloning.ReflectionBounds.Slots.deficit
+#print axioms Cloning.ReflectionBounds.Slots.deficit_sq
+#print axioms Cloning.ReflectionBounds.Slots.split
+#print axioms Cloning.ReflectionBounds.Slots.second_cut
+#print axioms Cloning.ReflectionBounds.tip
+#print axioms Cloning.ReflectionBounds.reuse
+#print axioms Cloning.ReflectionBounds.width
+#print axioms Cloning.ReflectionBounds.addition
+#print axioms Cloning.ReflectionBounds.base
+#print axioms Cloning.ReflectionBounds.width_left
+#print axioms Cloning.ReflectionBounds.width_right
+#print axioms Cloning.ReflectionBounds.pivot
+#print axioms Cloning.ReflectionBounds.cycle_above_reuse
+#print axioms Cloning.ReflectionBounds.lower_box_above_reuse
+#print axioms Cloning.ReflectionBounds.coeff
+#print axioms Cloning.ReflectionBounds.coeff_nonneg
+#print axioms Cloning.ReflectionBounds.coeff_mono
+#print axioms Cloning.ReflectionBounds.arm
+#print axioms Cloning.ReflectionBounds.even
+#print axioms Cloning.ReflectionBounds.poly
+#print axioms Cloning.ReflectionBounds.poly_identity
+#print axioms Cloning.ReflectionBounds.poly_boundary
+#print axioms Cloning.ReflectionBounds.Slots.even
+#print axioms Cloning.ReflectionBounds.Slots.cleared
+#print axioms Cloning.ReflectionBounds.Binary
+#print axioms Cloning.ReflectionBounds.binary_iff
+#print axioms Cloning.ReflectionBounds.kernel
+#print axioms Cloning.ReflectionBounds.mixed
+#print axioms Cloning.ReflectionBounds.kernel_pos
+#print axioms Cloning.ReflectionBounds.mixed_mono
+#print axioms Cloning.ReflectionBounds.ellipse_tip
+#print axioms Cloning.ReflectionBounds.rooms_nonneg
+#print axioms Cloning.ReflectionBounds.BoundaryTests
+#print axioms Cloning.ReflectionBounds.RankBounds
+#print axioms Cloning.ReflectionBounds.BoundaryTests.rank
+#print axioms Cloning.ReflectionBounds.pivotNum
+#print axioms Cloning.ReflectionBounds.chargeNum
+#print axioms Cloning.ReflectionBounds.common
+#print axioms Cloning.ReflectionBounds.mixedNum
+#print axioms Cloning.ReflectionBounds.test
+#print axioms Cloning.ReflectionBounds.pivotNum_eq
+#print axioms Cloning.ReflectionBounds.chargeNum_eq
+#print axioms Cloning.ReflectionBounds.mixedNum_eq
+#print axioms Cloning.ReflectionBounds.common_pos
+#print axioms Cloning.ReflectionBounds.pivotNum_pos
+#print axioms Cloning.ReflectionBounds.EvenBound
+#print axioms Cloning.ReflectionBounds.Slots.from_test
+#print axioms Cloning.ReflectionBounds.RankBounds.at_boundary
+#print axioms Cloning.ReflectionBounds.Cover
+#print axioms Cloning.ReflectionBounds.Cover.close
+#print axioms Cloning.ReflectionBounds.test_continuous
+#print axioms Cloning.ReflectionBounds.BoundaryTests.close
+#print axioms Cloning.ReflectionBounds.upperTest
+#print axioms Cloning.ReflectionBounds.cut
+#print axioms Cloning.ReflectionBounds.leftTest
+#print axioms Cloning.ReflectionBounds.rightTest
+#print axioms Cloning.ReflectionBounds.cut_nonneg
+#print axioms Cloning.ReflectionBounds.Slots.upper
+#print axioms Cloning.ReflectionBounds.Slots.lower
+#print axioms Cloning.ReflectionBounds.Leading
+#print axioms Cloning.ReflectionBounds.Leading.unscale
+#print axioms Cloning.ReflectionBounds.form
+#print axioms Cloning.ReflectionBounds.form_identity
+#print axioms Cloning.ReflectionBounds.form_pos
+#print axioms Cloning.ReflectionBounds.opposite
+#print axioms Cloning.ReflectionBounds.OppositeTest
+#print axioms Cloning.ReflectionBounds.OppositeTest.strict
+#print axioms Cloning.ReflectionBounds.opposite_mono
+#print axioms Cloning.ReflectionBounds.OppositeBound
+#print axioms Cloning.ReflectionBounds.OppositeTest.dominate
+#print axioms Cloning.ReflectionBounds.share
+#print axioms Cloning.ReflectionBounds.Pairs
+#print axioms Cloning.ReflectionBounds.Slots.choose
+#print axioms Cloning.ReflectionBounds.denomY
+#print axioms Cloning.ReflectionBounds.other
+#print axioms Cloning.ReflectionBounds.coupling
+#print axioms Cloning.ReflectionBounds.coupling_sq
+#print axioms Cloning.ReflectionBounds.clearedRows
+#print axioms Cloning.ReflectionBounds.Slots.opposite
+#print axioms Cloning.ReflectionBounds.RealTests
+#print axioms Cloning.ReflectionBounds.Binary.mono
+#print axioms Cloning.ReflectionBounds.RealTests.tip_test
+#print axioms Cloning.ReflectionBounds.RealTests.first
+#print axioms Cloning.ReflectionBounds.mixed_swap
+#print axioms Cloning.ReflectionBounds.addition_swap
+#print axioms Cloning.ReflectionBounds.swapped_zero
+#print axioms Cloning.ReflectionBounds.RealTests.boundary
+#print axioms Cloning.ReflectionBounds.lead
+#print axioms Cloning.ReflectionBounds.determinant
+#print axioms Cloning.ReflectionBounds.LowerTest
+#print axioms Cloning.ReflectionBounds.scaledTest
+#print axioms Cloning.ReflectionBounds.scaledBlock
+#print axioms Cloning.ReflectionBounds.RealTests.block
+#print axioms Cloning.ReflectionBounds.RealTests.scaled
+#print axioms Cloning.ReflectionBounds.RealTests.cycle
+#print axioms Cloning.ReflectionBounds.RealTests.above_reuse
+#print axioms Cloning.ReflectionBounds.RealTests.second_gate
+#print axioms Cloning.ReflectionBounds.RealTests.affine
+#print axioms Cloning.ReflectionBounds.cycle_binary
+#print axioms Cloning.ReflectionBounds.cycle_chart
+#print axioms Cloning.ReflectionBounds.uniform_cycle
+#print axioms Cloning.ReflectionBounds.compressionTrial
+#print axioms Cloning.ReflectionBounds.compressionValue
+#print axioms Cloning.ReflectionBounds.compression_strict
+#print axioms Cloning.ReflectionBounds.RealTests.compression
+#print axioms Cloning.ReflectionBounds.RealTests.compression_all
+#print axioms Cloning.ReflectionBounds.denomZ
+#print axioms Cloning.ReflectionBounds.smaller
+#print axioms Cloning.ReflectionBounds.axis
+#print axioms Cloning.ReflectionBounds.axisNum
+#print axioms Cloning.ReflectionBounds.axis_strict
+#print axioms Cloning.ReflectionBounds.OddTests
+#print axioms Cloning.ReflectionBounds.OddBound
+#print axioms Cloning.ReflectionBounds.Slots.odd_at
+#print axioms Cloning.ReflectionBounds.OddSigns
+#print axioms Cloning.ReflectionBounds.Slots.odd
+#print axioms Cloning.ReflectionBounds.quad
+#print axioms Cloning.ReflectionBounds.EvenBound.complex
+#print axioms Cloning.ReflectionBounds.OppositeBound.complex
+#print axioms Cloning.ReflectionBounds.Slots.boundary_sum
+#print axioms Cloning.ReflectionBounds.Slots.full_length
+#print axioms Cloning.ReflectionBounds.Slots.demand
+#print axioms Cloning.ReflectionBounds.EvenSigns
+#print axioms Cloning.ReflectionBounds.Touch
+#print axioms Cloning.ReflectionBounds.Slots.touch_tip
+#print axioms Cloning.ReflectionBounds.Slots.rigidity
+#print axioms Cloning.ReflectionBounds.Slots.transfer
+#print axioms Cloning.ReflectionBounds.slopeCap
+#print axioms Cloning.ReflectionBounds.RealTests.slope_cap
+#print axioms Cloning.ReflectionBounds.omegaCap
+#print axioms Cloning.ReflectionBounds.omega_small
+#print axioms Cloning.ReflectionBounds.omega_line
+#print axioms Cloning.ReflectionBounds.slope_short
+#print axioms Cloning.ReflectionBounds.slope_obstruction
+#print axioms Cloning.ReflectionBounds.slopeL
+#print axioms Cloning.ReflectionBounds.slope_sign
+#print axioms Cloning.ReflectionBounds.projection
+#print axioms Cloning.ReflectionBounds.projection_omega
+#print axioms Cloning.ReflectionBounds.projection_slope
+
+
+/-- The sharper window and the three comparisons at their exact integers. -/
+example : Cloning.SignedTrial.test.Valid ∧
+    Cloning.SignedTrial.rate.Below Cloning.SignedTrial.band 1 :=
+  ⟨Cloning.SignedTrial.valid, Cloning.SignedTrial.rateSigns⟩
+
+/- Approaching the game value does not assume the supremum is attained. -/
+open Filter Topology in
+example : ∃ s : ℕ → Cloning.SignedGame.Sample,
+    Tendsto (fun n => (s n).energy) atTop (𝓝 Cloning.SignedGame.value) :=
+  Cloning.SignedGame.maximizing
+
+/-- Compare the new cutoff with the interval from the cubic strategy. -/
+example {s : ℝ} (hs : Cloning.Root s) :
+    Cloning.SignedTrial.bound - (s+4)/16 < 7450261544110678/10^20 :=
+  Cloning.SignedTrial.width hs
+
+#print axioms Cloning.SignedLimits.Tests
+#print axioms Cloning.SignedLimits.StateCap
+#print axioms Cloning.SignedLimits.TupleCap
+#print axioms Cloning.SignedLimits.residual
+#print axioms Cloning.SignedLimits.caps
+#print axioms Cloning.SignedLimits.probe
+#print axioms Cloning.SignedLimits.average
+#print axioms Cloning.SignedLimits.trial
+#print axioms Cloning.SignedGame.Space
+#print axioms Cloning.SignedGame.act
+#print axioms Cloning.SignedGame.realPart
+#print axioms Cloning.SignedGame.projects
+#print axioms Cloning.SignedGame.column
+#print axioms Cloning.SignedGame.columns
+#print axioms Cloning.SignedGame.decompose
+#print axioms Cloning.SignedGame.pure
+#print axioms Cloning.SignedGame.questions
+#print axioms Cloning.SignedGame.tests
+#print axioms Cloning.SignedGame.scoreSum
+#print axioms Cloning.SignedGame.stateIff
+#print axioms Cloning.SignedGame.Eligible
+#print axioms Cloning.SignedGame.transfer
+#print axioms Cloning.SignedGame.value
+#print axioms Cloning.SignedGame.positive
+#print axioms Cloning.SignedGame.optimal
+#print axioms Cloning.SignedGame.Sample
+#print axioms Cloning.SignedGame.Sample.energy
+#print axioms Cloning.SignedGame.Sample.upper
+#print axioms Cloning.SignedGame.approach
+#print axioms Cloning.SignedGame.maximizing
+#print axioms Cloning.SignedGame.Sample.estimate
+#print axioms Cloning.SignedGame.limitingTrial
+#print axioms Cloning.SignedMass.squares
+#print axioms Cloning.SignedMass.translated
+#print axioms Cloning.SignedMass.bell
+#print axioms Cloning.SignedMass.compressed
+#print axioms Cloning.SignedMass.bellCompression
+#print axioms Cloning.SignedMass.constraint
+#print axioms Cloning.SignedMass.upper
+#print axioms Cloning.SignedMass.stronger
+#print axioms Cloning.SignedMass.shifted
+#print axioms Cloning.SignedRows.Kind
+#print axioms Cloning.SignedRows.Matches
+#print axioms Cloning.SignedRows.term
+#print axioms Cloning.SignedRows.cost
+#print axioms Cloning.SignedRows.absMul
+#print axioms Cloning.SignedRows.oneTerm
+#print axioms Cloning.SignedRows.totals
+#print axioms Cloning.SignedRows.collect
+#print axioms Cloning.SignedRows.Table
+#print axioms Cloning.SignedRows.Table.value
+#print axioms Cloning.SignedRows.Table.records
+#print axioms Cloning.SignedRows.Window
+#print axioms Cloning.SignedRows.Window.Contains
+#print axioms Cloning.SignedRows.Balances
+#print axioms Cloning.SignedRows.Window.Valid
+#print axioms Cloning.SignedRows.Table.Below
+#print axioms Cloning.SignedRows.Table.Below.interval
+#print axioms Cloning.SignedRows.Table.Below.sum
+#print axioms Cloning.SignedRows.Certificate
+#print axioms Cloning.SignedRows.Certificate.Valid
+#print axioms Cloning.SignedRows.Certificate.Valid.exclude
+#print axioms Cloning.SignedRows.evaluate
+#print axioms Cloning.SignedRows.combine
+#print axioms Cloning.SignedRows.combine_eval
+#print axioms Cloning.SignedRows.cancel
+#print axioms Cloning.SignedRows.square
+#print axioms Cloning.SignedRows.quadratic
+#print axioms Cloning.SignedRows.expand
+#print axioms Cloning.SignedRows.gram
+#print axioms Cloning.SignedRows.average
+#print axioms Cloning.SignedRows.closed
+#print axioms Cloning.SignedRows.Expansion
+#print axioms Cloning.SignedRows.Expansion.correction
+#print axioms Cloning.SignedRows.Expansion.fixed
+#print axioms Cloning.SignedRows.Expansion.slope
+#print axioms Cloning.SignedRows.Expansion.atTrial
+#print axioms Cloning.SignedRows.Expansion.Input
+#print axioms Cloning.SignedRows.Expansion.corrected
+#print axioms Cloning.SignedRows.Balances.range
+#print axioms Cloning.SignedRows.Balances.quadratic
+#print axioms Cloning.SignedRows.original
+#print axioms Cloning.SignedRows.Comparison
+#print axioms Cloning.SignedRows.Certificate.Valid.strict
+#print axioms Cloning.SignedRows.offset
+#print axioms Cloning.SignedRows.RateComparison
+#print axioms Cloning.SignedRows.strictRate
+#print axioms Cloning.SignedModel.Rule
+#print axioms Cloning.SignedModel.Rule.vanishes
+#print axioms Cloning.SignedModel.Source
+#print axioms Cloning.SignedModel.Source.input
+#print axioms Cloning.SignedModel.Witness
+#print axioms Cloning.SignedModel.Witness.comparison
+#print axioms Cloning.SignedTrial.bound
+#print axioms Cloning.SignedTrial.h
+#print axioms Cloning.SignedTrial.band
+#print axioms Cloning.SignedTrial.near
+#print axioms Cloning.SignedTrial.far
+#print axioms Cloning.SignedTrial.rate
+#print axioms Cloning.SignedTrial.test
+#print axioms Cloning.SignedTrial.parameters
+#print axioms Cloning.SignedTrial.window
+#print axioms Cloning.SignedTrial.nearSigns
+#print axioms Cloning.SignedTrial.farSigns
+#print axioms Cloning.SignedTrial.rateSigns
+#print axioms Cloning.SignedTrial.valid
+#print axioms Cloning.SignedTrial.width
+#print axioms Cloning.SignedTrial.strict
+#print axioms Cloning.SignedTrial.single
+#print axioms Cloning.SignedTrial.interval
+#print axioms Cloning.SignedTrial.fromGame

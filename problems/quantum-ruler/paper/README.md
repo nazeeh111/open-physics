@@ -2,6 +2,18 @@
 
 **Nazeeh Abdul-Hadi** · [Open Physics](https://github.com/nazeeh111/open-physics) · [Reproduction guide](../docs/reproduce.md)
 
+## Entanglement across a spin ladder from one magnetization bound or two spectral shapes
+
+[Read the paper](../docs/plateau.pdf) · [Inspect the source](plateau.tex) · [Download the arXiv source archive](arxiv/plateau.tar.gz)
+
+A variational comparison preserves the energy of an unknown rung interaction. One magnetization cap can then locate entanglement on rungs. A second test lets two neutron channels have unrelated intensity scales. The BPCB result is conditional. The DIMPY test needs a new low-energy bound. [Inspect the field assumptions](../docs/plateau.md) · [Try the spectral test](https://nazeeh111.github.io/quantum-ruler/#shapes)
+
+## Two spin averages force genuine entanglement of long intervals
+
+[Read the paper](../docs/interval.pdf) · [Inspect the source](interval.tex) · [Download the arXiv source archive](arxiv/interval.tar.gz)
+
+Two spin averages constrain a specified interval after its surroundings have been removed. A matching construction limits what can follow from those numbers. An ideal thermal example becomes biseparable while retaining entanglement across every fixed cut. [Read the scope](../docs/interval.md) · [Try the two tests](https://nazeeh111.github.io/quantum-ruler/#interval)
+
 ## When the same spin pairs must lose and regain entanglement
 
 [Read the paper](../docs/revival.pdf) · [Inspect the source](revival.tex) · [Download the arXiv source archive](arxiv/revival.tar.gz)
@@ -34,7 +46,7 @@ A decrease in mean concurrence can leave the entire set of entangled pairs uncha
 
 ## Build
 
-Each gzip-compressed tar archive contains one LaTeX file at its root. Figures and bibliography are part of that file. All five papers use `amsart`, Latin Modern, AMS mathematics, `mathtools`, `booktabs`, `microtype`, `geometry`, TikZ and `hyperref`. A full TeX Live installation supplies these packages. No shell escape, external images, generated bibliography, online service or local style file is required.
+Each gzip-compressed tar archive contains one LaTeX file at its root. Figures and bibliography are part of that file. All seven papers use `amsart`, Latin Modern, AMS mathematics, `mathtools`, `booktabs`, `microtype`, `geometry`, TikZ and `hyperref`. A full TeX Live installation supplies these packages. No shell escape, external images, generated bibliography, online service or local style file is required.
 
 Run from the project root.
 

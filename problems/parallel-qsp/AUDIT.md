@@ -1,12 +1,20 @@
 # What the checks establish
 
+## Interior probes and spectral windows
+
+The [14-page paper](paper/probes.pdf) and its [source archive](paper/arxiv/probes.tar.gz) were built twice from the packaged LaTeX, with identical output and no diagnostics from [the build checker](paper/build.py). I inspected every rendered page, checked the four figures and followed the 58 PDF destinations programmatically. The bibliography has 14 cited items, including six versioned repository links. The [benchmark](probes/) gives explicit coordinates, rational maxima for both factors and the full polynomial, and continuous error bounds against a Gaussian in squared eigenvalue.
+
+Two independent internal AI reviews addressed the mathematics and the implementation. The first contributed the compactness argument in Section 3.4. The second found that a separate bracket replay accepted a mapping in place of a score list, a helper could round integer inputs, and a neutral combination was missed. The repaired readers require the documented list shapes and exact arithmetic, and the constructor tries all neutral types. [Twelve tests](software/test_probe.py) include the counterexamples. All fourteen exact certificates passed the revised reader and a [separate calculation](probes/check.py) using the cheapest required changes. The latter was also retested in Z-Factor.
+
+The [Lean library](lean/) now reports 260 declarations. [Probes](lean/PQSP/Probes.lean) adds 29, including sufficient optimality tests for odd row size and total score zero. The two interval maxima are hypotheses of these tests. The packet inequality is a separate theorem. The fourteen JSON certificates are checked separately by Python. The ideal trial comparisons assume the normalization and word dictionary in Section 5. No device was measured. The preprint has had no external peer review.
+
 ## Unrestricted two-factor exponent
 
 [The new paper](paper/circles.pdf) gives $D^{1/2+o(1)}$ over every list of $D$ complex amplitude roots. The exponent is sharp. The argument does not bound the ratio to $\sqrt D$ by an absolute constant. References to earlier open questions below reflect the scope of the cited work.
 
 Nine completed independent AI readings covered the circle comparison, the weak estimate for sampled poles, compatible counts, allocation of roots for rounding, corrections at varying heights, assembly, the effective degree, the complete two-factor argument and the finite optimizer. They used bounded snapshots and separate contexts. The revisions clarify the smaller comparison disk, which partners must be disjoint, and equal-scale choices. These checks do not replace peer review.
 
-The [Lean library](lean/) now checks 231 declarations with the usual kernel dependencies. [Circles](lean/PQSP/Circles.lean) proves finite steps including cancellation of boundary terms on trees. [Ratio](lean/PQSP/Ratio.lean) proves endpoint dominance on the interval, the product identity, coverage of all assignments and optimality when the bounds meet. This leaves the analytic proof of the unrestricted exponent, the Python implementation, the response approximation and the sampling assumptions outside that formalization.
+At that release the [Lean library](lean/) checked 231 declarations with the usual kernel dependencies. [Circles](lean/PQSP/Circles.lean) proves finite steps including cancellation of boundary terms on trees. [Ratio](lean/PQSP/Ratio.lean) proves endpoint dominance on the interval, the product identity, coverage of all assignments and optimality when the bounds meet. This leaves the analytic proof of the unrestricted exponent, the Python implementation, the response approximation and the sampling assumptions outside that formalization.
 
 For the [four heat filters](ratios/), the verifier recomputes rational intervals. A second calculation uses reciprocal pairs and an integer sum of signed exponents. Two coefficient-based searches check the smaller examples from expanded polynomials. The comparisons include finite count searches and fully run polishing. The trial counts are sufficient bounds in a stated ideal model. Hardware performance was not measured.
 

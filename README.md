@@ -2,11 +2,20 @@
 
 Public research notes on physics, with the papers, calculations and checks behind each stated result.
 
-## How can a spin ladder need 386 spins if only neighbors are entangled as pairs?
+## Which spins must be entangled to explain one measurement?
 
-**[Quantum Ruler](problems/quantum-ruler/README.md)** · [Try the two-spin map](https://nazeeh111.github.io/quantum-ruler/#pair-map) · [Ladder preprint](problems/quantum-ruler/docs/quantum-ruler.pdf) · [Heating preprint](problems/quantum-ruler/docs/bonds.pdf)
+**[Quantum Ruler](problems/quantum-ruler/README.md)** · [Seven papers by Nazeeh Abdul-Hadi](problems/quantum-ruler/paper/README.md) · [Interactive atlas](https://nazeeh111.github.io/quantum-ruler/#plateau) · [Magnetization paper](problems/quantum-ruler/docs/plateau.pdf) · [Reduced intervals paper](problems/quantum-ruler/docs/interval.pdf) · [Research assessment](problems/quantum-ruler/docs/research-status.md)
 
-[![In the ideal fitted ladder, pair entanglement stops at one bond. A group spanning at least 193 complete rungs is unavoidable.](problems/quantum-ruler/docs/two-ranges.svg)](https://nazeeh111.github.io/quantum-ruler/#pair-map)
+[![BPCB sensitivity at 6.4 tesla. Under a 3% response cap the required fraction of entangled rungs falls as the allowance for omitted interactions grows.](problems/quantum-ruler/docs/plateau.svg)](https://nazeeh111.github.io/quantum-ruler/#plateau)
+
+A [magnetometer study of BPCB](https://arxiv.org/pdf/2002.10168#page=3) reports a low-field plateau. A single upper bound can locate entanglement on the rungs without fixing the common rung exchange. At 6.4 T a 3% response ceiling and [specified interaction limits](problems/quantum-ruler/docs/plateau.md) require at least **38.67% of rungs** to be entangled. Those limits are assumptions. The reported scatter does not establish a hard error bound.
+
+**Can every cut be entangled while the interval is biseparable?** Yes. In an [ideal 8 T Ising fit](https://nazeeh111.github.io/quantum-ruler/#ising) at 7 K, every split of a 100,000-spin interval cuts an entangled neighboring pair. The same interval can be prepared by mixing states that isolate different spins. [Two spin averages](https://nazeeh111.github.io/quantum-ruler/#interval) can exclude such a mixture in a colder regime. The heat capacity experiment does not measure an entanglement length.
+
+<details>
+<summary>Five further studies by Nazeeh Abdul-Hadi</summary>
+
+**How can a ladder need 386 spins when only neighbors are entangled as pairs?** [Explore the two-spin map](https://nazeeh111.github.io/quantum-ruler/#pair-map) · [Read the ladder paper](problems/quantum-ruler/docs/quantum-ruler.pdf)
 
 At 70 mK in the **ideal zero-field model of DIMPY**, every nearest-neighbor pair is entangled. Every more distant pair is separable. Still, every decomposition of the full state into pure products must put positive weight on a group containing **193 consecutive complete rungs**, a nominal span of 144.08 nm. The [two published peak constraints](problems/quantum-ruler/docs/limits.md) admit an explanation with separate legs. A [matched neutron measurement](problems/quantum-ruler/docs/experiments.md) could rule out every such explanation in the material.
 
@@ -18,7 +27,9 @@ A second [paper by Nazeeh Abdul-Hadi](problems/quantum-ruler/docs/bonds.pdf) ask
 
 **What does the neutron scan settle?** A [68-point copper nitrate analysis](problems/quantum-ruler/docs/scan.pdf) brackets the calibration needed to rule out explanations built entirely from groups of up to three spins. The reported uncertainty leaves the material question open. [Vary the gain and resolution](https://nazeeh111.github.io/quantum-ruler/#line-scan).
 
-[Reproduce the calculations](problems/quantum-ruler/docs/reproduce.md) · [Experimental sources](problems/quantum-ruler/docs/evidence.md) · [LaTeX and arXiv source archives](problems/quantum-ruler/paper/README.md) · [Offline instrument](https://github.com/nazeeh111/quantum-ruler/releases/tag/v0.8.0)
+</details>
+
+[Reproduce the calculations](problems/quantum-ruler/docs/reproduce.md) · [Experimental sources](problems/quantum-ruler/docs/evidence.md) · [LaTeX and arXiv source archives](problems/quantum-ruler/paper/README.md) · [Offline instrument](https://github.com/nazeeh111/quantum-ruler/releases/tag/v1.0.0)
 
 **[Can a magnet remember a qubit?](problems/quantum-magnet/README.md)** A four-spin Ising ring takes 552 times longer to relax than a tetrahedral memory. After 40 time units the tetrahedron recovers a Bell overlap of 0.992586. Every encoding and readout on the ring scores at most one half plus $3.19\times10^{-18}$. [Run the comparison](https://nazeeh111.github.io/open-physics/quantum-magnet/#view=match) or [read the proof](problems/quantum-magnet/paper/criterion.pdf#page=19). In three dimensions the [main preprint](problems/quantum-magnet/paper/screening.pdf) rules out stretched exponential storage for periodic commuting Pauli crystals under specified thermal noise. The general question remains open.
 
@@ -107,6 +118,8 @@ The [many-factor bound for complex roots](problems/parallel-qsp/tradeoffs/fronti
 [Results and limits](problems/parallel-qsp/tradeoffs/README.md) · [Factorizer and certificates](problems/parallel-qsp/tradeoffs/software/README.md) · [Formal bounds](problems/parallel-qsp/tradeoffs/bridge/README.md) · [LaTeX and data](problems/parallel-qsp/tradeoffs/paper/arxiv/tradeoffs.tar.gz)
 
 **[The sharp exponent for parallel QSP](problems/parallel-qsp/paper/circles.pdf)** is one half for two threads, with arbitrary complex roots. At response degree $2D$ the worst minimum over single exact products is $D^{1/2+o(1)}$. A bound by a constant times $\sqrt D$ remains open. For a [degree-252 heat filter](problems/parallel-qsp/ratios/) a 736-byte certificate identifies the cheapest split among more than $10^{36}$ choices. The [Lean proof](problems/parallel-qsp/lean/PQSP/Ratio.lean) verifies the endpoint criterion and the optimality test.
+
+[Two interior probes](problems/parallel-qsp/paper/probes.pdf) suffice for exact two-thread optima on [14 spectral windows](problems/parallel-qsp/probes/). At degree 140 the ideal trial rule gives 389,414 for cyclic assignment, 128,459 for the optimal split and at most 73,781 if one serial term is allowed in a signed mixture. [The formal tests](problems/parallel-qsp/lean/PQSP/Probes.lean) state the conditions for certifying a minimum.
 
 [Parallel quantum signal processing](problems/parallel-qsp/) has a polynomial bound for one exact product at any fixed width. At two threads the [lower family](problems/parallel-qsp/paper/endpoints.pdf) costs about $3.68343\sqrt D$. The [strip theorem](problems/parallel-qsp/paper/packets.pdf#page=11) proves this constant is sharp if at most five amplitude roots lie outside $|\Re z|\le1/\sqrt2$. A [short optimality test](problems/parallel-qsp/packets/) certifies selected inputs with up to 2,048 distinct locations. The constant for arbitrary roots remains open.
 
@@ -327,7 +340,7 @@ The public arguments below cover the stated questions. The links distinguish the
 
 ## What is here
 
-- `problems/quantum-ruler/` contains the [spatial entanglement instrument](problems/quantum-ruler/README.md), five preprints, twelve material studies and the numerical proofs.
+- `problems/quantum-ruler/` contains the [spatial entanglement instrument](problems/quantum-ruler/README.md), seven preprints, thirteen material studies and the numerical proofs.
 - [Quantum magnet](problems/quantum-magnet/README.md) studies passive quantum memory in three dimensions, with [interactive figures](https://nazeeh111.github.io/open-physics/quantum-magnet/), [reproducible simulations](problems/quantum-magnet/REPRODUCE.md), Lean proofs of selected steps and arXiv source bundles.
 - [`problems/kelvin/`](problems/kelvin/README.md) holds Kelvin Atlas, the all-frequency comparison, finite-perimeter bounds and reproducible certificates.
 - [Saari’s conjecture](problems/saari/README.md) includes the proposed spatial four-body proof, a validated near miss, exact algebraic calculations and Lean 4 theorems.

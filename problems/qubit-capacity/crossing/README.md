@@ -45,7 +45,7 @@ python3 -I -B exact.py
 python3.13 -B numerical.py
 ~~~
 
-The separate Lean 4 check covers the two-dimensional spectral calculation in Proposition 1. The determinant limits, operator inequalities and general reduction from the abstract functional calculus are proved on paper.
+The [separate Lean 4 check](../lean/QubitCapacity/Crossing.lean) covers the two-dimensional spectral calculation in Proposition 1. The determinant limits, operator inequalities and general reduction from the abstract functional calculus are proved on paper.
 
 The paper uses pdfLaTeX with the AMS packages, Latin Modern, geometry, microtype, TikZ, hyperref and bookmark. From this directory run
 

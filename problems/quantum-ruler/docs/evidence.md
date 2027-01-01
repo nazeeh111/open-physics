@@ -17,8 +17,23 @@ The numbers below can be traced through [the material inputs](../quantum_ruler/d
 | BaNa₂Cu(VO₄)₂ | Calorimetry text, exchange fits and structure | Lower integration limit, total magnetic entropy, other interactions and identity of sampled links |
 | Copper nitrate | Two tables, a notebook cell, bond and exchange fits, a reduced work estimate | Absolute calibration, sample and isotope transfer, signed link budgets and warm heterogeneity |
 | Yb₂Be₂SiO₇ | Geometry, dimer level scheme and two exchange assignments | Orientation-resolved spin moments, population errors, interpair interactions and reality of individual paths |
-| BPCB | Measured field settings, critical field and fitted exchanges | Accuracy of the spin-only model in field or new direct moment measurements |
+| BPCB | Reported 100 mK plateau, neutron fits and field settings | A magnetization cap with calibration and a total residual width, or direct spin moments |
+| CoNb₂O₆ | Two heat capacity fit conventions | Direct static spin means or a calibrated binary probe. The 0.35 K model point extrapolates |
 | CFTD | Spin-wave exchange fits and measurement settings | Effects of additional interactions, or an absolute static bond average |
+
+## One magnetization bound and two spectral shapes
+
+The [plateau input ledger](../quantum_ruler/data/plateau.json) gives locations and provenance. [Blosser, Facheris and Zheludev](https://arxiv.org/pdf/2002.10168#page=3), Fig. 3(a) and Sec. III A, C and D, describe a BPCB plateau at 100 mK, magnetic field along the crystallographic b axis. They report less than 0.5% scatter relative to saturation below 6.6 T and a subtracted cantilever signal under 1%. See also [Nayak et al., supplement](https://arxiv.org/pdf/1912.01576#page=7) for the normalization. The published summary motivates the test. There is no exact measurement row at 6.4 T in our input and the scatter provides no bound on the total calibration error.
+
+For the [field comparison](plateau.md) assume the numerical range of the [isotropic fit](https://arxiv.org/pdf/1806.10392#page=7) or the specified [rotated leg model](https://arxiv.org/pdf/1908.00724#page=6), with simultaneous allowances on all other terms. The choice of 6.4 T, a 3% ceiling and the width budgets in the table are sensitivity assumptions. The conditional threshold in the common-exchange example is 16.02%. Other versions allow a completely unknown joint energy of all rung singlet and triplet labels. Their different thresholds are tabulated separately.
+
+The [two spectral shapes](../examples/shapes.json) use proposed edges and budgets for DIMPY. The cited neutron papers below supply the exchange estimate and experimental context. They do not give the two missing-weight ceilings at the same temperature. No high-energy completion is fitted.
+
+## CoNb₂O₆ · energy scale and spatial range
+
+[Liang et al., Fig. 5](https://doi.org/10.1038/ncomms8611) fit heat capacity in transverse fields. The [input](../quantum_ruler/data/ising.json) brackets the printed interaction ratios and the ones obtained by dividing 21.4 K by twice the reported field energies. Those conventions give genuinely different nearest-neighbor verdicts at 7.455 K for the 8 T fit. The calculation makes no claim of experimental precision at that temperature.
+
+The [interval predictions](interval.md) concern the ideal one-dimensional Hamiltonian. Their low-temperature example at 0.35 K is outside the data range starting at 0.45 K. The authors discuss glassy behavior above 7 T at sufficiently low temperature. [Woodland et al.](https://arxiv.org/abs/2308.07699) identify further interactions by spectroscopy. The supplied static limits and binary counts are measurement designs. We did not obtain them from calorimetry.
 
 ## Yb₂Be₂SiO₇ · two assignments of the dimer axes
 

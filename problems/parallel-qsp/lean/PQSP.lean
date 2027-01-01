@@ -1,3 +1,4 @@
+import PQSP.Probes
 import PQSP.Ratio
 import PQSP.Circles
 import PQSP.Heat

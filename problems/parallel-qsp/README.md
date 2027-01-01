@@ -8,7 +8,9 @@ The [angular proof](paper/angles.pdf) and [varying-height proof](paper/lift.pdf)
 
 ## Where to start
 
-- **Check the new optimizer.** There are more than $10^{36}$ possible splits in a [degree-252 heat filter](ratios/). A 736-byte certificate plus the root list proves the optimum. The sufficient ideal trial rule falls from 226,262 for alternating assignment to 86,577. A positive mixture needs 73,780. [Lean](lean/PQSP/Ratio.lean) verifies the mathematics of the test.
+- **Prove a split at two interior peaks.** The [five-remainder test](probes/) certifies 14 exact minima through response degree 10,220. [Figure 1](paper/probes.pdf#page=1) shows why the peaks separate. Even with the best probes, a single count question cannot prove any loss on these inputs.
+
+- **Optimize at two endpoints.** There are more than $10^{36}$ possible splits in a [degree-252 heat filter](ratios/). A 736-byte certificate plus the root list proves the optimum. The sufficient ideal trial rule falls from 226,262 for alternating assignment to 86,577. A positive mixture needs 73,780. [Lean](lean/PQSP/Ratio.lean) verifies the mathematics of the test.
 
 - **See the problem in one graph.** On [page 2 of the Chebyshev paper](paper/powers.pdf#page=2), five samples suggest a cost near 5.04. The actual peak between them is 16.26. The [four-root example](powers/) shows how the optimum switches at power 17.
 - **Check the choice of roots.** In the [eight-root example](edges/) a unique minimum slope gives the wrong split. The checker uses the whole interval. Two answers can have different costs and still give the same rounded trial count.
@@ -27,6 +29,8 @@ The [angular proof](paper/angles.pdf) and [varying-height proof](paper/lift.pdf)
 - **Compare the same two strategies on different targets.** The [Gaussian filter](combs/) is cheap as a single product. A mixture using a serial term is cheaper still. For the [cosine filter](tones/), two identical factors beat every such mixture at a specified trace tolerance. The comparison includes products of arbitrary degree, cancellation and both serial parities.
 
 ## Papers and source packages
+
+[Certifying optimal polynomial factors with two interior probes](paper/probes.pdf) · [LaTeX](paper/probes.tex) · [arXiv package](paper/arxiv/probes.tar.gz) · [Benchmarks](probes/windows.csv) · [Lean](lean/PQSP/Probes.lean)
 
 [The sharp degree exponent for balanced polynomial factors on an interval](paper/circles.pdf) · [LaTeX](paper/circles.tex) · [arXiv package](paper/arxiv/circles.tar.gz) · [Run the examples](ratios/) · [Proof and software checks](AUDIT.md)
 

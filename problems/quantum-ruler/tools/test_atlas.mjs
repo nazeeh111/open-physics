@@ -762,12 +762,64 @@ for (const width of [1440,768,390]){
   select('rvCost',3);edit('rvA0','');assert.equal(read(),null);
   select('rvCost',2);edit('rvBr','.5');assert.equal(read(),null);
   select('rvCost',2);edit('rvTV','1.1');assert.equal(read(),null);
+  go('plateau');
+  assert.equal(read().selected.entangled_rung_fraction_lower,'0.3867772122');
+  for(let t=0;t<3;t++)for(let d=0;d<5;d++)for(let v=0;v<10;v++){
+    select('pGroup',t);select('pCost',d);select('pMax',v);collect();
+    assert.equal(read().input.geometry,'bulk-even');
+    assert.equal(read().selected.status,v===9?'open':Number(read().selected.entangled_rung_fraction_lower)>0?'entangled rungs required':'open');
+  }
+  go('shapes');
+  assert.equal(read().selected.status,'independent legs excluded');
+  assert.equal(read().selected.even_ratio_strictly_below,'0.04341144699181');
+  for(const t of ['.10','.50','1.50','10'])for(const v of ['0','.03','.04341','.04342','.3','1']) {
+    edit('sTemp',t);edit('sEven',v);collect();
+  }
+  el('sCold').onclick();
+  assert.equal(read().selected.status,'independent legs excluded');
+  el('sWarm').onclick();
+  assert.equal(read().selected.status,'open');
+  edit('sOdd','');assert.equal(read(),null);
+  el('sCold').onclick();
+  edit('sError','1');assert.equal(read(),null);
+  edit('sError','.02');edit('sO','.000000001');assert.equal(read().selected.leg_ceiling_upper_meV,null);
+  collect();
+  go('interval');
+  assert.equal(read().selected.genuine_weight_lower,'0.24138466013172');
+  for(let type=0;type<2;type++){
+    select('wType',type);
+    for(let j=0;j<8;j++)for(let size of [2,5,6]){
+      select(type?'wMiss':'wXX',j);select('wSize',size);collect();
+    }
+  }
+  go('ising');
+  assert.equal(read().genuine_weight_lower,'0.461594352355');
+  const isingInputs=[];
+  for(const f of [0,1])for(let t=0;t<23;t++){
+    select('iField',f);select('iTemp',t);
+    for(let size=0;size<6;size++){
+      select('iSize',size);
+      const r=read(),limit=r.through;
+      assert.equal(r.status==='genuinely entangled',limit===null||BigInt(limit)>=BigInt(r.interval_sites));
+      if(r.biseparable_from)assert.equal(r.status==='biseparable',BigInt(r.biseparable_from)<=BigInt(r.interval_sites));
+      if(width===1440&&process.argv[3])isingInputs.push(r);
+    }
+  }
+  if(isingInputs.length)writeFileSync(join(process.argv[3],'atlas-ising.json'),JSON.stringify(isingInputs));
+  select('iSize',4);
+  select('iTemp',17);assert.equal(read().temperature_label,'7 K');
+  assert.equal(read().status,'biseparable');
+  assert.equal(read().pair_test.at_one,'entangled');
+  select('iTemp',18);assert.equal(read().pair_test.at_one,'open');
+  select('iTemp',19);assert.equal(read().pair_test.at_one,'separable');
+  select('iTemp',11);assert.equal(read().pair_test.at_two,'entangled');
+  select('iField',0);assert.equal(read().pair_test.at_two,'separable');
   if(crossInputs.length)writeFileSync(join(process.argv[3],'atlas-caloric.json'),JSON.stringify(crossInputs));
   go('guide');
-  assert.match(el('main').textContent,/Twelve materials/);
-  assert.equal(document.querySelectorAll('#materials a').length,11);
+  assert.match(el('main').textContent,/Thirteen materials/);
+  assert.equal(document.querySelectorAll('#materials a').length,12);
   go('bad-route');
   assert.equal(run('route'),'dimpy');
 }
 assert.deepEqual(failures,[]);
-console.log('PASS 46 views, 98 field settings, 384 bond sweeps, 35 one-axis caps, 24 spatial contrasts, 72 cut contrasts, 720 scan settings, 238 two-site queries, 78 field windows, 240 copper-chain comparisons, 180 doublet budgets, 136 pair spread choices, 72 local dimer intervals, 72 series comparisons, three count windows, 62 Ge calibrations, 51 diagonal floors, 101 reversal tests, seven cycle sizes, 12 isotope profiles and preparations, calibrated repeat intervals, 225 phase designs, hidden-pattern boundary counts, both photon explanations, 36 thermal dimer settings, 30 sweep calibrations, 12 fields, quartet and phase-tag tools, 55 diamond placements and angles, 91 inverse temperatures, 84 occupancy cases, 17 matching poles, both probe strategies, 126 peak sensitivities, 77 dimer cuts, eighteen measurement tools, export data and fallback route at three figure widths');
+console.log('PASS 50 views, 150 plateau tolerances, 25 channel tests, 48 input designs and 276 intervals, 98 field settings, 384 bond sweeps, 35 one-axis caps, 24 spatial contrasts, 72 cut contrasts, 720 scan settings, 238 two-site queries, 78 field windows, 240 copper-chain comparisons, 180 doublet budgets, 136 pair spread choices, 72 local dimer intervals, 72 series comparisons, three count windows, 62 Ge calibrations, 51 diagonal floors, 101 reversal tests, seven cycle sizes, 12 isotope profiles and preparations, calibrated repeat intervals, 225 phase designs, hidden-pattern boundary counts, both photon explanations, 36 thermal dimer settings, 30 sweep calibrations, 12 fields, quartet and phase-tag tools, 55 diamond placements and angles, 91 inverse temperatures, 84 occupancy cases, 17 matching poles, both probe strategies, 126 peak sensitivities, 77 dimer cuts, twenty measurement tools, export data and fallback route at three figure widths');

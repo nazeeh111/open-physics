@@ -1,6 +1,6 @@
 """One entry point for the command line and the independent source replay."""
 from .counts import count_report
-from . import column, revival, phase_pair
+from . import column, interval, mode, plateau, revival, phase_pair, shapes
 from .pair_map import report as map_report
 from .scan import report as scan_report
 from .cut import report as cut_report
@@ -30,6 +30,10 @@ from .tags import tag_report
 from .window_probe import window_report
 
 _REPORTERS={
+    "qr-interval/1":interval.report,
+    "qr-mode/1":mode.report,
+    "qr-plateau/1":plateau.report,
+    "qr-shapes/1":shapes.report,
     "qr-blocks/1":column.report,
     "qr-axis/1":column.report,
     "qr-revival/1":revival.report,

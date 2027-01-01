@@ -40,7 +40,7 @@ LIGHT='#f3f3f3'
 TINT='#ececec'
 PAPER='#ffffff'
 SNOW='#ffffff'
-TOTAL=50
+TOTAL=53
 
 for name,file in [(REG,'Regular'),(BOLD,'SemiBold')]:
     fm.registerFont(TTFont(name,str(ROOT/'atlas/fonts'/f'PublicSans-{file}.ttf')))
@@ -1593,6 +1593,57 @@ def matching_sweep(p):
     p.sources(('Endpoint data',BASE+'examples/revival.json'),('Passage proof',BASE+'docs/revival.pdf'),('Test the overlap','https://nazeeh111.github.io/quantum-ruler/#revival'),('One measured axis','https://nazeeh111.github.io/quantum-ruler/#one-axis'))
 
 
+def plateau(p):
+    p.start('BPCB   /   Magnetometry','Reported plateau   /   Conditional inference','How much can one reading locate?')
+    p.para(149,'An experiment at 100 mK describes zero magnetization below 6.6 T. Test an upper limit at 6.4 T. If many rungs had triplet character, turning those triplets toward the field would win more energy than the leg bonds could cost.',bottom=200)
+    rows=R["plateau"]["limits"]
+    p.table(218,['Rung energies','Width per rung','Response below','Fraction at 3%'],[
+        [label, r["width_K"]+' K',pct(r["magnetization_strictly_below"],2),
+         pct(r["entangled_rung_fraction_lower"],2) if r["status"]!='open' else 'Open']
+        for label,i in [('Common exchange',2),('Common exchange',3),('No transverse floor',7),
+                        ('Arbitrary labels',11),('Arbitrary labels',12)] for r in [rows[i]]],
+        [173,111,122,114],ht=25,emphasis=0,fs=10)
+    p.para(391,'Below the response threshold the test requires entangled rungs. The last column shows the fraction guaranteed with a chosen cap of 3% of saturation. Each width limits all omitted energy terms together.',bottom=450)
+    p.h(474,'Which assumptions matter?')
+    p.para(497,'Assume a bulk ladder in equilibrium at most 0.12 K, g at least 2.13 and a leg exchange matrix norm at most 3.72 K. For the first two rows the mean transverse exchange is at least 3.38 K. The last two rows allow any energy depending on the pattern of rung singlets and triplets.',bottom=576)
+    p.h(605,'What can be carried to other fields?')
+    p.para(628,'Each lower field on the same isotherm inherits the fraction bound. The participating pairs can change. The plotted plateau, reported scatter and cantilever background do not establish a joint error bound. Validate the residual interaction width and the spin temperature separately.',bottom=705)
+    p.sources(('Magnetometer',S['plateau'][0]),('Proof',BASE+'docs/plateau.pdf'),('Assumptions',doc('plateau')),('Test a cap','https://nazeeh111.github.io/quantum-ruler/#plateau'))
+
+
+def spectral_shapes(p):
+    p.start('DIMPY   /   Design','Two neutron spectra   /   Separate intensity scales','How much low signal could be hidden?')
+    p.para(149,'Use the same sample and state in both measurements. Compare the low part of each spectrum with its own retained high part. An unknown gain on the entire odd channel or the entire even channel cancels.',bottom=200)
+    p.table(219,['Channel','True edge','Low weight at most'],[
+        ['Even across the rung','1.80 meV','3% of retained even'],
+        ['Odd across the rung','0.25 meV','1% of retained odd']],
+        [190,135,195],ht=28)
+    p.h(338,'A sufficient test at 0.10 K')
+    p.para(361,'Weight the antiferromagnetic half of the reciprocal period by minus the cosine of the leg momentum. Use the trace over three spin directions. Assume a leg exchange at most 1.48 meV and bound the defect in the even first moment by 2% of that moment.',bottom=432)
+    p.eq(448,'The even energy would exceed 1.7126 meV.','Independent legs could reach at most 1.6907 meV.')
+    p.para(543,'Include every possible elastic and unobserved low-energy contribution. Use the true energy after accounting for resolution. Additional high-energy weight in either channel can only help. The retained even signal must be positive.',bottom=609)
+    p.h(635,'Why the archive remains open')
+    p.para(658,'The 1.5 K separated spectrum has a leakage artifact. The separate 100 mK peak fit gives no bound on the missing low weight. At 1.5 K the proposed ratios themselves fail the test.',size=10.3,lead=14,bottom=710)
+    p.sources(('Channels','https://arxiv.org/pdf/1306.1671'),('Input',BASE+'examples/shapes.json'),('Derivation',BASE+'docs/plateau.pdf'),('Change the ratios','https://nazeeh111.github.io/quantum-ruler/#shapes'))
+
+
+def reduced_intervals(p):
+    p.start('Cobalt niobate   /   Model','Ideal Ising chain   /   8 tesla','Keep the same 100,000 spins')
+    p.para(149,'Discard the environment of a chosen interval. Could this interval be prepared by mixing states that split into two groups? Each term can use a different split, including groups that interleave.',bottom=198)
+    p.table(213,['Temperature','Whole interval','Entangled pairs'],[
+        ['0.35 K','Genuinely entangled','One and two steps'],
+        ['7 K','Biseparable','Nearest neighbors'],
+        ['8 K','Biseparable','None']],
+        [118,205,197],ht=26)
+    p.h(356,'How can every fixed split be entangled at 7 K?')
+    p.para(379,'Any fixed split cuts an entangled neighboring pair. Yet one may prepare the same state by isolating a different spin in different terms. No term needs a group containing all 100,000 spins.',bottom=441)
+    p.h(469,'What would two measurements decide?')
+    p.para(492,'On a stationary chain of spin halves, measure the transverse polarization and the one-step product along the easy axis in Pauli units. Simultaneous lower limits of 0.88207 and 0.34875 would force genuine entanglement of every reduced interval from 32 through 224 sites, without assuming equilibrium.',bottom=566)
+    p.h(598,'What does the crystal establish?')
+    p.para(621,'The experiment measured heat capacity. The tabulated predictions use the ideal fitted chain. The 0.35 K point is below the experimental range. Glassy response complicates equilibrium at low temperature and high field. No interval length has been measured on this crystal.',bottom=698)
+    p.sources(('Calorimetry',S['ising'][0]),('Proof',BASE+'docs/interval.pdf'),('Two observables',doc('interval')),('Test an interval','https://nazeeh111.github.io/quantum-ruler/#interval'))
+
+
 def reproduce(p):
     p.start('Reproduction   /   Version '+__version__,'Independent checks   /   Release contents','How to challenge a result')
     p.para(148,'Start from the reported measurement and try to keep the forbidden structure alive. A negative result leaves the question open. A positive one is only as reliable as its bounds on noise, calibration and the physical response.',bottom=194)
@@ -1627,7 +1678,7 @@ def main():
                  magnetometry,trajectory,echo_curve,echo_protocol,nitrogen,withheld,signed_field,hidden_pattern,
                  ge_input,ge_order,ge_drift,ge_run,cycles,cut_temperature,visibility,selected_pair,
                  series_heat,scale_audit,spread_change,entropy_cost,level_budget,vanadate_chain,heat_window,
-                 cut_size,scan_test,dimer_sweep,matching_sweep,reproduce):
+                 cut_size,scan_test,dimer_sweep,matching_sweep,plateau,spectral_shapes,reduced_intervals,reproduce):
         make(p)
     p.finish()
     print('Typeset',p.i,'pages',target.stat().st_size,'bytes')

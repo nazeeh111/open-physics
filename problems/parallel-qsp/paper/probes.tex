@@ -1,0 +1,1199 @@
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs}
+\usepackage[letterpaper,textwidth=6.05in,textheight=8.8in,centering]{geometry}
+\providecommand{\DoNotLoadEpstopdf}{}
+\usepackage{tikz}
+\definecolor{ink}{HTML}{282F3A}
+\definecolor{ember}{HTML}{B33C19}
+\definecolor{ocean}{HTML}{235C77}
+\definecolor{stone}{HTML}{5A6471}
+\definecolor{rulegray}{HTML}{CBD0D5}
+\tikzset{hot/.style={draw=ember,line width=1.5pt},
+  other/.style={draw=ocean,line width=1pt,dash pattern=on 5pt off 3pt},
+  guide/.style={draw=rulegray,line width=.4pt},
+  leader/.style={draw=stone,line width=.5pt}}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,pdfauthor={Nazeeh Abdul-Hadi},
+ pdftitle={Certifying optimal polynomial factors with two interior probes}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\cheb}{\mathcal C}
+\newcommand{\cost}{\mathcal K}
+\newcommand{\As}{\mathcal A}
+\newcommand{\Wgt}{\mathcal W}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arsh}{\operatorname{arsinh}}
+\DeclareMathOperator{\sech}{sech}
+\numberwithin{equation}{section}
+\raggedbottom
+\setcounter{topnumber}{2}
+\renewcommand{\topfraction}{.8}
+\renewcommand{\textfraction}{.16}
+\DeclareMathOperator{\arctanh}{arctanh}
+\setlength{\emergencystretch}{2em}
+\pagestyle{headings}
+\setcounter{bottomnumber}{2}
+\renewcommand{\bottomfraction}{.65}
+
+
+\newcommand{\fint}{\mathop{\mathrm{avg}}\nolimits}
+\hypersetup{bookmarksnumbered=true,pdfdisplaydoctitle=true}
+\title[Two probes for balanced polynomial factors]{Certifying optimal polynomial factors\\
+with two interior probes}
+\author{Nazeeh Abdul-Hadi}
+\date{January 2027}
+\keywords{Polynomial factors, uniform norms, product partition,
+certified optimization, parallel quantum signal processing}
+\begin{document}
+\begin{abstract}
+How can one certify the best split of a polynomial between
+two parallel calculations? We give a lower bound from two
+evaluations and an integer remainder table. Only the proposed
+winner needs a proof of its continuous maxima. With unrestricted
+table size the bound is complete for the two-point comparison.
+Five prices suffice on explicit filters with two interior peaks.
+For these filters any proof by adaptive count questions needs
+logarithmic depth. Moving one conjugate pair and its reflection puts the best
+single multiplier bound strictly below the optimum. The five prices still prove the minimum. We give exact
+certificates through response degree $10{,}220$, compare direct
+and mixed estimators of a spectral window, and isolate the
+conditions needed to turn a cost into an ideal trial guarantee.
+\end{abstract}
+\maketitle
+
+\section{A certificate for a split}
+A response with two peaks offers a choice. The two factors may
+reach their maxima at the same point, or one factor may prefer
+the left peak and the other the right. Normalizing each factor
+separately charges for both maxima. The problem is to choose
+the roots in each factor so that the price is as small as possible.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=1pt,y=1pt,text=ink,line cap=round,line join=round,font=\small]
+\node[inner sep=1pt,anchor=west,font=\small] at (16.000,138.000) {\textbf{Normalized response}};
+\draw[draw=rulegray,line width=.55pt] (19.000,25.000) -- (193.000,25.000);
+\node[inner sep=1pt,anchor=east,font=\footnotesize,text=stone] at (14.000,25.000) {$0$};
+\draw[draw=rulegray,line width=.55pt] (19.000,71.500) -- (193.000,71.500);
+\node[inner sep=1pt,anchor=east,font=\footnotesize,text=stone] at (14.000,71.500) {$0.5$};
+\draw[draw=rulegray,line width=.55pt] (19.000,118.000) -- (193.000,118.000);
+\node[inner sep=1pt,anchor=east,font=\footnotesize,text=stone] at (14.000,118.000) {$1$};
+\draw[draw=rulegray,line width=.55pt] (19.000,25.000) -- (19.000,118.000);
+\node[inner sep=1pt,anchor=center,font=\footnotesize,text=stone] at (19.000,13.000) {$-1$};
+\draw[draw=rulegray,line width=.55pt] (40.750,25.000) -- (40.750,118.000);
+\node[inner sep=1pt,anchor=center,font=\footnotesize,text=stone] at (40.750,13.000) {$-a$};
+\draw[draw=rulegray,line width=.55pt] (106.000,25.000) -- (106.000,118.000);
+\node[inner sep=1pt,anchor=center,font=\footnotesize,text=stone] at (106.000,13.000) {$0$};
+\draw[draw=rulegray,line width=.55pt] (171.250,25.000) -- (171.250,118.000);
+\node[inner sep=1pt,anchor=center,font=\footnotesize,text=stone] at (171.250,13.000) {$a$};
+\draw[draw=rulegray,line width=.55pt] (193.000,25.000) -- (193.000,118.000);
+\node[inner sep=1pt,anchor=center,font=\footnotesize,text=stone] at (193.000,13.000) {$1$};
+\draw[draw=ink,line width=1pt,line width=1.35pt] (19.000,55.796) -- (20.087,59.554) -- (21.175,63.499) -- (22.262,67.598) -- (23.350,71.814) -- (24.438,76.106) -- (25.525,80.428) -- (26.613,84.730) -- (27.700,88.962) -- (28.788,93.071) -- (29.875,97.008) -- (30.962,100.721) -- (32.050,104.164) -- (33.137,107.294) -- (34.225,110.072) -- (35.312,112.466) -- (36.400,114.449) -- (37.487,116.003) -- (38.575,117.115) -- (39.663,117.780) -- (40.750,118.000) -- (41.837,117.784) -- (42.925,117.147) -- (44.013,116.110) -- (45.100,114.698) -- (46.188,112.941) -- (47.275,110.872) -- (48.362,108.528) -- (49.450,105.944) -- (50.538,103.158) -- (51.625,100.209) -- (52.712,97.133) -- (53.800,93.966) -- (54.887,90.741) -- (55.975,87.489) -- (57.062,84.240) -- (58.150,81.020) -- (59.238,77.850) -- (60.325,74.751) -- (61.413,71.741) -- (62.500,68.832) -- (63.587,66.036) -- (64.675,63.362) -- (65.762,60.815) -- (66.850,58.400) -- (67.938,56.118) -- (69.025,53.970) -- (70.113,51.955) -- (71.200,50.071) -- (72.287,48.313) -- (73.375,46.678) -- (74.463,45.162) -- (75.550,43.758) -- (76.637,42.461) -- (77.725,41.265) -- (78.812,40.165) -- (79.900,39.154) -- (80.988,38.228) -- (82.075,37.379) -- (83.163,36.604) -- (84.250,35.896) -- (85.337,35.252) -- (86.425,34.665) -- (87.513,34.133) -- (88.600,33.651) -- (89.688,33.214) -- (90.775,32.821) -- (91.862,32.467) -- (92.950,32.150) -- (94.038,31.868) -- (95.125,31.617) -- (96.212,31.396) -- (97.300,31.203) -- (98.388,31.036) -- (99.475,30.894) -- (100.562,30.777) -- (101.650,30.681) -- (102.737,30.608) -- (103.825,30.556) -- (104.913,30.526) -- (106.000,30.515) -- (107.087,30.526) -- (108.175,30.556) -- (109.263,30.608) -- (110.350,30.681) -- (111.438,30.777) -- (112.525,30.894) -- (113.612,31.036) -- (114.700,31.203) -- (115.788,31.396) -- (116.875,31.617) -- (117.962,31.868) -- (119.050,32.150) -- (120.138,32.467) -- (121.225,32.821) -- (122.312,33.214) -- (123.400,33.651) -- (124.487,34.133) -- (125.575,34.665) -- (126.663,35.252) -- (127.750,35.896) -- (128.837,36.604) -- (129.925,37.379) -- (131.012,38.228) -- (132.100,39.154) -- (133.188,40.165) -- (134.275,41.265) -- (135.363,42.461) -- (136.450,43.758) -- (137.538,45.162) -- (138.625,46.678) -- (139.712,48.313) -- (140.800,50.071) -- (141.887,51.955) -- (142.975,53.970) -- (144.062,56.118) -- (145.150,58.400) -- (146.238,60.815) -- (147.325,63.362) -- (148.412,66.036) -- (149.500,68.832) -- (150.588,71.741) -- (151.675,74.751) -- (152.763,77.850) -- (153.850,81.020) -- (154.938,84.240) -- (156.025,87.489) -- (157.112,90.741) -- (158.200,93.966) -- (159.287,97.133) -- (160.375,100.209) -- (161.463,103.158) -- (162.550,105.944) -- (163.638,108.528) -- (164.725,110.872) -- (165.812,112.941) -- (166.900,114.698) -- (167.987,116.110) -- (169.075,117.147) -- (170.162,117.784) -- (171.250,118.000) -- (172.338,117.780) -- (173.425,117.115) -- (174.513,116.003) -- (175.600,114.449) -- (176.688,112.466) -- (177.775,110.072) -- (178.862,107.294) -- (179.950,104.164) -- (181.037,100.721) -- (182.125,97.008) -- (183.213,93.071) -- (184.300,88.962) -- (185.388,84.730) -- (186.475,80.428) -- (187.562,76.106) -- (188.650,71.814) -- (189.737,67.598) -- (190.825,63.499) -- (191.912,59.554) -- (193.000,55.796);
+\fill[ink] (171.250,118.000) circle (2.30pt);
+\fill[ink] (40.750,118.000) circle (2.30pt);
+\node[inner sep=1pt,anchor=west,font=\small] at (237.000,138.000) {\textbf{Two normalized squared factors}};
+\draw[draw=rulegray,line width=.55pt] (240.000,25.000) -- (414.000,25.000);
+\node[inner sep=1pt,anchor=east,font=\footnotesize,text=stone] at (235.000,25.000) {$0$};
+\draw[draw=rulegray,line width=.55pt] (240.000,71.500) -- (414.000,71.500);
+\node[inner sep=1pt,anchor=east,font=\footnotesize,text=stone] at (235.000,71.500) {$0.5$};
+\draw[draw=rulegray,line width=.55pt] (240.000,118.000) -- (414.000,118.000);
+\node[inner sep=1pt,anchor=east,font=\footnotesize,text=stone] at (235.000,118.000) {$1$};
+\draw[draw=rulegray,line width=.55pt] (240.000,25.000) -- (240.000,118.000);
+\node[inner sep=1pt,anchor=center,font=\footnotesize,text=stone] at (240.000,13.000) {$-1$};
+\draw[draw=rulegray,line width=.55pt] (261.750,25.000) -- (261.750,118.000);
+\node[inner sep=1pt,anchor=center,font=\footnotesize,text=stone] at (261.750,13.000) {$-a$};
+\draw[draw=rulegray,line width=.55pt] (327.000,25.000) -- (327.000,118.000);
+\node[inner sep=1pt,anchor=center,font=\footnotesize,text=stone] at (327.000,13.000) {$0$};
+\draw[draw=rulegray,line width=.55pt] (392.250,25.000) -- (392.250,118.000);
+\node[inner sep=1pt,anchor=center,font=\footnotesize,text=stone] at (392.250,13.000) {$a$};
+\draw[draw=rulegray,line width=.55pt] (414.000,25.000) -- (414.000,118.000);
+\node[inner sep=1pt,anchor=center,font=\footnotesize,text=stone] at (414.000,13.000) {$1$};
+\draw[draw=ocean,line width=1.45pt] (240.000,65.854) -- (241.088,68.249) -- (242.175,70.625) -- (243.262,72.965) -- (244.350,75.255) -- (245.438,77.481) -- (246.525,79.627) -- (247.613,81.680) -- (248.700,83.627) -- (249.787,85.455) -- (250.875,87.152) -- (251.963,88.711) -- (253.050,90.120) -- (254.137,91.374) -- (255.225,92.466) -- (256.312,93.392) -- (257.400,94.149) -- (258.488,94.735) -- (259.575,95.152) -- (260.663,95.399) -- (261.750,95.481) -- (262.837,95.401) -- (263.925,95.164) -- (265.012,94.778) -- (266.100,94.249) -- (267.188,93.585) -- (268.275,92.795) -- (269.363,91.889) -- (270.450,90.877) -- (271.538,89.768) -- (272.625,88.573) -- (273.712,87.302) -- (274.800,85.965) -- (275.887,84.573) -- (276.975,83.136) -- (278.062,81.662) -- (279.150,80.162) -- (280.238,78.643) -- (281.325,77.114) -- (282.413,75.583) -- (283.500,74.057) -- (284.587,72.542) -- (285.675,71.044) -- (286.762,69.569) -- (287.850,68.121) -- (288.938,66.705) -- (290.025,65.324) -- (291.113,63.981) -- (292.200,62.680) -- (293.288,61.422) -- (294.375,60.209) -- (295.462,59.042) -- (296.550,57.923) -- (297.637,56.852) -- (298.725,55.830) -- (299.812,54.856) -- (300.900,53.931) -- (301.988,53.055) -- (303.075,52.227) -- (304.163,51.446) -- (305.250,50.712) -- (306.337,50.024) -- (307.425,49.381) -- (308.512,48.783) -- (309.600,48.229) -- (310.688,47.717) -- (311.775,47.247) -- (312.863,46.819) -- (313.950,46.430) -- (315.038,46.081) -- (316.125,45.771) -- (317.212,45.500) -- (318.300,45.266) -- (319.387,45.069) -- (320.475,44.909) -- (321.562,44.786) -- (322.650,44.699) -- (323.738,44.649) -- (324.825,44.635) -- (325.913,44.657) -- (327.000,44.716) -- (328.087,44.812) -- (329.175,44.946) -- (330.262,45.117) -- (331.350,45.328) -- (332.438,45.577) -- (333.525,45.867) -- (334.613,46.199) -- (335.700,46.572) -- (336.788,46.990) -- (337.875,47.452) -- (338.962,47.960) -- (340.050,48.516) -- (341.137,49.121) -- (342.225,49.777) -- (343.312,50.485) -- (344.400,51.247) -- (345.488,52.065) -- (346.575,52.940) -- (347.663,53.875) -- (348.750,54.869) -- (349.837,55.926) -- (350.925,57.046) -- (352.012,58.231) -- (353.100,59.482) -- (354.188,60.799) -- (355.275,62.184) -- (356.363,63.636) -- (357.450,65.156) -- (358.538,66.743) -- (359.625,68.396) -- (360.712,70.114) -- (361.800,71.895) -- (362.887,73.737) -- (363.975,75.636) -- (365.062,77.589) -- (366.150,79.591) -- (367.238,81.637) -- (368.325,83.721) -- (369.413,85.836) -- (370.500,87.974) -- (371.587,90.127) -- (372.675,92.285) -- (373.763,94.439) -- (374.850,96.577) -- (375.938,98.688) -- (377.025,100.759) -- (378.112,102.777) -- (379.200,104.730) -- (380.288,106.603) -- (381.375,108.382) -- (382.462,110.052) -- (383.550,111.601) -- (384.638,113.013) -- (385.725,114.274) -- (386.812,115.372) -- (387.900,116.294) -- (388.987,117.028) -- (390.075,117.563) -- (391.163,117.889) -- (392.250,118.000) -- (393.337,117.888) -- (394.425,117.547) -- (395.513,116.976) -- (396.600,116.172) -- (397.688,115.137) -- (398.775,113.873) -- (399.862,112.386) -- (400.950,110.681) -- (402.038,108.768) -- (403.125,106.657) -- (404.212,104.361) -- (405.300,101.895) -- (406.388,99.273) -- (407.475,96.514) -- (408.562,93.634) -- (409.650,90.655) -- (410.737,87.594) -- (411.825,84.473) -- (412.913,81.311) -- (414.000,78.129);
+\draw[draw=ember,line width=1.45pt,dash pattern=on 4pt off 2pt] (240.000,78.129) -- (241.088,81.311) -- (242.175,84.473) -- (243.262,87.594) -- (244.350,90.655) -- (245.438,93.634) -- (246.525,96.514) -- (247.613,99.273) -- (248.700,101.895) -- (249.787,104.361) -- (250.875,106.657) -- (251.963,108.768) -- (253.050,110.681) -- (254.137,112.386) -- (255.225,113.873) -- (256.312,115.137) -- (257.400,116.172) -- (258.488,116.976) -- (259.575,117.547) -- (260.663,117.888) -- (261.750,118.000) -- (262.837,117.889) -- (263.925,117.563) -- (265.012,117.028) -- (266.100,116.294) -- (267.188,115.372) -- (268.275,114.274) -- (269.363,113.013) -- (270.450,111.601) -- (271.538,110.052) -- (272.625,108.382) -- (273.712,106.603) -- (274.800,104.730) -- (275.887,102.777) -- (276.975,100.759) -- (278.062,98.688) -- (279.150,96.577) -- (280.238,94.439) -- (281.325,92.285) -- (282.413,90.127) -- (283.500,87.974) -- (284.587,85.836) -- (285.675,83.721) -- (286.762,81.637) -- (287.850,79.591) -- (288.938,77.589) -- (290.025,75.636) -- (291.113,73.737) -- (292.200,71.895) -- (293.288,70.114) -- (294.375,68.396) -- (295.462,66.743) -- (296.550,65.156) -- (297.637,63.636) -- (298.725,62.184) -- (299.812,60.799) -- (300.900,59.482) -- (301.988,58.231) -- (303.075,57.046) -- (304.163,55.926) -- (305.250,54.869) -- (306.337,53.875) -- (307.425,52.940) -- (308.512,52.065) -- (309.600,51.247) -- (310.688,50.485) -- (311.775,49.777) -- (312.863,49.121) -- (313.950,48.516) -- (315.038,47.960) -- (316.125,47.452) -- (317.212,46.990) -- (318.300,46.572) -- (319.387,46.199) -- (320.475,45.867) -- (321.562,45.577) -- (322.650,45.328) -- (323.738,45.117) -- (324.825,44.946) -- (325.913,44.812) -- (327.000,44.716) -- (328.087,44.657) -- (329.175,44.635) -- (330.262,44.649) -- (331.350,44.699) -- (332.438,44.786) -- (333.525,44.909) -- (334.613,45.069) -- (335.700,45.266) -- (336.788,45.500) -- (337.875,45.771) -- (338.962,46.081) -- (340.050,46.430) -- (341.137,46.819) -- (342.225,47.247) -- (343.312,47.717) -- (344.400,48.229) -- (345.488,48.783) -- (346.575,49.381) -- (347.663,50.024) -- (348.750,50.712) -- (349.837,51.446) -- (350.925,52.227) -- (352.012,53.055) -- (353.100,53.931) -- (354.188,54.856) -- (355.275,55.830) -- (356.363,56.852) -- (357.450,57.923) -- (358.538,59.042) -- (359.625,60.209) -- (360.712,61.422) -- (361.800,62.680) -- (362.887,63.981) -- (363.975,65.324) -- (365.062,66.705) -- (366.150,68.121) -- (367.238,69.569) -- (368.325,71.044) -- (369.413,72.542) -- (370.500,74.057) -- (371.587,75.583) -- (372.675,77.114) -- (373.763,78.643) -- (374.850,80.162) -- (375.938,81.662) -- (377.025,83.136) -- (378.112,84.573) -- (379.200,85.965) -- (380.288,87.302) -- (381.375,88.573) -- (382.462,89.768) -- (383.550,90.877) -- (384.638,91.889) -- (385.725,92.795) -- (386.812,93.585) -- (387.900,94.249) -- (388.987,94.778) -- (390.075,95.164) -- (391.163,95.401) -- (392.250,95.481) -- (393.337,95.399) -- (394.425,95.152) -- (395.513,94.735) -- (396.600,94.149) -- (397.688,93.392) -- (398.775,92.466) -- (399.862,91.374) -- (400.950,90.120) -- (402.038,88.711) -- (403.125,87.152) -- (404.212,85.455) -- (405.300,83.627) -- (406.388,81.680) -- (407.475,79.627) -- (408.562,77.481) -- (409.650,75.255) -- (410.737,72.965) -- (411.825,70.625) -- (412.913,68.249) -- (414.000,65.854);
+\fill[ocean] (392.250,118.000) circle (2.30pt);
+\fill[ember] (261.750,118.000) circle (2.30pt);
+\node[inner sep=1pt,anchor=center,font=\footnotesize,text=ocean] at (357.850,91.960) {$|F|^2$};
+\node[inner sep=1pt,anchor=center,font=\footnotesize,text=ember] at (298.150,91.960) {$|G|^2$};
+\end{tikzpicture}
+\caption{First list, $m=7$ and $a=3/4$. Dividing each squared modulus by its own maximum puts both peaks at height one. Their product then reaches only $1/K_*^2\approx0.758$. Multiplying by $K_*^2$ recovers the response on the left.}\label{fig:peaks}
+\end{figure}
+
+For the degree-$140$ response in Figure~\ref{fig:peaks} there
+are more than $5\cdot10^{19}$ ways to divide the labelled roots
+up to exchange. A proof of 280 bytes, together with the input
+and a rational reader, identifies an optimum. Moving the roots
+in one symmetric pair of quadratics gives a more demanding
+example. Its proof takes 283 bytes. In both cases the reader
+checks polynomial inequalities of degree at most ten.
+
+\smallskip\noindent\textbf{The argument in three steps.}
+First evaluate each squared distance to a root at two points.
+The ratio between the two values tells us which point that
+root favors. An integer score allows a choice of orientation
+for \emph{every} split. Second, propagate the cheapest prices
+for each possible remainder of the score. This gives a lower
+bound on the best cost. Third, show that one proposed split
+attains the bound, using inequalities valid throughout the
+interval. The first two steps do not require knowing the
+positions of any competing maxima.
+
+\smallskip\noindent\textbf{What is new.}
+Theorem~\ref{rem} gives the remainder certificate and
+Theorem~\ref{fptas} its exact scope at fixed probes.
+Theorems~\ref{both} and~\ref{tree} exhibit a strict separation
+from two simpler proof methods after optimizing their choices.
+The single multiplier comparison allows all integer scores.
+The count comparison allows arbitrary groups of individual
+labels. The filters have repeated exterior roots and a growing
+number of distinct nonreal roots. Section~\ref{s:measure}
+compares three ways to measure the same response.
+Section~\ref{s:check} describes rational checks and benchmarks.
+
+\smallskip\noindent\textbf{Context.}
+Martyn, Rossi, Cheng, Liu and Chuang \cite{Martyn} use direct
+products and, more generally, sums of products for parallel
+quantum signal processing. A guarantee obtained by expanding in
+a basis does not determine the best single product. Muramatsu,
+Senda and Kawachi \cite{MSK} describe a numerical investigation
+with an entropy example. The meeting abstract does not supply
+the polynomial coefficients needed for an exact replay. Our
+benchmarks use a different, explicitly specified spectral target.
+This is a univariate factor allocation question, separate from
+synthesis of a multivariable signal transformation.
+
+Classical inequalities \cite{Borwein,PR} control the cost when
+the factors are given. Here the minimum over balanced choices
+comes first. The worst-case degree exponent for two factors is
+$1/2$ \cite{Circles}. It gives no instruction for certifying
+a particular minimum. Our method builds on test-point prices
+\cite{Lift}, integer score intervals \cite{Circles} and
+count questions \cite{Quota}. Retaining a congruence while
+relaxing another constraint is classical in integer optimization
+\cite{Group}. We use that idea to keep just enough information
+about a ratio of polynomial evaluations to prove an optimum.
+
+
+\section{What two points can prove}\label{s:prices}
+
+Take $n=2q$ labelled quadratics $Q_i(x)=(x-a_i)^2+h_i$,
+$h_i\ge0$, and write
+\[
+ P_S(x)=\prod_{i\in S}Q_i(x),\qquad
+ P=P_{\{1,\ldots,n\}},\qquad H=\max_{[-1,1]}P .
+\]
+A \emph{row} is a choice of $q$ labels. Its squared cost is
+\[
+ K(S)^2=\frac1H\max_{x,y\in[-1,1]}P_S(x)P_{S^c}(y),
+                 \qquad K_*=\min_{|S|=q}K(S).
+\]
+The two complex polynomials $F,G$ must each have degree at
+most $q$ and satisfy $|F|^2|G|^2=P/H$ on the real line.
+To see that the rows exhaust all such factorizations, factor over $\mathbb C$. A real root of multiplicity $2m$
+must occur $m$ times in the two amplitudes together. A conjugate
+pair with multiplicities $m,m$ supplies $m$ choices of one
+representative. Either representative gives the same quadratic on
+the real line. Thus every exact factorization allocates these
+occurrences, and every allocation works after scaling the product
+of the amplitudes by $H^{-1/2}$. The constant factors cancel in
+the normalized cost. With $2q-1$ quadratics, append a label
+$Q=1$. The following lower bounds and algorithms at fixed probes
+then still apply.
+
+\subsection{A test with two orientations}
+Choose points $l,r\in[-1,1]$ avoiding all roots. Define
+\[
+ R_i=\frac{Q_i(r)}{Q_i(l)},\qquad
+ R_S=\prod_{i\in S}R_i,\qquad
+ V(l,r)=\min_{|S|=q}\max(R_S,R_{S^c}).
+\]
+The best simultaneous lower test using these two crossed evaluations
+gives
+\begin{equation}\label{probeV}
+         H K_*^2\ge P(l)V(l,r).
+\end{equation}
+The diagonal also gives $K_*\ge1$. We use $R_i$ only for ratios.
+The target response will always be denoted separately.
+
+A lower bound $L\le V(l,r)$ proves optimality if we can exhibit a row
+$S$ satisfying
+\begin{equation}\label{match}
+ P_S(x)\le P_S(r),\quad P_{S^c}(x)\le P_{S^c}(l)
+ \quad(-1\le x\le1),\qquad R_S=L.
+\end{equation}
+We then need $H$ to report the cost, but not to certify the winning
+row. In particular there is no requirement that \emph{every}
+subproduct peak at a probe.
+
+The two points need not suffice. Take the amplitude
+$x^2(x-1)(x+1)$, so $H=1/16$. One split has factors $x^2,x^2-1$
+and raw product of norms one. Every other split, up to order,
+has factors $x(x-1),x(x+1)$ and product of norms four.
+Any pair of points certifying the first price must consist
+of zero and an endpoint, and both crossed prices for the second
+split then vanish. Even if zeros are allowed using the raw
+products instead of ratios, compactness gives a strict gap.
+
+\subsection{An integer score}
+Assign an arbitrary integer $w_i$ to each occurrence. Write
+$w(S)=\sum_{i\in S}w_i$ and $W=\sum_i w_i$.
+Let $g$ be the greatest common divisor of the differences
+$w_i-w_1$, using $g=1$ for a constant list.
+Let $T$ be the least member of $qw_1+g\mathbb Z$ at or above $W/2$.
+Every row or its complement has score at least $T$. In particular
+if the scores are odd, sum to zero, have differences of greatest
+common divisor two and $q$ is odd, then $T=1$.
+
+Choose $b>1$ and a positive integer $d$. The following product
+bound is the simplest use of a score.
+\begin{equation}\label{prodprice}
+        V(l,r)^d\ge b^T\prod_i\min(1,R_i^d b^{-w_i}).
+\end{equation}
+Indeed, orient each split toward the side with higher score. In
+that product take out the powers of $b$ and retain every residual
+factor below one, even one from the other side. The bound can
+be sharpened by retaining exactly the $q$ smallest residuals.
+For either bound one can replace $(\log b)/d$ by any positive real
+in the logarithmic formula. This is a discrete use of the usual
+multiplier bound for one linear constraint.
+
+\subsection{Retaining the remainder}
+A loss in \eqref{prodprice} may come from independently taking
+all attractive discounts, although their scores cannot add up to
+the required number. The following refinement records the score
+modulo $d$. A positive parameter $A$ can be used to put a price
+on the number of labels. Our main examples use $A=1$.
+
+\begin{theorem}\label{rem}
+Keep one number $D_v$ for each $0\le v<d$, initially $D_0=1$
+with the other entries infinite. For label $i$ offer two updates
+from each finite old entry. Keep the minimum offer at every new
+entry.
+\begin{align}
+ v &\longrightarrow v &&\text{at price }D_v,\notag\\
+ v &\longrightarrow v' &&\text{at price }D_v\,A R_i b^{-j},
+                    \quad v+w_i=jd+v',\quad 0\le v'<d .
+ \label{offers}
+\end{align}
+Then
+\begin{equation}\label{remlower}
+              V(l,r)\ge L_d
+  := A^{-q}\min_{0\le v<d}D_v b^{\lceil(T-v)/d\rceil}.
+\end{equation}
+For $A=1$ this improves or matches \eqref{prodprice}.
+With the powers for each label prepared, the recurrence uses
+$O(nd)$ arithmetic operations and $O(d)$ price entries.
+\end{theorem}
+\begin{proof}
+After any prefix $D_v$ is the minimum of
+\[
+                 A^{|U|} R_U b^{-\lfloor w(U)/d\rfloor}
+\]
+over all subsets $U$ of the prefix with score congruent to $v$.
+This follows by induction from Euclidean division in
+\eqref{offers}, including for negative scores.
+For the oriented row with score at least $T$, the missing
+exponent is at least $\lceil(T-v)/d\rceil$. This proves
+\eqref{remlower}. For $A=1$ raise every final offer to
+the power $d$. It is the residual product for its subset
+times at least $b^T$. Apply the bound by all discounts.
+\end{proof}
+
+The price entries can be exact rationals. The operation count
+does not bound the bit lengths independently of the input
+or of the scores. For integer base numerator and denominator
+$u,v$, write $w_i=jd+s$ with $0\le s<d$ and
+$A R_i/b^j=x/y$. With a common positive denominator, multiply
+it by $yu$. The old numerators are multiplied by $yu$ for
+a skip, by $xu$ for inclusion without a carry, and by $xv$
+with a carry. Only integers enter the inner loop. Multiplicities in the input are
+expanded in this recurrence. For instance with two identical labels
+of score one the row of size one is essential. The only repeated
+updates that we omit have $A R_i=b^{w_i/d}$ and $d\mid w_i$,
+so that both transitions are identical.
+
+\subsection{How to find a witness}\label{s:correct}
+In the implementation $A=1$. For a chosen base and power,
+try the odd integer nearest to $d\log_b R_i$, comparing
+rational powers at the intervening even integers. External
+integer scores are also accepted. Put $u_i=R_i^d/b^{w_i}$.
+First take all labels with $u_i<1$ and no labels with
+$u_i>1$. Seek to complete the count and score $T$ with
+neutral labels, $u_i=1$. With two neutral types these
+are just two linear equations in bounded integers.
+
+If this fails, record the least penalty for changing the
+score by each remainder modulo $d$. Toggling a label changes
+the score by $-w_i$ if it is currently in and $w_i$ otherwise.
+The multiplier is $\max(u_i,1/u_i)$. Use the same skip or
+include recursion, starting at remainder zero, now without
+a carry multiplier. A least-penalty correction can be chosen
+with fewer than $d$ changes. Among $d+1$ consecutive partial
+remainders two agree, so one can drop a nonempty block whose
+penalty is at least one. Neutral labels of score divisible
+by $d$ can wait for the final completion. The constructor
+starts from the discount set $S_0$ and looks up a least-penalty
+change at remainder $(T-w(S_0))\bmod d$. It then
+fills the neutral entries. Ties, the count constraint and the
+continuous maxima can all prevent success. A separate reader
+computes \eqref{prodprice} or \eqref{remlower} and checks
+\eqref{match} before accepting a result. An unsuccessful
+search is inconclusive.
+
+\subsection{Completeness and approximation at fixed probes}
+The full range of \eqref{remlower} is useful for specifying what
+the proof method can achieve. This section allows general $A$
+and unbounded table size. It does not assert completeness of the
+small witness search above.
+
+\begin{theorem}\label{fptas}
+Given positive rational probe ratios on $2q$ labelled occurrences,
+some choice in Theorem~\ref{rem} attains $V(l,r)$ exactly.
+For rational $0<\delta\le1$ there is a choice with table size
+polynomial in the input length and $1/\delta$ that yields a
+certified bracket of upper to lower ratio at most $1+\delta$,
+including an attaining row for the upper bound.
+\end{theorem}
+\begin{proof}
+Choose $s=1+\delta/n$, $j_i=\lfloor\log_s R_i\rfloor$,
+$J=\max j_i-\min j_i$ and
+\[
+ w_i=j_i-\min j_i+qJ+1,\qquad
+ d=1+\sum_i w_i,\quad
+ G=\prod_i\max(R_i,1/R_i),\quad
+ A=2G^2,\quad b=A^{q+1}.
+\]
+Scores separate sizes at $q$ since
+$(q-1)(qJ+1+J)<q(qJ+1)$ and
+$q(qJ+1+J)<(q+1)(qJ+1)$.
+All subset scores lie in $[0,d)$. The threshold $T$ lies
+between the smallest and largest row scores, since row
+scores come in complementary pairs. The expression minimized
+in \eqref{remlower} now takes the form
+\[
+       A^{|U|-q}R_U\,b^{\mathbf{1}_{\{w(U)<T\}}}.
+\]
+Every offer except a row of score at least $T$ exceeds $G$,
+using $R_U\ge 1/G$. Thus the minimizing subset $U$ is such
+a row and $R_U=L_d$. Record predecessors to recover it.
+Since $\sum_{i\in U}j_i\ge\sum_{i\notin U}j_i$,
+\[
+       V(l,r)\le\max(R_U,R_{U^c})\le s^q R_U
+               \le (1+\delta)L_d .
+\]
+Here $s^q\le e^{\delta/2}\le1+\delta$.
+The floors are found by rational comparisons. If $B$ is the
+input bit length then $|j_i|=O(nB/\delta)$, and the powers
+used for the comparisons, the integer updates and the final
+products all have polynomial bit length. For exactness,
+choose $\delta$ smaller than the least nonzero relative gap
+between subset products. Such a choice exists by finiteness,
+and a bound $2^{-O(B)}$ follows by cross multiplication.
+If all products are equal any $\delta$ works.
+\end{proof}
+
+The proof uses the familiar rounding idea for subset sums
+\cite{IK}. The approximation principle for product objectives
+is also familiar \cite{Ng}. A previous fixed-thread scheme
+\cite[Section~6]{Direct} applies to a
+bounded-ratio endpoint problem. Our point here is that the
+remainder proof format itself gives a lower certificate up to
+any requested accuracy for arbitrary positive rational ratios. When every relevant maximum is known
+to occur at one of the probes, taking the maximum with the
+two diagonal prices gives the corresponding guarantee for the
+original optimum. With unrestricted roots it applies to the
+two-probe comparison alone.
+
+
+\section{A filter with two interior peaks}\label{s:family}
+
+This example separates three kinds of proof on the same root data.
+One test on a count of labels gives no improvement at all. A single
+weighted score with independent discounts can be exact, but loses
+exactness after one pair of roots moves a little. Remembering five
+remainders proves both optima.
+
+\subsection{The data}
+Fix an odd $m\ge7$, put $a=3/4$, and define
+\[
+ h=\lfloor m/6\rfloor,\quad p=(m+1)/2-h,\quad
+ N=10^6m^2,\qquad
+ b_i=\begin{cases}3&i\le h,\\1&i>h.\end{cases}
+\]
+Let $\sigma_i=1$ for $i\le p$ and $-1$ otherwise. For $j=1,3$
+put $B_j=\lfloor N4^{j/5}\rfloor$. Use
+\begin{equation}\label{shapes}
+ r_i=\frac{B_{b_i}-\sigma_i(i+1)}{N},\qquad
+ u_i=\frac{r_i-1}{r_i+1}.
+\end{equation}
+Call this the first list. In the second list replace just $r_{p+1}$
+by $B_1/N$ and update $u_{p+1}$. Write $k=p+1$ for the moved index.
+The two responses each have degree $20m$. Their amplitude inventories
+are as follows. A score for use with $l=-a,r=a$ appears in the last column.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Quadratic & Multiplicity & Ratio at $a,-a$ & Score\\
+\midrule
+$(x+3a)^2,\ (x-3a)^2$ & $4m$ each & $4,\ 1/4$ & $5,-5$\\
+$(x\pm a u_i)^2+a^2(1-u_i^2)$ & one each & $r_i,\ 1/r_i$ & $b_i,-b_i$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The double sign refers to the two members of the pair, in order.
+The balanced degree is $q=5m$.
+We use $A=1$, $b=4$, $d=5$, so $T=1$.
+All input data are rational, with the floors computed by integer
+fifth powers.
+
+\begin{theorem}\label{both}
+For either list the unique optimum in counts, up to exchange of
+the rows, takes $2m$ copies of each exterior label type and one
+member of each inner pair. Take the member with score
+$\sigma_i b_i$. Then
+\begin{equation}\label{Listprice}
+           K_*^2=L:=\prod_i r_i^{\sigma_i},
+                  \qquad 4^{1/6}<L<4^{1/5}.
+\end{equation}
+The two row maxima are attained uniquely at $a$ and $-a$,
+respectively, and $H=P(a)=P(-a)$. On the first list the product
+bound \eqref{prodprice} is exact. On the second, the remainder bound
+\eqref{remlower} is exact but the supremum of the product bounds is strictly
+smaller, even after optimizing the probes, the integer scores, the positive multiplier
+and the use of the $q$ smallest residuals.
+\end{theorem}
+
+\subsection{Which products peak at the two points?}
+We will need more than the winning split. Let a row take
+$2m$ copies of each exterior type and \emph{any} $m$ inner
+labels. On the positive half put $t=x/a$. On dividing by
+the row value at $a$, the result is a product of $m$ terms
+\begin{equation}\label{gate}
+          g_c(t)=\big(t+c(t-1)^2\big)
+                     \left(\frac{9-t^2}{8}\right)^4 ,
+      \qquad c=\frac{1}{2(1\pm u_i)} .
+\end{equation}
+The four exterior quadratics per term give the fourth
+power here. On the negative half use $t=-x/a$ and reverse
+the signs in $c$. From \eqref{shapes},
+$0<u_i<0.396$ for $i\le h$ and $0<u_i<0.139$ otherwise.
+These bounds follow by taking fifth powers at $2.30$ and
+$1.32$ and using $|r_i-4^{b_i/5}|<(m+2)/N$.
+At most $h$ of the selected labels can use the large value
+$1/(2(1-u_i))$ from a pair of weight three. Thus the mean
+of their $c$ values satisfies
+\[
+  \bar c\le
+   \frac{1}{6\cdot2(1-0.396)}
+     +\frac{5}{6\cdot2(1-0.139)}
+              < c_*:=4096/6561 .
+\]
+By the arithmetic and geometric mean inequality, the normalized
+row is bounded by $g_{\bar c}(t)^m$. For $0\le t\le4/3$ the
+sign of the derivative of $g_{c_*}$ agrees with that of
+\[
+                (1-t^2)\big(9(1-2c_*)+10c_* t\big).
+\]
+The maximum is one at zero and one. Decreasing $c_*$ to
+$\bar c$ gives strict inequality except at $t=1$.
+This proves uniqueness on each half. Multiplying the two
+row bounds proves the assertion for $H$, since $P$ is even.
+
+\subsection{Recovering the minimum}
+Write $\epsilon_i=\log r_i-(b_i/5)\log4$. Since all $r_i$
+and $4^{b_i/5}$ exceed one,
+\[
+                 \sum_i |\epsilon_i|\le m(m+2)/N<2\cdot10^{-6}.
+\]
+All these errors are nonzero. For the specified row
+$\sum_i\sigma_i b_i=1$, so $L>4^{1/6}$. The upper bound
+in \eqref{Listprice} follows on the first list by the signs.
+On the second list the one unfavorable error is strictly smaller
+in absolute value than every other error. Indeed
+$|\epsilon_k|<1/(1.3N)$, while every other perturbation is
+at least $2/N$ in the ratio and its two comparison values are
+less than $2.30$. Thus $L<4^{1/5}$ there too.
+
+A subset of labels has log ratio
+\[
+                     \frac{\log4}{5}w(S)+E(S),
+\]
+where the errors on the two members of each inner pair
+are opposite, and the exterior errors vanish. The minimum
+error over all subsets is $-\sum_i|\epsilon_i|$.
+It requires exactly the favorable member from each pair.
+On the first list these are precisely the specified members,
+so \eqref{prodprice} is exact. Since the probes give
+$P(a)=P(-a)$ and $L>1$, the two continuous row maxima are
+as asserted.
+
+On the second list the favorable members have score three
+modulo five, even with arbitrary exterior choices. To obtain
+remainder one, at least two inner membership decisions must
+change. Indeed a single change alters the score by $-3$ on
+a heavy pair, or by $\pm1$ on a light pair. None is $-2$
+modulo five. Every change costs at least $|\epsilon_k|$ in
+log ratio after the score term is removed. Interchanging the
+members of the moved pair costs exactly $2|\epsilon_k|$ and
+achieves remainder one. These are the unique least-cost changes
+among the inner labels. In \eqref{remlower} the least lifted score
+at any other remainder is at least two. The error bound shows
+that none of these can improve on the specified price.
+This proves equality by \eqref{match}. For either list, equality
+requires oriented score one. The inner choices are now forced,
+and the score and degree equations force equal exterior counts.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=1pt,y=1pt,text=ink,line cap=round,line join=round,font=\small]
+\node[inner sep=1pt,anchor=west,font=\small] at (2.000,124.000) {\textbf{Cheapest choices, modulo five}};
+\node[inner sep=1pt,anchor=west,font=\small] at (226.000,124.000) {\textbf{Correct the moved pair}};
+\draw[draw=stone,line width=.7pt] (17.000,65.000) circle (10.00pt);
+\node[inner sep=1pt,anchor=center,font=\footnotesize,text=ink] at (17.000,65.000) {$0$};
+\draw[draw=stone,line width=.7pt] (56.000,65.000) circle (10.00pt);
+\node[inner sep=1pt,anchor=center,font=\footnotesize,text=ink] at (56.000,65.000) {$1$};
+\draw[draw=stone,line width=.7pt] (95.000,65.000) circle (10.00pt);
+\node[inner sep=1pt,anchor=center,font=\footnotesize,text=ink] at (95.000,65.000) {$2$};
+\draw[draw=stone,line width=.7pt] (134.000,65.000) circle (10.00pt);
+\node[inner sep=1pt,anchor=center,font=\footnotesize,text=ink] at (134.000,65.000) {$3$};
+\draw[draw=stone,line width=.7pt] (173.000,65.000) circle (10.00pt);
+\node[inner sep=1pt,anchor=center,font=\footnotesize,text=ink] at (173.000,65.000) {$4$};
+\draw[draw=rulegray,line width=.55pt] (17.000,50.000) -- (173.000,50.000);
+\draw[draw=stone,line width=.7pt] (244.000,65.000) circle (10.00pt);
+\node[inner sep=1pt,anchor=center,font=\footnotesize,text=ink] at (244.000,65.000) {$0$};
+\draw[draw=stone,line width=.7pt] (283.000,65.000) circle (10.00pt);
+\node[inner sep=1pt,anchor=center,font=\footnotesize,text=ink] at (283.000,65.000) {$1$};
+\draw[draw=stone,line width=.7pt] (322.000,65.000) circle (10.00pt);
+\node[inner sep=1pt,anchor=center,font=\footnotesize,text=ink] at (322.000,65.000) {$2$};
+\draw[draw=stone,line width=.7pt] (361.000,65.000) circle (10.00pt);
+\node[inner sep=1pt,anchor=center,font=\footnotesize,text=ink] at (361.000,65.000) {$3$};
+\draw[draw=stone,line width=.7pt] (400.000,65.000) circle (10.00pt);
+\node[inner sep=1pt,anchor=center,font=\footnotesize,text=ink] at (400.000,65.000) {$4$};
+\draw[draw=rulegray,line width=.55pt] (244.000,50.000) -- (400.000,50.000);
+\draw[draw=ocean,line width=1.6pt] (56.000,65.000) circle (10.40pt);
+\node[inner sep=1pt,anchor=center,font=\footnotesize,text=ocean] at (56.000,31.000) {needed};
+\draw[draw=ember,line width=1.6pt] (134.000,65.000) circle (10.40pt);
+\node[inner sep=1pt,anchor=center,font=\footnotesize,text=ember] at (134.000,31.000) {start};
+\node[inner sep=1pt,anchor=center,font=\footnotesize,text=ink] at (95.000,95.000) {$3+\underbrace{0+\cdots+0}_{\text{exterior}} \equiv 3\pmod5$};
+\draw[draw=ocean,line width=1.45pt,->,>=stealth] (349.000,65.000) -- (334.000,65.000);
+\node[inner sep=1pt,anchor=center,font=\footnotesize,text=ocean] at (341.500,97.000) {$-1$};
+\draw[draw=ocean,line width=1.45pt,->,>=stealth] (310.000,65.000) -- (295.000,65.000);
+\node[inner sep=1pt,anchor=center,font=\footnotesize,text=ocean] at (302.500,97.000) {$-1$};
+\draw[draw=ocean,line width=1.45pt] (283.000,65.000) circle (10.40pt);
+\draw[draw=ember,line width=1.45pt] (361.000,65.000) circle (10.40pt);
+\node[inner sep=1pt,anchor=center,font=\footnotesize,text=ocean] at (322.000,31.000) {$+1$ out, $-1$ in};
+\end{tikzpicture}
+\caption{The second list. Taking every discount puts the score at three modulo five. Either decision on the moved pair changes this by minus one. Reversing both reaches one. No other choice of inner labels reaches one as cheaply.}\label{fig:steps}
+\end{figure}
+
+\subsection{Why changing all the scores still fails}
+We finish the proof of Theorem~\ref{both}. Work with the second list.
+The uniqueness of the two winning maxima forces any exact crossed
+test to use these two points. Reflection lets us keep $l=-a,r=a$.
+Reassign arbitrary integer scores $s_i$, even distinguishing
+different copies. Suppose the product bound with the $q$ cheapest
+residuals is exact for some log multiplier $\lambda>0$.
+This includes any possible exactness of the weaker product.
+Let $S$ be the specified row. The test in the other direction has
+price $H/L$, so $S$ must have strictly higher score than $S^c$.
+Equality forces its score to be precisely the threshold, since
+the exponential in the score is strictly increasing. With $g$
+the greatest common divisor of the score differences, this means
+\[
+             s(S)-s(S^c)=g.
+\]
+Indeed both row scores lie in a single arithmetic progression
+of step $g$, symmetric about their common midpoint, and a tie
+at the midpoint would be incompatible with equality.
+
+Equality also requires a real separator $c$ between the selected
+and omitted residual logs $\log R_i-\lambda s_i$. Put
+$u=\lambda g$ and $v_i=(\lambda s_i+c)/u$. Then
+\begin{align*}
+ &v_i-v_j\in\mathbb Z,\qquad
+       \sum_{i\in S}v_i-\sum_{i\notin S}v_i=1,\\
+ &v_i\ge(\log R_i)/u \quad(i\in S),\qquad
+  v_i\le(\log R_i)/u\quad(i\notin S).
+\end{align*}
+Pair selected exterior labels with omitted copies at the same
+location. Pair the inner labels within their original pairs.
+Every exterior difference is nonnegative and the sum of inner
+differences is an integer at least $2\log L/u>0$. Therefore all
+exterior differences vanish. Their values force
+$v_i=\pm\log4/u$ on the two exterior types. As $u\ge 2\log L$
+and $L>4^{1/6}$, we have
+\[
+                 j=2\log4/u\in\{1,2,3,4,5\}.
+\]
+
+All $v_i$ now lie in $j/2+\mathbb Z$, a set closed under
+negation. On each inner pair the selected $v_i$ and the
+negative of the omitted $v_i$ are both at least
+$\sigma_i\log r_i/u$. Thus the difference is at least
+the smallest integer of parity $j$ greater than or equal to
+$j\sigma_i\log r_i/\log4$. For $j=1,3$ this gives at least
+one on every pair. For $j=2,4$ it gives at least zero on every
+pair and at least two on the first. For $j=5$ the lower bounds
+are three on heavy pairs, one on positive light pairs and minus
+one on negative light pairs, except that the moved pair requires
+one. Their sum is at least $1+2=3$. Every case contradicts
+the total difference one.
+It remains to exclude arbitrarily close bounds at fixed $m$.
+Normalize $z_i=(s_i-s_1)/g$, put $Z=\sum_i z_i$,
+$t=\lceil Z/2\rceil$ and write $z(U)=\sum_{i\in U}z_i$.
+With variable probes the strengthened normalized log bound equals
+\[
+ f=\min_{|U|=q}\{F_U+u(t-z(U))\},\qquad
+ F_U=\log\!\big(P_U(r)P_{U^c}(l)/H\big).
+\]
+The $F_U$ lie in a common finite interval $[D,M]$ because the
+quadratics have no zeros on $[-1,1]$. If $f\ge\eta>0$, add the two
+inequalities for a row and its complement. Since
+$F_U+F_{U^c}\le0$, necessarily $Z$ is odd and $u\ge2\eta$. Hence
+\[
+        -1-C\le z(U)-t\le C,\qquad C=(M-\eta)/(2\eta).
+\]
+Swapping two labels bounds every difference $z_i-z_j$ by $1+2C$
+in absolute value. Only finitely many integer lists remain, as
+$z_1=0$. If some row has score above $t$, then $u\le M-\eta$.
+Otherwise all scores are $t$ or $t-1$, and $f$ stabilizes for
+$u\ge M-D$. Thus any positive supremum is attained, by compactness
+of the probe square and continuity. A coincident pair cannot give
+a positive bound. The contradiction above proves the strict gap
+and completes Theorem~\ref{both}. This argument does not claim a
+uniform gap as $m$ grows.
+
+\section{Comparison with count questions}\label{s:tree}
+Consider a tree in which each question asks whether a specified
+group contains at most a specified number of the chosen labels.
+Each leaf uses one fixed ordered pair of probes for all rows that
+reach it. A strict tree must test above $H$ on every such row.
+Questions and probes can depend on earlier answers. This is the
+model of \cite{Quota}. It already has examples requiring logarithmic
+depth at three real sites. We use its alternating-index argument
+to separate proof methods for the present filters with interior peaks.
+
+\begin{theorem}\label{tree}
+On either list every strict tree has at least $2h+2$ leaves.
+The best normalized lower bound from one count question is one. A tree of
+depth $O(\log m)$ proves the exact minimum.
+\end{theorem}
+\begin{proof}
+Keep $2m$ copies at each exterior location in the row.
+Every such row has its two half-interval maxima at the probes
+by \eqref{gate}, as does its complement. A strict test must therefore
+lie on opposite halves, with orientation given by the sign of
+the row score. Indeed the two prices using the same half are
+at most $H$, and the sign of the log ratio is the sign of the
+score by the error estimate. Thus the leaf must determine that sign.
+
+Set $J=2h+1$. Take $J$ ordered labels with scores
+$-1,3,-1,3,\ldots,-1$, and a disjoint pool of $J$ labels of
+score one. In addition to the fixed exterior labels, always
+take $(m-4h-1)/2$ further positive unit labels and $(m-1)/2$
+further negative unit labels. These counts fit since $h\le m/6$.
+Complete the row with the first $i$ ordered labels and any
+$J-i$ pool labels, for $0\le i\le J$. The score starts at one
+and alternates between one and minus one.
+
+For clarity we recall the combinatorial argument of \cite{Quota}.
+For this pattern with parameter $J$, a tree outputting the alternating
+answers needs at least $J+1$ leaves, by induction. This is immediate
+for $J=0,1$. Otherwise suppose there are at most $J$ leaves.
+Write $s$ for the smaller child leaf count, so $2s\le J$,
+and complement the queried group if necessary so that the smaller
+child takes low counts. If the group contains $s$ pool labels,
+fix these in the row and use indices $0$ through $J-s$.
+By induction the larger child alone cannot handle these rows.
+Some row goes to the smaller child. Starting there, add the next
+ordered labels one by one, removing the same number of arbitrary
+labels from the $s$ fixed pool labels. The queried count cannot
+increase. The smaller child would handle a pattern of length $s$,
+a contradiction. Otherwise there are $s$ pool labels outside
+the group. Fix those out of the row, use indices $s$ through $J$,
+and find a row entering the smaller child in the same way.
+Now remove the last ordered labels and add arbitrary members
+of the $s$ excluded labels. The count again cannot increase,
+giving the same contradiction. This proves the lower bound.
+One question therefore cannot be strict. Testing $a,a$ gives
+the diagonal bound.
+
+For the upper bound, determine the counts at scores
+$-5,-3,-1,1,3,5$ by binary searches. This uses $O(\log m)$
+questions and gives the correct test orientation by score.
+The crossed bound for every oriented row is at least $HL$
+by the proof of Theorem~\ref{both}.
+\end{proof}
+
+
+\section{What the filter measures}\label{s:measure}
+
+An eigenvalue $x$ of a density matrix contributes $x^2$ to its purity.
+To focus on a band around $a=3/4$, consider
+\[
+ \operatorname{tr}\!\left(\rho^2
+        \exp\big\{-\gamma((\rho/a)^2-I)^2\big\}\right).
+\]
+The response here is a Gaussian in the squared eigenvalue.
+Introduce $z=(x/a)^2-1$, $c_i=1/(4(1-u_i^2))$ and
+$\gamma=\sum_i(9/16-c_i)$. On the whole interval
+$[-1,1]$ one has $-1\le z\le 7/9$. Multiplying the two
+members of each pair and dividing by their product at $a$ gives
+\begin{equation}\label{response}
+ \mathcal R(x)=P(x)/H
+       =\prod_{i=1}^m B_{c_i}(z),\qquad
+ B_c(z)=(1+z+cz^2)(1-z/8)^8 .
+\end{equation}
+In particular $\mathcal R$ is globally nonnegative. The constant,
+linear and quadratic coefficients of $B_c$ are $1,0,c-9/16$.
+This explains the choice of $\gamma$. A uniform error bound on
+$\mathcal R(x)-\exp(-\gamma z^2)$ bounds the absolute error in
+the trace, since $\operatorname{tr}(\rho^2)\le1$.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=1pt,y=1pt,text=ink,line cap=round,line join=round,font=\small]
+\node[inner sep=1pt,anchor=west,font=\small] at (21.000,148.000) {\textbf{Purity window}};
+\draw[draw=rulegray,line width=.55pt] (24.000,31.000) -- (195.000,31.000);
+\node[inner sep=1pt,anchor=east,font=\footnotesize,text=stone] at (20.000,31.000) {$0$};
+\draw[draw=rulegray,line width=.55pt] (24.000,76.000) -- (195.000,76.000);
+\node[inner sep=1pt,anchor=east,font=\footnotesize,text=stone] at (20.000,76.000) {$0.5$};
+\draw[draw=rulegray,line width=.55pt] (24.000,121.000) -- (195.000,121.000);
+\node[inner sep=1pt,anchor=east,font=\footnotesize,text=stone] at (20.000,121.000) {$1$};
+\draw[draw=rulegray,line width=.55pt] (24.000,31.000) -- (24.000,121.000);
+\node[inner sep=1pt,anchor=center,font=\footnotesize,text=stone] at (24.000,18.000) {$0$};
+\draw[draw=rulegray,line width=.55pt] (109.500,31.000) -- (109.500,121.000);
+\node[inner sep=1pt,anchor=center,font=\footnotesize,text=stone] at (109.500,18.000) {$0.5$};
+\draw[draw=rulegray,line width=.55pt] (152.250,31.000) -- (152.250,121.000);
+\node[inner sep=1pt,anchor=center,font=\footnotesize,text=stone] at (152.250,18.000) {$a$};
+\draw[draw=rulegray,line width=.55pt] (195.000,31.000) -- (195.000,121.000);
+\node[inner sep=1pt,anchor=center,font=\footnotesize,text=stone] at (195.000,18.000) {$1$};
+\draw[draw=ember,line width=1.45pt,dash pattern=on 4pt off 2pt] (24.000,36.337) -- (24.684,36.338) -- (25.368,36.341) -- (26.052,36.347) -- (26.736,36.354) -- (27.420,36.363) -- (28.104,36.374) -- (28.788,36.387) -- (29.472,36.403) -- (30.156,36.420) -- (30.840,36.440) -- (31.524,36.462) -- (32.208,36.485) -- (32.892,36.511) -- (33.576,36.540) -- (34.260,36.570) -- (34.944,36.603) -- (35.628,36.638) -- (36.312,36.675) -- (36.996,36.714) -- (37.680,36.756) -- (38.364,36.801) -- (39.048,36.847) -- (39.732,36.897) -- (40.416,36.948) -- (41.100,37.003) -- (41.784,37.060) -- (42.468,37.119) -- (43.152,37.181) -- (43.836,37.247) -- (44.520,37.314) -- (45.204,37.385) -- (45.888,37.459) -- (46.572,37.536) -- (47.256,37.615) -- (47.940,37.698) -- (48.624,37.784) -- (49.308,37.874) -- (49.992,37.966) -- (50.676,38.062) -- (51.360,38.162) -- (52.044,38.265) -- (52.728,38.372) -- (53.412,38.483) -- (54.096,38.598) -- (54.780,38.716) -- (55.464,38.839) -- (56.148,38.965) -- (56.832,39.096) -- (57.516,39.232) -- (58.200,39.371) -- (58.884,39.516) -- (59.568,39.665) -- (60.252,39.819) -- (60.936,39.978) -- (61.620,40.141) -- (62.304,40.311) -- (62.988,40.485) -- (63.672,40.665) -- (64.356,40.850) -- (65.040,41.041) -- (65.724,41.238) -- (66.408,41.441) -- (67.092,41.650) -- (67.776,41.866) -- (68.460,42.088) -- (69.144,42.316) -- (69.828,42.552) -- (70.512,42.794) -- (71.196,43.043) -- (71.880,43.300) -- (72.564,43.564) -- (73.248,43.835) -- (73.932,44.115) -- (74.616,44.402) -- (75.300,44.698) -- (75.984,45.002) -- (76.668,45.314) -- (77.352,45.635) -- (78.036,45.965) -- (78.720,46.304) -- (79.404,46.652) -- (80.088,47.009) -- (80.772,47.376) -- (81.456,47.753) -- (82.140,48.140) -- (82.824,48.537) -- (83.508,48.945) -- (84.192,49.363) -- (84.876,49.791) -- (85.560,50.231) -- (86.244,50.682) -- (86.928,51.143) -- (87.612,51.617) -- (88.296,52.101) -- (88.980,52.598) -- (89.664,53.106) -- (90.348,53.627) -- (91.032,54.160) -- (91.716,54.705) -- (92.400,55.262) -- (93.084,55.832) -- (93.768,56.415) -- (94.452,57.011) -- (95.136,57.619) -- (95.820,58.241) -- (96.504,58.875) -- (97.188,59.523) -- (97.872,60.184) -- (98.556,60.858) -- (99.240,61.546) -- (99.924,62.246) -- (100.608,62.960) -- (101.292,63.688) -- (101.976,64.428) -- (102.660,65.182) -- (103.344,65.949) -- (104.028,66.729) -- (104.712,67.521) -- (105.396,68.327) -- (106.080,69.145) -- (106.764,69.976) -- (107.448,70.818) -- (108.132,71.673) -- (108.816,72.540) -- (109.500,73.418) -- (110.184,74.307) -- (110.868,75.208) -- (111.552,76.119) -- (112.236,77.039) -- (112.920,77.970) -- (113.604,78.910) -- (114.288,79.859) -- (114.972,80.816) -- (115.656,81.781) -- (116.340,82.754) -- (117.024,83.733) -- (117.708,84.718) -- (118.392,85.708) -- (119.076,86.704) -- (119.760,87.703) -- (120.444,88.706) -- (121.128,89.711) -- (121.812,90.718) -- (122.496,91.725) -- (123.180,92.733) -- (123.864,93.740) -- (124.548,94.745) -- (125.232,95.748) -- (125.916,96.747) -- (126.600,97.741) -- (127.284,98.729) -- (127.968,99.711) -- (128.652,100.685) -- (129.336,101.650) -- (130.020,102.605) -- (130.704,103.549) -- (131.388,104.481) -- (132.072,105.399) -- (132.756,106.302) -- (133.440,107.190) -- (134.124,108.061) -- (134.808,108.913) -- (135.492,109.747) -- (136.176,110.559) -- (136.860,111.350) -- (137.544,112.118) -- (138.228,112.862) -- (138.912,113.581) -- (139.596,114.273) -- (140.280,114.937) -- (140.964,115.572) -- (141.648,116.178) -- (142.332,116.753) -- (143.016,117.295) -- (143.700,117.804) -- (144.384,118.279) -- (145.068,118.719) -- (145.752,119.123) -- (146.436,119.489) -- (147.120,119.818) -- (147.804,120.108) -- (148.488,120.359) -- (149.172,120.569) -- (149.856,120.738) -- (150.540,120.866) -- (151.224,120.952) -- (151.908,120.995) -- (152.592,120.995) -- (153.276,120.951) -- (153.960,120.864) -- (154.644,120.733) -- (155.328,120.557) -- (156.012,120.337) -- (156.696,120.073) -- (157.380,119.765) -- (158.064,119.412) -- (158.748,119.016) -- (159.432,118.575) -- (160.116,118.091) -- (160.800,117.564) -- (161.484,116.994) -- (162.168,116.382) -- (162.852,115.729) -- (163.536,115.035) -- (164.220,114.300) -- (164.904,113.527) -- (165.588,112.715) -- (166.272,111.866) -- (166.956,110.980) -- (167.640,110.060) -- (168.324,109.104) -- (169.008,108.116) -- (169.692,107.097) -- (170.376,106.046) -- (171.060,104.967) -- (171.744,103.860) -- (172.428,102.727) -- (173.112,101.569) -- (173.796,100.388) -- (174.480,99.185) -- (175.164,97.961) -- (175.848,96.719) -- (176.532,95.461) -- (177.216,94.186) -- (177.900,92.898) -- (178.584,91.598) -- (179.268,90.288) -- (179.952,88.968) -- (180.636,87.642) -- (181.320,86.310) -- (182.004,84.974) -- (182.688,83.636) -- (183.372,82.297) -- (184.056,80.959) -- (184.740,79.623) -- (185.424,78.291) -- (186.108,76.965) -- (186.792,75.645) -- (187.476,74.334) -- (188.160,73.032) -- (188.844,71.741) -- (189.528,70.462) -- (190.212,69.196) -- (190.896,67.945) -- (191.580,66.710) -- (192.264,65.491) -- (192.948,64.290) -- (193.632,63.108) -- (194.316,61.945) -- (195.000,60.803);
+\draw[draw=ocean,line width=1.45pt] (24.000,31.000) -- (24.684,31.000) -- (25.368,31.000) -- (26.052,31.000) -- (26.736,31.000) -- (27.420,31.000) -- (28.104,31.000) -- (28.788,31.000) -- (29.472,31.000) -- (30.156,31.000) -- (30.840,31.000) -- (31.524,31.000) -- (32.208,31.000) -- (32.892,31.000) -- (33.576,31.000) -- (34.260,31.000) -- (34.944,31.000) -- (35.628,31.000) -- (36.312,31.000) -- (36.996,31.000) -- (37.680,31.000) -- (38.364,31.000) -- (39.048,31.000) -- (39.732,31.000) -- (40.416,31.000) -- (41.100,31.000) -- (41.784,31.000) -- (42.468,31.000) -- (43.152,31.000) -- (43.836,31.000) -- (44.520,31.000) -- (45.204,31.000) -- (45.888,31.000) -- (46.572,31.000) -- (47.256,31.000) -- (47.940,31.000) -- (48.624,31.000) -- (49.308,31.000) -- (49.992,31.000) -- (50.676,31.000) -- (51.360,31.000) -- (52.044,31.000) -- (52.728,31.000) -- (53.412,31.000) -- (54.096,31.000) -- (54.780,31.000) -- (55.464,31.000) -- (56.148,31.000) -- (56.832,31.000) -- (57.516,31.000) -- (58.200,31.000) -- (58.884,31.000) -- (59.568,31.000) -- (60.252,31.000) -- (60.936,31.000) -- (61.620,31.000) -- (62.304,31.000) -- (62.988,31.000) -- (63.672,31.000) -- (64.356,31.000) -- (65.040,31.000) -- (65.724,31.000) -- (66.408,31.000) -- (67.092,31.000) -- (67.776,31.000) -- (68.460,31.000) -- (69.144,31.000) -- (69.828,31.000) -- (70.512,31.000) -- (71.196,31.000) -- (71.880,31.000) -- (72.564,31.000) -- (73.248,31.000) -- (73.932,31.000) -- (74.616,31.000) -- (75.300,31.000) -- (75.984,31.000) -- (76.668,31.000) -- (77.352,31.000) -- (78.036,31.000) -- (78.720,31.000) -- (79.404,31.000) -- (80.088,31.000) -- (80.772,31.000) -- (81.456,31.000) -- (82.140,31.000) -- (82.824,31.000) -- (83.508,31.000) -- (84.192,31.000) -- (84.876,31.000) -- (85.560,31.000) -- (86.244,31.000) -- (86.928,31.000) -- (87.612,31.000) -- (88.296,31.000) -- (88.980,31.000) -- (89.664,31.000) -- (90.348,31.000) -- (91.032,31.000) -- (91.716,31.001) -- (92.400,31.001) -- (93.084,31.001) -- (93.768,31.001) -- (94.452,31.001) -- (95.136,31.002) -- (95.820,31.002) -- (96.504,31.002) -- (97.188,31.003) -- (97.872,31.004) -- (98.556,31.005) -- (99.240,31.006) -- (99.924,31.007) -- (100.608,31.008) -- (101.292,31.010) -- (101.976,31.013) -- (102.660,31.015) -- (103.344,31.019) -- (104.028,31.023) -- (104.712,31.028) -- (105.396,31.034) -- (106.080,31.041) -- (106.764,31.050) -- (107.448,31.060) -- (108.132,31.073) -- (108.816,31.088) -- (109.500,31.106) -- (110.184,31.127) -- (110.868,31.153) -- (111.552,31.184) -- (112.236,31.220) -- (112.920,31.264) -- (113.604,31.315) -- (114.288,31.375) -- (114.972,31.447) -- (115.656,31.531) -- (116.340,31.629) -- (117.024,31.744) -- (117.708,31.878) -- (118.392,32.035) -- (119.076,32.216) -- (119.760,32.426) -- (120.444,32.669) -- (121.128,32.949) -- (121.812,33.269) -- (122.496,33.637) -- (123.180,34.056) -- (123.864,34.534) -- (124.548,35.075) -- (125.232,35.687) -- (125.916,36.377) -- (126.600,37.152) -- (127.284,38.019) -- (127.968,38.986) -- (128.652,40.061) -- (129.336,41.251) -- (130.020,42.563) -- (130.704,44.004) -- (131.388,45.581) -- (132.072,47.300) -- (132.756,49.165) -- (133.440,51.179) -- (134.124,53.345) -- (134.808,55.664) -- (135.492,58.135) -- (136.176,60.754) -- (136.860,63.516) -- (137.544,66.414) -- (138.228,69.438) -- (138.912,72.574) -- (139.596,75.807) -- (140.280,79.119) -- (140.964,82.490) -- (141.648,85.895) -- (142.332,89.310) -- (143.016,92.705) -- (143.700,96.052) -- (144.384,99.318) -- (145.068,102.472) -- (145.752,105.480) -- (146.436,108.309) -- (147.120,110.926) -- (147.804,113.300) -- (148.488,115.401) -- (149.172,117.201) -- (149.856,118.675) -- (150.540,119.803) -- (151.224,120.566) -- (151.908,120.952) -- (152.592,120.951) -- (153.276,120.562) -- (153.960,119.785) -- (154.644,118.627) -- (155.328,117.100) -- (156.012,115.221) -- (156.696,113.011) -- (157.380,110.495) -- (158.064,107.703) -- (158.748,104.666) -- (159.432,101.419) -- (160.116,97.999) -- (160.800,94.443) -- (161.484,90.789) -- (162.168,87.074) -- (162.852,83.334) -- (163.536,79.606) -- (164.220,75.921) -- (164.904,72.309) -- (165.588,68.799) -- (166.272,65.412) -- (166.956,62.170) -- (167.640,59.090) -- (168.324,56.184) -- (169.008,53.462) -- (169.692,50.929) -- (170.376,48.590) -- (171.060,46.443) -- (171.744,44.486) -- (172.428,42.714) -- (173.112,41.120) -- (173.796,39.695) -- (174.480,38.430) -- (175.164,37.315) -- (175.848,36.337) -- (176.532,35.485) -- (177.216,34.749) -- (177.900,34.115) -- (178.584,33.574) -- (179.268,33.115) -- (179.952,32.728) -- (180.636,32.403) -- (181.320,32.133) -- (182.004,31.909) -- (182.688,31.726) -- (183.372,31.576) -- (184.056,31.454) -- (184.740,31.356) -- (185.424,31.277) -- (186.108,31.215) -- (186.792,31.165) -- (187.476,31.126) -- (188.160,31.096) -- (188.844,31.073) -- (189.528,31.054) -- (190.212,31.041) -- (190.896,31.030) -- (191.580,31.022) -- (192.264,31.016) -- (192.948,31.012) -- (193.632,31.009) -- (194.316,31.006) -- (195.000,31.004);
+\draw[draw=ink,line width=1.1pt,dotted] (24.000,31.000) -- (24.684,31.000) -- (25.368,31.000) -- (26.052,31.000) -- (26.736,31.000) -- (27.420,31.000) -- (28.104,31.000) -- (28.788,31.000) -- (29.472,31.000) -- (30.156,31.000) -- (30.840,31.000) -- (31.524,31.000) -- (32.208,31.000) -- (32.892,31.000) -- (33.576,31.000) -- (34.260,31.000) -- (34.944,31.000) -- (35.628,31.000) -- (36.312,31.000) -- (36.996,31.000) -- (37.680,31.000) -- (38.364,31.000) -- (39.048,31.000) -- (39.732,31.000) -- (40.416,31.000) -- (41.100,31.000) -- (41.784,31.000) -- (42.468,31.000) -- (43.152,31.000) -- (43.836,31.000) -- (44.520,31.000) -- (45.204,31.000) -- (45.888,31.000) -- (46.572,31.000) -- (47.256,31.000) -- (47.940,31.000) -- (48.624,31.000) -- (49.308,31.000) -- (49.992,31.000) -- (50.676,31.000) -- (51.360,31.000) -- (52.044,31.000) -- (52.728,31.000) -- (53.412,31.000) -- (54.096,31.000) -- (54.780,31.000) -- (55.464,31.000) -- (56.148,31.000) -- (56.832,31.000) -- (57.516,31.000) -- (58.200,31.000) -- (58.884,31.000) -- (59.568,31.000) -- (60.252,31.000) -- (60.936,31.000) -- (61.620,31.000) -- (62.304,31.000) -- (62.988,31.000) -- (63.672,31.000) -- (64.356,31.000) -- (65.040,31.000) -- (65.724,31.000) -- (66.408,31.000) -- (67.092,31.000) -- (67.776,31.000) -- (68.460,31.000) -- (69.144,31.000) -- (69.828,31.000) -- (70.512,31.000) -- (71.196,31.000) -- (71.880,31.000) -- (72.564,31.000) -- (73.248,31.000) -- (73.932,31.000) -- (74.616,31.000) -- (75.300,31.000) -- (75.984,31.000) -- (76.668,31.000) -- (77.352,31.000) -- (78.036,31.000) -- (78.720,31.000) -- (79.404,31.000) -- (80.088,31.000) -- (80.772,31.000) -- (81.456,31.000) -- (82.140,31.000) -- (82.824,31.000) -- (83.508,31.000) -- (84.192,31.000) -- (84.876,31.000) -- (85.560,31.000) -- (86.244,31.000) -- (86.928,31.000) -- (87.612,31.000) -- (88.296,31.000) -- (88.980,31.000) -- (89.664,31.000) -- (90.348,31.000) -- (91.032,31.000) -- (91.716,31.000) -- (92.400,31.000) -- (93.084,31.000) -- (93.768,31.000) -- (94.452,31.000) -- (95.136,31.000) -- (95.820,31.000) -- (96.504,31.000) -- (97.188,31.000) -- (97.872,31.000) -- (98.556,31.000) -- (99.240,31.000) -- (99.924,31.000) -- (100.608,31.000) -- (101.292,31.000) -- (101.976,31.000) -- (102.660,31.000) -- (103.344,31.000) -- (104.028,31.000) -- (104.712,31.000) -- (105.396,31.000) -- (106.080,31.000) -- (106.764,31.000) -- (107.448,31.000) -- (108.132,31.000) -- (108.816,31.000) -- (109.500,31.000) -- (110.184,31.000) -- (110.868,31.000) -- (111.552,31.000) -- (112.236,31.000) -- (112.920,31.000) -- (113.604,31.000) -- (114.288,31.000) -- (114.972,31.000) -- (115.656,31.000) -- (116.340,31.000) -- (117.024,31.000) -- (117.708,31.000) -- (118.392,31.000) -- (119.076,31.000) -- (119.760,31.000) -- (120.444,31.000) -- (121.128,31.000) -- (121.812,31.000) -- (122.496,31.000) -- (123.180,31.000) -- (123.864,31.000) -- (124.548,31.000) -- (125.232,31.000) -- (125.916,31.000) -- (126.600,31.000) -- (127.284,31.000) -- (127.968,31.000) -- (128.652,31.000) -- (129.336,31.000) -- (130.020,31.000) -- (130.704,31.000) -- (131.388,31.000) -- (132.072,31.000) -- (132.756,31.000) -- (133.440,31.000) -- (134.124,31.001) -- (134.808,31.003) -- (135.492,31.005) -- (136.176,31.011) -- (136.860,31.024) -- (137.544,31.047) -- (138.228,31.091) -- (138.912,31.173) -- (139.596,31.316) -- (140.280,31.564) -- (140.964,31.976) -- (141.648,32.640) -- (142.332,33.673) -- (143.016,35.229) -- (143.700,37.487) -- (144.384,40.647) -- (145.068,44.906) -- (145.752,50.419) -- (146.436,57.266) -- (147.120,65.399) -- (147.804,74.605) -- (148.488,84.485) -- (149.172,94.457) -- (149.856,103.804) -- (150.540,111.746) -- (151.224,117.542) -- (151.908,120.608) -- (152.592,120.607) -- (153.276,117.512) -- (153.960,111.614) -- (154.644,103.480) -- (155.328,93.858) -- (156.012,83.566) -- (156.696,73.376) -- (157.380,63.921) -- (158.064,55.639) -- (158.748,48.760) -- (159.432,43.326) -- (160.116,39.234) -- (160.800,36.292) -- (161.484,34.272) -- (162.168,32.946) -- (162.852,32.112) -- (163.536,31.611) -- (164.220,31.323) -- (164.904,31.164) -- (165.588,31.080) -- (166.272,31.037) -- (166.956,31.017) -- (167.640,31.007) -- (168.324,31.003) -- (169.008,31.001) -- (169.692,31.000) -- (170.376,31.000) -- (171.060,31.000) -- (171.744,31.000) -- (172.428,31.000) -- (173.112,31.000) -- (173.796,31.000) -- (174.480,31.000) -- (175.164,31.000) -- (175.848,31.000) -- (176.532,31.000) -- (177.216,31.000) -- (177.900,31.000) -- (178.584,31.000) -- (179.268,31.000) -- (179.952,31.000) -- (180.636,31.000) -- (181.320,31.000) -- (182.004,31.000) -- (182.688,31.000) -- (183.372,31.000) -- (184.056,31.000) -- (184.740,31.000) -- (185.424,31.000) -- (186.108,31.000) -- (186.792,31.000) -- (187.476,31.000) -- (188.160,31.000) -- (188.844,31.000) -- (189.528,31.000) -- (190.212,31.000) -- (190.896,31.000) -- (191.580,31.000) -- (192.264,31.000) -- (192.948,31.000) -- (193.632,31.000) -- (194.316,31.000) -- (195.000,31.000);
+\node[inner sep=1pt,anchor=west,font=\small] at (239.000,148.000) {\textbf{Window minus Gaussian}};
+\draw[draw=rulegray,line width=.55pt] (242.000,31.200) -- (413.000,31.200);
+\node[inner sep=1pt,anchor=east,font=\footnotesize,text=stone] at (238.000,31.200) {$-.08$};
+\draw[draw=rulegray,line width=.55pt] (242.000,55.600) -- (413.000,55.600);
+\node[inner sep=1pt,anchor=east,font=\footnotesize,text=stone] at (238.000,55.600) {$-.04$};
+\draw[draw=stone,line width=.7pt] (242.000,80.000) -- (413.000,80.000);
+\node[inner sep=1pt,anchor=east,font=\footnotesize,text=stone] at (238.000,80.000) {$0$};
+\draw[draw=rulegray,line width=.55pt] (242.000,104.400) -- (413.000,104.400);
+\node[inner sep=1pt,anchor=east,font=\footnotesize,text=stone] at (238.000,104.400) {$.04$};
+\draw[draw=rulegray,line width=.55pt] (242.000,116.600) -- (413.000,116.600);
+\node[inner sep=1pt,anchor=east,font=\footnotesize,text=stone] at (238.000,116.600) {$.06$};
+\draw[draw=rulegray,line width=.55pt] (242.000,31.000) -- (242.000,116.600);
+\node[inner sep=1pt,anchor=center,font=\footnotesize,text=stone] at (242.000,18.000) {$0$};
+\draw[draw=rulegray,line width=.55pt] (327.500,31.000) -- (327.500,116.600);
+\node[inner sep=1pt,anchor=center,font=\footnotesize,text=stone] at (327.500,18.000) {$0.5$};
+\draw[draw=rulegray,line width=.55pt] (370.250,31.000) -- (370.250,116.600);
+\node[inner sep=1pt,anchor=center,font=\footnotesize,text=stone] at (370.250,18.000) {$a$};
+\draw[draw=rulegray,line width=.55pt] (413.000,31.000) -- (413.000,116.600);
+\node[inner sep=1pt,anchor=center,font=\footnotesize,text=stone] at (413.000,18.000) {$1$};
+\draw[draw=ember,line width=1.45pt,dash pattern=on 4pt off 2pt] (242.000,42.420) -- (242.684,42.418) -- (243.368,42.412) -- (244.052,42.402) -- (244.736,42.388) -- (245.420,42.370) -- (246.104,42.349) -- (246.788,42.323) -- (247.472,42.294) -- (248.156,42.261) -- (248.840,42.224) -- (249.524,42.183) -- (250.208,42.138) -- (250.892,42.090) -- (251.576,42.038) -- (252.260,41.982) -- (252.944,41.922) -- (253.628,41.859) -- (254.312,41.792) -- (254.996,41.722) -- (255.680,41.648) -- (256.364,41.571) -- (257.048,41.490) -- (257.732,41.406) -- (258.416,41.319) -- (259.100,41.228) -- (259.784,41.134) -- (260.468,41.038) -- (261.152,40.938) -- (261.836,40.835) -- (262.520,40.729) -- (263.204,40.621) -- (263.888,40.510) -- (264.572,40.397) -- (265.256,40.280) -- (265.940,40.162) -- (266.624,40.041) -- (267.308,39.919) -- (267.992,39.794) -- (268.676,39.667) -- (269.360,39.539) -- (270.044,39.409) -- (270.728,39.277) -- (271.412,39.144) -- (272.096,39.010) -- (272.780,38.875) -- (273.464,38.739) -- (274.148,38.603) -- (274.832,38.466) -- (275.516,38.329) -- (276.200,38.191) -- (276.884,38.054) -- (277.568,37.917) -- (278.252,37.781) -- (278.936,37.645) -- (279.620,37.511) -- (280.304,37.377) -- (280.988,37.245) -- (281.672,37.115) -- (282.356,36.987) -- (283.040,36.862) -- (283.724,36.739) -- (284.408,36.618) -- (285.092,36.501) -- (285.776,36.388) -- (286.460,36.278) -- (287.144,36.172) -- (287.828,36.071) -- (288.512,35.974) -- (289.196,35.883) -- (289.880,35.797) -- (290.564,35.717) -- (291.248,35.643) -- (291.932,35.575) -- (292.616,35.514) -- (293.300,35.461) -- (293.984,35.416) -- (294.668,35.378) -- (295.352,35.349) -- (296.036,35.329) -- (296.720,35.318) -- (297.404,35.316) -- (298.088,35.325) -- (298.772,35.344) -- (299.456,35.374) -- (300.140,35.416) -- (300.824,35.469) -- (301.508,35.534) -- (302.192,35.611) -- (302.876,35.702) -- (303.560,35.805) -- (304.244,35.923) -- (304.928,36.054) -- (305.612,36.200) -- (306.296,36.360) -- (306.980,36.535) -- (307.664,36.726) -- (308.348,36.933) -- (309.032,37.156) -- (309.716,37.395) -- (310.400,37.651) -- (311.084,37.923) -- (311.768,38.213) -- (312.452,38.520) -- (313.136,38.844) -- (313.820,39.187) -- (314.504,39.546) -- (315.188,39.924) -- (315.872,40.320) -- (316.556,40.734) -- (317.240,41.166) -- (317.924,41.616) -- (318.608,42.084) -- (319.292,42.570) -- (319.976,43.074) -- (320.660,43.595) -- (321.344,44.134) -- (322.028,44.690) -- (322.712,45.262) -- (323.396,45.852) -- (324.080,46.457) -- (324.764,47.078) -- (325.448,47.715) -- (326.132,48.366) -- (326.816,49.031) -- (327.500,49.710) -- (328.184,50.402) -- (328.868,51.106) -- (329.552,51.821) -- (330.236,52.547) -- (330.920,53.283) -- (331.604,54.028) -- (332.288,54.781) -- (332.972,55.541) -- (333.656,56.307) -- (334.340,57.079) -- (335.024,57.854) -- (335.708,58.632) -- (336.392,59.412) -- (337.076,60.192) -- (337.760,60.972) -- (338.444,61.749) -- (339.128,62.524) -- (339.812,63.295) -- (340.496,64.060) -- (341.180,64.818) -- (341.864,65.568) -- (342.548,66.309) -- (343.232,67.039) -- (343.916,67.757) -- (344.600,68.462) -- (345.284,69.154) -- (345.968,69.830) -- (346.652,70.489) -- (347.336,71.131) -- (348.020,71.754) -- (348.704,72.358) -- (349.388,72.942) -- (350.072,73.504) -- (350.756,74.044) -- (351.440,74.561) -- (352.124,75.054) -- (352.808,75.524) -- (353.492,75.969) -- (354.176,76.390) -- (354.860,76.785) -- (355.544,77.155) -- (356.228,77.500) -- (356.912,77.819) -- (357.596,78.114) -- (358.280,78.383) -- (358.964,78.628) -- (359.648,78.850) -- (360.332,79.048) -- (361.016,79.223) -- (361.700,79.377) -- (362.384,79.510) -- (363.068,79.623) -- (363.752,79.718) -- (364.436,79.797) -- (365.120,79.859) -- (365.804,79.908) -- (366.488,79.944) -- (367.172,79.969) -- (367.856,79.985) -- (368.540,79.995) -- (369.224,79.999) -- (369.908,80.000) -- (370.592,80.000) -- (371.276,80.001) -- (371.960,80.006) -- (372.644,80.015) -- (373.328,80.032) -- (374.012,80.059) -- (374.696,80.098) -- (375.380,80.150) -- (376.064,80.218) -- (376.748,80.305) -- (377.432,80.411) -- (378.116,80.539) -- (378.800,80.690) -- (379.484,80.867) -- (380.168,81.070) -- (380.852,81.302) -- (381.536,81.563) -- (382.220,81.855) -- (382.904,82.179) -- (383.588,82.535) -- (384.272,82.924) -- (384.956,83.347) -- (385.640,83.804) -- (386.324,84.294) -- (387.008,84.819) -- (387.692,85.377) -- (388.376,85.969) -- (389.060,86.592) -- (389.744,87.248) -- (390.428,87.933) -- (391.112,88.647) -- (391.796,89.389) -- (392.480,90.157) -- (393.164,90.948) -- (393.848,91.762) -- (394.532,92.594) -- (395.216,93.444) -- (395.900,94.309) -- (396.584,95.185) -- (397.268,96.071) -- (397.952,96.962) -- (398.636,97.857) -- (399.320,98.752) -- (400.004,99.644) -- (400.688,100.530) -- (401.372,101.407) -- (402.056,102.271) -- (402.740,103.120) -- (403.424,103.950) -- (404.108,104.758) -- (404.792,105.541) -- (405.476,106.297) -- (406.160,107.021) -- (406.844,107.713) -- (407.528,108.368) -- (408.212,108.985) -- (408.896,109.562) -- (409.580,110.095) -- (410.264,110.584) -- (410.948,111.027) -- (411.632,111.422) -- (412.316,111.767) -- (413.000,112.063);
+\draw[draw=ocean,line width=1.45pt] (242.000,80.000) -- (242.684,80.000) -- (243.368,80.000) -- (244.052,80.000) -- (244.736,80.000) -- (245.420,80.000) -- (246.104,80.000) -- (246.788,80.000) -- (247.472,80.000) -- (248.156,80.000) -- (248.840,80.000) -- (249.524,80.000) -- (250.208,80.000) -- (250.892,80.000) -- (251.576,80.000) -- (252.260,80.000) -- (252.944,80.000) -- (253.628,80.000) -- (254.312,80.000) -- (254.996,80.000) -- (255.680,80.000) -- (256.364,80.000) -- (257.048,80.000) -- (257.732,80.000) -- (258.416,80.000) -- (259.100,80.000) -- (259.784,80.000) -- (260.468,80.000) -- (261.152,80.000) -- (261.836,80.000) -- (262.520,80.000) -- (263.204,80.000) -- (263.888,80.000) -- (264.572,80.000) -- (265.256,80.000) -- (265.940,80.000) -- (266.624,80.000) -- (267.308,80.000) -- (267.992,80.000) -- (268.676,80.000) -- (269.360,80.000) -- (270.044,80.000) -- (270.728,80.000) -- (271.412,80.000) -- (272.096,80.000) -- (272.780,80.000) -- (273.464,80.000) -- (274.148,80.000) -- (274.832,80.000) -- (275.516,80.000) -- (276.200,80.000) -- (276.884,80.000) -- (277.568,80.000) -- (278.252,80.000) -- (278.936,80.000) -- (279.620,80.000) -- (280.304,80.000) -- (280.988,80.000) -- (281.672,80.000) -- (282.356,80.000) -- (283.040,80.000) -- (283.724,80.000) -- (284.408,80.000) -- (285.092,80.000) -- (285.776,80.000) -- (286.460,80.000) -- (287.144,80.000) -- (287.828,80.000) -- (288.512,80.000) -- (289.196,80.000) -- (289.880,80.000) -- (290.564,79.999) -- (291.248,79.999) -- (291.932,79.999) -- (292.616,79.999) -- (293.300,79.999) -- (293.984,79.999) -- (294.668,79.999) -- (295.352,79.999) -- (296.036,79.998) -- (296.720,79.998) -- (297.404,79.998) -- (298.088,79.998) -- (298.772,79.997) -- (299.456,79.997) -- (300.140,79.996) -- (300.824,79.996) -- (301.508,79.995) -- (302.192,79.994) -- (302.876,79.994) -- (303.560,79.993) -- (304.244,79.991) -- (304.928,79.990) -- (305.612,79.989) -- (306.296,79.987) -- (306.980,79.985) -- (307.664,79.982) -- (308.348,79.979) -- (309.032,79.976) -- (309.716,79.972) -- (310.400,79.968) -- (311.084,79.963) -- (311.768,79.957) -- (312.452,79.950) -- (313.136,79.943) -- (313.820,79.934) -- (314.504,79.923) -- (315.188,79.911) -- (315.872,79.898) -- (316.556,79.882) -- (317.240,79.864) -- (317.924,79.843) -- (318.608,79.819) -- (319.292,79.792) -- (319.976,79.760) -- (320.660,79.725) -- (321.344,79.684) -- (322.028,79.638) -- (322.712,79.585) -- (323.396,79.526) -- (324.080,79.458) -- (324.764,79.382) -- (325.448,79.296) -- (326.132,79.200) -- (326.816,79.092) -- (327.500,78.971) -- (328.184,78.835) -- (328.868,78.685) -- (329.552,78.518) -- (330.236,78.333) -- (330.920,78.129) -- (331.604,77.904) -- (332.288,77.658) -- (332.972,77.389) -- (333.656,77.096) -- (334.340,76.779) -- (335.024,76.436) -- (335.708,76.067) -- (336.392,75.673) -- (337.076,75.253) -- (337.760,74.809) -- (338.444,74.340) -- (339.128,73.850) -- (339.812,73.339) -- (340.496,72.812) -- (341.180,72.270) -- (341.864,71.719) -- (342.548,71.163) -- (343.232,70.608) -- (343.916,70.060) -- (344.600,69.525) -- (345.284,69.011) -- (345.968,68.525) -- (346.652,68.076) -- (347.336,67.672) -- (348.020,67.321) -- (348.704,67.031) -- (349.388,66.810) -- (350.072,66.665) -- (350.756,66.603) -- (351.440,66.628) -- (352.124,66.744) -- (352.808,66.954) -- (353.492,67.257) -- (354.176,67.654) -- (354.860,68.140) -- (355.544,68.711) -- (356.228,69.357) -- (356.912,70.071) -- (357.596,70.840) -- (358.280,71.651) -- (358.964,72.491) -- (359.648,73.344) -- (360.332,74.193) -- (361.016,75.024) -- (361.700,75.821) -- (362.384,76.570) -- (363.068,77.259) -- (363.752,77.876) -- (364.436,78.415) -- (365.120,78.869) -- (365.804,79.239) -- (366.488,79.525) -- (367.172,79.733) -- (367.856,79.872) -- (368.540,79.952) -- (369.224,79.990) -- (369.908,80.000) -- (370.592,80.000) -- (371.276,80.011) -- (371.960,80.049) -- (372.644,80.132) -- (373.328,80.277) -- (374.012,80.496) -- (374.696,80.800) -- (375.380,81.196) -- (376.064,81.686) -- (376.748,82.268) -- (377.432,82.937) -- (378.116,83.682) -- (378.800,84.489) -- (379.484,85.343) -- (380.168,86.222) -- (380.852,87.108) -- (381.536,87.977) -- (382.220,88.807) -- (382.904,89.578) -- (383.588,90.270) -- (384.272,90.867) -- (384.956,91.354) -- (385.640,91.722) -- (386.324,91.963) -- (387.008,92.074) -- (387.692,92.057) -- (388.376,91.916) -- (389.060,91.659) -- (389.744,91.296) -- (390.428,90.840) -- (391.112,90.304) -- (391.796,89.706) -- (392.480,89.059) -- (393.164,88.380) -- (393.848,87.684) -- (394.532,86.984) -- (395.216,86.294) -- (395.900,85.623) -- (396.584,84.982) -- (397.268,84.376) -- (397.952,83.812) -- (398.636,83.293) -- (399.320,82.822) -- (400.004,82.398) -- (400.688,82.021) -- (401.372,81.689) -- (402.056,81.400) -- (402.740,81.152) -- (403.424,80.939) -- (404.108,80.760) -- (404.792,80.610) -- (405.476,80.486) -- (406.160,80.384) -- (406.844,80.300) -- (407.528,80.233) -- (408.212,80.180) -- (408.896,80.138) -- (409.580,80.104) -- (410.264,80.079) -- (410.948,80.059) -- (411.632,80.043) -- (412.316,80.032) -- (413.000,80.023);
+\draw[draw=ink,line width=1.1pt,dotted] (242.000,80.000) -- (242.684,80.000) -- (243.368,80.000) -- (244.052,80.000) -- (244.736,80.000) -- (245.420,80.000) -- (246.104,80.000) -- (246.788,80.000) -- (247.472,80.000) -- (248.156,80.000) -- (248.840,80.000) -- (249.524,80.000) -- (250.208,80.000) -- (250.892,80.000) -- (251.576,80.000) -- (252.260,80.000) -- (252.944,80.000) -- (253.628,80.000) -- (254.312,80.000) -- (254.996,80.000) -- (255.680,80.000) -- (256.364,80.000) -- (257.048,80.000) -- (257.732,80.000) -- (258.416,80.000) -- (259.100,80.000) -- (259.784,80.000) -- (260.468,80.000) -- (261.152,80.000) -- (261.836,80.000) -- (262.520,80.000) -- (263.204,80.000) -- (263.888,80.000) -- (264.572,80.000) -- (265.256,80.000) -- (265.940,80.000) -- (266.624,80.000) -- (267.308,80.000) -- (267.992,80.000) -- (268.676,80.000) -- (269.360,80.000) -- (270.044,80.000) -- (270.728,80.000) -- (271.412,80.000) -- (272.096,80.000) -- (272.780,80.000) -- (273.464,80.000) -- (274.148,80.000) -- (274.832,80.000) -- (275.516,80.000) -- (276.200,80.000) -- (276.884,80.000) -- (277.568,80.000) -- (278.252,80.000) -- (278.936,80.000) -- (279.620,80.000) -- (280.304,80.000) -- (280.988,80.000) -- (281.672,80.000) -- (282.356,80.000) -- (283.040,80.000) -- (283.724,80.000) -- (284.408,80.000) -- (285.092,80.000) -- (285.776,80.000) -- (286.460,80.000) -- (287.144,80.000) -- (287.828,80.000) -- (288.512,80.000) -- (289.196,80.000) -- (289.880,80.000) -- (290.564,80.000) -- (291.248,80.000) -- (291.932,80.000) -- (292.616,80.000) -- (293.300,80.000) -- (293.984,80.000) -- (294.668,80.000) -- (295.352,80.000) -- (296.036,80.000) -- (296.720,80.000) -- (297.404,80.000) -- (298.088,80.000) -- (298.772,80.000) -- (299.456,80.000) -- (300.140,80.000) -- (300.824,80.000) -- (301.508,80.000) -- (302.192,80.000) -- (302.876,80.000) -- (303.560,80.000) -- (304.244,80.000) -- (304.928,80.000) -- (305.612,80.000) -- (306.296,80.000) -- (306.980,80.000) -- (307.664,80.000) -- (308.348,80.000) -- (309.032,80.000) -- (309.716,80.000) -- (310.400,80.000) -- (311.084,80.000) -- (311.768,80.000) -- (312.452,80.000) -- (313.136,80.000) -- (313.820,80.000) -- (314.504,80.000) -- (315.188,80.000) -- (315.872,80.000) -- (316.556,80.000) -- (317.240,80.000) -- (317.924,80.000) -- (318.608,80.000) -- (319.292,80.000) -- (319.976,80.000) -- (320.660,80.000) -- (321.344,80.000) -- (322.028,80.000) -- (322.712,80.000) -- (323.396,80.000) -- (324.080,80.000) -- (324.764,80.000) -- (325.448,80.000) -- (326.132,80.000) -- (326.816,80.000) -- (327.500,80.000) -- (328.184,80.000) -- (328.868,80.000) -- (329.552,80.000) -- (330.236,80.000) -- (330.920,80.000) -- (331.604,80.000) -- (332.288,80.000) -- (332.972,80.000) -- (333.656,80.000) -- (334.340,80.000) -- (335.024,80.000) -- (335.708,80.000) -- (336.392,80.000) -- (337.076,80.000) -- (337.760,80.000) -- (338.444,80.000) -- (339.128,80.000) -- (339.812,80.000) -- (340.496,80.000) -- (341.180,80.000) -- (341.864,80.000) -- (342.548,80.000) -- (343.232,80.000) -- (343.916,80.000) -- (344.600,80.000) -- (345.284,80.000) -- (345.968,80.000) -- (346.652,80.000) -- (347.336,80.000) -- (348.020,80.000) -- (348.704,80.000) -- (349.388,80.000) -- (350.072,79.999) -- (350.756,79.998) -- (351.440,79.996) -- (352.124,79.993) -- (352.808,79.986) -- (353.492,79.974) -- (354.176,79.952) -- (354.860,79.916) -- (355.544,79.857) -- (356.228,79.764) -- (356.912,79.623) -- (357.596,79.419) -- (358.280,79.135) -- (358.964,78.760) -- (359.648,78.290) -- (360.332,77.736) -- (361.016,77.129) -- (361.700,76.522) -- (362.384,75.987) -- (363.068,75.608) -- (363.752,75.463) -- (364.436,75.605) -- (365.120,76.043) -- (365.804,76.730) -- (366.488,77.564) -- (367.172,78.413) -- (367.856,79.140) -- (368.540,79.651) -- (369.224,79.919) -- (369.908,79.997) -- (370.592,80.003) -- (371.276,80.082) -- (371.960,80.356) -- (372.644,80.880) -- (373.328,81.628) -- (374.012,82.492) -- (374.696,83.322) -- (375.380,83.968) -- (376.064,84.323) -- (376.748,84.345) -- (377.432,84.061) -- (378.116,83.550) -- (378.800,82.915) -- (379.484,82.254) -- (380.168,81.646) -- (380.852,81.137) -- (381.536,80.744) -- (382.220,80.461) -- (382.904,80.272) -- (383.588,80.152) -- (384.272,80.081) -- (384.956,80.041) -- (385.640,80.020) -- (386.324,80.009) -- (387.008,80.004) -- (387.692,80.002) -- (388.376,80.001) -- (389.060,80.000) -- (389.744,80.000) -- (390.428,80.000) -- (391.112,80.000) -- (391.796,80.000) -- (392.480,80.000) -- (393.164,80.000) -- (393.848,80.000) -- (394.532,80.000) -- (395.216,80.000) -- (395.900,80.000) -- (396.584,80.000) -- (397.268,80.000) -- (397.952,80.000) -- (398.636,80.000) -- (399.320,80.000) -- (400.004,80.000) -- (400.688,80.000) -- (401.372,80.000) -- (402.056,80.000) -- (402.740,80.000) -- (403.424,80.000) -- (404.108,80.000) -- (404.792,80.000) -- (405.476,80.000) -- (406.160,80.000) -- (406.844,80.000) -- (407.528,80.000) -- (408.212,80.000) -- (408.896,80.000) -- (409.580,80.000) -- (410.264,80.000) -- (410.948,80.000) -- (411.632,80.000) -- (412.316,80.000) -- (413.000,80.000);
+\draw[draw=ember,line width=1.45pt,dash pattern=on 4pt off 2pt] (82.000,0.000) -- (107.000,0.000);
+\node[inner sep=1pt,anchor=west,font=\footnotesize,text=ink] at (114.000,0.000) {$m=7$};
+\draw[draw=ocean,line width=1.45pt] (178.000,0.000) -- (203.000,0.000);
+\node[inner sep=1pt,anchor=west,font=\footnotesize,text=ink] at (210.000,0.000) {$m=63$};
+\draw[draw=ink,line width=1.1pt,dotted] (275.000,0.000) -- (300.000,0.000);
+\node[inner sep=1pt,anchor=west,font=\footnotesize,text=ink] at (307.000,0.000) {$m=511$};
+\end{tikzpicture}
+\caption{The window narrows as the degree grows. The error is displayed on the full physical range $0\le x\le1$. The plots are illustrative. The bounds in Table~\ref{tab:windows} use interval subdivision.}\label{fig:profiles}
+\end{figure}
+
+\subsection{Certifying the approximation}
+For $1/4\le c\le3/10$, a range containing all $c_i$,
+\[
+          B_c'(z)=z(2c-9/8-5cz/4)(1-z/8)^7.
+\]
+Thus the two responses are increasing up to $z=0$ and decreasing
+afterwards. On either side, crossed endpoint values of the two
+functions enclose the error on any subinterval. For a tighter
+enclosure on short intervals also use linear interpolation.
+On the stated range $0<B_c\le1$, $|B_c'|\le3$, $|B_c''|\le8$
+by differentiation and the triangle inequality. Since
+$0<\gamma\le m/3$, the absolute second derivative of the
+difference is bounded by
+\[
+            8m+9m(m-1)+2\gamma+4\gamma^2\le16m^2 .
+\]
+On an interval of length $w$ the maximum absolute error is
+therefore at most the larger absolute endpoint error plus
+$2m^2w^2$. This follows by comparison with the two parabolas
+of constant second derivative $\pm16m^2$ through the endpoints.
+
+The reader starts with $[-1,0]$ and $[0,7/9]$. Bisect the interval
+having the largest upper bound, keeping the best lower witness
+from all evaluated points. Stop when the difference is at most
+$10^{-7}$. Directed integer calculations use scale $2^{92}$.
+For $0\le t<p=2^{44}$ the bound
+\[
+             (1-t/p)^p\le e^{-t}\le (1+t/p)^{-p}
+\]
+uses only $1+s\le e^s$ and repeated squaring. Both ends are
+rounded outwards at each step. The code reports a bracket and
+a rational lower witness. If its budget is exceeded, it reports
+no approximation guarantee.
+
+\subsection{Three ways to estimate the same polynomial}\label{s:trial}
+We compare representations of $\operatorname{tr}(\rho^2\mathcal R(\rho))$.
+For independent ideal observations of the desired mean and magnitude
+at most $A_0$, Hoeffding's inequality \cite{Hoeffding} gives the
+sufficient prescription
+\begin{equation}\label{trials}
+              N(A_0)=\lceil73780 A_0^2\rceil
+\end{equation}
+for sampling error $0.01$ and failure probability at most $0.05$.
+Indeed $2\log(40)/(0.01)^2<73780$. Add the approximation error
+when estimating the Gaussian trace. This comparison supposes
+access to normalized ideal measurements for all the stated terms.
+In particular the direct factors can require mixed parity.
+It does not include phase synthesis errors, state preparation
+costs, device noise, or any variance improvement beyond a range bound.
+
+\smallskip\noindent\textbf{Direct.}
+In the direct parallel prescription \cite[Theorem~3.2]{Martyn},
+normalize the two amplitudes by their norms. Restoring the desired
+mean multiplies a unit-range observation by $A_0=K(S)^2$.
+Each amplitude has degree $q=5m$. This representation uses a
+single product.
+
+\smallskip\noindent\textbf{Signed products of squares.}
+Let $T_j(\cos\theta)=\cos(j\theta)$. A word here is a product
+of squared Chebyshev polynomials. For an exact signed representation
+$\mathcal R=\sum_j a_j W_j$, sampling the word proportionally to
+$|a_j|$ gives $A_0=\sum_j|a_j|$ for unit-range word estimates.
+All coefficients are charged, including that of the empty word,
+which measures the purity. Each word is one at $x=1$ and lies
+in $[0,1]$ at $a$. Consequently even allowing arbitrary orders
+and lengths,
+\begin{equation}\label{word}
+      \sum_j |a_j|\ \ge\
+      \sum_j a_j(2W_j(a)-1)= 2-\mathcal R(1).
+\end{equation}
+This is a lower bound on the prescription \eqref{trials} within
+that exact dictionary. It is not a lower bound on the required
+number of observations for general trace estimation.
+
+\smallskip\noindent\textbf{A serial term and a signed remainder.}
+Allow one additional term $\operatorname{tr}(\rho f(\rho))$
+with $\deg f\le q$. This is the sort of flexibility offered by a
+basis decomposition \cite[Section~4]{Martyn}. We give a specific
+bound for these windows. Write
+\[
+        \mathcal R(x)=\sum_{j=0}^{10m}a_j T_{2j}(x),\qquad
+        E=\sum_{j>(q-1)/2}|a_j|.
+\]
+The serial term takes $f=x\sum_{j\le(q-1)/2}a_jT_{2j}$,
+of norm at most $1+E$. For $j\le q$ use $T_{2j}=2T_j^2-1$.
+For $q<j\le2q$ write $i+k=j$ with $i,k$ as equal as possible
+and use
+\[
+               T_{2j}=2T_{2i}T_{2k}-T_{2(i-k)} ,
+                    \qquad i\ge k.
+\]
+Expanding each even Chebyshev polynomial as before costs at
+most $2\cdot3^2+3=21$ in absolute coefficient sum. Each word
+uses at most two squares of orders at most $q$. Hence this exact
+mixed representation has $A_0\le1+22E$.
+
+\begin{lemma}\label{tail}
+Both lists have $E\le (4/3)(3/32)^m$. In particular the mixed
+prescription is at most $73{,}781$ trials for $m\ge7$.
+\end{lemma}
+\begin{proof}
+With $x=\cos\theta$ and $w=e^{2\mathrm i\theta}$ we have
+$z=(4(w+w^{-1})-1)/9$. On the circle $|w|=4$ put
+$y=\cos(\arg w)$ so that $z=\xi+\mathrm i\eta$ with
+\[
+ \xi=(17y-1)/9,\qquad \eta^2=25(1-y^2)/9 .
+\]
+Since $1+z+cz^2=1-1/(4c)+c(z+1/(2c))^2$ and
+$c\ge1/4$, the modulus of $B_c(z)$ is at most
+\begin{equation}\label{ell}
+  \big(1+\xi+\tfrac3{10}(\xi^2+\eta^2)\big)
+       \big(1-\xi/4+(\xi^2+\eta^2)/64\big)^4\le3.
+\end{equation}
+For a short rational check of the last inequality, subtract
+the left side from three, expand at $y=-1+t$ and $y=t$,
+and convert both to the degree-ten Bernstein basis on $[0,1]$
+as in Section~\ref{s:check}. The certificate details are
+given there.
+The Laurent coefficient at $w^j$ is $a_j/2$ for $j>0$,
+so integration on this circle gives $|a_j|\le2\cdot3^m4^{-j}$.
+The geometric tail starts at $(5m+1)/2$, giving the stated bound.
+At $m=7$, $73780(1+22E)^2<73781$ already.
+\end{proof}
+
+For genuinely high oscillation one can get the opposite ranking.
+For example, at frequency $4096$ a direct product for
+$\operatorname{tr}(\rho^2\cos^4(4096\rho))$ costs $73{,}780$
+trials by \eqref{trials} with certified approximation error at
+most $2^{-19}$. With serial degree capped at $4300$ the signed
+dictionary of \cite{Waves} requires a prescription of at least
+$28{,}881{,}610$ trials, even with trace bias $0.001$ allowed.
+That result concerns its specified dictionary and bias. The distinction matters when selecting a measurement strategy.
+
+
+\section{How to check the calculations}\label{s:check}
+
+\subsection{A polynomial of degree ten suffices}
+The program takes triples $(a_i,h_i,n_i)$ with rational projection
+$a_i$, rational squared height $h_i\ge0$ and positive multiplicity
+$n_i$. A proposed split gives integer counts between zero and $n_i$.
+Subtracting them from the input counts gives the second factor.
+Thus the identity is exact without expanding the response. To
+recover the complex factors take the indicated copies of
+$x-a_i-\mathrm i\sqrt{h_i}$ and attach $H^{-1/2}$ to one product.
+
+Split the interval at $(l+r)/2$. For each half take the probe
+$x_0$ in that half. A squared factor or the full response may
+have the form $\prod_{j=1}^p(W Q_{i_j})$, with a common product
+$W$ and one extra quadratic in each packet. For counts $k_i$,
+take $\lfloor k_i/p\rfloor$ copies of each type in $W$ if the
+remainders sum to $p$. By the arithmetic and geometric mean
+inequality for the nonnegative packet ratios it is enough to prove
+\[
+             W(x)\frac1p\sum_{j=1}^p
+                  \frac{Q_{i_j}(x)}{Q_{i_j}(x_0)}
+                     \ \le\ W(x_0).
+\]
+Alternatively $p=1$ checks the entire product directly. In our
+examples $p=m,m,2m$ for the two rows and the whole, with
+$W=((x+3a)^2(x-3a)^2)^2$. The difference has degree ten
+for every $m$.
+
+Map each test interval to $[0,1]$. Write the difference
+as $\sum_{k=0}^d f_k t^k$. Its coefficients in the Bernstein basis
+$\binom di t^i(1-t)^{d-i}$ are
+\[
+                  b_i=\sum_{k\le i}
+                        \frac{\binom ik}{\binom dk} f_k,
+\]
+by expanding $t^k(t+1-t)^{d-k}$. Nonnegative coefficients suffice.
+Otherwise subdivide by bisection within the stated budget. Splitting
+at the probe itself first makes an interior equality into a boundary
+equality. The fourteen certificates each pass on twelve pieces, four
+per product. For \eqref{ell}, the least Bernstein coefficients
+of the difference from three on $[-1,0]$ and $[0,1]$ are respectively
+\[
+         \frac{399319862593}{1950396973056},
+         \qquad \frac{4424104148835127}{6093597400104960}.
+\]
+
+\subsection{Comparison on identical inputs}
+The two lists are called \texttt{peak} and \texttt{move} in the
+data. We report counts of states, transitions and bytes so that
+machine speed does not enter the comparison. All trial prescriptions
+include the ceiling and use the same normalized polynomial at a given
+$m$ and list.
+
+\begin{table}[htb]
+\centering\small
+\caption{First list. Degree refers to the response. The bias column bounds the Gaussian error
+from above. Direct, mixed and words compare the ideal prescriptions
+in \eqref{trials}. File sizes are for the proofs alone.
+The second-list proofs each use three more bytes.}
+\label{tab:windows}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$m$ & Degree & Bias & Direct & Mixed $\le$ & Words $\ge$ & Bytes\\
+\midrule
+7 & 140 & .073254 & 128,459 & 73,781 & 205,484 & 280\\
+15 & 300 & .048035 & 128,459 & 73,781 & 268,181 & 354\\
+31 & 620 & .031951 & 128,459 & 73,781 & 292,899 & 498\\
+63 & 1,260 & .021967 & 128,459 & 73,781 & 295,106 & 789\\
+127 & 2,540 & .015197 & 128,459 & 73,781 & 295,120 & 1,367\\
+255 & 5,100 & .010616 & 128,459 & 73,781 & 295,120 & 2,519\\
+511 & 10,220 & .007438 & 128,459 & 73,781 & 295,120 & 4,826\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\smallskip\noindent\textbf{Candidate search.}
+We ran the cyclic and polished assignments of \cite{Polish}
+at 32 bits on the first two \texttt{peak} inputs. For $m=7$,
+cyclic gives $389{,}414$ trials. Eight count splits with the
+solver of \cite{Lift} at 28 bits give a feasible upper prescription
+of $228{,}704$, with no optimality proof. The polished squared
+cost and the optimum belong to
+\[
+ \begin{aligned}
+   K_{\rm polish}^2 &\in [1.319507551020,\ 1.319507551021],\\
+   K_*^2            &\in [1.319507230231,\ 1.319507230232].
+ \end{aligned}
+\]
+Both give $128{,}459$ trials. For $m=15$ the cyclic, polished and
+optimal rows are again strictly ordered in squared cost and all
+three give the same integer prescription. At $m=7$ polishing
+already obtains the large improvement over cyclic to within
+one trial. Exact optimization supplies the missing guarantee.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=1pt,y=1pt,text=ink,line cap=round,line join=round,font=\small]
+\node[inner sep=1pt,anchor=west,font=\small] at (2.000,132.000) {\textbf{Sufficient ideal trials, first list with $m=7$}};
+\node[inner sep=1pt,anchor=west,font=\footnotesize,text=ink] at (2.000,108.000) {Cyclic};
+\path[fill=rulegray!30] (94.000,104.000) rectangle (338.000,112.000);
+\path[fill=stone] (94.000,104.000) rectangle (338.000,112.000);
+\node[inner sep=1pt,anchor=east,font=\footnotesize,text=stone] at (400.000,108.000) {389,414};
+\node[inner sep=1pt,anchor=west,font=\footnotesize,text=ink] at (2.000,88.000) {Count search};
+\path[fill=rulegray!30] (94.000,84.000) rectangle (338.000,92.000);
+\path[fill=stone] (94.000,84.000) rectangle (237.302,92.000);
+\node[inner sep=1pt,anchor=east,font=\footnotesize,text=stone] at (400.000,88.000) {228,704};
+\node[inner sep=1pt,anchor=west,font=\footnotesize,text=ink] at (2.000,68.000) {Polished};
+\path[fill=rulegray!30] (94.000,64.000) rectangle (338.000,72.000);
+\path[fill=ocean] (94.000,64.000) rectangle (174.490,72.000);
+\node[inner sep=1pt,anchor=east,font=\footnotesize,text=ocean] at (400.000,68.000) {128,459};
+\node[inner sep=1pt,anchor=west,font=\footnotesize,text=ink] at (2.000,48.000) {Optimal direct};
+\path[fill=rulegray!30] (94.000,44.000) rectangle (338.000,52.000);
+\path[fill=ocean] (94.000,44.000) rectangle (174.490,52.000);
+\node[inner sep=1pt,anchor=east,font=\footnotesize,text=ocean] at (400.000,48.000) {128,459};
+\node[inner sep=1pt,anchor=west,font=\footnotesize,text=ink] at (2.000,28.000) {Mixed bound};
+\path[fill=rulegray!30] (94.000,24.000) rectangle (338.000,32.000);
+\path[fill=ember] (94.000,24.000) rectangle (140.230,32.000);
+\node[inner sep=1pt,anchor=east,font=\footnotesize,text=ember] at (400.000,28.000) {73,781};
+\end{tikzpicture}
+\caption{The first four rows split the same response into two amplitudes of degree $35$. The last row allows an additional serial term. It is an upper bound for that construction. The common rule \eqref{trials} gives no trial saving from proving exactness after polishing.}\label{fig:costs}
+\end{figure}
+
+\smallskip\noindent\textbf{An existing proof method.}
+To give the score and count algorithm of \cite{Circles} the
+same probes, change coordinates to $t=x/a$ and use its endpoint
+arithmetic at $t=\pm1$ with the indicated scores. We use only
+the lower calculation. Its interval localization hypothesis is
+unavailable, so the upper check on $[-1,1]$ in $x$ is the one
+given here. This combination also proves the optimum on the
+three tested first-list instances. At $m=7,15,31$ the earlier
+table reaches $1{,}540$, $6{,}836$ and $28{,}804$ simultaneous
+states and uses $93{,}484$, $905{,}564$ and $7{,}975{,}212$
+transitions, respectively. The product test uses one residual
+per type. The second-list remainder calculation needs at most
+five current prices. These counts describe the algorithms as
+run. They do not bound the cost of other methods from below.
+
+\smallskip\noindent\textbf{Independent checks.}
+An independent reader reconstructs the fifth-root floors,
+checks the balanced counts and verifies the gate means.
+It uses the cheapest necessary changes argument from
+Theorem~\ref{both} without the remainder table. It reproduces
+the direct trial prescription on all fourteen inventories.
+The primary reader checks its continuous polynomial inequalities
+by rational arithmetic.
+
+The Lean development gives two optimality implications
+for odd row size with odd integer scores of total zero.
+They apply to arbitrary nonnegative columns positive at the two
+probes. One uses the product bound, the other uses the skip and
+inclusion inequalities on a stated table of reachable prices.
+Both take the continuous upper bounds for the selected rows as
+hypotheses. The gate inequality and its extension to a list by a
+mean constraint are proved separately. These statements do not
+formally verify the Python code, the instance files, the full
+separation proof or the approximation and resource tables.
+
+\smallskip\noindent\textbf{Data and contributions.}
+The \href{https://github.com/nazeeh111/open-physics/tree/main/problems/parallel-qsp/probes}{data and readers}
+include both inventories at seven sizes, all proof files, the
+continuous error calculations and the comparison programs.
+Martyn, Rossi, Cheng, Liu and Chuang introduced the parallel
+application. The count lower bound adapts the alternating
+argument of \cite{Quota}. Generative AI assisted with the
+mathematics, software, formal proofs, writing, graphics and
+internal review. One independent AI review contributed the
+compactness argument for the strict supremum gap. This
+preprint has not received external peer review.
+
+\clearpage
+\begin{thebibliography}{99}
+\small\raggedright\setlength{\itemsep}{3pt}
+\bibitem{Direct}
+N.~Abdul-Hadi, \emph{Direct factorization costs in parallel quantum signal processing}, preprint, 2026.
+\href{https://github.com/nazeeh111/open-physics/blob/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/paper/direct.pdf}{Archived version}.
+
+\bibitem{Waves}
+N.~Abdul-Hadi, \emph{When one product beats a mixture in parallel quantum signal processing}, preprint, 2026.
+\href{https://github.com/nazeeh111/open-physics/blob/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/paper/waves.pdf}{Archived version}.
+
+\bibitem{Lift}
+N.~Abdul-Hadi, \emph{How root heights affect balanced polynomial factors on an interval}, preprint, 2027.
+\href{https://github.com/nazeeh111/open-physics/blob/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/paper/lift.pdf}{Archived version}.
+
+\bibitem{Polish}
+N.~Abdul-Hadi, \emph{A checked alternative to cyclic assignment},
+software and verification notes, 2027.
+\href{https://github.com/nazeeh111/open-physics/blob/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/tradeoffs/factor/POLISH.md}{Source and examples}.
+
+\bibitem{Circles}
+N.~Abdul-Hadi, \emph{The sharp degree exponent for balanced polynomial factors on an interval},
+preprint, 2027.
+\href{https://github.com/nazeeh111/open-physics/blob/d6043b1bdd371bb11458ead3d710b022bc1dd375/problems/parallel-qsp/paper/circles.pdf}{Archived version}.
+
+\bibitem{Quota}
+N.~Abdul-Hadi, \emph{Certifying polynomial factorization costs with one count inequality}, preprint, 2027.
+\href{https://github.com/nazeeh111/open-physics/blob/d6043b1bdd371bb11458ead3d710b022bc1dd375/problems/parallel-qsp/tradeoffs/quota/quota.pdf}{Archived version}.
+
+\bibitem{Group}
+J.~Ar\'aoz, L.~Evans, R.~E.~Gomory and E.~L.~Johnson,
+\emph{Cyclic group and knapsack facets},
+Math. Program. \textbf{96} (2003), 377--408. \doi{10.1007/s10107-003-0390-x}.
+
+\bibitem{Borwein}
+P.~B.~Borwein, \emph{Exact inequalities for the norms of factors of
+polynomials}, Canad. J. Math. \textbf{46} (1994), 687--698.
+\doi{10.4153/CJM-1994-038-8}.
+
+\bibitem{Hoeffding}
+W.~Hoeffding, \emph{Probability inequalities for sums of bounded random
+variables}, J. Amer. Statist. Assoc. \textbf{58} (1963), 13--30.
+\doi{10.1080/01621459.1963.10500830}.
+
+\bibitem{IK}
+O.~H.~Ibarra and C.~E.~Kim, \emph{Fast approximation algorithms
+for the knapsack and sum of subset problems},
+J. ACM \textbf{22} (1975), 463--468. \doi{10.1145/321906.321909}.
+
+\bibitem{Martyn}
+J.~M.~Martyn, Z.~M.~Rossi, K.~Z.~Cheng, Y.~Liu and I.~L.~Chuang,
+\emph{Parallel quantum signal processing via polynomial factorization},
+Quantum \textbf{9} (2025), 1834. \doi{10.22331/q-2025-08-27-1834}.
+\arx{2409.19043}.
+
+\bibitem{MSK}
+K.~Muramatsu, R.~Senda and A.~Kawachi,
+\emph{Analysis of measurement cost via polynomial factorization in
+parallel quantum signal processing}, QIT55, poster, November 5, 2026.
+\href{https://ken.ieice.org/ken/paper/20261105y2a6/eng/}{IEICE meeting abstract}.
+
+\bibitem{Ng}
+C.~T.~Ng, M.~S.~Barketau, T.~C.~E.~Cheng and M.~Y.~Kovalyov,
+\emph{\textquotedblleft Product Partition\textquotedblright\ and related
+problems of scheduling and systems reliability: computational complexity
+and approximation}, Eur. J. Oper. Res. \textbf{207} (2010), 601--604.
+\doi{10.1016/j.ejor.2010.05.034}.
+
+\bibitem{PR}
+I.~E.~Pritsker and S.~Ruscheweyh, \emph{Inequalities for products of
+polynomials I}, Math. Scand. \textbf{104} (2009), 147--160.
+\arx{1307.5455}.
+\end{thebibliography}
+\end{document}

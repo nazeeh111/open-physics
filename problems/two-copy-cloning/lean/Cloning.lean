@@ -75,3 +75,11 @@ import Cloning.TraceTransfer
 import Cloning.TraceScalar
 import Cloning.WeightedCycle
 import Cloning.ResponseSplit
+import Cloning.ReuseValue
+import Cloning.ReflectionBounds
+import Cloning.SignedLimits
+import Cloning.SignedGame
+import Cloning.SignedMass
+import Cloning.SignedRows
+import Cloning.SignedModel
+import Cloning.SignedTrial
