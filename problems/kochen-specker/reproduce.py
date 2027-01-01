@@ -94,6 +94,8 @@ def trace(path, command, data=None, keep_rows=True):
         if keep_rows:
             publish_local(rows, path.with_suffix(".txt"))
         publish_local(proof, path)
+        if path.samefile(proof):
+            return proof.stat()
 
 
 @lru_cache(None)
@@ -494,7 +496,7 @@ def ordinary(p):
     exe = (build("plan", "src/complete.cpp", "-DORDER", "-DSHARP", "-lz") if p.order
            else build("sharp25", "src/complete.cpp", "-DSHARP", "-lz"))
     proof = replay.paths(p)[0]
-    trace(proof, [exe, p.n, BASIS, 200000000, p.part, p.parts, p.lo, p.hi])
+    return trace(proof, [exe, p.n, BASIS, 200000000, p.part, p.parts, p.lo, p.hi])
 
 
 def sat25():
@@ -633,11 +635,11 @@ def stars():
 
 @stage
 def dense():
-    """All order-26 cases with 14 or more bases, including their geometry."""
+    """All order-26 cases with 13 or more bases, including their geometry."""
     import dense as layers
     masses(26)
     ordinary_readers()
-    layers.verify(14, False, ordinary)
+    layers.verify(13, False, ordinary, discard_new=os.environ.get("KS_KEEP_DENSE") != "1")
 
 
 def main():
