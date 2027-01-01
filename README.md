@@ -2,6 +2,18 @@
 
 Public research notes on physics, with the papers, calculations and checks behind each stated result.
 
+## How can a spin ladder need 386 spins if only neighbors are entangled as pairs?
+
+**[Quantum Ruler](problems/quantum-ruler/README.md)** · [Try the two-spin map](https://nazeeh111.github.io/quantum-ruler/#pair-map) · [Ladder preprint](problems/quantum-ruler/docs/quantum-ruler.pdf) · [Heating preprint](problems/quantum-ruler/docs/bonds.pdf)
+
+[![In the ideal fitted ladder, pair entanglement stops at one bond. A group spanning at least 193 complete rungs is unavoidable.](problems/quantum-ruler/docs/two-ranges.svg)](https://nazeeh111.github.io/quantum-ruler/#pair-map)
+
+At 70 mK in the **ideal zero-field model of DIMPY**, every nearest-neighbor pair is entangled. Every more distant pair is separable. Still, every decomposition of the full state into pure products must put positive weight on a group containing **193 consecutive complete rungs**, a nominal span of 144.08 nm. The [two published peak constraints](problems/quantum-ruler/docs/limits.md) admit an explanation with separate legs. A [matched neutron measurement](problems/quantum-ruler/docs/experiments.md) could rule out every such explanation in the material.
+
+A second [paper by Nazeeh Abdul-Hadi](problems/quantum-ruler/docs/bonds.pdf) asks how many of the same copper bonds must lose entanglement on warming. A falling average can leave every entangled bond entangled. The paper identifies the extra measurement that would settle the difference.
+
+[Reproduce the calculations](problems/quantum-ruler/docs/reproduce.md) · [Experimental sources](problems/quantum-ruler/docs/evidence.md) · [LaTeX and arXiv source archives](problems/quantum-ruler/paper/README.md) · [Offline instrument](https://github.com/nazeeh111/quantum-ruler/releases/tag/v0.6.0)
+
 **[Can a magnet remember a qubit?](problems/quantum-magnet/README.md)** A four-spin Ising ring relaxes 552 times more slowly than a tetrahedral memory in a [matched test](problems/quantum-magnet/paper/criterion.pdf#page=19). Yet at time 40 the tetrahedron recovers a Bell overlap of 0.992586 while every ring readout scores at most one half plus $3.19\times10^{-18}$. The [main preprint](problems/quantum-magnet/paper/screening.pdf) gives a polynomial lifetime bound for periodic three-dimensional commuting Pauli crystals under specified thermal noise. The general question remains open.
 
 ## Can a wave through thousands of cells improve the Weaire–Phelan foam?
@@ -276,6 +288,7 @@ The public arguments below cover the stated questions. The links distinguish the
 
 ## What is here
 
+- `problems/quantum-ruler/` contains the [spatial entanglement instrument](problems/quantum-ruler/README.md), two preprints, eleven material studies and the numerical proofs.
 - [Quantum magnet](problems/quantum-magnet/README.md) studies passive quantum memory in three dimensions, with [reproducible simulations](problems/quantum-magnet/REPRODUCE.md), proof files and arXiv source bundles.
 - [`problems/kelvin/`](problems/kelvin/README.md) holds Kelvin Atlas, the all-frequency comparison, finite-perimeter bounds and reproducible certificates.
 - [Saari’s conjecture](problems/saari/README.md) includes the proposed spatial four-body proof, a validated near miss, exact algebraic calculations and Lean 4 theorems.

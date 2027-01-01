@@ -55,6 +55,16 @@ The construction milestone is an independently certified upper endpoint below 5.
 
 The starting points are [Weaire and Phelan](https://doi.org/10.1080/09500839408241577), [Jeong on discrete repeats](https://hexagonmath.org/2612.00384v1) and [Jeong on the fixed torus](https://hexagonmath.org/2612.02396v2).
 
+<a id="quantum-ruler"></a>
+
+## Spatial entanglement in quantum magnets
+
+[Quantum Ruler](problems/quantum-ruler/README.md) asks which spatial restrictions on a pure-state decomposition survive a measurement. Allow arbitrary entanglement within a permitted group, arbitrary classical correlations between groups and different partitions for different members of the mixture. In the ladder problem test even the null that only the two entire legs are required.
+
+The [first paper](problems/quantum-ruler/docs/quantum-ruler.pdf) bounds complete rectangles and two-spin marginals separately. A [physical counterexample](problems/quantum-ruler/docs/limits.md) leaves the data-only question open for the selected DIMPY peaks. The target for a direct test is a [calibrated odd-to-even contrast](problems/quantum-ruler/docs/experiments.md) with a simultaneous upper limit on all missing even weight. The uniform gap question in [P16](#p16) is separate.
+
+The [second paper](problems/quantum-ruler/docs/bonds.pdf) asks which of the same physical spin pairs must have lost entanglement on warming. A reduction needs their sampling weights and either a warm measurement of variation or controlled thermal interactions. [Verify the cases](problems/quantum-ruler/docs/reproduce.md) from `problems/quantum-ruler/`.
+
 <a id="parallel-qsp"></a>
 
 ## Optimal direct factorization for parallel QSP
