@@ -142,6 +142,8 @@ The [five-column companion](problems/werner-projective/paper/five.pdf) proves th
 
 The [two-copy quantum cloning game](problems/two-copy-cloning/README.md) remains open. The three-cycle strategy scores $0.5748151562\ldots$. The [signed upper bound](problems/two-copy-cloning/paper/retained.pdf) gives $\omega_2\le\omega_{\rm c}<0.57488966429732551$ for arbitrary coupled responses. The gap is below $0.000074509$.
 
+[Optimal states and responses for a two-copy quantum cloning strategy](problems/two-copy-cloning/paper/decoders.pdf) asks what happens if only the state or only the responses can change. At the three-cycle solution, neither change alone helps, even if both players change their responses together. A [calculator for other question distributions](problems/two-copy-cloning/checks/decoders/README.md) returns a state and checks its score.
+
 [A trace inequality for two-copy quantum cloning](problems/two-copy-cloning/paper/transfers.pdf) proves the best known score is optimal for a class of accepted vectors with noncommuting amplitudes. The [amplitude checker](problems/two-copy-cloning/checks/transfers/README.md) can certify every orientation of the output rows for a given input. The unrestricted value remains open.
 
 [Can a given set of channels satisfy the sharp readout bound?](problems/two-copy-cloning/paper/realizations.pdf) The new test decides whether **any** implementation satisfies the required commutations and angles. A [checker](problems/two-copy-cloning/checks/dilation/README.md) verifies rational certificates, including examples where the answer is no. A [separate tool](problems/two-copy-cloning/checks/strategy/README.md) finds the best input state for fixed channels.

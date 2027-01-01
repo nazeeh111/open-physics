@@ -10,6 +10,13 @@
 
 [Illustrated paper](paper/retained.pdf) · [LaTeX](paper/retained.tex) · [arXiv source bundle](paper/arxiv/retained.tar.gz) · [Exact checks](certificate/short/README.md) · [Lean coverage](lean/README.md#combining-signed-words-of-length-at-most-four)
 
+**[Change the question probabilities](checks/decoders/README.md).** The two mixed questions ask each player for one qubit. Should each player send the same decoded qubit to either wire or change the decoder? Compare the reuse and cycle strategies at any weights in the order **00, 01, 10, 11**. For example, reuse wins this comparison at weights $3,9,7,5$.
+
+```sh
+python3 -IB checks/decoders weights 3 9 7 5 --json |
+  python3 -IB checks/decoders verify -
+```
+
 **[Test your own channels](checks/strategy/README.md).** The checker finds the best input state for fixed responses, compares its score with the cubic benchmark or a decimal, and produces a witness. A second calculation verifies the characteristic polynomial and plays the state through the channels. It accepts unequal input dimensions, complex Kraus matrices in the documented exact format and joint processing of the two outputs.
 
 ```sh
@@ -33,7 +40,7 @@ python3 -IB checks/transfers verify checks/transfers/oblique.json checks/transfe
 
 **How to read the proof.** Figure 1 shows the two Bell pairs tested for each question. Figure 2 enlarges the remaining interval. Figure 3 shows the share of long words in each class of error terms. Figure 4 explains why four rational inequalities cover every possible value in the range being excluded. The three-cycle strategy could already be optimal.
 
-Let $\tau$ be the largest real root of $t^3-14t^2+47t-26$. The commuting value is $\omega_{\rm c}$. As of 31 December 2026,
+Let $\tau$ be the largest real root of $t^3-14t^2+47t-26$. The commuting value is $\omega_{\rm c}$. As of 1 January 2027,
 
 ```math
 \frac{\tau}{16}\le\omega_2\le\omega_{\rm c}< U=0.57488966429732551.
@@ -71,6 +78,8 @@ The [spectral approximation](paper/levels.pdf#page=6) gives $p_k\le\omega_2\le p
 ## Papers and results
 
 - **[A tighter upper bound for two-copy quantum cloning](paper/retained.pdf)** recovers part of thirteen sums of squares discarded in an earlier comparison. Keeping the coefficient signs until the last step gives a strict bound for every finite strategy and for the commuting model. [LaTeX](paper/retained.tex) · [Source archive](paper/arxiv/retained.tar.gz) · [Reproduction](certificate/short/README.md) · [Interval](checks/interval-short.json) · [Lean scope](lean/README.md#combining-signed-words-of-length-at-most-four)
+
+- **[Optimal states and responses for a two-copy quantum cloning strategy](paper/decoders.pdf)** determines the best state for the three-cycle responses at any distribution and the whole top eigenspace for positive weights. The second distinct eigenvalue at uniform weights is $9/16$. Holding the corresponding optimal state fixed, both players together cannot improve any of the four questions, even using a no-signalling channel. For other weights the two separate optima can coexist with a strictly better joint strategy. [LaTeX](paper/decoders.tex) · [Source archive](paper/arxiv/decoders.tar.gz) · [Calculator and tests](checks/decoders/README.md) · [Lean scope](lean/README.md#the-cycle-and-the-fixed-state-comparison)
 
 - **[A trace inequality for two-copy quantum cloning](paper/transfers.pdf)** proves the cubic upper bound for accepted vectors when opposite-label amplitudes commute and matching amplitudes have commuting squares. The signs may still fail to commute. For general data the comparison can lose at most 46 times the relative distance to a simultaneous diagonal fit, per unit of mass. At a fixed leakage cost, bounding the positive matrix by the identity drops the best projection coefficient from about $0.9673$ to $0.7824$. Both equality examples fit on a plane. See the [LaTeX](paper/transfers.tex), [one-file source archive](paper/arxiv/transfers.tar.gz), [test cases](checks/transfers/README.md) and [formal coverage](lean/README.md#trace-comparisons).
 
@@ -314,6 +323,7 @@ Use `--json` for one record on standard output. Progress goes to standard error.
 Run in this directory with Python 3.10 or later. The Clifford and two direct expansion checks, as well as the optional finite-rotation replay, use Clang++ with C++17 support. The diagonal check requires a C++17 compiler with signed 128-bit integers. The private-record, endpoint recheck, complex quaternion, numerical parity, numerical one-sided recheck and numerical fourth-label examples use NumPy. The independent length-three and fourth-label checks use Node.js with BigInt support. The remaining commands use the standard library.
 
 ```sh
+python3 -IB checks/decoders/test.py
 python3 -IB checks/strategies.py
 python3 -IB checks/score.py
 python3 -IB checks/channels.py
@@ -498,7 +508,7 @@ The [channel test](checks/channels.py) compares every output entry on a mixed st
 
 The [strategy check](checks/strategies.py) reconstructs the two original characteristic polynomials, Patel's three-class quotient, the modified compatible gate, and the two-qubit strategy with no private register. Inverting the modified gate breaks the quotient with its fixed row labels. The [direct score check](checks/score.py) shows that this relabels the untested outputs and preserves every acceptance projector. Using identical gate families on the two players changes the projectors and drops the fixed-state score below $1/2$. The [certificate notes](certificate/README.md) specify the two independent calculations. [Lean instructions and coverage](lean/README.md) explain what is checked in the kernel.
 
-Use `python3 paper/build.py compatibility accepted fixed blocks variational clifford schmidt prices faces permutations failures records retest neighborhood matching charges cyclic trines twolabels correction regularity private addresses spectral directions pinching projection product shifts qubit angles moments bellwords rounding levels increments supportweights readouts parity retained oneway routing completion pairs cosines realizations transfers` to extract the archived sources and build them in isolation with pdfLaTeX. Add `--match` for byte comparison on the same TeX distribution. Each archive has a single top-level source with its own references. The external certificate and checker are distributed separately here.
+Use `python3 paper/build.py compatibility accepted fixed blocks variational clifford schmidt prices faces permutations failures records retest neighborhood matching charges cyclic trines twolabels correction regularity private addresses spectral directions pinching projection product shifts qubit angles moments bellwords rounding levels increments supportweights readouts parity retained oneway routing completion pairs cosines realizations transfers decoders` to extract the archived sources and build them in isolation with pdfLaTeX. Add `--match` for byte comparison on the same TeX distribution. Each archive has a single top-level source with its own references. The external certificate and checker are distributed separately here.
 
 ## Sources and credit
 

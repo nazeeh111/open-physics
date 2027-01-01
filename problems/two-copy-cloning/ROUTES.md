@@ -635,3 +635,11 @@ The angle restriction in [the readout bound](paper/readouts.pdf) concerns a unit
 In the [trace comparison](paper/transfers.pdf), let $P=I_2$, $S$ be the projection onto $e_1$, and $a=(e_1+e_2)/\sqrt2$. The lengths $\|Pa\|$ and $\|Sa\|$ differ. Yet $Sa/\|Sa\|$ already belongs to the range of $P$. Charging a positive projection error on this single vector from the difference of the lengths would be invalid. The remaining dimension contributes to the total projection error. Sections 5 and 6 keep both orthonormal bases, which allows the two Bessel estimates to account for that contribution. Restricting the positive matrix to a contraction changes the sharp coefficient at $w=0.211$ from about $0.9673$ to $0.7824$.
 
 We also tested a larger quadratic comparison on perturbations of the accepted records. The numerical search left a negative eigenvalue and supplied neither an exact certificate nor a game strategy. The [fixed-input calculation](checks/transfers/README.md) instead bounds the endpoint contribution for specified matrices, and computes the transpose correction on a feasible witness. To disprove the cubic bound the correction must be included. To prove it one must control all inputs, including those with no small commuting approximation.
+
+## Why separate optimality does not finish the problem
+
+For the [three-cycle responses](paper/decoders.pdf), changing the state alone cannot help at the canonical top eigenvector. With that state held fixed at uniform weights, even changing the two players’ channels together cannot improve a single question. This is stronger than stationarity under a perturbation of one gate.
+
+Section 8 gives a test of the inference from these two facts to joint optimality. On an explicit interval of positive paired weights both facts hold, yet a state with different responses and just two qubits per player beats the cycle. This example concerns other distributions. A uniform proof must still address changes of the input together with the channels.
+
+The [fixed-state checker](checks/decoders/README.md) allows all 22 positive amplitudes on the given support to vary independently. A failed sufficient inequality alone is inconclusive. The program distinguishes this outcome from an explicit improvement.
