@@ -16,14 +16,15 @@ sys.path.insert(0, str(HERE))
 from cap_replay import ROOT, require, validate_report
 
 BASE = ["HiddenClosed", "HiddenSupport", "CoverMatrixPinch", "CoverConditional",
-        "FiberRank", "PlaneLaw", "FiberContinuity", "ExplicitBits", "CoverGibbs"]
+        "FiberRank", "PlaneLaw", "FiberContinuity", "ExplicitBits", "CoverGibbs",
+        "EdgeLog", "PlaneCost"]
 BASIS = ["TiltedRecord", "TiltedBases"]
 CORE = ["TwoSignals", "SignalSigns", "SignalRange", "SignalPinch", "SignalScale",
         "SignalDiscard", "SignalReflect", "SignalSpectrum", "SignalMix", "SignalSpin",
         "SignalTags", "SignalModel", "SignalFamily", "SignalShift", "SignalSlope", "SignalDet",
         "SignalBlocks", "SignalCoefficients"]
 FINAL = ["SignalTables", "SignalResult", "SignalFiber", "SignalExample", "SignalWeight",
-         "SignalMixed"]
+         "SignalMixed", "SignalNumbers", "SignalPrecision", "SignalRanks", "SignalPair"]
 
 
 def proof(name):
@@ -34,7 +35,7 @@ def reports():
     """Bind each saved report to its own declarations, in dependency order."""
     known = (HERE/"tilted-axioms.txt").read_bytes().splitlines(keepends=True)
     new = (HERE/"preparation-axioms.txt").read_bytes().splitlines(keepends=True)
-    require(len(set(new)) == len(new) == 133, "expected 133 distinct reports")
+    require(len(set(new)) == len(new) == 149, "expected 149 distinct reports")
     selected = {}
     for names, rows in [(BASIS+["AlignedRecord"], known), (CORE+FINAL, new)]:
         offset = 0
@@ -99,14 +100,14 @@ def build(out, base, recheck):
     if recheck:
         replay = run("recheck", ["--run", str(HERE/"RecheckModules.lean"),
                                  *("CQC."+n for n in order)]).decode()
-        require("Passed 26 modules" in replay, "incomplete fresh kernel replay")
+        require("Passed 30 modules" in replay, "incomplete fresh kernel replay")
         print(replay.splitlines()[-1], flush=True)
         plain = run("proofs", ["--run", str(HERE/"RecheckModules.lean"),
                                *("CQC."+n for n in CORE+FINAL)]).decode()
-        require(re.search(r"Passed 24 modules with \d+ replayed, \d+ repeated and 0 excluded declarations\.",
+        require(re.search(r"Passed 28 modules with \d+ replayed, \d+ repeated and 0 excluded declarations\.",
                           plain), "incomplete or non-kernel declarations in the new modules")
         print(plain.splitlines()[-1], flush=True)
-    print("Accepted 24 new modules and two basis modules. All 133 new reports agree.")
+    print("Accepted 28 new modules and two basis modules. All 149 new reports agree.")
 
 
 def main():

@@ -1,6 +1,6 @@
 # Two tables leave a whole interval of possible gaps
 
-[Statement in Lean](certificates/CQC/SignalFiber.lean) · [Exact example](certificates/CQC/SignalExample.lean) · [Sign comparison](certificates/CQC/SignalMixed.lean) · [Reproduce the proof](#reproduction)
+[Statement in Lean](certificates/CQC/SignalFiber.lean) · [Rank-two theorem](certificates/CQC/SignalPair.lean) · [Sign comparison](certificates/CQC/SignalMixed.lean) · [Reproduce the proof](#reproduction)
 
 Suppose Alice and Bob know every cell in both probability tables. Can they recover their quantum mutual information? Even in the following two-signal experiment the answer is no. Two rank-two states give exactly
 
@@ -10,7 +10,13 @@ $$
  P_R=\frac1{150}\begin{pmatrix}42&18&18\\58&7&7\end{pmatrix}.
 $$
 
-Both tables are informative. The difference between the two quantum mutual informations exceeds **one fifth of a bit** by [an exact Lean proof](certificates/CQC/SignalExample.lean). More generally the formal result identifies every possible gap for compatible data in this model, even if one of the signals is mixed. It has no finite table hypothesis.
+Both tables are informative. Let $\Delta$ be the difference between the two quantum mutual informations. Since the tables agree cell by cell, the two gaps differ by exactly the same amount. The [rank-two theorem](certificates/CQC/SignalPair.lean) gives the strict bounds in bits
+
+$$
+0.279225257 < \Delta < 0.279225258.
+$$
+
+The theorem checks the bases, positivity, unit trace, both ranks and the two full measurement tables in the same statement. More generally, Lean identifies every possible gap for compatible data in this model. Both signals may be mixed. There is no finite cover hypothesis.
 
 ## What the preparation allows
 
@@ -40,7 +46,7 @@ $$
  G(y,-z)-G(y,z)\ge\frac{4}{3\ln 2}p(1-p)yz.
 $$
 
-This uniform coefficient is best possible. For pure signals the best coefficient at a fixed weight $p$ is larger by the factor $\operatorname{arctanh}(s)/s$ with $s=|2p-1|$, taking the value one at $s=0$.
+This uniform coefficient is best possible. For pure signals the best coefficient at a fixed weight $p$ is obtained by multiplying the uniform coefficient by $\operatorname{arctanh}(s)/s$ with $s=|2p-1|$, taking the value one at $s=0$.
 
 | How to read the formal result | Declaration in `CQC.TwoSignals` |
 |---|---|
@@ -50,6 +56,14 @@ This uniform coefficient is best possible. For pure signals the best coefficient
 | Compare mixed states, including singular cases, and prove uniform optimality | [`mixed_signs` and `mixed_best`](certificates/CQC/SignalMixed.lean) |
 | Determine the best constant at each fixed weight for the pure corners | [`sharp_at_weight`](certificates/CQC/SignalWeight.lean) |
 | Verify the example and a strict gap difference | [`Example.data`, `Example.informative` and `Example.distinct`](certificates/CQC/SignalExample.lean) |
+| Enclose four binary entropies using rational bounds on the logarithm | [`Interval.comparison`](certificates/CQC/SignalNumbers.lean) |
+| Check the information difference in bits | [`Example.quantum_interval` and `Example.gap_interval`](certificates/CQC/SignalPrecision.lean) |
+| Prove rank two for arbitrary pure corners and interior mixing weights | [`corner_rank`](certificates/CQC/SignalRanks.lean) |
+| Put the two states, both ranks, both tables and the strict interval together | [`Example.pair`](certificates/CQC/SignalPair.lean) |
+
+### Why the rank is exactly two
+
+Each conditional signal at a corner is pure. The two product vectors are independent because the qutrit labels are. The proof also works directly with the eigenvalues. Write $s=(2p-1)^2+4p(1-p)q$ for the squared overlap $q$ of the product vectors. Since $0<p<1$ and $q<1$, one has $s<1$. Each nonzero eigenvalue $\lambda$ satisfies $\lambda-\lambda^2=(1-s)/4$. The trace minus the trace of the square is $(1-s)/2$. Summing therefore counts exactly two nonzero eigenvalues, even if they are equal.
 
 The [set of compatible states](certificates/CQC/SignalFiber.lean) explicitly requires a two-signal preparation with these labels. Arbitrary density operators can have the very same two tables. See the [unrestricted question and its formal status](Table.md) separately.
 
@@ -60,15 +74,16 @@ From this Lean directory, use the pinned Lean 4.19.0 and Mathlib versions. The c
 ~~~sh
 lake build CQC.HiddenClosed CQC.HiddenSupport CQC.CoverMatrixPinch \
   CQC.CoverConditional CQC.FiberRank CQC.PlaneLaw CQC.FiberContinuity \
-  CQC.ExplicitBits CQC.CoverGibbs Mathlib.LinearAlgebra.Matrix.SchurComplement \
+  CQC.ExplicitBits CQC.CoverGibbs CQC.EdgeLog CQC.PlaneCost \
+  Mathlib.LinearAlgebra.Matrix.SchurComplement \
   Mathlib.Analysis.Convex.Function Mathlib.Topology.Order.IntermediateValue \
   Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 out=$(mktemp -d)
 lake env python3 -IB certificates/preparation_replay.py "$out/run" --recheck
 ~~~
 
-The [driver](certificates/preparation_replay.py) builds the two existing basis modules [TiltedRecord](certificates/CQC/TiltedRecord.lean) and [TiltedBases](certificates/CQC/TiltedBases.lean), then the 24 modules for this proof. It compares each printed dependency list with the [133 saved reports](certificates/preparation-axioms.txt) and checks them together through [a joint import](certificates/PreparationAudit.lean). They use only `propext`, `Classical.choice` and `Quot.sound`.
+The [driver](certificates/preparation_replay.py) builds the two existing basis modules [TiltedRecord](certificates/CQC/TiltedRecord.lean) and [TiltedBases](certificates/CQC/TiltedBases.lean), then the 28 modules for this proof. It compares each printed dependency list with the [149 saved reports](certificates/preparation-axioms.txt) and checks them together through [a joint import](certificates/PreparationAudit.lean). They use only `propext`, `Classical.choice` and `Quot.sound`.
 
-The [kernel replay](certificates/RecheckModules.lean) first checks the joint development against its imports. It skips compiler-generated unsafe or partial declarations in the older basis modules. The second pass checks the 24 new modules with **zero excluded declarations**. The replay rejects new axioms, admissions and shortcuts using native evaluation. The trusted imports include the preceding matrix and entropy theory.
+The [kernel replay](certificates/RecheckModules.lean) first checks the joint development against its imports. It skips compiler-generated unsafe or partial declarations in the older basis modules. The second pass checks the 28 new modules with **zero excluded declarations**. In the recorded run it replayed 324 declarations and matched one identical repeated declaration. The replay rejects new axioms, admissions and shortcuts using native evaluation. The trusted imports include the preceding matrix and entropy theory.
 
 Nazeeh Abdul-Hadi selected the problem and directed the research. OpenAI Codex developed the proof, formalization, checks and exposition. The basis proof comes from the coordinated work on the [rank-two record](Band.md).

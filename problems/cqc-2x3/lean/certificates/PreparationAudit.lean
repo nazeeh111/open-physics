@@ -1,6 +1,7 @@
 import CQC.SignalExample
 import CQC.SignalWeight
 import CQC.SignalMixed
+import CQC.SignalPair
 
 #print axioms CQC.TwoSignals.derivative
 #print axioms CQC.TwoSignals.secant
@@ -135,3 +136,19 @@ import CQC.SignalMixed
 #print axioms CQC.TwoSignals.shifted_pair
 #print axioms CQC.TwoSignals.mixed_signs
 #print axioms CQC.TwoSignals.mixed_best
+#print axioms CQC.TwoSignals.Interval.radius
+#print axioms CQC.TwoSignals.Interval.enclose
+#print axioms CQC.TwoSignals.Interval.logarithm
+#print axioms CQC.TwoSignals.Interval.large
+#print axioms CQC.TwoSignals.Interval.largeThird
+#print axioms CQC.TwoSignals.Interval.small
+#print axioms CQC.TwoSignals.Interval.smallThird
+#print axioms CQC.TwoSignals.Interval.comparison
+#print axioms CQC.TwoSignals.Example.radius_product
+#print axioms CQC.TwoSignals.Example.quantum_interval
+#print axioms CQC.TwoSignals.Example.gap_interval
+#print axioms CQC.TwoSignals.count_nonzero
+#print axioms CQC.TwoSignals.rank_from_cubic
+#print axioms CQC.TwoSignals.mixed_rank
+#print axioms CQC.TwoSignals.corner_rank
+#print axioms CQC.TwoSignals.Example.pair
