@@ -1,4 +1,4 @@
-name: CQC verify both full tail series at 1190
+name: CQC full kernel replay of both series at 1190
 on:
   push:
     branches: [codex/cqc-row-kernel]
@@ -44,27 +44,20 @@ jobs:
           path: ${{ runner.temp }}/series
           key: cqc-series-53139620364-1
           fail-on-cache-miss: true
-      - name: Prove both original decisions without any intermediate assumptions
+      - name: Restore the already checked series blocks
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ${{ runner.temp }}/suffix
+          key: cqc-suffix-53142349207-1
+          fail-on-cache-miss: true
+      - name: Rebuild the four interfaces and replay all 117 modules
         run: |
           set -euo pipefail
           cd problems/cqc-2x3/lean
           lean --version
           python3 -IBu certificates/series_complete.py --run "$RUNNER_TEMP"
-      - name: Identify checked inputs for any further joins
-        id: kept
-        if: always() && !cancelled()
-        run: |
-          if test -s "$RUNNER_TEMP/suffix/manifest.json"; then
-            echo "ready=true" >> "$GITHUB_OUTPUT"
-          fi
-      - name: Preserve checked modules and proof reports
-        if: always() && !cancelled() && steps.kept.outputs.ready == 'true'
+      - name: Save the four independently checked interfaces
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
-          path: ${{ runner.temp }}/suffix
-          key: cqc-suffix-${{ github.run_id }}-${{ github.run_attempt }}
-      - name: Independently replay every declaration in the full proof
-        run: |
-          set -euo pipefail
-          cd problems/cqc-2x3/lean
-          python3 -IBu certificates/series_complete.py --audit "$RUNNER_TEMP"
+          path: ${{ runner.temp }}/headers
+          key: cqc-headers-${{ github.run_id }}-${{ github.run_attempt }}

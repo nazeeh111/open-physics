@@ -19,9 +19,8 @@ noncomputable def tick (s t : J) (i : ℕ) (v : Values) : Values :=
   let a := step s t i ⟨v.1, v.2.1, v.2.2.1⟩
   (a.power, a.base, a.sum, v.2.2.2 * I.point (radius (s+t)))
 
-noncomputable def block (s t : J) (i : ℕ) (v : Values) : ℕ → Values
-  | 0 => v
-  | n+1 => tick s t (i+n) (block s t i v n)
+noncomputable def block (s t : J) (i : ℕ) (v : Values) (n : ℕ) : Values :=
+  Nat.rec (motive := fun _ => Values) v (fun k w => tick s t (i+k) w) n
 
 noncomputable def close (s t : J) (v : Values) : J :=
   let r := I.point (radius (s+t))
@@ -32,7 +31,9 @@ theorem split (s t : J) (i n : ℕ) :
   induction n with
   | zero => rfl
   | succ n ih =>
-    rw [Nat.add_succ, block, ← ih]
+    rw [Nat.add_succ]
+    change state s t (i+n+1) = tick s t (i+n) (block s t i (state s t i) n)
+    rw [← ih]
     rfl
 
 theorem extend {s t : J} {i n : ℕ} {v w : Values}

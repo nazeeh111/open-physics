@@ -27,9 +27,8 @@ noncomputable def state (s t : J) (i : ℕ) : Values :=
 noncomputable def tick (s t : J) (i : ℕ) (v : Values) : Values :=
   save (step s t i (restore v)) (I.point (s+t).range.hi * v.2.2.2.2.2.2.2)
 
-noncomputable def block (s t : J) (i : ℕ) (v : Values) : ℕ → Values
-  | 0 => v
-  | n+1 => tick s t (i+n) (block s t i v n)
+noncomputable def block (s t : J) (i : ℕ) (v : Values) (n : ℕ) : Values :=
+  Nat.rec (motive := fun _ => Values) v (fun k w => tick s t (i+k) w) n
 
 noncomputable def close (s t : J) (n : ℕ) (v : Values) : Costs :=
   let a := (s+t).range.hi
@@ -49,7 +48,9 @@ theorem split (s t : J) (i n : ℕ) :
   induction n with
   | zero => rfl
   | succ n ih =>
-    rw [Nat.add_succ,block,← ih]
+    rw [Nat.add_succ]
+    change state s t (i+n+1) = tick s t (i+n) (block s t i (state s t i) n)
+    rw [← ih]
     rfl
 
 theorem extend {s t : J} {i n : ℕ} {v w : Values}
@@ -68,17 +69,13 @@ namespace CQC.Cover.Boxes.Recorded.Sweep.Contact
 open CQC.Cover.Grid CQC.Cover.Vertical.Arithmetic
 
 noncomputable def amount (s : String) : ℕ :=
-  match Input.read s with
-  | none => 0
-  | some c => c.hint
+  Option.casesOn (motive := fun _ => ℕ) (Input.read s) 0 (fun c => c.hint)
 
 noncomputable def seed (r : Entry) : Seed :=
   choose r true (J.xVar I.zeroOne) (J.yVar I.zeroOne) (r.leaf I.zeroOne I.zeroOne)
 
 noncomputable def reading (r : Entry) (s : String) (q : Table) : Bool :=
-  match Input.read s with
-  | none => false
-  | some c =>
+  Option.casesOn (motive := fun _ => Bool) (Input.read s) false fun c =>
     let d := seed r
     let m := if d.forced then zeroJ else d.X*(d.h*q.w+d.q)-d.p
     let f : Frame := ⟨d.X,d.Z,d.h,d.q,m,d.polynomial,q,d.forced⟩
@@ -87,7 +84,7 @@ noncomputable def reading (r : Entry) (s : String) (q : Table) : Bool :=
 theorem read (r : Entry) (s : String) :
     Refined.readTest r true s = reading r s (refined (square (seed r).X) (square (seed r).Z)
       (seed r).radius (amount s)) := by
-  unfold Refined.readTest reading amount
+  delta Refined.readTest reading amount
   cases Input.read s <;> rfl
 
 end CQC.Cover.Boxes.Recorded.Sweep.Contact

@@ -15,8 +15,11 @@ theorem single_tail (i : Address) (e : Entry) (p : Enclose.Steps 4 6) (d : Leaf)
     (hd : e.leaf I.zeroOne I.zeroOne = d) :
     MatrixExecution.run i = Output.runT e p d := by
   unfold MatrixExecution.run Output.test
-  rw [hi]
-  simp [Enclose.Words.decode,hp,Output.check,hk,Cuts.verify,Cuts.run,hd]
+  rw [hi, hk]
+  change Output.check e (.tail (Enclose.Words.cuts 4 6 (Enclose.Words.Archive.input i)
+    (Enclose.Words.Archive.input i).tree)) = _
+  rw [hp]
+  simp only [Output.check,hk,decide_true,Bool.true_and,Cuts.verify,Cuts.run,hd]
 
 end CQC.Cover.Boxes.Recorded.Concrete
 #print axioms CQC.Cover.Boxes.Recorded.Concrete.single_tail

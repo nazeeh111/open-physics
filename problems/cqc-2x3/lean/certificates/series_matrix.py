@@ -76,9 +76,9 @@ noncomputable def proposed : J := {jet(result)}
 
 noncomputable def plan : Enclose.Steps 4 6 :=
   let w := Enclose.Words.Archive.input {i}
-  match Enclose.Words.cuts 4 6 w w.tree with
-  | .leaf p => p
-  | _ => ⟨0,0,0,0,fun _ _ => [],fun _ _ => []⟩
+  let alt : Enclose.Steps 4 6 := ⟨0,0,0,0,fun _ _ => [],fun _ _ => []⟩
+  Cuts.casesOn (motive := fun _ => Enclose.Steps 4 6)
+    (Enclose.Words.cuts 4 6 w w.tree) id (fun _ _ => alt) (fun _ _ => alt)
 
 theorem link : datum.z * datum.z = S ∧ datum.x * datum.x = T ∧ plan.nr = {n} := by
   decide +kernel

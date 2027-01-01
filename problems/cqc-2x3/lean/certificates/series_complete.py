@@ -1,4 +1,4 @@
-"""Check the missing suffixes of both recurrences at address 1190.
+"""Verify both recurrences and replay every declaration at address 1190.
 
 The pilot and the final verification use the identical first blocks. On
 a source build the final theorem is CQC.Cover.Boxes.Recorded.Concrete.Kernel.verified1190.
@@ -6,6 +6,7 @@ No information from the pilot is required when building from source.
 """
 from pathlib import Path
 import argparse
+import json
 import sys
 
 HERE=Path(__file__).resolve().parent
@@ -16,6 +17,7 @@ import interval_build
 import radial_library as replay
 from record_replay import require
 
+SUFFIX="4b238a6ad6f241ae2af170044164ba0332a79deeed44e84c37027beb3bb6f154"
 WIDTH={"Matrix":512,"Disk":192}
 PILOT="fbd3a0d676806f94953584153f25b1095041b9e55a1ce2ec418ad8daaf72f025"
 
@@ -41,12 +43,6 @@ def files(entry):
     return dict(plan)
 
 
-def trial_sources(entry):
-    sources=dict(b.pilot_tasks(entry))
-    require(len(sources)==21,"pilot files")
-    return sources
-
-
 def generate(temp):
     dest=temp/"inputs"
     dest.mkdir()
@@ -54,24 +50,62 @@ def generate(temp):
     return k.archive(dest)[b.INDEX]
 
 
+def reusable(d,pin,expected,out,plan,headers):
+    """Only reuse proof terms with the identical source, object and report.
+
+    The four new definitions are written out without equation-compiler
+    helpers. Old objects for these four modules are never imported.
+    The kernel subsequently checks every proof in the new environment.
+    """
+    manifest=d/"manifest.json"
+    require(b.digest(manifest)==pin,d.name)
+    saved=json.loads(manifest.read_bytes())
+    require(set(saved)==expected,"job membership")
+    used=set()
+    for name,rec in saved.items():
+        if name in headers or name not in plan:
+            continue
+        src,obj,log=[d/"CQC"/(name+ext) for ext in (".lean",".olean",".txt")]
+        require(all(p.is_file() and not p.is_symlink() for p in (src,obj,log)),name)
+        require(src.read_text()==plan[name] and b.digest(src)==rec["source"],name)
+        require(b.digest(obj)==rec["object"] and log.read_text().strip()==rec["report"],name)
+        b.cap_replay.validate_report(src,log.read_text())
+        (out/obj.name).symlink_to(obj)
+        used.add(name)
+    print("REUSE",d.name,len(used),pin,flush=True)
+    return used
+
+
+def restore(temp,work,plan):
+    headers=set(b.UNITS)|{"ProofMatrix1190Part50000"}
+    first=set(b.UNITS)|{"SeriesPilotMatrix","SeriesPilotDisk"}
+    for side in ["Matrix","Disk"]:
+        start=f"Proof{side}1190Part"
+        first.update(start+str(i) for i in [*range(50000,50007),99999])
+    require(len(first)==21 and len(plan)==117,"pilot size")
+    p=reusable(temp/"series",PILOT,first,work/"CQC",plan,headers)
+    q=reusable(temp/"suffix",SUFFIX,set(plan)-first,work/"CQC",plan,headers)
+    require(len(p)==15 and len(q)==98 and not p&q,"proof inputs")
+    require(p|q==set(plan)-headers,"statement inventory")
+    return headers
+
+
 def run(temp):
-    work,save=temp/"series-work",temp/"suffix"
+    work,save=temp/"series-work",temp/"headers"
     env=b.prepare(work,temp/"library")
     (save/"CQC").mkdir(parents=True)
     entry=generate(temp)
     plan=files(entry)
-    trial=trial_sources(entry)
-    verified=b.import_objects(temp/"series",PILOT,work/"CQC",trial)
-    require(set(verified)==set(trial),"pilot closure")
-    print("Verified all 21 pilot inputs. Reusing",len(set(plan)&set(verified)),"in this proof.",flush=True)
+    headers=restore(temp,work,plan)
     accepted={}
     try:
         for name,body in plan.items():
-            if name not in verified:
+            if name in headers:
                 accepted[name]=b.check(name,body,env,work,save)
     finally:
         b.finish(save,accepted)
-    require(set(plan)<=set(verified)|set(accepted),"incomplete series")
+    require(set(accepted)==headers,"incomplete headers")
+    replay.audit(work,temp/"library",list(plan))
     print("PROVED",b.INDEX,"in",len(plan),"modules. Both original tests verified.",flush=True)
 
 
