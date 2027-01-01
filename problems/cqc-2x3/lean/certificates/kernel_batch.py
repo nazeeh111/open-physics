@@ -225,6 +225,11 @@ def stages(i, entry, *, original=False, previous_plan=False, single_step=False, 
                     yield stage,unit,text
                 continue
         if stage == 1 and single_step and repair:
+            from mixed_disk import MIXED, generate as mixed_proofs
+            if i in MIXED:
+                for unit,text in mixed_proofs(i,entry):
+                    yield 1,unit,text
+                continue
             from typed_frontier import ACTIVE, make as typed_make
             if i in ACTIVE:
                 for unit,text in typed_make(i,entry):
@@ -478,6 +483,8 @@ def main():
         if config.get("gain"):
             for m in ("GainCheckpoint","ContactPath"):
                 sector_replay.build(m,(HERE/"CQC"/(m+".lean")).read_text(),out,lib)
+        if config.get("visits"):
+            sector_replay.build("Visit",(HERE/"CQC/Visit.lean").read_text(),out,lib)
         previous=resume(out,group)
     if config.get("reuse") == "typed":
         from typed_frontier import install

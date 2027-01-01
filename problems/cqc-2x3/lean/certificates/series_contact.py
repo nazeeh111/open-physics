@@ -18,7 +18,12 @@ def state(v):
 def sequence(box,n,cuts):
     x=j.linear(*box[:2],j.coordinate((0,j.UNIT),True))
     z=j.linear(*box[2:],j.coordinate((0,j.UNIT),False))
-    s,t=j.raw(z,z),j.raw(x,x)
+    return sequence_at(z,x,n,cuts,True)
+
+
+def sequence_at(X,Y,n,cuts,tight):
+    """Original two-argument recurrence at a possibly subdivided contact."""
+    s,t=j.raw(X,X),j.raw(Y,Y)
     r=(s+t).enclosure()[1]
     require(0<r<j.UNIT,"contact radius")
     left=right=p=q=j.ONE
@@ -43,6 +48,8 @@ def sequence(box,n,cuts):
             saved[i+1]=(left,right,p,q,k,d,w,power)
     require(set(saved)==times,"cut endpoints")
     e=j.divide(power,(j.UNIT-r,j.UNIT-r))
+    if not tight:
+        return s,t,saved,tuple(v.attach(0,e[1]) for v in (k,d,w))
     b=j.times(e,j.ratio(2,2*n+3))
     half=j.ratio(1,2)
     triple=(k.attach(0,b[1]),d.attach(0,j.times(e,half)[1]),

@@ -51,7 +51,7 @@ def inspect(archive=None):
         for imp in re.findall(r"^import CQC\.(\w+)$", body, re.M):
             check(imp in {"RowIntervals", "RowParts", "ActiveMatrix", "SplitBlocks", "ParsedDisk", "ReadChunks",
                           "SeriesCheckpoint", "SingleTail", "ContactCheckpoint", "ProbeSplit", "MovingKeys", "TailPlan",
-                          "FastTrials","GainCheckpoint","ContactPath"} or imp in entries, imp)
+                          "FastTrials","GainCheckpoint","ContactPath","Visit"} or imp in entries, imp)
         if m[3] or m[1] == "RowDone":
             continue
         side = m[1][5:]
@@ -133,6 +133,8 @@ def readers(data,names):
         direct.add("MovingKeys")
     if "ContactPath" in direct:
         direct.add("ProbeSplit")
+    if "Visit" in direct:
+        direct.add("FastTrials")
     if "FastTrials" in direct:
         direct.update(["ParsedDisk","HorizontalDyadic","HorizontalSigns","HorizontalRoll",
                        "HorizontalProbe","ProbeSplit"])
@@ -146,7 +148,7 @@ def readers(data,names):
         direct.add("MovingCheckpoint")
     return [m for m in ("ParsedDisk","ReadChunks","SeriesCheckpoint","SingleTail","ContactCheckpoint","ProbeSplit",
                          "MovingCheckpoint","MovingKeys","GainCheckpoint","ContactPath","TailPlan","HorizontalDyadic",
-                         "HorizontalSigns","HorizontalRoll","HorizontalProbe","FastTrials")
+                         "HorizontalSigns","HorizontalRoll","HorizontalProbe","FastTrials","Visit")
             if m in direct]
 
 
