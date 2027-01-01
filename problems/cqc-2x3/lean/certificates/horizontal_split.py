@@ -99,6 +99,16 @@ def split(i,entry,original):
         steps=list(projected(i,entry,base,focus))
         yield from steps
         moving=steps[-1][0]
+    extra={}
+    if i in {1015,1269}:
+        from probe_blocks import shared
+        for index,(path,row) in enumerate(cells.items()):
+            if row[2]!="G" or int(row[4])<=240:
+                continue
+            steps=list(shared(i,entry,path,row,index))
+            yield from steps
+            extra[path]=steps[-1][0]
+        require(len(extra)==(1 if i==1015 else 2),i)
     for j,(_,bits,name) in enumerate(sorted(pending)):
         part=base+str(60000+j)
         imports.append(part)
@@ -107,6 +117,9 @@ def split(i,entry,original):
             require(moving is not None,i)
             body=f"theorem {name} : {root}.checked {k.path(bits)} := Move{i}Path{bits}.checked"
             yield part,series_contact.module(ns,[moving],body,[name])
+        elif bits in extra:
+            body=f"theorem {name} : {root}.checked {k.path(bits)} := Rule{bits or 'Root'}.checked"
+            yield part,series_contact.module(ns,[extra[bits]],body,[name])
         elif i in FASTER:
             body=(f"theorem {name} : {root}.checked {k.path(bits)} := by\n"
                   "  apply Sweep.Contact.checked\n"

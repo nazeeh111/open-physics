@@ -475,6 +475,9 @@ def main():
         if config.get("moving"):
             for m in ("MovingCheckpoint","MovingKeys"):
                 sector_replay.build(m,(HERE/"CQC"/(m+".lean")).read_text(),out,lib)
+        if config.get("gain"):
+            for m in ("GainCheckpoint","ContactPath"):
+                sector_replay.build(m,(HERE/"CQC"/(m+".lean")).read_text(),out,lib)
         previous=resume(out,group)
     if config.get("reuse") == "typed":
         from typed_frontier import install
