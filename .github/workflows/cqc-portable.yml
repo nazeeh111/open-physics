@@ -1,4 +1,4 @@
-name: CQC independent source restoration
+name: CQC full selection from source
 on:
   push:
     branches: [codex/cqc-row-kernel]
@@ -23,9 +23,12 @@ jobs:
         run: |
           set -euo pipefail
           cd problems/cqc-2x3/lean
-          python3 -IBu certificates/regional_sources.py --prepare "$RUNNER_TEMP/clean" | tee "$RUNNER_TEMP/manifest"
+          python3 -IBu certificates/radial_project.py --prepare "$RUNNER_TEMP/clean" | tee "$RUNNER_TEMP/manifest"
           grep -Fx 'PURITY 2798 08037167eb7921467db3f5193c059371f83a57d97da17ff1f00dcee1b1f8a913' "$RUNNER_TEMP/manifest"
           grep -Fx 'PRODUCT 2825 9578cdb49f9c2f59c4fe11826b949d9c9f0c4e8c4aacb975e102bd24bf38342b' "$RUNNER_TEMP/manifest"
           grep -Fx 'FULL 5649 2cd63c8575df35edf3ede79280d7214781e169c3b046372f34b3716cd3b2d9e4' "$RUNNER_TEMP/manifest"
+          (cd "$RUNNER_TEMP/clean" && sha256sum --check --quiet radial-source.sha256)
+          wc -l "$RUNNER_TEMP/clean/radial-source.sha256"
+          sha256sum "$RUNNER_TEMP/clean/radial-source.sha256"
           python3 -IB certificates/sector.py
           python3 -IB certificates/rows_example.py
