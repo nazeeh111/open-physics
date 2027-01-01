@@ -7,6 +7,29 @@ from quantum_ruler.contracts import analyze_input,verify_input
 from quantum_ruler.spectra import read_json
 
 
+def intervals(path):
+    from quantum_ruler.interval import weight
+    from quantum_ruler.geometry import down
+    root=Path(__file__).resolve().parents[1]
+    truth=read_json(root/"reports"/"atlas.json")["ising"]["model_results"]
+    required={(row["field_T"],row["temperature_K"],n):row for row in truth
+              for n in (48,100,1000,10000,100000,1000000)}
+    for r in read_json(path):
+        n=r['interval_sites']
+        model=required.pop((r['field_T'],r['temperature_K'],n))
+        w=weight(model['cost'],n)
+        upper=model['biseparable_from']
+        s="genuinely entangled" if w else "biseparable" if upper and n>=upper else "open"
+        if (s!=r['status'] or down(w,12)!=r['genuine_weight_lower'] or
+                r['pair_test']!=model['pair_test'] or
+                any((str(model[key]) if model[key] is not None else None)!=r[key]
+                    for key in ('through','biseparable_from','blocks_suffice'))):
+            raise ArithmeticError("incorrect interval export")
+    if required or len(truth)!=46:
+        raise ArithmeticError("missing intervals")
+    print("PASS 276 lengths, pair margins and large-integer thresholds")
+
+
 def replay(data):
     kinds=Counter()
     for row in data:
@@ -58,7 +81,7 @@ def replay(data):
                     continue
                 if a[key]!=value:
                     raise ArithmeticError((d,key,a[key],value))
-    if len(kinds)!=10 or min(kinds.values())<20:
+    if len(kinds)!=14 or min(kinds.values())<20:
         raise ValueError("incomplete browser cross-check")
     print("PASS",sum(kinds.values()),"browser records against Python",dict(kinds))
 
@@ -66,4 +89,6 @@ def replay(data):
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("json",type=Path,help="atlas-caloric.json from the DOM checks")
-    replay(read_json(parser.parse_args().json))
+    file=parser.parse_args().json
+    replay(read_json(file))
+    intervals(file.with_name("atlas-ising.json"))

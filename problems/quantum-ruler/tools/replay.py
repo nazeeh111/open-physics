@@ -29,7 +29,11 @@ def main():
     args = parser.parse_args()
     from quantum_ruler.copper_series import example
     from quantum_ruler.pair_change import example as change_example
-    from quantum_ruler import scan_archive,cut,yb_dimer
+    from quantum_ruler import scan_archive,cut,interval,mode,plateau,shapes,yb_dimer
+    emit(ROOT/"examples"/"interval.json",interval.example(),args.write)
+    emit(ROOT/"examples"/"mode.json",mode.example(),args.write)
+    emit(ROOT/"examples"/"plateau.json",plateau.example(),args.write)
+    emit(ROOT/"examples"/"shapes.json",shapes.example(),args.write)
     emit(ROOT/"examples"/"revival.json",yb_dimer.example(),args.write)
     emit(ROOT/"examples"/"cut.json",cut.example(),args.write)
     emit(ROOT/"examples"/"scan.json",scan_archive.example(args.archive),args.write)

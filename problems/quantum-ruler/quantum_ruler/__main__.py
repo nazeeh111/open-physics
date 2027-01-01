@@ -30,6 +30,10 @@ def parser():
         a.add_argument("input",type=Path)
         if cmd=="verify":
             a.add_argument("report",type=Path)
+    a=sub.add_parser("ising",help="genuine entanglement of a reduced interval in an ideal CoNb2O6 fit")
+    a.add_argument("--field",type=Q,choices=(Q("6.5"),Q("8")),required=True,metavar="6.5|8")
+    a.add_argument("--temperature",type=Q,required=True,help="spin temperature in kelvin")
+    a.add_argument("--sites",type=int,default=100000,help="interval size, at least 48 at 6.5 T or 32 at 8 T")
     a=sub.add_parser("yb-pair",help="field sweep in the two isolated-dimer fits of Yb2Be2SiO7")
     a.add_argument("--model",choices=("1","2"),default="1")
     a.add_argument("--sublattice",choices=("A","B"),default="A")
@@ -251,6 +255,10 @@ def dispatch(a):
             return analyze_input(data)
         verify_input(data,read_json(a.report))
         return {"verified":True,"scope":"exact reduction and inequalities for this input"}
+    if k=="ising":
+        from . import ising
+        fit=next(f for f in ising.SOURCE["fits"] if Q(f["field_T"])==a.field)
+        return ising.thermal(fit,a.temperature,a.sites)
     if k=="yb-pair":
         from .yb_dimer import pair
         return pair(a.temperature,a.field,a.model,a.sublattice)

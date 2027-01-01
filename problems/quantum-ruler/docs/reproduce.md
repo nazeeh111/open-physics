@@ -1,6 +1,6 @@
-# Reproduce Quantum Ruler 0.8.0
+# Reproduce Quantum Ruler 1.0.0
 
-For the complete experiment use the [source release](https://github.com/nazeeh111/quantum-ruler/releases/tag/v0.8.0). The wheel contains the installed instrument, its material parameters and numerical constants. The source also contains the examples, proof reconstruction, papers, atlas and tests. The standalone HTML needs no Python installation.
+For the complete experiment use the [source release](https://github.com/nazeeh111/quantum-ruler/releases/tag/v1.0.0). The wheel contains the installed instrument, its material parameters and numerical constants. The source also contains the examples, proof reconstruction, papers, atlas and tests. The standalone HTML needs no Python installation.
 
 ## Check one claim without installing anything
 
@@ -17,6 +17,10 @@ A verified report can say **unresolved**. Verification checks the arithmetic for
 
 | Example and matching report | Origin | Expected decision or implication |
 |---|---|---|
+| [plateau](../examples/plateau.json) | BPCB plateau with chosen caps | At least 38.67% of rungs entangled under the stated limits |
+| [shapes](../examples/shapes.json) | Proposed 0.10 K spectral budgets | Independent legs excluded if both ratios and the moment bound hold |
+| [interval](../examples/interval.json) | Hypothetical Pauli floors | Positive genuine weight for 32 to 224 spins |
+| [mode](../examples/mode.json) | Hypothetical binary probe counts | At least 14.31% weight at 100 sites for the conditional mean state |
 | [revival](../examples/revival.json) | 0.25 K endpoint targets from an isolated-dimer fit | At least 73.74% of the same bonds pass through a separable interval under the path assumptions |
 | [axis](../examples/axis.json) | One measured axis, polarized two-spin control | A missing coherence can give negativity above 0.01 |
 | [blocks](../examples/blocks.json) | Noncommuting four-level control | Every allowed completion is separable across the measured qubit |
@@ -75,6 +79,25 @@ done
 ```
 
 A nonzero exit signals a malformed input, failed verification or other error. The status of the physical test is a field in the report. For a new input use `python3 -m quantum_ruler analyze input.json > my-report.json` followed by `python3 -m quantum_ruler verify input.json my-report.json`. Keep the original and the report together.
+
+## One field reading, two spectral shapes and reduced intervals
+
+The following two checks need NumPy. The worked inputs run with the standard library alone.
+
+```sh
+python3 -S -m quantum_ruler verify examples/plateau.json reports/plateau.json
+python3 -S -m quantum_ruler verify examples/shapes.json reports/shapes.json
+python3 -S -m quantum_ruler verify examples/interval.json reports/interval.json
+python3 -S -m quantum_ruler verify examples/mode.json reports/mode.json
+python3 -S -m quantum_ruler ising --field 8 --temperature .35 --sites 100000
+python3 -S -m quantum_ruler ising --field 8 --temperature 7 --sites 100000
+python3 -m tools.check_plateau
+python3 -m tools.check_interval
+```
+
+The [field and channel tests](plateau.md) start from the stated input budgets. Change `magnetization_upper` to `".161"` in a copy of the plateau file and use `analyze`. The decision opens. In the shapes record change `temperature_upper_K` to `"1.5"`. That test opens too. A finite two-rung control requires its discrete kernel. The field proof requires the bulk geometry.
+
+For the [interval test](interval.md), compare `--field 6.5` and `--field 8` at `--temperature 1`. The second-neighbor pair changes from separable to entangled across the two ideal fits. At `--field 8 --temperature 7.455` the first pair must stay open across the ratio box. `tools.check_interval` compares all 46 rows with an independent Fourier calculation, checks Gaussian moments and validates the two designs. `tools.check_plateau` verifies five exchange inequalities by exact elimination on the symmetry orbits and checks the thermal neutron control in the spin basis.
 
 ## Check the calibration and the cut
 
@@ -180,7 +203,7 @@ python3 -S -m quantum_ruler moment --lower 6 --response trace
 Use a clean virtual environment. Running from source with just NumPy installed also works. The reference environment used Python 3.12, NumPy 2.3.5 and Apple Clang. Git is needed to fetch the two processed tables and the detector example. A C++17 compiler with 128-bit integers is needed for the full tests and the two spin comparison kernels.
 
 ```sh
-git clone --branch v0.8.0 --depth 1 https://github.com/nazeeh111/quantum-ruler.git
+git clone --branch v1.0.0 --depth 1 https://github.com/nazeeh111/quantum-ruler.git
 cd quantum-ruler
 python3 -m venv .venv
 . .venv/bin/activate
@@ -294,11 +317,11 @@ python3 -S -m tools.manuscripts
 
 The first command compares the checked tables with `atlas/records.js`. Use `--write` only to refresh that file after a verified change. The second writes `dist/Quantum-Ruler.html` with local fonts, licenses, code and display data embedded. The measurement guide uses ReportLab 4 and the bundled fonts with a fixed document timestamp. A build with different ReportLab or font versions can have a different binary digest.
 
-The last command builds all five monochrome preprints from the [arXiv source archives](../paper/README.md). It needs pdfLaTeX with the listed packages. Use `--match` to check byte equality with the reference TeX Live 2026 outputs. The sources can be read and the instrument used without TeX.
+The last command builds all seven monochrome preprints from the [arXiv source archives](../paper/README.md). It needs pdfLaTeX with the listed packages. Use `--match` to check byte equality with the reference TeX Live 2026 outputs. The sources can be read and the instrument used without TeX.
 
 The optional DOM test uses Node.js and LinkeDOM. Install `linkedom` in an isolated development environment accessible to Node or supply a path to its standalone worker module as the first argument. Run `node tools/test_atlas.mjs` after building the standalone file. This tests navigation, input changes, chart generation and parity with the embedded scripts. It does not test browser layout. For a manual check open the single file, navigate all material and calculator tabs, change the temperature, field and error budgets, then export a report and check it in the CLI where the interface offers a measurement input.
 
-An optional second argument to the DOM test selects an existing output directory. Compare the 1,218 exported records with the Python verifier, including 720 scan settings, 72 cut contrasts, 238 two-site queries and directed rounding for logarithms.
+An optional second argument to the DOM test selects an existing output directory. Compare the 1,884 exported measurement records and 276 interval choices with Python. Keep both `atlas-caloric.json` and `atlas-ising.json` in that directory. The checks include 150 plateau settings, 25 channel ratios, 48 interval designs, 720 scan settings, 72 cut contrasts and 238 two-site queries.
 
 ```sh
 mkdir -p build/atlas-check

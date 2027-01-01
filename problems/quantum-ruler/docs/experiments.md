@@ -4,6 +4,10 @@ For the two orthogonal dimer orientations in Yb₂Be₂SiO₇, use the [two-mome
 
 The primary target is a falsification of *all* mixtures of states factoring across legs, including states in which each leg is an arbitrarily entangled many-body system. The secondary target is length. A new first pass could use the original event data if calibrations survive. This is a proposed protocol, with no beam time or sample assumed.
 
+## If the channel gains differ
+
+The [spectral shape test](plateau.md#two-spectral-shapes-for-dimpy) uses the low-to-retained ratio within each channel. It needs a weighted first-moment upper bound tied to the leg interaction. Under that extra assumption, all unobserved high weight can be left free. The true low and elastic contributions must be bounded separately. [Try the thresholds](https://nazeeh111.github.io/quantum-ruler/#shapes).
+
 ## First route · relative channel contrast
 
 Choose a nonnegative matched momentum kernel around the antiferromagnetic leg wavevector. Use an identical spin component, or the same nonnegative component weights, for both channels. In a general kernel include both sine and cosine spatial quadratures. Apply the [sum versus difference inequality](spectroscopy.md) to each and add. Let $O$ be the odd symmetrized mass at true absolute energies at least $E_*$, $V$ the measured even symmetrized mass, and let the entire unobserved even contribution be at most $tV$. In particular $V(1+t)$ must upper-bound all **elastic and quasielastic** even intensity as well as high energies. Then independence of the two legs requires

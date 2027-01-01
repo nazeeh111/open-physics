@@ -84,6 +84,54 @@ def warm_inputs():
                 levels=read_json(ROOT/"examples/levels.json"))
 
 
+def field_readings():
+    from quantum_ruler import plateau
+    # Each displayed point is a separate exact conditional calculation.
+    caps = ["0", ".01", ".03", ".05", ".10", ".15", ".16", ".161", ".20", ".25"]
+    costs = ["0", ".1", ".5", "1", "1.5"]
+    items = []
+    for group in range(3):
+        inp = plateau.example()
+        if group:
+            inp["leg_transverse_lower_K"] = "0"
+        if group == 2:
+            inp["rung_energy"] = "arbitrary-label-function"
+        items.append([[plateau.evaluate(Q("9.15675072"), Q(m), Q(inp["leg_norm_upper_K"]),
+                                        Q(inp["leg_transverse_lower_K"]), Q(d), Q(".12"),
+                                        group == 2, True) for m in caps] for d in costs])
+    return dict(caps=caps, costs=costs, items=items)
+
+
+def trial_readings():
+    from quantum_ruler import interval, mode
+    trials = []
+    for kind, variations in (
+            (interval, [dict(xx_lower=v) for v in (".34870", ".34874", ".348745", ".34875",
+                                                   ".348752", ".348754", ".348756", ".34876")]),
+            (mode, [dict(misses=k) for k in (0, 1, 2, 3, 4, 5, 10, 20)])):
+        out = []
+        for change in variations:
+            data = dict(kind.example(), **change)
+            r = kind.report(data)
+            out.append(dict(input=data, status=r["status"], target=r.get("target"),
+                            plan={k: v for k, v in r.get("proof", {}).items() if k != "edge_bounds"},
+                            compatibility=r.get("compatibility"),
+                            negative_probability_upper=r.get("negative_probability_upper")))
+        trials.append(out)
+    return trials
+
+
+def interval_data(ref):
+    # A JSON reader that uses binary64 must never round a proof length.
+    for r in ref["ising"]["model_results"]:
+        for k in ("through", "biseparable_from", "blocks_suffice"):
+            if r[k] is not None:
+                r[k] = str(r[k])
+        r["cost"]["certified_through"] = r["through"]
+    return dict(plateau=field_readings(), trials=trial_readings(),
+                shapes=read_json(ROOT/"examples"/"shapes.json"))
+
+
 def generate():
     ref = read_json(ROOT/"reports/atlas.json")
     grid = list(range(70,101,10))+list(range(125,301,25))+list(range(350,3001,50))
@@ -115,7 +163,7 @@ def generate():
     lo,hi=critical()
     powers=lambda x:up(x,18).replace("0.","")
     root=dict(tUpper=powers(hi),gainUpper=powers(_gain(lo)[1]))
-    return dict(reference=ref,warmInputs=warm_inputs(),ladder=views,certificate=constants(),root=root,
+    return dict(reference=ref,research=interval_data(ref),warmInputs=warm_inputs(),ladder=views,certificate=constants(),root=root,
                 tuples=position_rows(),blind_constants=blind_constants(),shots=shot_thresholds(),
                 tags=read_json(ROOT/"reports"/"tags.json"),
                 sweep=read_json(ROOT/"reports"/"sweep.json"),

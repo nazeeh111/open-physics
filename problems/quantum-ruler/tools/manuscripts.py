@@ -18,7 +18,7 @@ from tempfile import TemporaryDirectory
 
 ROOT=Path(__file__).resolve().parents[1]
 TEX=ROOT/"paper"
-FILES=("quantum-ruler","bonds","scan","cut","revival")
+FILES=("quantum-ruler","bonds","scan","cut","revival","interval","plateau")
 EPOCH=1798675200
 BAD=re.compile(
     r"Overfull \\[hv]box|Underfull \\[hv]box|Missing character:|"

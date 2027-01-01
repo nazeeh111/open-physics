@@ -69,6 +69,10 @@ The starting points are [Weaire and Phelan](https://doi.org/10.1080/095008394082
 
 The [first paper](problems/quantum-ruler/docs/quantum-ruler.pdf) bounds complete rectangles and two-spin marginals separately. A [physical counterexample](problems/quantum-ruler/docs/limits.md) leaves the data-only question open for the selected DIMPY peaks. The target for a direct test is a [calibrated odd-to-even contrast](problems/quantum-ruler/docs/experiments.md) with a simultaneous upper limit on all missing even weight. The uniform gap question in [P16](#p16) is separate.
 
+A second [DIMPY experiment](problems/quantum-ruler/docs/plateau.md#two-spectral-shapes-for-dimpy) allows the two parity channels to have different gains. Bound the elastic and missing low-energy signal in each channel at the same temperature and validate the even first moment. The two existing peak constraints do not decide this test.
+
+For BPCB, validate one upper magnetization limit inside the reported low-field plateau and bound the total width of terms outside the leg and rung model. For reduced intervals, the [two-mean test](problems/quantum-ruler/docs/interval.md) requires simultaneous spin calibration. The [research assessment](problems/quantum-ruler/docs/research-status.md) specifies what observations would change each verdict.
+
 For [Yb₂Be₂SiO₇](problems/quantum-ruler/docs/revival.md) resolve the orientation first. At 0.4 K in zero field, the two fits predict opposite signs for a difference of polarized intensities at equal momentum magnitude. Bound the contributions from all other displacements. A separate two-field test would count how many of the same physical bonds must pass through separability. It needs matched sampling and control of the individual paths.
 
 The [cut bound](problems/quantum-ruler/docs/cut.md) counts how many spins of a single group must lie on each side of a prescribed partition. Match spin directions and momentum kernels. Verify the full-period normalization or an absolute standard before converting a crossing into a site count.
