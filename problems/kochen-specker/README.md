@@ -55,7 +55,17 @@ Start from a counterexample with the fewest rays. Every ray must be in a basis. 
 3. [Add the other edges](COVER.md). For example, if the current graph can be marked, every possible counterexample must add an edge between two marks. Splitting on that choice keeps the list of bases fixed.
 4. [Replay the cases](LOWER.md), including separate [SAT proofs](CUBES.md) for 147 difficult starting lists. The remaining real geometry uses [integer identities along paths](GEOMETRY.md).
 
-This covers 12,090,597 starting lists through 25 rays with at least eleven bases. At 26 rays, the [eleven-basis calculation](BUDGET26.md) and [the calculation from fourteen bases upwards](DENSE.md) leave **twelve and thirteen bases** outside the completed proof as full layers. With twelve bases, a counterexample would have [at most two isolated bases](ISOLATED.md), meaning bases that share no rays with any other basis. It could have [at most one ray in three bases](STARS.md) and none in four. The [two-pentagon arrangement](PENTAGONS.md) with two isolated bases is also excluded.
+This covers 12,090,597 starting lists through 25 rays with at least eleven bases.
+
+**Any counterexample on 26 rays must have exactly twelve bases.** The [eleven-basis calculation](BUDGET26.md) and [the exclusion from thirteen bases upwards](DENSE.md) leave a single count to settle. The latter checks 61,782,504 starting lists. The 137,353 lists with thirteen bases alone require more than 4.6 billion proof steps.
+
+With twelve bases, a counterexample would have [at most two isolated bases](ISOLATED.md), meaning bases that share no rays with any other basis. It could have [at most one ray in three bases](STARS.md) and none in four. The [two-pentagon arrangement](PENTAGONS.md) with two isolated bases is also excluded.
+
+## A tempting 28-ray construction and its obstruction
+
+Take four distinguished rays. Put three bases through each and try to partition their 24 partners into eight more bases. Subtraction would give three times the number of distinguished marks equal to four. Why does that fail as a construction? The corresponding sum of orthogonal projectors forces the four rays to be cube diagonals, and the remaining angles become impossible.
+
+The [general theorem](MOD3.md) shows that **no list of twenty or fewer real bases** gives a contradiction by reducing the basis equations modulo three. It applies at any number of rays. The argument uses the [private-ray bound](CORE.md) and a short calculation about three perpendiculars.
 
 ## What tetrahedral symmetry costs
 

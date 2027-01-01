@@ -9,7 +9,7 @@ A graph in an output list is just a finite set of required perpendicularities. I
 | Scope | Independent check | Remaining issue |
 |---|---|---|
 |Up to 25 rays|[Full local proof](LOWER.md) from base generation through final contradictions, including 147 SAT subproblems|The reader and proof code must still be trusted or independently reimplemented|
-|26 rays|[Eleven bases](BUDGET26.md) and [at least fourteen bases](DENSE.md) have complete separate exclusions. [At least three isolated bases](ISOLATED.md) also suffice to exclude twelve bases|Other twelve-basis cases and the thirteen-basis layer|
+|26 rays|[Eleven bases](BUDGET26.md) and [at least thirteen bases](DENSE.md) have complete separate exclusions. At twelve bases the [isolated bases](ISOLATED.md), [repeated rays](STARS.md) and [two pentagons](PENTAGONS.md) checks exclude further cases|Other twelve-basis cases|
 |Published 25–27 lists|[1,622 exact exclusions](GEOMETRY.md) and a second check with the five-cycle inequalities below|Coverage of the generating searches|
 |Published 28 list|[Two certificates per row](ORDER28.md) for 153,991 rows. An independent count recovers all ten rows of the preliminary filter|Internal completion steps and the full obstruction library|
 |Other published runs|[Checkpoint and certificate checks](REPLAY.md) for the complex archive, plus 7,061 supplementary rows from the real searches|Some initial screening and the internal search decisions|

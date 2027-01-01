@@ -54,7 +54,7 @@ The short names below are arguments to `python3 -B reproduce.py`. A stage may us
 |`isolated`|Order 26 with twelve bases and at least three isolated bases|None|
 |`pentagons`|Two five-cycles and two isolated bases, all 17 cases|None|
 |`stars`|[At most one threefold ray](STARS.md) with twelve bases on 26 rays|None in this stage, `arcs` for its `nine` prerequisite|
-|`dense`|Order 26 with at least fourteen bases|None|
+|`dense`|Order 26 with at least thirteen bases|None|
 |`audit_small`|Public forced-mark and cap examples|`small caps`|
 |`audit_angles`|The 26-ray forced zero, five-cycle proofs and angle examples|`angles rings geometry`|
 |`audit`|Public archives, catalogue, ledger and the first full order-28 refutation|`catalogue history geometry order28 symmetry ledger`|
@@ -86,6 +86,8 @@ python3 -B reproduce.py dense
 
 The [eleven-basis calculation](BUDGET26.md) deliberately uses the older seven-base proof so that it can be run without external data. The stronger nine-base result is checked separately. The [isolated-basis calculation](ISOLATED.md) checks all deferrals and only expands those with at least three isolated bases. The [larger basis counts](DENSE.md) use the ordinary proof language and separate geometric certificates.
 
+The dense stage checks 262 parts. By default it frees each newly generated trace after successful verification. It keeps any pre-existing traces. To retain new traces too, use `KS_KEEP_DENSE=1 python3 -B reproduce.py dense`. The compressed dense traces together take about 6.68 GB. Replaying a part replaces its local logs and receipts, so keep prior run records separately if needed. For the partition counts alone use `python3 -B tools/dense.py --counts-only`. That quick check does not replay any exclusions.
+
 The [pentagon proof](PENTAGONS.md) constructs its cases directly. For the [threefold-ray result](STARS.md), complete the isolated stage, obtain the `arcs` inputs as described below, then run `python3 -B reproduce.py nine stars`. The stars stage checks the original directory and generates the 251 selected trees. It checks each stream against its uncompressed digest and independently replays every step.
 
 ### Coordinate and local bounds
@@ -103,6 +105,8 @@ python3 -B reproduce.py core
 The first line covers the entire [tilted-grid theorem](TILTED.md). It streams five compressed proof files directly into the two readers, keeping the 2,071,605 candidate matrices out of the working directory. The [metric test](METRIC.md) separately reconstructs the matrices from five pairs at a time. See the [reference counts](CHECKS.md#check-grids).
 
 The [ten-percent theorem](TENTH.md) uses the [finite graph](FIVE.md) and [its equality case](EQUALITY.md). The quartic proof is analytic. Its program checks the polynomial identities and local examples. The coordinate-count proof uses the angular result, so include `area profiles` if starting there.
+
+For the [modulo-three theorem](MOD3.md), check the `core` prerequisite, read the argument and run `python3 -B tools/mod3.py` for the examples.
 
 For the separate [tetrahedral classification](TETRAHEDRAL.md) use the two standalone commands and compile line in [its replay section](TETRAHEDRAL.md#replay). They have no data prerequisites.
 

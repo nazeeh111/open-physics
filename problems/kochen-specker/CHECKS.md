@@ -379,13 +379,20 @@ END trace and archived verification receipts for 147 deferred cases agree. No op
 
 ## Check dense26
 
-[Order 26 with at least fourteen bases](DENSE.md)
+[Order 26 with at least thirteen bases](DENSE.md)
 
 ~~~text
+Layer 13 {'roots': 137353, 'nodes': 4606254668, 'obligations': 0} geometry {}
 Layer 19 {'roots': 248066, 'nodes': 248066, 'obligations': 0} geometry {}
 Layer 20 {'roots': 581, 'nodes': 581, 'obligations': 0} geometry {}
-Order 26, at least 14 bases {'roots': 61645151, 'nodes': 1649750041, 'obligations': 123}
+Order 26, at least 13 bases {'roots': 61782504, 'nodes': 6256004709, 'obligations': 123}
 ~~~
+
+The [262-part table](cert/dense26.txt) gives counts for the entire calculation. The two geometric columns distinguish 119 product proofs and four sign proofs.
+
+## Check modulo three
+
+The [modular check](MOD3.md) verifies four encodings of a single 28-vertex graph with 60 edges and 20 bases. Removing each of the twenty basis equations restores modular consistency. The 27-ray and 31-ray real controls both have modular solutions.
 
 ## Check eleven
 
