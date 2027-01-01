@@ -279,3 +279,12 @@ theorem physical_clusters {n : ℕ} {m : Fin n → ℝ} {M : Fin 4 → ℝ}
 #print axioms Saari.Cloud.cluster_escape
 #print axioms physical_clusters
 end Saari.Cloud.Acceptance
+
+#print axioms Saari.Restricted.simultaneous_gradient
+#print axioms Saari.Restricted.hidden_impossible
+#print axioms Saari.Restricted.forced_rate
+#print axioms Saari.Restricted.coefficient_kernel
+#print axioms Saari.Restricted.third_coefficient
+#print axioms Saari.Restricted.no_real_pair
+#print axioms Saari.Restricted.lone_without_hidden
+#print axioms Saari.Restricted.lone_with_hidden

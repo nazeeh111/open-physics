@@ -14,11 +14,26 @@ These use only the standard library. The first encloses two exact roots, the sec
 
 ## Lean 4
 
-Use the [pinned project and replay instructions](lean/README.md). The ordinary build checks module boundaries. The final command puts the sources into one file and checks it again against Mathlib without importing compiled Saari modules. Compare the [axiom report](lean/axioms.txt). The report covers 22 project files and 55 declarations. Its three axioms are `propext`, `Classical.choice` and `Quot.sound`.
+Use the [pinned project and replay instructions](lean/README.md). The ordinary build checks module boundaries. The final command puts the sources into one file and checks it again against Mathlib without importing compiled Saari modules. Compare the [axiom report](lean/axioms.txt). The report covers 23 project files and 63 declarations. Its three axioms are `propext`, `Classical.choice` and `Quot.sound`.
 
 The finite derivative theorem gives existence of a cutoff. The value computed by [bounds.py](checks/contact/bounds.py) comes from the separate [multiplicity argument](notes/contact.md). The algebraic exclusions in the spatial four-body proposal are outside the Lean library.
 
-## Five bodies, seven bodies and arbitrary body counts
+## Ordered masses and two exact rotations
+
+The [paper](paper/hierarchy.pdf) has an [independent source bundle](paper/hierarchy-source.zip). Its [proof guide](notes/restricted/README.md) distinguishes the test-particle and positive-mass statements.
+
+~~~sh
+python3 -B notes/restricted/sites.py --search
+python3 -B notes/check_collinear.py
+python3 -B notes/restricted/check_restricted.py
+python3 -B paper/hierarchy.py --check
+~~~
+
+Only the third command needs SymPy. The first regenerates the centers of two boxes and proves a unique zero of the fixed-direction rotating equations in each by integer interval bounds. It uses the torque identity to recover the last equation. The second checks 18 ordered mass lists by rational spectral enclosures. The third checks the algebra in the two spatial proofs, including two scalar equations about a moving center. The last checks the TeX and the nine members of the paper archive. For an independent clean PDF build see [the paper instructions](paper/README.md).
+
+These two rotations have **exactly constant inertia**. The [animation tests](visualization/README.md) also check the forces on the rounded coordinates independently. The thresholds for the general ordered-mass results are qualitative, and the proofs are outside the Lean library apart from eight specific algebraic implications.
+
+## Five and seven bodies with changing inertia
 
 The [contact manuscript](paper/contact.pdf) has a separate bundle with the two data boxes, their interval checkers and the tests for the analytic arguments. From `problems/saari`, run
 
@@ -54,7 +69,7 @@ The [source archive](paper/saari-four-source.zip) also permits a limited replay 
 
 ## Calculation groups in the original driver
 
-From `problems/saari`, use `python3 -B verify.py` for the five standard groups, or `python3 -B verify.py all` for all six. The first run includes 41 commands and the second includes 52. The four contact manuscript commands above are separate. Each group can be run individually, including on a machine where the most expensive run must be deferred.
+From `problems/saari`, use `python3 -B verify.py` for the five standard groups, or `python3 -B verify.py all` for all six. The first run includes 41 commands and the second includes 52. The checks for the contact and ordered-mass papers above are separate. Each group can be run individually, including on a machine where the most expensive run must be deferred.
 
 | Group | Commands | What to inspect |
 | --- | ---: | --- |

@@ -4,6 +4,12 @@
 
 [Research index](research-index.md) · [Group statements](audit/group-recheck.md) · [Source audit](audit/sources.md) · [Verification record](audit/README.md) · [Lean coverage](lean/README.md) · [Contributions](audit/credits.md) · [Earlier investigation](earlier-investigation.md)
 
+## Can one lattice test the continuum spectrum?
+
+[A single lattice test for the physical spectrum of Wilson observables](transfer/output/pdf/words.pdf) fixes the observation scale before the observable is chosen. Under quantitative hypotheses on one matched Wilson construction, a common decay rate on that infinite lattice would give a physical lower bound in every supported phase. The [fixed lattice test](transfer/CHALLENGES.md#the-fixed-lattice-test) remains open for the interacting law.
+
+[One Wilson step](transfer/output/pdf/pinning.pdf) shows how observing a grid suppresses long-range dependence among the remaining links. [Central defects](transfer/output/pdf/lifts.pdf) tracks what happens through refinement, and [components and the vacuum](transfer/output/pdf/components.pdf) treats the group action and physical spectrum. A gapless field can pass the conditional test and keep its slow mode on the observed grid.
+
 ## How much can one time slice predict?
 
 Start with [Yang–Mills spectra from Euclidean measurements](transfer/README.md). The [probability theorem](transfer/output/pdf/angles.pdf) computes the most two ordered lists can reveal about one another from conditional bounds on their pairs. In the Gaussian example every individual coefficient tends to zero while the correlation of a collective mode tends to one.
