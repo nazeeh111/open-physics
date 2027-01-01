@@ -21,7 +21,7 @@ from record_replay import require
 
 PRIOR=json.loads((HERE/"batches/typed-inputs.json").read_bytes())
 RAPID=frozenset()
-for batch in ("fragments",):
+for batch in ("fragments","repeat"):
     more=json.loads((HERE/"batches"/(batch+"-inputs.json")).read_bytes())
     require(not set(more)&set(PRIOR),"duplicate partial address")
     require(all(0<=int(i)<992 and row["entries"] for i,row in more.items()),"missing prior proof")
