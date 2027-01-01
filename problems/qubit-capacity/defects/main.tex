@@ -1,0 +1,680 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,hmargin=1.14in,vmargin=1.1in,headheight=14pt]{geometry}
+\usepackage{lmodern,amssymb,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage{tikz}
+\definecolor{Ink}{HTML}{153551}
+\definecolor{Sea}{HTML}{006457}
+\definecolor{Clay}{HTML}{933B22}
+\definecolor{Mint}{HTML}{DDF1EC}
+\definecolor{Mist}{HTML}{E4ECF3}
+\usepackage[colorlinks,linkcolor=Ink,citecolor=Sea,urlcolor=Sea,
+pdftitle={How many qubits fit in a fixed number of defects?},
+pdfauthor={Open Physics},
+pdfsubject={Exact quantum codes and the spectrum of a sum of local projections},
+pdfkeywords={Choi rank, defect, depolarizing channel, quantum code, logarithmic Sobolev inequality}]{hyperref}
+\usepackage{bookmark}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\proj}[1]{\ket{#1}\bra{#1}}
+\newcommand{\projop}[2]{\ket{#1}\bra{#2}}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\cost}{\varepsilon}
+\newcommand{\hs}{\mathrm{HS}}
+\newcommand{\lead}[1]{\par\smallskip\noindent\textcolor{Ink}{\textbf{#1}}\enspace}
+\allowdisplaybreaks[1]
+\emergencystretch=1em
+\title[Exact codes with a fixed number of defects]{How many qubits fit in a fixed\\ number of defects?}
+\author{Open Physics}
+\date{1 January 2027\quad$\cdot$\quad Research draft}
+\keywords{Choi rank, depolarizing channel, exact quantum codes, defects, logarithmic Sobolev inequalities}
+\begin{document}
+\begin{abstract}
+At each site a projection tests membership in the range of a channel
+isometry. Suppose an exact quantum code, recoverable from the receiver
+alone, has at most $k$ failed tests in every joint outcome. For a
+channel of full Choi rank with receiver dimension $b$, the message
+dimension is at most $b^k$. At equality the entire message occupies
+$k$ fixed receiver sites. Their complement passes every test.
+For the symmetric qubit cloner we characterize all minimizers of the
+mean defect count for one exact qubit. For larger messages on qubit
+receivers we give bounds using the environment spectrum or receiver
+correlations. The general mean-cost question remains open.
+\end{abstract}
+\maketitle
+
+\section{An exact message on the receiver}
+
+Consider three qubits $B,C,F$ and write $\ket{\Phi}=(\ket{00}+\ket{11})/\sqrt2$.
+At a single site take the projection $P$ onto the range of
+\begin{equation}\label{eq:clone}
+ Vu=\frac{1}{\sqrt3}
+ \big(u_B\ket{\Phi}_{CF}+u_C\ket{\Phi}_{BF}\big).
+\end{equation}
+The receiver holds $B$ and the environment holds $E=CF$. A
+\emph{defect} is a failed test of $P$. With $n$ sites set
+\[
+ Q_i=I-P_i,\qquad H=\sum_{i=1}^n Q_i,\qquad
+ \cost=\tr H\omega,\qquad \Delta=S(B^n)_\omega-S(E^n)_\omega .
+\]
+The tests commute. A cutoff at $k$ means that the state $\omega$ is
+supported on the spectral subspace $H\le k$. A bound on
+the mean $\cost$ permits small probabilities at higher counts.
+Entropies and logarithms are in nats.
+
+An \emph{exact code of dimension $d$} means there is a purification
+of $\omega$ of the form
+\begin{equation}\label{eq:code}
+ \ket{\Psi}_{R B^n E^n}=
+ \frac{1}{\sqrt d}\sum_{a=1}^d\ket a_R\ket{\psi_a},
+ \qquad \ket{\psi_a}=(W_a\otimes I)\ket{\eta}_{K E^n},
+ \qquad W_a^*W_c=\delta_{ac} I_K .
+\end{equation}
+Here $\eta$ is a unit vector and $W_a:K\to B^n$. The receiver can
+invert the isometry $W(\ket a\otimes v)=W_av$ on its range, recovering
+a maximally entangled pair with $R$. We restrict $K$ to the support of
+$\tau=\tr_{E^n}\proj{\eta}$ and write $r=\dim K$. Thus $r$ is also
+the rank of the environment state. The receiver spectrum consists of
+$d$ copies of the spectrum of $\tau/d$, so $\Delta=\log d$.
+
+\begin{theorem}\label{th:main}
+For \eqref{eq:clone} and integer $0\le k\le n$, a cutoff at $k$ permits at most $k$ exact
+qubits. At dimension $2^k$ there is a fixed set of $k$ receiver
+sites carrying the entire message, and $\cost\ge k/4$. Both bounds
+are attained together.
+\end{theorem}
+
+In particular, one defect in a coherent superposition of arbitrarily
+many positions cannot store two exact qubits. Even a single exact
+qubit then has to occupy a fixed position.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.85cm,y=.72cm,font=\footnotesize]
+\node[anchor=east,Ink] at (0,2.4) {Possible locations};
+\foreach \i in {1,...,8}{
+ \filldraw[fill=Mist,draw=Ink!50,rounded corners=1.5pt]
+  (\i-.35,2.08) rectangle (\i+.35,2.72);
+ \node[Ink] at (\i,2.40) {$\i$};
+}
+\foreach \i in {1,...,8}{
+ \draw[Clay,densely dotted,thick] (\i,1.75)--(\i,2.05);
+ \fill[Clay] (\i,1.75) circle (2pt);
+}
+\node[anchor=east,Ink] at (0,.57) {At equality};
+\foreach \i in {1,2,3,5,6,7,8}{
+ \filldraw[fill=Mint,draw=Sea,rounded corners=1.5pt]
+  (\i-.35,.25) rectangle (\i+.35,.89);
+ \node[Sea] at (\i,.57) {$P$};
+}
+\filldraw[fill=Ink,draw=Ink,rounded corners=1.5pt]
+  (3.65,.25) rectangle (4.35,.89);
+\node[white] at (4,.57) {$B$};
+\draw[Ink] (4,.22)--(4,-.14);
+\node[Ink,below] at (4,-.12) {Exact logical qubit};
+\end{tikzpicture}
+\caption{A cutoff of one allows amplitudes at any of the eight sites.
+If a qubit can be read out exactly, one fixed $B$ carries it, here
+drawn at site 4. Every other site is in the range of $P$. The
+message site can also pass its test.}
+\label{fig:sites}
+\end{figure}
+
+\section{The dimension bound for general channels}
+
+Let $V:A\to B\otimes E$ be any finite-dimensional isometry with
+$\dim B=b\ge2$. Write $N(X)=\tr_E VXV^*$ and $P=VV^*$. The
+unnormalized Choi matrix is
+\[
+ J_N=\sum_{i,j}\projop{i}{j}\otimes N(\projop{i}{j}).
+\]
+We assume $J_N>0$. The dilation need not be minimal.
+
+\begin{theorem}\label{th:general}
+Let $0\le k\le n$ be an integer. Every exact code with cutoff $k$
+satisfies
+\begin{equation}\label{eq:rank}
+                 b^{n-k}\le r\le b^n/d,\qquad d\le b^k .
+\end{equation}
+Equality $d=b^k$ holds precisely for states of the form
+\begin{equation}\label{eq:class}
+ \omega=\frac{I_{B_S}}{b^k}\otimes\proj{\xi}_{B_{S^c}E^n},
+ \qquad |S|=k,\qquad P_j\xi=\xi\quad(j\notin S),
+\end{equation}
+where $\xi$ is a unit vector. In this case the logical matrix algebra
+is $\End(B_S)\otimes I_{B_{S^c}}$, and the least possible mean is
+\begin{equation}\label{eq:min}
+     k\left(1-\frac{\|J_N\|_\infty}{b}\right).
+\end{equation}
+\end{theorem}
+
+\lead{From a channel to matrices.}
+For a copy $F$ of $B$, set
+$\ket{\Phi_b}=b^{-1/2}\sum_j\ket j_B\ket j_F$.
+Define $G:A\otimes F\to E$ by
+\[
+ G(u\otimes\ket j)=\sqrt b\,(\bra j_B\otimes I_E)Vu.
+\]
+Then $G^*G=b J_N^{\mathsf T}$ in the chosen bases. In particular $G$
+is injective and
+\begin{equation}\label{eq:G}
+ Vu=(I_B\otimes G)(u_A\otimes\ket{\Phi_b}_{BF}),
+ \qquad \tr_B P=GG^*/b.
+\end{equation}
+Choose an injective map $T:E\to A'\otimes F$ with $TG$ the inclusion
+of $A\otimes F$. This is the inverse on $\ran G$ extended injectively
+into the extra coordinates of a sufficiently large $A'\supseteq A$.
+
+Apply $T^{\otimes n}$ on the environment of each word $\psi_a$.
+Contract the $A'$ factors with the same product bra for all $a$, chosen
+so that some word remains nonzero. With rows indexed by $B^n$ and
+columns by $F^n$, the resulting coefficient matrices have the form
+\begin{equation}\label{eq:XL}
+              X_a=W_a L,\qquad L:F^n\to K,\qquad L\ne0.
+\end{equation}
+Indeed $L$ is obtained by the same operations on $\eta$ alone.
+At every passing site the matrix factor is proportional to $I_b$
+by \eqref{eq:G}. The cutoff holds for each word separately, since the
+average probability above the cutoff vanishes. Expanding by joint
+outcomes, every $X_a$ is therefore a sum of matrices acting
+nontrivially on at most $k$ sites.
+
+\begin{lemma}\label{lem:degree}
+If a nonzero matrix $X$ on $B^n$ is a sum of terms supported on at
+most $k$ sites, then $\rank X\ge b^{n-k}$.
+\end{lemma}
+\begin{proof}
+At each site split the matrix space into scalars and traceless matrices.
+Choose a nonzero component with largest support $S$ in this expansion,
+say $|S|=m$. For suitable product unit vectors $e,f$ on $S$ with
+$e_j\perp f_j$ at each site,
+\begin{equation}\label{eq:corner}
+   (\bra e\otimes I)X(\ket f\otimes I)=c\,I_{B_{S^c}},\qquad c\ne0.
+\end{equation}
+Only terms supported on all of $S$ survive, and none can extend
+beyond it. The local functionals $M\mapsto\bra e M\ket f$ with
+$e\perp f$ separate traceless matrices, since a matrix mapping every
+line into itself is scalar. Their products thus separate the chosen
+component. The displayed submatrix has rank $b^{n-m}\ge b^{n-k}$.
+\end{proof}
+
+For qubits this is the Pauli degree--rank inequality, also recorded
+in~\cite{rank}. Here the scalar submatrix gives additional information
+at equality. Since $\rank X_a=\rank L\le r$ and the $d$ ranges of
+the $W_a$ are orthogonal, \eqref{eq:rank} follows.
+
+\section{Why equality forces a fixed set of sites}
+
+Assume $d=b^k$. Now $r=b^{n-k}$ and $W$ is unitary. Apply the
+lemma to $X_1$. Its largest support must have size $k$, since any
+smaller size would increase the rank lower bound. Fix such an $S$.
+For product $e,f$ as in \eqref{eq:corner}, all $X_a$ satisfy
+\[
+ M_a(e)L_f=c_a I_r,\qquad
+ M_a(e)=(\bra e\otimes I)W_a,\qquad
+ L_f=L(\ket f\otimes I).
+\]
+The $c_a$ depend on $e,f$. We may take $c_1\ne0$ for all $e$ in
+a nonempty open set of product vectors. Indeed, near any successful
+pair, projecting each original $f_j$ onto the new $e_j^\perp$ and
+normalizing gives a continuous choice. Since $L_f$ is square it is
+invertible there. Thus $M_a(e)=c_a L_f^{-1}$, and
+$\sum_a M_a(e)M_a(e)^*=I_r$ by unitarity. In particular
+\begin{equation}\label{eq:compress}
+ (\bra e\otimes I)W_aW_c^*(\ket e\otimes I)
+          =\frac{c_a\overline{c_c}}{\sum_j|c_j|^2}\,I_r .
+\end{equation}
+
+The traceless part on the left vanishes for every product $e$.
+Allowing local rescalings gives polynomials in the real and imaginary
+coordinates that vanish on an open set. Product
+projectors span the matrix space on $B_S$ by polarization. Consequently
+$W_aW_c^*\in\End(B_S)\otimes I_{B_{S^c}}$. These $d^2$ matrix units
+span the whole algebra by dimension. In fact $W=U\otimes U'$ after
+ordering the sites, for unitaries from the logical space to $B_S$ and
+from $K$ to $B_{S^c}$. To see this, choose a basis implementing the
+matrix units on $B_S$. In that basis the remaining unitary intertwines
+all logical matrices with themselves, so is the identity on the
+logical factor tensored with a unitary. This proves the product form
+in \eqref{eq:class}.
+
+\lead{The remaining sites.}
+The operator
+\[
+ M=\tr_B(I-P)/b=I_E-GG^*/b^2
+\]
+is strictly positive. A null vector $z\ne0$ would put every
+$u_B\otimes z$ in $\ran P$, whereas by \eqref{eq:G} every nonzero
+vector in that range has Schmidt rank $b$ across $B:E$.
+For each $j\notin S$, the cutoff now gives
+\[
+ 0=\tr\!\left(\omega Q_j\prod_{i\in S} Q_i\right)
+    =\bra{\xi}Q_j\prod_{i\in S} M_i\ket{\xi}.
+\]
+Strict positivity implies $Q_j\xi=0$. Conversely, \eqref{eq:class}
+gives an exact message on $S$ and allows at most $k$ defects.
+Its mean is $\sum_{i\in S}\bra{\xi}M_i\ket{\xi}$, minimized precisely
+when the environment at each such site is supported on the bottom
+eigenspace of $M$. This yields \eqref{eq:min} by \eqref{eq:G}.
+Taking minimizing vectors on $E_S$ and any ground vector on the
+other sites realizes the minimum. This finishes Theorem~\ref{th:general}.
+
+\lead{Qubit depolarization.}
+Let $0<q\le3/4$, $\calP=\{X_{\rm P},Y_{\rm P},Z_{\rm P}\}$ and
+\[
+ N_q(X)=(1-q)X+\tfrac q3\sum_{U\in\calP}UXU^*,
+ \qquad
+ G=2\sqrt{q/3}\,(I+(s-1)D),\quad s^2=\frac{3(1-q)}q ,
+\]
+where $X_{\rm P},Y_{\rm P},Z_{\rm P}$ are the Pauli matrices,
+$s>0$ and $D=\proj{\Phi}_{CF}$. Here $C$ is a copy of the input
+qubit. The normalized Choi matrix is
+$(1-q)D+(q/3)(I-D)=G^*G/4$, so \eqref{eq:G} gives a dilation.
+At $q=1/4$ it is exactly \eqref{eq:clone}. The minimum in
+\eqref{eq:min} is $kq$, attained with $\ket\Phi_{CF}$ on the
+message sites. This proves Theorem~\ref{th:main}.
+The identity channel shows why a rank hypothesis is needed. All
+receiver states pass every test, and $d=b^n$ is possible at $k=0$.
+
+\section{The least mean for one exact qubit}
+
+\begin{corollary}\label{cor:mono}
+For \eqref{eq:clone}, without a cutoff, every exact code satisfies
+\begin{equation}\label{eq:mono}
+  \cost\ \ge\ \Pr_\omega[H\ge1]\ \ge\ \frac{d-1}{2d}.
+\end{equation}
+At $d=2$ the minimum is $1/4$. Every minimizer consists of a fixed
+message site in the state $(I_B/2)\otimes\proj{\Phi}_{CF}$ and a
+pure vector in the joint passing space of the other sites.
+For $d>2$ one has $\cost>(d-1)/(2d)$.
+\end{corollary}
+
+\begin{proof}
+If $p=\Pr_\omega[H=0]>0$, project $\Psi$ onto the joint passing
+space and normalize to obtain $\zeta$. It is symmetric under exchange
+of $B^n$ with $C^n$ by \eqref{eq:clone}. Use the same receiver decoder
+on both registers. This decoder inverts $W$ on its range and discards
+$K$, with a fixed output state on the orthogonal complement. The
+Bell test on $R$ and the first decoded register accepts $\Psi$ with
+certainty. Its effect therefore dominates $\proj{\Psi}$ and it
+accepts $\zeta$ with probability at least
+$|\langle\Psi|\zeta\rangle|^2=p$. By symmetry the other test has
+the same score on $\zeta$.
+
+The sum of the two Bell projections on three $d$-dimensional registers
+has norm $1+1/d$. Indeed their ranges are the images of the isometries
+$U_1x=\ket{\Phi_d}_{12}x_3$ and $U_2x=\ket{\Phi_d}_{13}x_2$.
+The Gram matrix of $[U_1\ U_2]$ has identity diagonal blocks and
+off-diagonal blocks $I/d$. Thus $2p\le1+1/d$, also true at $p=0$.
+Since $H$ has nonnegative integer spectrum, equality between the
+outer terms of \eqref{eq:mono} requires a cutoff at one.
+Theorems~\ref{th:main} and~\ref{th:general} now give the assertions,
+using the simplicity of the top eigenvalue of $G^*G$ at $q=1/4$.
+\end{proof}
+
+\section{A mean bound when the environment spectrum is flat}
+
+We return to exact codes, now with no cutoff. Let $b=2$ and choose operators $Y_U$
+on $E$ with
+\[
+ (U_B-Y_U)V=0\quad(U\in\calP),\qquad
+ \Lambda=\Big\|\sum_{U\in\calP}(U_B-Y_U)^*(U_B-Y_U)\Big\|_\infty .
+\]
+Identities on untouched systems are implicit. Such operators exist by
+\eqref{eq:G}. Take $Y_U=G(I\otimes U^{\mathsf T})G^{-1}$ on $\ran G$
+and zero on its orthogonal complement, using the transpose in the
+basis of $\Phi_2$.
+
+\begin{theorem}\label{th:soft}
+Put $\beta=r\lambda_{\min}(\tau)$ and
+$\nu=1-(\tr\sqrt\tau)^2/r$. Every exact code satisfies
+\begin{align}
+ \beta\log d\ \le\ \beta\log(2^n/r)&\le \tfrac{\Lambda}{2}\cost,
+       \label{eq:beta}\\
+ \log d\ \le\ n\log 2-S(\tau)&\le \tfrac{\Lambda}{2}\cost+2n\nu .
+       \label{eq:nu}
+\end{align}
+For the depolarizing dilation above, $\Lambda=4+3/q$.
+In particular \eqref{eq:clone} with $\tau=I_r/r$ obeys
+$\log d\le8\cost$.
+\end{theorem}
+
+The first bound is uniform in length for spectra bounded below by a
+fixed fraction of the uniform law on their support. The second uses
+the entire spectrum. For example, if all eigenvalues except the smallest are equal, then $\nu\le 1/r$.
+
+\begin{proof}
+Fix a word $\psi_a$ and set
+$\rho=W_a\tau W_a^*$, $\Pi=W_a W_a^*$. For site $i$ put
+$\cost_{ia}=\bra{\psi_a}Q_i\ket{\psi_a}$. The sum defining $\Lambda$
+annihilates $\ran P$, so it is at most $\Lambda(I-P)$. Further,
+$Y_{U,i}\psi_a$ has receiver support inside $\Pi$. Consequently
+\begin{equation}\label{eq:escape}
+ L_i(\rho):=\sum_{U\in\calP}\tr\rho U_i(I-\Pi)U_i
+   =\sum_{U\in\calP}\|(I-\Pi)U_i\psi_a\|^2
+   \le\Lambda\cost_{ia}.
+\end{equation}
+This bounds the probability weight moved outside the support of a word
+by local Pauli operations.
+
+On the receiver define the Hilbert--Schmidt orthogonal projection
+$\mathcal E_i A=(I_i/2)\otimes\tr_i A$ and put
+\[
+ h_i(A)=\|A-\mathcal E_i A\|_{\hs}^2
+       =\tfrac18\sum_{U\in\calP}\|[U_i,A]\|_{\hs}^2 .
+\]
+The last identity follows by averaging conjugation over the four
+Paulis including $I$. We use the qubit logarithmic Sobolev inequality
+\begin{equation}\label{eq:unif}
+ n\log2-S(\gamma)\le 2\sum_i h_i(\sqrt\gamma)
+\end{equation}
+for density matrices $\gamma$, recalled in the appendix.
+
+Since $\rho\ge\beta\Pi/r$ and
+$4h_i(\Pi/\sqrt r)=L_i(\Pi/r)$ with the same support, applying
+\eqref{eq:unif} to $\Pi/r$ and averaging over $a$ proves \eqref{eq:beta}.
+For \eqref{eq:nu}, split the commutator of $A=\sqrt\rho$ into blocks
+on $\Pi$ and $I-\Pi$. Its off-diagonal blocks contribute
+$L_i(\rho)/4$ to $h_i(A)$. The internal block is unchanged on
+replacing $A$ by $A-c\Pi$. Taking $c=\tr A/r$ gives
+\[
+ h_i(A)\le L_i(\rho)/4+h_i(A-c\Pi)
+         \le L_i(\rho)/4+\|A-c\Pi\|_{\hs}^2=L_i(\rho)/4+\nu.
+\]
+Use \eqref{eq:unif} on $\rho$, whose nonzero spectrum is that of
+$\tau$, and average. In both cases $dr\le2^n$ gives the first inequality.
+
+\lead{The local constant.}
+Write $A_0=\proj{\Phi}_{BF}$, $R_0=I-A_0$, $K_0=R_0 D R_0$,
+$G_0=I+(s-1)D$ and $Z_U=U_B-U_F^{\mathsf T}$. Then
+$U_B-Y_U=G_0 Z_U G_0^{-1}$. The Pauli identity
+$\sum_U U_B U_F^{\mathsf T}=4A_0-I$, where the sum omits the identity,
+gives
+\[
+ \sum_U Z_U^2=8R_0,\qquad
+ \sum_U Z_U D Z_U= I+4D-4(A_0D+DA_0)=R_0+4K_0.
+\]
+Indeed $\sum_U U_F^{\mathsf T}D U_F^{\mathsf T}=I-D$ and
+$A_0 D A_0=A_0/4$ by Bell contraction. Similarly $D A_0 D=D/4$,
+so $K_0$ has eigenvalues $0,3/4$ on $\ran R_0$, with multiplicities
+$4,2$. Put $J=\sum_U Z_U G_0^2 Z_U=(s^2+7)R_0+4(s^2-1)K_0$.
+The nonzero spectrum of $G_0^{-1}JG_0^{-1}$ is that of
+$J^{1/2}G_0^{-2}J^{1/2}$ on $\ran R_0$. There
+$R_0 G_0^{-2}R_0=R_0+(s^{-2}-1)K_0$. The two values are therefore
+$s^2+7$ and $s^2+4+3/s^2$. The first is largest for $s\ge1$.
+\end{proof}
+
+\section{Mixed states near product vectors}
+
+The next bound needs no exact recovery. For \eqref{eq:clone} let
+$\omega_i$ denote the marginal on the $i$th triple and let
+$\mu_{i,1}\ge\mu_{i,2}\ge0$ be the eigenvalues of $P\omega_iP$
+on the two-dimensional passing space.
+
+\begin{proposition}\label{prop:prod}
+Every mixed state on the triples satisfies
+\begin{equation}\label{eq:prod}
+ \Delta\ \le\ 3(\log5)\sum_{i=1}^n(1-\mu_{i,1})
+       =3(\log5)\left(\cost+\sum_{i=1}^n\mu_{i,2}\right).
+\end{equation}
+\end{proposition}
+
+Thus one excitation about a fixed pure product vector in the passing
+space has entropy advantage at most $3\log 5$, even if the number of
+positions is unbounded. In this statement one tests the chosen local
+vector at each site. The mean number of failures of these finer tests
+may replace the sum in \eqref{eq:prod}.
+
+\begin{proof}
+Take unit eigenvectors $v_i$ for $\mu_{i,1}$ in $\ran P$.
+Their receiver marginals $\sigma_i$ have eigenvalues $5/6,1/6$ by
+\eqref{eq:clone}. Write $\sigma=\bigotimes_i\sigma_i$. For any pure
+ensemble of $\omega$ with probabilities $p_a$ and receiver marginals
+$\rho_a$, the entropy of each word agrees on receiver and environment.
+By concavity of environment entropy and nonnegativity of relative entropy,
+\[
+ \Delta\le S\Big(\sum_a p_a\rho_a\Big)-\sum_a p_a S(\rho_a)
+            \le\sum_a p_a D(\rho_a\Vert\sigma).
+\]
+Here $D(\rho\Vert\sigma)=\tr\rho(\log\rho-\log\sigma)$.
+
+Fix a word, write $\rho$ for its receiver marginal and $t_i$ for its
+probability of passing the rank-one test $\proj{v_i}$. If $t_i>0$,
+the normalized projected word has receiver marginal
+$\gamma_i=\sigma_i\otimes\theta$ for some density matrix $\theta$
+on the other receiver sites. The two purifications have overlap
+$\sqrt{t_i}$. Thus
+\[
+ t_i\le\|\sqrt\rho\sqrt{\gamma_i}\|_1^2
+      \le\tr\sqrt\rho\sqrt{\gamma_i}.
+\]
+For the first step, factor the two coefficient matrices by polar
+decomposition and use trace norm duality. For the second, apply
+Schatten H\"older with exponents $4,2,4$ to
+$\rho^{1/4}(\rho^{1/4}\gamma_i^{1/4})\gamma_i^{1/4}$.
+Let $\mathcal F_i$ project in Hilbert--Schmidt norm onto matrices
+with local factor $\sqrt{\sigma_i}$. Since $\sqrt{\gamma_i}$ is a
+unit vector there, we have
+\[
+ \|(I-\mathcal F_i)\sqrt\rho\|_{\hs}^2
+     \le 1-t_i^2\le2(1-t_i),
+\]
+also valid at $t_i=0$. By Lemma~\ref{lem:LSI} the relative entropy
+is bounded by $(3\log5)/2$ times the sum of the left sides.
+Average over the ensemble to obtain \eqref{eq:prod}.
+\end{proof}
+
+\section{Exact codes with few receiver correlations}
+
+For an exact code let $\gamma=\omega_{B^n}$. With no condition on
+the spectrum of $\tau$, a product $\gamma$ already suffices for a
+linear bound. We first compare the codewords to their average.
+Let $\sigma=\bigotimes_i\sigma_i$ be any positive definite product
+state on the qubits. As in the preceding proof put
+$h_i^\sigma(A)=\|(I-\mathcal F_i)A\|_{\hs}^2$. Let $C$ be the
+constant in Lemma~\ref{lem:LSI} for this product.
+
+\begin{theorem}\label{th:productB}
+For an exact code on any qubit receiver as in Theorem~\ref{th:soft},
+\begin{equation}\label{eq:slack}
+ \log d+D(\gamma\Vert\sigma)
+   \le C\left(\sum_i h_i^\sigma(\sqrt\gamma)+\tfrac{\Lambda}{4}\cost\right).
+\end{equation}
+For the triple \eqref{eq:clone}, put
+$J=\sum_i I(B_i:B_{\bar i})_\gamma$, the sum of the mutual
+informations of each qubit with the others, indexed by $\bar i$. Then
+\[
+ \log d\le \tfrac32(\log5)\left(4\cost+
+                     \big(\sqrt J+\sqrt{2\cost}\big)^2\right).
+\]
+In particular $\log d\le9(\log5)\cost$ when $\gamma$ is a product.
+\end{theorem}
+
+\begin{proof}
+Write $\rho_a=W_a\tau W_a^*$, $A_a=\sqrt{\rho_a}$ and
+$\Pi_a=W_aW_a^*$. Since the supports are orthogonal,
+$\sqrt\gamma=d^{-1/2}\sum_a A_a$. Consequently
+\[
+ \frac1d\sum_a h_i^\sigma(A_a)-h_i^\sigma(\sqrt\gamma)
+       =\frac1d\sum_{a\ne c}\tr A_a\mathcal F_i(A_c).
+\]
+To bound the right side, work in the eigenbasis of $\sigma_i$ with
+eigenvalues $p_0,p_1$. The local map
+$\mathcal F_i$ has Kraus operators
+$(p_jp_l)^{1/4}\projop{j}{l}$, $j,l=0,1$. In the trace above each
+unweighted matrix unit contributes a squared Hilbert--Schmidt norm,
+$\|A_a^{1/2}(\projop{j}{l})_i A_c^{1/2}\|_{\hs}^2$.
+The unweighted diagonal terms agree since
+$A_a^{1/2}A_c^{1/2}=0$. Their weights sum to one.
+Each off-diagonal weight is at most $1/2$. Hence using
+$\mathcal E_i$ in place of $\mathcal F_i$ gives an upper bound. In eigenbases of the $A_a$, the scalar inequality
+$2xy\le x^2+y^2$ and self-adjointness of $\mathcal E_i$ give
+\[
+ \sum_{a\ne c}\tr A_a\mathcal E_i(A_c)
+ \le\sum_{a\ne c}\tr\rho_a\mathcal E_i(\Pi_c)
+ \le\sum_a\tr\rho_a\mathcal E_i(I-\Pi_a)
+ =\tfrac14\sum_a L_i(\rho_a).
+\]
+Use \eqref{eq:escape} and average Lemma~\ref{lem:LSI} on the
+$\rho_a$. Their average relative entropy is $\log d+D(\gamma\Vert\sigma)$,
+proving \eqref{eq:slack}.
+
+For \eqref{eq:clone}, take $\sigma_i$ to be the receiver marginal
+after projecting site $i$ onto its passing space and normalizing.
+If the probability is zero take $I/2$. All eigenvalues are at least
+$1/6$, so $C\le(3\log5)/2$ by monotonicity of
+$\operatorname{arctanh}(x)/x$ for $0<x<1$. The projection argument
+in Proposition~\ref{prop:prod}, applied to a purification, gives
+$\tr\sqrt{\gamma_i}\sqrt{\sigma_i}\ge1-\cost_i$ with
+$\gamma_i=\tr_{\bar i}\gamma$ and $\cost_i=\tr Q_i\omega$.
+The two Hilbert--Schmidt projections onto the local factors
+$\sqrt{\gamma_i}$ and $\sqrt{\sigma_i}$ thus differ by operator norm
+at most $\sqrt{2\cost_i}$, by the angle formula for unit vectors.
+
+For the first of these projections the squared distance of
+$\sqrt\gamma$ is at most $I_i=I(B_i:B_{\bar i})_\gamma$.
+Indeed $\theta=\gamma_i\otimes\tr_i\gamma$ gives a unit vector
+$\sqrt\theta$ in its range and
+$\tr\sqrt\gamma\sqrt\theta\ge\exp[-D(\gamma\Vert\theta)/2]=e^{-I_i/2}$.
+This follows by Jensen's inequality in the two eigenbases with
+weights $\lambda_j|\langle j|l\rangle|^2$ for eigenvalues $\lambda_j$
+of $\gamma$. Thus the squared distance is at most $1-e^{-I_i}\le I_i$.
+Applying the triangle inequality at each site and then in the Euclidean
+norm over sites proves the claim by \eqref{eq:slack}.
+\end{proof}
+
+\lead{What would an unbounded ratio require?}
+For exact codes on \eqref{eq:clone}, suppose $(\log d)/\cost$ tends
+to infinity. By \eqref{eq:mono} we must have $d\to\infty$.
+Theorems~\ref{th:soft} and~\ref{th:productB} and
+Proposition~\ref{prop:prod} then force $\beta=o(1)$ and
+\[
+ n\nu\ge(\tfrac12-o(1))\log d,\qquad
+ J\ge\left(\tfrac{2}{3\log5}-o(1)\right)\log d,\qquad
+ \sum_i\mu_{i,2}\ge\left(\tfrac{1}{3\log5}-o(1)\right)\log d.
+\]
+These conditions concern different marginals of the same state.
+
+A general cutoff or mean bound for the rank-two tests gives no control
+of the second eigenvalues in \eqref{eq:prod}. For example
+$\omega=(P/2)^{\otimes n}$ has no defects and $\mu_{i,2}=1/2$.
+Even for exact codes the spectrum in Theorem~\ref{th:soft} can be far
+from uniform. A product of pure passing vectors has $d=1$, $r=2^n$
+and $\beta=3^{-n}$. Also, the inverse in \eqref{eq:G} at $q=1/4$
+has condition number $3^n$ on $n$ sites. The cutoff argument
+uses exact vanishing of components, so a small high-energy tail
+cannot simply be discarded. Whether $\Delta/\cost$ can be arbitrarily
+large for $\cost>0$ remains open. These results do not determine
+the unassisted quantum capacity of $N_q$ at $q=4873/20000$.
+
+\appendix
+\section{The positive order-two inequality}
+
+We give the normalization and a short derivation of the qubit
+logarithmic Sobolev inequality of Beigi, Datta and Rouz\'e
+\cite[Thms.~21, 24, 25]{BDR}. This uses only the positive-matrix
+norm compression of King~\cite[Thm.~1]{King} at orders $p\ge2$.
+
+\begin{lemma}\label{lem:LSI}
+Let each $\sigma_i$ be a positive definite qubit state with
+eigenvalues $u_i,1-u_i$, where $0<u_i\le1/2$. Put
+$\sigma=\bigotimes_i\sigma_i$. With the projections $\mathcal F_i$
+defined above, every density matrix $\gamma$ satisfies
+\[
+ D(\gamma\Vert\sigma)\le C\sum_i\|(I-\mathcal F_i)\sqrt\gamma\|_{\hs}^2,
+ \quad C=\max_i c(u_i),\quad c(u)=\frac{\log((1-u)/u)}{1-2u},\quad c(1/2)=2 .
+\]
+\end{lemma}
+
+\begin{proof}
+For one qubit take $u=u_1$ and fix the eigenvalues $x,1-x$ of $\gamma$.
+The left side is affine in the squared overlaps of the two eigenbases.
+The right side is $c(u)[1-(\tr\sqrt\gamma\sqrt\sigma)^2]$ and is
+concave in these overlaps. A two-by-two doubly stochastic matrix is a
+mixture of the two permutations, so it suffices to consider commuting
+matrices. For $u<1/2$ subtract the left side from the right to get
+\[
+ f(x)=c(u)\big(\sqrt{(1-u)x}-\sqrt{u(1-x)}\big)^2
+       -x\log(x/u)-(1-x)\log((1-x)/(1-u)).
+\]
+Both $f$ and $f'$ vanish at $u$ and $1-u$, and
+\[
+ f''(x)=\frac{c(u)\sqrt{u(1-u)}-2\sqrt{x(1-x)}}
+                {2[x(1-x)]^{3/2}}.
+\]
+This has at most two zeros. By Rolle's theorem it has two between
+the two double roots. It is positive outside them, so $f'$ first
+increases, then decreases, then increases again. The double roots
+are the two minima, proving $f\ge0$. Endpoints and $u=1/2$ follow
+by continuity.
+
+For the induction set
+\[
+ F_\sigma(A)=\tr A^2\log A^2-\|A\|_{\hs}^2\log\|A\|_{\hs}^2
+                  -\tr A^2\log\sigma\qquad(A\ge0).
+\]
+This homogeneous form allows arbitrary normalization. Write
+$\sigma=\sigma_1\otimes\sigma'$ in a basis diagonalizing the first
+factor. Block $A=(A_{ij})_{i,j=1,2}$ accordingly and put
+$M_p=(\|A_{ij}\|_p)_{ij}$ using Schatten norms. King gives
+$\tr A^p\le\tr M_p^p$ for $p\ge2$, with equality at $2$.
+Taking right derivatives at $2$ yields
+\begin{equation}\label{eq:king}
+ F_\sigma(A)\le F_{\sigma_1}(M_2)+\sum_{ij}F_{\sigma'}(|A_{ij}|).
+\end{equation}
+Indeed, twice the derivative on the right is
+$\tr M_2^2\log M_2^2+4\tr M_2 M'_2$.
+For $m_p=\|Z\|_p$ one has
+$4m_2 m'_2=\tr |Z|^2\log |Z|^2-m_2^2\log m_2^2$.
+The terms with $\log\sigma$ split exactly by the block trace.
+These identities extend to zero blocks with $0\log0=0$.
+
+The first-site squared distance for $M_2$ is at most that for $A$.
+The total squared norms agree, while
+$\|\sum_j\sqrt{(\sigma_1)_{jj}}A_{jj}\|_{\hs}
+\le\sum_j\sqrt{(\sigma_1)_{jj}}\|A_{jj}\|_{\hs}$.
+For any other site let $\mathcal F$ be its projection on the smaller
+matrix space. This map is completely positive, since it contracts
+one site against $\sqrt{\sigma_i}$ and reinserts the same positive
+matrix. For a pair $Z,Z^*$ of off-diagonal blocks,
+\[
+  2\|\mathcal F Z\|_{\hs}^2
+    \le\|\mathcal F |Z|\|_{\hs}^2+\|\mathcal F |Z^*|\|_{\hs}^2 .
+\]
+Indeed apply $\mathcal F$ blockwise to the positive matrix with
+diagonal $|Z|,|Z^*|$ and lower left $Z$. Its image is positive.
+The off-diagonal block factors through a contraction between the
+square roots of the diagonal blocks, giving the bound by H\"older
+and the arithmetic--geometric mean inequality. Thus replacing
+each block by its absolute value does not increase the sum of squared
+distances on any remaining site. Applying the one-site inequality
+and induction to \eqref{eq:king} proves the lemma with $A=\sqrt\gamma$.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{BDR}
+S. Beigi, N. Datta and C. Rouz\'e,
+\emph{Quantum reverse hypercontractivity: its tensorization and
+application to strong converses},
+\href{https://arxiv.org/pdf/1804.10100v2}{arXiv:1804.10100v2}.
+\bibitem{King}
+C. King, \emph{Inequality for $p$-norms of positive matrices},
+\href{https://arxiv.org/pdf/quant-ph/0302069}{arXiv:quant-ph/0302069}.
+\bibitem{rank}
+TrureTuring,
+\href{https://the-omega-institute.github.io/trureturing-mdbook/Blueprint/D5/S3/Quantum/Algebra/Pauli/PauliDegreeRank.html}
+{\emph{The sharp Pauli degree--rank bound}}, Theorem~1.1.
+\end{thebibliography}
+\end{document}
