@@ -7,9 +7,9 @@ assert(!html.includes('/*STUDIO*/')&&!html.includes('/*LAYER_DATA*/'));
 assert(!/(?:src|action)="https?:/.test(html));
 if (!process.argv[2]) assert(!/href="https?:/.test(html));
 const js=html.match(/<script>([^]*?)<\/script>/)[1];
-const code=new vm.Script(js+'\n;({cfg,scene,payload,layerModel,showData,regionData,probe})');
+const code=new vm.Script(js+'\n;({cfg,scene,payload,layerModel,showData,regionData,probe,wheelData})');
 const el={},listeners={},nav=[],chart=[];
-let W=580,H=400,t0=100,called=0,update;
+let W=580,H=400,t0=100,called=0,update,download;
 class Elem {
  constructor(id){this.id=id;this.dataset={};this.inner='';this.style={};this.previousElementSibling={};this.handlers={}}
  get innerHTML(){return this.inner}set innerHTML(v){this.inner=v;read(v,false)}
@@ -42,7 +42,7 @@ const document={
  querySelector:k=>k.startsWith('[data-toggle')?new Elem(''):el[k.slice(1)]||null,
  querySelectorAll:s=>s==='nav button'?nav:chart,
  addEventListener:(k,l)=>listeners[k]=l,
- createElement:t=>t==='canvas'?createCanvas(W,H):{click(){called++}}
+ createElement:t=>t==='canvas'?createCanvas(W,H):{click(){called++;download=this}}
 };
 let ctx=vm.createContext({document,console,atob,performance:{now:()=>t0},devicePixelRatio:1,innerWidth:950,
  requestAnimationFrame:f=>{update=f;return 33},scrollTo:()=>{},ResizeObserver:class{constructor(fn){this.f=fn}observe(){this.f()}}});
@@ -92,9 +92,67 @@ app.cfg.selected=0;app.showData();assert(el.readout.innerHTML.includes('2 blue n
 can.onkeydown({key:'ArrowRight',preventDefault(){}});const angle=app.cfg.az;
 set('stack','crossed');assert.equal(frame(),4);assert.equal(app.cfg.az,angle);assert.equal(app.cfg.selected,-1);
 app.cfg.selected=0;app.showData();assert(el.readout.innerHTML.includes('1 blue neighbor,'));
+set('stack','wheels');
+assert(!el.wheelView.hidden&&el.scene.hidden&&el.view.hidden);
+assert.equal(el.name.textContent,'Dodecagon turns');
+for(const value of ['[5.295111321693539, 5.295111321693643]','[5.295111322400830, 5.295111322400969]','7.07187 to 7.07430'])
+  assert(el.readout.innerHTML.includes(value));
+for(const [side,name] of ['align','shift'].entries()){
+  // Independently follow the actual archived walls through translated cells.
+  const file=require('node:path').join(__dirname,'../investigations/alternates',name+'.json.gz');
+  const {sites,faces,periods}=JSON.parse(require('node:zlib').gunzipSync(fs.readFileSync(file)));
+  const plan=app.wheelData.plans[side],adj=sites.map(()=>[]);
+  assert.equal(sites.length,388);assert.equal(faces.length,2612);
+  for(const [i,j,x,y,z] of faces){adj[i].push([j,x,y,z]);adj[j].push([i,-x,-y,-z])}
+  const route=[352,234,150,side?29:65];
+  let frontier=[[352,0,0,0]];
+  const visited=new Set([frontier[0].join()]);
+  for(const [step,i] of route.entries()){
+    if(step){
+      assert(adj[route[step-1]].some(([j,x,y,z])=>j===i&&!x&&!y&&!z));
+      const next=[];
+      for(const [j,a,b,c] of frontier)for(const [v,x,y,z] of adj[j]){
+        const q=[v,a+x,b+y,c+z];
+        if(!visited.has(q.join())){visited.add(q.join());next.push(q)}
+      }
+      frontier=next;
+      assert(frontier.some(([j,x,y,z])=>j===i&&!x&&!y&&!z));
+      const row=[12,14,15].map(d=>frontier.filter(([j])=>adj[j].length===d).length);
+      assert.equal(plan.shells[step-1].join(),row.join());
+    }
+    const p=plan.path[step];
+    for(let j=0;j<3;j++){
+      const unit=j===2?1:plan.periods[j][j];
+      const position=unit*(sites[i][j]/periods[j][j]-(j===0&&side===0?1:0));
+      assert(Math.abs(position-p[j])<1e-7);
+    }
+    assert.equal(p[3],adj[i].length);
+  }
+}
+for(let depth=1;depth<=3;depth++){
+  el['wheel'+depth].onclick();
+  const hist=app.wheelData.counts[depth-1];
+  const paired=hist.reduce((n,[x,y])=>n+Math.min(x,y),0);
+  assert.equal(paired,depth===3?382:388);
+  assert.equal(el.mValue.textContent,paired+' / 388');
+  for(const i of [0,1]){
+    assert.equal(hist.reduce((n,p)=>n+p[i],0),388);
+    const types=hist.filter(p=>p[i]>0).length;
+    assert.equal(types,depth===1?8:depth===2?16:i?32:30);
+    assert(el.wheelMaps.innerHTML.includes(types+' profiles'));
+  }
+  assert.equal(el['wheel'+depth]['aria-pressed'],'true');
+  assert(!/NaN|Infinity|undefined/.test(el.wheelMaps.innerHTML));
+}
+assert(el.wheelMaps.innerHTML.includes('12, 14, 15, 14')&&el.wheelMaps.innerHTML.includes('12, 14, 15, 15'));
+el.save.onclick();assert.equal(download.download,'kelvin-dodecagons-3.svg');
+assert(decodeURIComponent(download.href).includes('Shifted walk'));
+el.wheel0.onclick();assert.equal(el.mValue.textContent,'388');
+console.log('OK wheel tilings, projected path, lifted shells, profile counts, area intervals and SVG export');
 for(let k of ['S','bcc','ST','T','Tt']){set('stack',k);assert.equal(frame(),app.payload[k].sites.length)}
+assert(el.wheelView.hidden&&!el.scene.hidden&&!el.view.hidden);
 console.log('OK two certified 30-cell arrangements, cell identities, periodic contacts and five numerical comparisons');
-click('proof');assert(el.proof.innerHTML.includes('4.92')&&el.proof.innerHTML.includes('stronger/prices.pdf')&&el.proof.innerHTML.includes('5.288332123409')&&el.proof.innerHTML.includes('stronger/tensor.pdf')&&el.proof.innerHTML.includes('1,495')&&el.proof.innerHTML.includes('3,079'));assert(!el.proof.hidden&&el.work.hidden&&el.save.hidden);assert(el.proof.innerHTML.includes('5.288338993087124766'));
+click('proof');assert(el.proof.innerHTML.includes('5.111525')&&el.proof.innerHTML.includes('invariants/rearrangement.pdf')&&el.proof.innerHTML.includes('offsets/residual.pdf')&&el.proof.innerHTML.includes('gaussian/outside.pdf')&&el.proof.innerHTML.includes('offsets/offsets.pdf')&&el.proof.innerHTML.includes('gaussian/gaussian.pdf')&&el.proof.innerHTML.includes('stronger/prices.pdf')&&el.proof.innerHTML.includes('5.288332123409')&&el.proof.innerHTML.includes('stronger/tensor.pdf')&&el.proof.innerHTML.includes('19,683')&&el.proof.innerHTML.includes('3,079'));assert(!el.proof.hidden&&el.work.hidden&&el.save.hidden);assert(el.proof.innerHTML.includes('5.288338993087124766'));
 for (const item of ['9,936','5.288338993087123494677277','5.288338907786260','2,400','0.00130583','investigations/sampling/sampling.pdf'])
   assert(el.proof.innerHTML.includes(item),item);
 el.proof.onclick({target:{dataset:{near:'1'}}});assert(el.proof.innerHTML.includes('5.28833000000'));assert(el.proof.innerHTML.includes('5.28833899309'));

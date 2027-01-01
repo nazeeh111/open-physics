@@ -1,0 +1,845 @@
+% Three passes of pdfLaTeX. All references are internal to the project.
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs}
+\usepackage[letterpaper,textwidth=6.22in,textheight=8.96in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A seven-point dual certificate for Kelvin graphs},pdfauthor={Open Physics}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\T}{\mathbb T_L}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\X}{\mathcal X}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\calN}{\mathcal N}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\avg}{\operatorname{avg}}
+\allowdisplaybreaks[2]
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\title[A seven-point dual for Kelvin graphs]{A seven-point dual certificate for Kelvin graphs}
+\author{Open Physics}
+\date{1 January 2027}
+\thanks{AI-assisted research draft. The numerical bound is weaker than
+the tensor bound in the same project. The purpose is to separate two
+graph relaxations by an explicit dual certificate.}
+\subjclass[2020]{49Q20, 52C22, 90C05, 90C27}
+\keywords{Kelvin problem, multicut, fractional cover, rearrangement, perimeter}
+\begin{document}
+\begin{abstract}
+Fractional covers by blocks can imitate translated balls. Even adding
+consistent laws of genuine partitions in every patch of a fixed
+physical radius does not prevent this if the two descriptions exchange
+only pair probabilities. We show that one averaged linear constraint
+involving three-point agreement already forces a strict gap.
+Our certificate prices each possible block by an analytic inequality
+and avoids enumerating the blocks or the partitions. It gives an
+explicit bound for the positive sphere-pair graph at every scale and
+a full perimeter density greater than $4.84$ in the continuum.
+The proof combines six collinear tests with weighted coarea and a
+decreasing radial majorant. No quantitative isoperimetric stability
+constant is required.
+\end{abstract}
+\maketitle
+
+\section{Two ways to check a local partition}\label{sec:intro}
+
+Let $K$ denote the infimum of upper limiting full perimeter per volume
+in growing centered cubes in $\R^3$ over countable measurable
+partitions into sets of volume one. Each wall is counted twice.
+The cells may be disconnected or unbounded. Write
+\[
+       R=(3/(4\pi))^{1/3},\qquad c=3/R=(36\pi)^{1/3}.
+\]
+These are the radius and perimeter of a unit-volume ball.
+A finite graph certificate in \cite{sampling} approximates $K$
+using costs for pairs of nearby points. The exact minima are
+combinatorial. Here we give a lower certificate without computing
+any of them.
+
+Take a flat torus $\T=\R^3/L\Z^3$ with volume $V=L^3$, divided
+into equal cubic voxels of side $h$, with $L/h$ an integer.
+A block $E$ is any nonempty union of these voxels. A
+\emph{fractional cover} consists of nonnegative numbers $\lambda_E$
+such that
+\begin{equation}\label{eq:coverage}
+                    \sum_E\lambda_E\one_E(x)=1
+\end{equation}
+on each voxel. Binary weights give precisely the actual partitions.
+The model allows exclusions on block sizes. In particular, each
+block may be required to have volume one.
+
+For each block let $d_E(r)$ be the unnormalized loss of overlap
+\[
+ d_E(r)=\frac12\int_{\T}\E_e
+                |\one_E(x)-\one_E(x+re)|\dd x,
+\]
+where $e$ is uniform on the unit sphere. Let $\mu(z)=z/2$ for
+$0<z<2$, zero otherwise. Define
+\begin{equation}\label{eq:N}
+ \calN_s(E)=\frac3s\int_0^2\mu(z)d_E(sz)\dd z,\qquad
+ \calD(E)=(|E|-1)_+ .
+\end{equation}
+The positive part is denoted by a subscript $+$. The radial law in
+$\calN_s$ is the distance between two independent uniform points
+on a sphere of radius $s$. This follows from the uniform distribution
+of the cosine of their angle. The priced objective is
+\begin{equation}\label{eq:graph}
+                \frac1V\sum_E\lambda_E
+                     \big(\calN_s(E)+B\calD(E)\big).
+\end{equation}
+At a partition this is exactly $N_s+B b$ of \cite{sampling}.
+We always take $B\ge5$.
+
+For a nonempty set $F$ of sites the cover specifies a proposed
+probability that all sites in $F$ lie in one block,
+\begin{equation}\label{eq:moment}
+                       C(F)=\sum_{E\supset F}\lambda_E .
+\end{equation}
+Here sites stand for their voxels. The formula supplies the
+complete law of the block containing any one chosen site. The
+difficulty is realizing all the blocks at once.
+
+In a second description one can prescribe the law of an actual
+partition of every small patch of sites, requiring the laws to
+agree on overlaps. We consider two ways of linking these descriptions.
+\begin{enumerate}
+ \item Require agreement with \eqref{eq:moment} on pairs within each
+ patch. The patch laws may use arbitrarily many sites. Each outcome
+ may even be required to extend individually to an exact partition
+ of the entire grid into unit-volume blocks.
+ \item Also use the three-site data of \eqref{eq:moment}. In fact
+ we require only one averaged inequality $\sum_E\lambda_E\X(E)\le0$,
+ specified in Section~\ref{sec:test}. It is necessary for consistency
+ through triples on sets of seven points in a small ball.
+\end{enumerate}
+The first description never requires a simultaneous choice of
+extensions. The second test can be imposed directly on the fractional
+cover, with no patch variables at all.
+
+\begin{theorem}\label{thm:dual}
+There is an explicit constant $0<\eta<14.2$ such that, for
+every block and every $s>0$,
+\begin{equation}\label{eq:dual}
+ (1+1120s)\calN_s(E)+5\calD(E)+\eta\X(E)
+              \ \ge\ \left(4.84001-\frac{15}{L}\right)|E|.
+\end{equation}
+Consequently, under $\sum_E\lambda_E\X(E)\le0$, the objective
+\eqref{eq:graph} is at least
+\begin{equation}\label{eq:cert}
+                 \frac{4.84001-15/L}{1+1120s}.
+\end{equation}
+The same conclusion holds for every actual partition. For the
+unrestricted continuum value,
+\begin{equation}\label{eq:result}
+                   K\ge (1+.000835)c>4.84001 .
+\end{equation}
+\end{theorem}
+
+Indeed, in linear programming terms the uniform price for coverage
+in \eqref{eq:coverage} is the right side of \eqref{eq:cert} per unit
+volume and the multiplier of the added inequality is
+$\eta/(1+1120s)$. The remaining coefficient of $\calD(E)$ is
+nonnegative. The proof of \eqref{eq:dual} verifies every column of
+this linear program at once.
+
+\begin{theorem}\label{thm:separate}
+For integer $n\to\infty$, set
+\[
+                L=n^2,\quad s=n^{-2},\quad h=n^{-3}.
+\]
+Allow every patch contained in a ball of radius $R/4$ about any
+center, using voxel centers for positions. With only the pair link
+in item one, the minimum of \eqref{eq:graph} tends to $c$, even
+if the blocks must all have volume one. The conclusion survives
+the additional constraints in Section~\ref{sec:obstruction}.
+
+At $n=32768$, the pair link allows a cost below $4.8376$.
+Adding the single inequality of item two forces a cost above
+$4.840004$. Consistency through triples on the same patches
+implies that inequality.
+\end{theorem}
+
+There are $n^{15}=2^{225}$ sites at this example resolution.
+The numbers come from estimates on individual blocks, with a
+small rational checker. They are bounds on minima. No optimizer
+on this graph was computed. For context, \cite{prices} gives
+a stronger lower bound for $K$ by a transport and tensor method.
+The present gain concerns the relaxation itself.
+
+\section{The linear constraint}\label{sec:test}
+
+All the functionals in this section also apply in $\R^3$ with
+physical Lebesgue measure. For a set $E$ of finite volume, put
+$f_a(x)$ and $q_a(x)$ equal to the fractions of the ball $B_a(x)$
+and its boundary sphere occupied by $E$. On a torus all sampling
+uses the periodic lift. Define
+\[
+ \calT_a(E)=\int(1-2f_a)q_a(1-q_a)\dd x.
+\]
+Take $U_1,U_2$ independent uniform on the unit sphere and $U_3$
+independent uniform in the unit ball. For fixed $x$ let
+\[
+             Y_i=x+aU_i,\qquad G=(Y_1+Y_2+Y_3)/3,\qquad
+             X_i=3G-2Y_i .
+\]
+Construct these points in the lift before projecting. For any
+labeling let $\Delta(A,M,C)$ be the sum of the disagreements
+at $AM$ and $MC$ minus the disagreement at $AC$.
+
+\begin{lemma}\label{lem:seven}
+If the $Y_i$ have three distinct labels then
+\[
+ \sum_{i=1}^3\big[\Delta(X_j,Y_i,X_k)+\Delta(X_i,G,Y_i)\big]\ge1,
+                      \qquad \{i,j,k\}=\{1,2,3\}.
+\]
+Each summand is nonnegative for every labeling.
+\end{lemma}
+\begin{proof}
+This is the six-chord test of \cite{chords}. A zero surplus
+requires the middle label to agree with an endpoint. If all
+three midpoint tests pass, the three distinct $Y$ labels must
+appear once each at the $X$ points, with no fixed point.
+The sets of endpoint labels on the three median tests then
+have empty common intersection. At least one test fails.
+\end{proof}
+
+For any triple of points, the indicator of three different labels
+equals one minus the three pair agreements plus twice the
+three-point agreement. Equivalently, it is the sum over blocks
+of
+\[
+ \tfrac12|\one_E(Y_1)-\one_E(Y_2)|(1-2\one_E(Y_3)).
+\]
+Averaging this expression and integrating in $x$ gives the sum
+of the $\calT_a(E)$. The single-block contribution need not
+be nonnegative.
+
+Let $\nu$ be the sum of the three densities of $|U_j-U_k|$ over
+unordered pairs, and $\sigma$ the sum of the three densities of
+$|Y_i-G|/a$. From the radial computation in
+\cite[Section~6]{chords},
+\begin{align}
+ \nu(z)&=\mu(z)(1+6z-3z^2),\qquad
+ \sigma(z)=\tfrac z2 H(3z),\notag\\
+ H(w)&=\begin{cases}
+  27(8w+6w^2-3w^3)/32&0<w\le2,\\
+  9(4-w)^2(9w-6)/32&2<w<4,\\
+  0&\text{otherwise}.
+ \end{cases}\label{eq:dens}
+\end{align}
+For example the cosine law gives radial density $z/(2bd)$ on
+$(|b-d|,b+d)$ for the sum of independent uniform sphere points
+of radii $b,d$. For the median lengths this first gives density
+$z/4$ on $(1,3)$ for $2U_1-U_2$, and $z/2$ on $(0,2)$ for
+$U_1+U_2$. Use two copies of the former law convolved with a
+uniform unit ball, and one copy of the latter convolved with a
+ball of radius two. Dividing the lengths by three gives
+\eqref{eq:dens}.
+
+Set the dimensionless test radius $t=.0345$ and $a=tR$.
+Our single added functional is
+\begin{align}
+ \X(E)={}&\calT_a(E)
+   -\int_0^\infty \nu(z)[2d_E(az)-d_E(2az)]\dd z\notag\\
+   &-\int_0^\infty \sigma(z)
+       [d_E(az)+d_E(2az)-d_E(3az)]\dd z .\label{eq:X}
+\end{align}
+All decimal constants are exact rationals. Uniform translation and
+rotation and Lemma~\ref{lem:seven} give
+\begin{equation}\label{eq:ineq}
+                         \sum_E\lambda_E\X(E)\le0
+\end{equation}
+for any actual partition and for any cover whose pair and
+triple data on the seven points agree with a genuine partition
+law there, almost surely in the samples. We sum over a period,
+with the sampling point uniform in that period. For an unrestricted
+partition we first use the finite restriction and repetition described
+in the continuum proof below. Only pair data enter
+the two integrals. Each of the seven points is within $3a$ of
+$x$. Thus for $3a+\sqrt3 h/2\le R/4$, the required support for
+the test lies in an allowed patch of Theorem~\ref{thm:separate}.
+
+\section{A radial comparison}\label{sec:radial}
+
+The proof of the dual will first use a single bounded set
+$E\subset\R^3$ of finite perimeter and positive volume $v$.
+Put
+\[
+                      p=\frac{P(E)}{cv},\qquad
+                      \rho=\min(1,v^{-1/3}).
+\]
+By isoperimetry $p\ge\rho$. The translation inequality for the
+indicator along lines and $\E_e|e\cdot\nu|=1/2$ at each unit
+normal give $d_E(r)/v\le crp/4$.
+
+\begin{lemma}\label{lem:riesz}
+If $w$ is nonnegative and integrable on $(0,4)$, and $w(z)/z^2$
+is nonincreasing there, then
+\begin{equation}\label{eq:riesz}
+ \int_0^4 w(z)\frac{d_E(az)}v\dd z
+     \ge \rho\int_0^4 w(z)
+             \left(\frac{3tz}4-\frac{t^3z^3}{16}\right)\dd z.
+\end{equation}
+\end{lemma}
+\begin{proof}
+This is the radial rearrangement inequality. We include an
+argument to specify its use for the truncated densities below.
+Maximizing the overlap integral is equivalent to maximizing
+$\int_E\int_E k(x-y)\dd x\dd y$ with the radial nonincreasing
+kernel $k(x)=w(|x|/a)/(4\pi a |x|^2)$ on $0<|x|<4a$, zero outside.
+Polarize across any hyperplane with the origin strictly on the
+preferred side, moving a lone member of each reflected pair
+to that side. The double integral does not decrease. Indeed,
+between two singly occupied pairs, the distance on the same side
+is the smaller one. For a double or empty pair the sum is unchanged.
+
+All finite iterates remain in an origin-centered ball containing
+$E$. Their indicators have compact closure in $L^1$. To see this,
+use also the kernel of the uniform ball of radius $\eps$.
+For any iterate the $L^1$ distance to its own ball average is
+twice the corresponding overlap loss, bounded above by the same
+quantity for $E$. This tends to zero with $\eps$, and at any
+fixed $\eps$ the averages are uniformly bounded and equicontinuous.
+The closure consists of indicators of volume $v$ and is stable
+under each fixed polarization by $L^1$ continuity.
+
+Minimize the second moment about the origin on this closure.
+If the minimizing set differs from the centered ball of volume
+$v$, reflect an exterior density point of the set to an interior
+density point of its complement, using the bisecting hyperplane.
+A positive volume moves strictly inward, a contradiction. Thus
+the centered ball belongs to the closure. The overlap integral
+is continuous there since $k$ is integrable.
+For a ball of radius $r$ the loss fraction at distance $b\le2r$
+is $3b/(4r)-b^3/(16r^3)$ by adding two spherical caps. It is
+one for larger distances. For $r=R v^{1/3}$ this loss at $b=az$
+is at least the integrand factor on the right of
+\eqref{eq:riesz}, by monotonicity for $v\le1$ and by the cubic
+formula for $v\ge1$.
+\end{proof}
+
+The next computation uses the signs of the chord terms. Define
+\begin{align}
+ k(z)&=\mu(z)+2\nu(z)+\sigma(z)+\tfrac12\sigma(z/2)
+                         -\tfrac12\nu(z/2)-\tfrac13\sigma(z/3),
+                    \label{eq:k}\\
+ w(z)&=\begin{cases}
+ .402z^2,&0<z<64/25,\\
+ -11z/8+27z^2/8-21z^3/16+9z^4/64,&64/25\le z<4,\\
+ 0,&\text{otherwise}.
+ \end{cases}\label{eq:w}
+\end{align}
+Then $k+w\ge0$ almost everywhere, $w\ge0$ and $w(z)/z^2$
+is nonincreasing. The last polynomial of $w$ is the sum of the
+densities of the six long chords for $z>2$. On the inner part
+the constant in $w(z)/z^2$ pays only for the remaining negative
+part after combining the short and long chords. The polynomial
+checks are given in Section~\ref{sec:check}.
+
+Write $w_j=\int_0^4 z^j w(z)\dd z$ and
+\begin{equation}\label{eq:AB}
+                  A_0=1+3w_1/4,\qquad B_0=w_3/16.
+\end{equation}
+Since $\int zk(z)\dd z=4/3$, the translation bound applied to
+$k+w$ and Lemma~\ref{lem:riesz} applied to $w$ yield
+\begin{equation}\label{eq:kupper}
+ \frac1t\int_0^4 k(z)\frac{d_E(az)}{v}\dd z
+      \le A_0p-(A_0-1)\rho+B_0t^2.
+\end{equation}
+The cancellation before applying rearrangement is helpful.
+Using the long chords alone in place of $w$ would raise both
+coefficients.
+
+\section{The weighted perimeter of one smoothed block}\label{sec:coarea}
+
+Abbreviate $f=f_a$ and $q=q_a$. The quantity
+\begin{equation}\label{eq:W}
+                   W=\frac{2}{cv}\int (1-f)|\nabla f|\dd x
+\end{equation}
+has a gain of first order in $t$ at a ball. We will keep that gain
+unless $p$ is already large. Weak differentiation of the ball
+convolution gives
+\[
+ \nabla f(x)=\frac3a\E_e\,e\,\one_E(x+ae),
+           \qquad |\nabla f|\le\frac3a q(1-q).
+\]
+Indeed a cap maximizes the integral of the projection of $e$ on
+any fixed axis at prescribed mass $q$. That projection is uniform
+on $[-1,1]$. By Fubini the integral of $q(1-q)$ equals
+$\int\mu(z)d_E(az)\dd z$. Thus
+\begin{equation}\label{eq:Wupper}
+ W\le\frac{1}{tv}\left[\int\mu(z)d_E(az)\dd z+\calT_a(E)\right]
+    =\frac1t\int k(z)\frac{d_E(az)}v\dd z+\frac{\X(E)}{tv}.
+\end{equation}
+
+For the lower bound define two dimensionless losses
+\[
+          D=\frac1v\int_{E^c} f\dd x,\qquad
+          M=\frac1v\int f(1-f)\dd x .
+\]
+Translation by a uniform ball point of mean radius $3a/4$
+gives the first bound below. The second uses two independent ball
+points.
+\begin{equation}\label{eq:DM}
+       D\le d p,\qquad M\ge\rho m,\qquad
+       d=\frac{9t}{16},\qquad m=\frac{27t}{35}-\frac{2t^3}{21}.
+\end{equation}
+In fact $M$ is the mean of $d_E(az)/v$ for the distance $z$
+between two independent uniform unit ball points. Its density
+$3z^2(1-3z/4+z^3/16)$ on $(0,2)$ follows by overlap and has first
+and third moments $36/35$ and $32/21$. Apply Lemma~\ref{lem:riesz}.
+
+For $0<r<1$ put
+\[
+ x(r)=\frac{|E^c\cap\{f>r\}|}{v},\qquad
+ y(r)=\frac{|E\cap\{f\le r\}|}{v},\qquad
+ Z(r)=1+x(r)-y(r).
+\]
+The functions $x,y$ are nonincreasing and nondecreasing,
+respectively. Each has integral $D$, since $\int f=v$.
+By layer integration and coarea followed by isoperimetry,
+\begin{align}
+ \int_0^1 (1-2r)Z(r)\dd r &= M,\qquad
+ \int_0^1 Z(r)\dd r=1,\notag\\
+ W&\ge 2\rho\int_0^1 (1-r)Z(r)^{2/3}\dd r .
+                    \label{eq:coarea}
+\end{align}
+
+\begin{lemma}\label{lem:tail}
+For $u=p+1-\rho\ge1$ we have
+\[
+ \left(\int_0^1 x(r)^{3/2}\dd r\right)^{2/3}
+          \le \frac{7t}{4}u-\frac m3,\qquad
+       \int_0^1(1-r)y(r)^2\dd r\le D^2/2 .
+\]
+\end{lemma}
+\begin{proof}
+Minkowski's integral inequality bounds the first left side by
+$v^{-1}\int_{E^c} f^{2/3}\dd x$. To control this integral, use
+ordinary isoperimetry on the intersection $E\cap B_a(x)$ for
+almost every center $x$. With $P(E;B_a(x))$ denoting the relative
+perimeter, we get
+\[
+         4\pi a^2 f(x)^{2/3}
+                \le P(E;B_a(x))+4\pi a^2 q(x).
+\]
+The trace formula applies for almost every center by Fubini.
+Integrating gives $v^{-1}\int f^{2/3}\le1+tp$.
+For $0\le z\le1$, $z^{2/3}\ge z+z(1-z)/3$, by the tangent bound
+for $z^{-1/3}$ at one. On $E$ the integrals of $f$ and
+$f(1-f)$ divided by $v$ are $1-D$ and at least $M-D$.
+Subtracting shows
+\[
+ v^{-1}\int_{E^c}f^{2/3}\dd x
+       \le tp+4D/3-M/3
+       \le (7t/4)p-\rho m/3\le (7t/4)u-m/3 .
+\]
+For the second estimate integrate $y(r)^2\le y(r)y(s)$ over
+$0<r<s<1$.
+\end{proof}
+
+\begin{lemma}\label{lem:gain}
+With $\kappa=.021$ and $g=.01544$,
+\begin{equation}\label{eq:Wlower}
+          W\ge 1+g-\kappa(u-1)-(1+4m/3)(1-\rho).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The concavity remainder $J(z)=1+2z/3-(1+z)^{2/3}$ obeys
+\[
+ J(x-y)\le J(x)+J(-y),\qquad
+ J(x)\le .093 x^{3/2},\qquad J(-y)\le y^2/3
+\]
+for $x\ge0$, $0\le y\le1$. The first follows by monotonicity on
+either side of zero. For $b=(1+z)^{1/3}$ we have
+$J(z)=(b-1)^2(2b+1)/3$. This gives the last bound directly.
+The middle one is the polynomial test in Section~\ref{sec:check}.
+Substitution into \eqref{eq:coarea} and use of
+Lemma~\ref{lem:tail} yield
+\begin{align}
+ W&\ge \rho(1+2M/3-\mathcal R(u)),\notag\\
+ \mathcal R(u)&=.186\left(\frac{7t}4u-\frac m3\right)^{3/2}
+                       +\frac{d^2u^2}{3} .\label{eq:loss}
+\end{align}
+The linear term uses $2\int(1-r)(Z-1)\dd r=M$. By
+\eqref{eq:DM}, $\rho(1+2M/3)$ is at least
+$1+2m/3-(1+4m/3)(1-\rho)$.
+On $1\le u\le32$ convexity and the two endpoint checks give
+$\mathcal R(u)\le2m/3-g+\kappa(u-1)$.
+
+For $u\ge32$ use $Z^{2/3}\ge1-y$ and
+$2\int_0^1(1-r)y(r)\dd r\le D$ by monotonicity.
+Thus $W\ge\rho(1-D)\ge1-(1-\rho)-du$.
+Since $g+32d\le31\kappa$ and $\kappa>d$ this also suffices.
+\end{proof}
+
+\begin{proposition}\label{prop:euclidean}
+Put $A=A_0+\kappa$, $\eta=c/(tA)$ and $c_*=c(1+.000835)$.
+Every bounded finite-perimeter set $E$ in $\R^3$ satisfies
+\begin{equation}\label{eq:euclid}
+              P(E)+5\calD(E)+\eta\X(E)\ge c_*|E|.
+\end{equation}
+\end{proposition}
+\begin{proof}
+For $v>0$ compare \eqref{eq:Wlower} with
+\eqref{eq:Wupper} and \eqref{eq:kupper}. Since $u-1=p-\rho$,
+\[
+ p+\left(1+\frac{4m}{3A}\right)(1-\rho)
+        +\frac{\X(E)}{Atv}\ge1+\frac{g-B_0t^2}{A}.
+\]
+Now $v(1-\rho)\le(v-1)_+$, $c(1+4m/(3A))<5$ and
+$(g-B_0t^2)/A>.000835$. These constants are checked below.
+The null case is immediate.
+\end{proof}
+
+For the continuum conclusion take a finite capped partition of an
+open cube of side $L$. Extend its pieces by zero and apply
+Proposition~\ref{prop:euclidean} to each one. The sum of their
+whole-space perimeters is the interior full perimeter plus $6L^2$.
+Repeat with separate names on different copies and translate
+uniformly. The sum of the $\X$ terms per period is nonpositive
+by Lemma~\ref{lem:seven}. Indeed for each term the integral over
+a fundamental cube summed over all copies of one piece equals
+the integral for that piece over $\R^3$, by translation.
+Thus the interior full perimeter density is at least $c_*-6/L$.
+
+Any unit-volume partition of space restricts to capped pieces on
+each such cube. It suffices to take finitely many, by batching
+consecutive positive-volume pieces up to volume one. Consecutive
+closed batches have combined volume above one, a last infinite
+batch is allowed, and subadditivity and lower semicontinuity give
+no perimeter increase. Letting $L$ grow proves \eqref{eq:result}.
+
+\section{The column inequality for a finite graph}\label{sec:finite}
+
+\subsection{Cutting a period}
+First take a finite-perimeter set $E\subset\T$. Intersect its lift
+with a uniformly translated fundamental cube and consider the
+result $F$ as a set in $\R^3$. The volume is unchanged. The expected
+perimeter increase is $6v/L$ by slicing. For every distance $r$,
+\begin{equation}\label{eq:seam}
+     0\le\E d_F(r)-d_E(r)\le \frac{3r}{2L}v.
+\end{equation}
+In fact the only lost agreement is a pair of members of $E$ separated
+by the cut. For a displacement $z$ this has conditional probability
+at most $\sum_j |z_j|/L$ of being cut. Average over the direction.
+The same argument gives a nonnegative loss for any three-point
+intersection volume.
+
+For the $\calT_a$ term use the expansion in one-body, pair and
+triple intersections from Section~\ref{sec:test}. Only the three
+lost pair agreements can increase this term. In the subtracted
+surpluses of \eqref{eq:X}, only the lost long-chord agreements
+can increase $\X$. In units of $a$, the sum of the mean lengths
+of the first three pairs is $\int z\nu(z)\dd z=56/15$.
+For the long chords it is
+$\int z(2\nu(z)+3\sigma(z))\dd z=419/30$.
+Consequently
+\[
+       \E\X(F)\le \X(E)+\frac{531}{20}\frac{av}{L}.
+\]
+Averaging \eqref{eq:euclid} and using $\eta a=3/A$,
+$6+3\cdot531/(20A)<15$ gives
+\begin{equation}\label{eq:tor}
+ P(E;\T)+5\calD(E)+\eta\X(E)
+                       \ge (c_*-15/L)|E|.
+\end{equation}
+
+\subsection{Replacing perimeter by the pair cost}
+Let $E$ now be any measurable torus set and $F_r=\{f_s>r\}$,
+$0<r<1$. The differentiation bound in Section~\ref{sec:coarea}
+and coarea give
+\[
+            \int_0^1 P(F_r;\T)\dd r
+           =\int |\nabla f_s|\dd x\le\calN_s(E).
+\]
+The loss $D_s'=\int_{E^c} f_s\dd x$ is at most $2s\calN_s(E)$.
+Indeed the normalized radial density of the ball displacement
+is $3z^2$ on $[0,1]$, at most $6\mu(z)$. Hence
+\begin{align*}
+ \int_0^1 |F_r|\dd r&=v,\qquad
+ \int_0^1\calD(F_r)\dd r\le\calD(E)+D_s',\\
+ \int_0^1|F_r\mathbin{\triangle}E|\dd r&=2D_s'.
+\end{align*}
+At each fixed distance $d_E$ is Lipschitz in the symmetric
+difference distance with constant one by its half-difference
+formula. The constant for $\calT_a$ is at most $3/2$. The
+two partial derivatives of $(1-2f)q(1-q)$ are bounded by $1/2$
+and one, and both averaging maps are contractions in $L^1$.
+Since $\nu,\sigma$ each have mass three, the constant for
+$\X$ is at most $3/2+18=39/2$.
+
+Integrate \eqref{eq:tor} for $F_r$ over all thresholds. We obtain
+\[
+       (1+(10+78\eta)s)\calN_s(E)+5\calD(E)+\eta\X(E)
+                        \ge(c_*-15/L)v .
+\]
+As $10+78\eta<1120$, this proves \eqref{eq:dual}.
+Multiplying by $\lambda_E$, summing and using \eqref{eq:ineq}
+proves Theorem~\ref{thm:dual}.
+
+\subsection{One finite resolution}
+For $n=32768$, let $s=n^{-2}$, $h=n^{-3}$, $L=n^2$,
+$B=n+6$ and $A_s=1+h^2/(4s^2)$. The ordinary sampling
+comparison of \cite[Section~2]{sampling} together with
+\eqref{eq:cert} gives the finite calculation
+\begin{equation}\label{eq:example}
+      K\ge \frac{(4.84001-15/L)/(1+1120s)-6A_s/L}
+                         {A_s+3Bh/4}>4.840004 .
+\end{equation}
+One could also use the restricted partition family of
+\cite{sparse}, since the column estimate holds on all partitions.
+This calculation needs the finite sampling comparison only.
+The direct continuum estimate \eqref{eq:result} is slightly stronger.
+
+\section{What exact local laws can miss}\label{sec:obstruction}
+
+We now prove Theorem~\ref{thm:separate}. In this section assume
+$h^{-1}$ and $L$ are integers, $L\ge4$, $h\le1/20$.
+Write $m=h^{-3}$ for the size of a unit block in voxels,
+$Q=L^3$ for the number of such blocks and $H_{\rm grid}=mQ$
+for the number of sites.
+
+\subsection{Exact quotas and pair probabilities}
+Identify the sites with their centers. Take the $m$ sites nearest
+one of them, resolving equal distances in any fixed order.
+Call the corresponding voxel set $F$. Take every grid translate
+with weight $1/m$, summing weights if translates coincide.
+Each site belongs to exactly $m$ translates, so
+\eqref{eq:coverage} holds and every possible block has exactly
+$m$ sites.
+
+Write $b=\sqrt3 h/2$. All centers at distance strictly below
+$R-b$ are selected and none beyond $R+b$ is selected. Indeed
+the voxels of the first group fit inside the unit-volume ball
+and the voxels centered within radius $R+b$ cover it.
+Consequently $B_{R-2b}\subset F\subset B_{R+2b}$ up to null sets.
+Using $R>.62$,
+\begin{equation}\label{eq:digital}
+ |F\mathbin{\triangle}B_R|
+               \le6(2b/R)+2(2b/R)^3<17h .
+\end{equation}
+By translation invariance the objective of the cover equals
+$\calN_s(F)$. The Lipschitz bound for $d$ and the translation
+estimate for the ball give
+\begin{equation}\label{eq:cheap}
+                       \calN_s(F)\le c+51h/s .
+\end{equation}
+
+For the reverse limit take any torus block. By \eqref{eq:seam}
+cutting a period raises its expected pair cost by at most $6v/L$.
+Apply the proof of Lemma~\ref{lem:riesz} with $\mu$ in place
+of $w$ and $s/R$ in place of $t$, for $s\le R$.
+Using $\int z^3\mu(z)\dd z=16/5$ gives
+\[
+ \calN_s(E)+5\calD(E)
+          \ge \left[c\left(1-\frac{s^2}{5R^2}\right)-6/L\right]v.
+\]
+Here $v(1-\rho)\le\calD(E)$ and $c<5$ suffice to absorb the
+volume term. Hence the limit of the fractional minimum is $c$
+when $L\to\infty$, $s\to0$ and $h/s\to0$, provided the translated
+blocks remain feasible.
+
+\subsection{Consistent binary laws on every small patch}
+Consider any patch $P$ of sites inside a ball of radius $r$ with
+\begin{equation}\label{eq:shell}
+                    u=(r+2b)/R\le .32 .
+\end{equation}
+Take a translated block and its trace $S$ on $P$. For each
+nonempty proper trace give the binary partition $\{S,P\setminus S\}$
+half of the translate's weight. Put the remaining probability on
+the constant partition. This is well defined. Indeed a nonconstant
+trace requires the translation center to lie in the shell of radii
+$R\pm(r+b)$ about the patch center. The voxels of such centers
+lie in the shell of radii $R\pm(r+2b)$. Each translate has weight
+$h^3$, the volume of its center voxel. The sum of the weights of
+all partial traces is therefore at most
+\[
+                       6u+2u^3<2 .
+\]
+On any subpatch exactly the traces still giving a nontrivial
+cut retain their contributions. All others become constant.
+Thus the patch laws agree on every overlap, even when the patch
+centers differ. For sites $i,j$ their probability of disagreement
+is
+\[
+           \frac12\sum_E\lambda_E|\one_E(i)-\one_E(j)|
+                           =1-C(\{i,j\}).
+\]
+Every outcome extends individually to an exact partition.
+Indeed $|P|h^3\le |B_{r+b}|<1$, where $|P|$ here counts sites.
+Fill each partial label to $m$ arbitrarily using unused sites,
+then split the remaining sites into blocks of size $m$.
+
+The same construction works on unions of up to $\lfloor Q/2\rfloor$
+such patches separated pairwise by distances strictly greater than
+$2(R+b)$ between their sites. No translated block meets two such
+patches. Use independent binary laws and disjoint names across
+patches. The components are intrinsic, since the distance test
+identifies all within-patch pairs and no cross-patch pair.
+Restrictions therefore remain consistent. There are enough names
+to extend every outcome as before.
+
+\subsection{Other tests passed at the same time}
+We detail several compatible strengthenings of the pair link.
+\begin{itemize}
+\item Give the patch blocks a uniformly random injection into the
+$Q$ names. On any isolated pair, even at an intermediate distance,
+use the uniform label distribution conditional on agreement or
+disagreement with probability specified by $C$. This agrees with
+all the named patch laws on overlaps. A single named site has
+probability $1/Q$ for each name.
+\item The global matrix $C_{ij}=C(\{i,j\})$ is positive semidefinite,
+being a sum of outer products of block indicators. Each row sum is
+$m$. Even the full first and second moments of the named one-hot
+site variables pass the positive semidefinite test. Indeed their
+covariance is
+\[
+ \frac1{Q-1}\left(C-\frac{\mathbf 1\mathbf 1^{\mathsf T}}Q\right)
+       \otimes\left(I_Q-\frac{\mathbf 1\mathbf 1^{\mathsf T}}Q\right).
+\]
+The factors are positive semidefinite by the row sums and the
+Gram representation. The exact size equations also hold after
+multiplication by each single site indicator, by the same row sums.
+\item Every homogeneous linear inequality on cut distances holds by
+the nonnegative combination of binary cuts. Independently, the
+single-block probabilities \eqref{eq:moment} are given at every order
+by a cover supported on sets of the exact required size.
+\item Even a small budget on the expected number of unlike voxel faces
+is possible. In each axial column the nearest-site ball gives an
+interval, possibly empty, because the squared distance is strictly
+smaller at intermediate coordinates between two selected points.
+The number of hit columns in one direction is at most
+$\pi(R+2b)^2/h^2$ by projection, including the transverse voxel
+squares. Each has two end faces. Counting half the weighted sum
+of all block faces gives at most
+$3\pi(R+2b)^2 H_{\rm grid} h$ unlike unordered voxel faces,
+less than $4H_{\rm grid}h$ for all sufficiently small $h$.
+\end{itemize}
+These assertions concern consistency across pairs. They give
+neither global joint realizability nor the higher-order conditional
+size constraints of a general hierarchy of moment relaxations.
+
+At $n=32768$ the bound \eqref{eq:cheap} is less than $4.8376$
+and \eqref{eq:shell} holds at $r=R/4$. Also $3a+b<R/4$,
+so all seven sample sites for \eqref{eq:X} occur together in an
+allowed patch. Any link through triples would give
+\eqref{eq:ineq} and hence the strictly larger bound \eqref{eq:cert}.
+This proves Theorem~\ref{thm:separate}. In particular the missing
+information can lie entirely within a patch on which a genuine
+local partition law has already been imposed.
+
+\begin{corollary}\label{cor:disagreement}
+At $n=32768$ take the translated voxel-ball cover above and
+any consistent patch laws agreeing with it on pairs.
+For the random triple $Y=(Y_1,Y_2,Y_3)$ of Section~\ref{sec:test},
+including uniform $x$, write $C_{\rm loc}(Y)$ for its probability
+of lying in one block under the local law. Then
+\[
+             \E[C(Y)-C_{\rm loc}(Y)]>1/12000 .
+\]
+\end{corollary}
+\begin{proof}
+In the expanded tricolor probability the pair terms coincide.
+Apply Lemma~\ref{lem:seven} to the local law in a patch containing
+all seven sites. The mean of the six surpluses also depends only on
+the shared pair data. Therefore
+\[
+ 2\E[C(Y)-C_{\rm loc}(Y)]\ge V^{-1}\sum_E\lambda_E\X(E).
+\]
+By \eqref{eq:dual}, the zero excess and \eqref{eq:cheap}, the
+right side is at least
+$(4.84001-15/L-(1+1120s)4.8376)/\eta>2/12000$.
+\end{proof}
+
+\section{Exact checks and scope}\label{sec:check}
+
+The standard-library script \texttt{check.py} verifies the numerical
+estimates using rational arithmetic. It enumerates all 877 equality
+patterns of the seven points, including 372 with three distinct
+$Y$ labels. It checks the identity for the three-point term
+and the pointwise surplus test. For the radial comparison, the
+sum of the untruncated long-chord densities is
+\[
+ \tfrac12\nu(z/2)+\tfrac13\sigma(z/3).
+\]
+Its mass, first and third moments are $6,419/30,717/7$.
+The script combines the signed polynomials in \eqref{eq:k}
+on the intervals with endpoints
+\[
+                         0,\ 2/3,\ 4/3,\ 2,\ 64/25,\ 8/3,\ 4 .
+\]
+It checks the mass seven and first moment $4/3$, the sign of
+$k+w$, the sign of $w$, the downward jump and the sign of
+$2w-zw'$ on the outer piece. At interval endpoints either
+one-sided polynomial may be used in the integrals.
+
+For the positive remainder bound of Lemma~\ref{lem:gain} put
+$b=1/(1-r)$ with $0\le r<1$ in its factorization.
+After squaring and canceling nonnegative factors it suffices to check
+\[
+     9(.093)^2(r^2-3r+3)^3-r(3-r)^2(1-r)^3\ge0.
+\]
+For each polynomial the program maps the interval to $[0,1]$ and
+checks nonnegative Bernstein coefficients, bisecting if necessary.
+For a power polynomial $\sum_{j=0}^d a_j x^j$ these coefficients
+are $\sum_{j\le i}a_j\binom ij/\binom dj$, so their nonnegativity
+suffices by the Bernstein basis formula. The tests use 16 intervals
+in total.
+
+For \eqref{eq:loss} the two endpoint tests at $1$ and $32$ round
+square roots up on the mesh $10^{-15}$ using integer square roots.
+The following values are rounded down.
+\[
+\begin{array}{ll}
+\toprule
+ A & 9.945242526208\\
+ B_0 & 5.990486894234\\
+ (g-B_0t^2)/A & .000835557599\\
+ \text{right side of \eqref{eq:cert} at }n=32768& 4.840004937511\\
+ \text{lower endpoint in \eqref{eq:example}}&4.840004927415\\
+\bottomrule
+\end{array}
+\]
+For $c$ the checker uses the alternating arctangent series and
+Machin's identity to bound $\pi$, giving
+$4.8359758<c<4.8359759$. It checks the price, clipping and
+periodic seam constants with outward bounds.
+
+As a separate finite exercise the script builds the nearest-site
+block of 8000 voxels at $h=1/20$ on the torus of side four.
+The patch of radius $.11$ about a site has 33 sites. The binary
+law has 2224 outcomes, including the constant outcome of mass
+$1151/2000$. The script checks all 528 pairs against independently
+counted overlaps and checks restriction to three smaller patches.
+
+This dual gives a fixed strict lower bound. It does not claim
+convergence of the strengthened relaxation to $K$, a polynomial
+algorithm to optimize that relaxation, or a separation of
+Weaire--Phelan from all competitors.
+
+\begin{thebibliography}{9}
+\bibitem{chords} Open Physics, \emph{Chord probabilities and finite
+graph bounds for Kelvin's problem}, \texttt{chords.tex}.
+\bibitem{sampling} Open Physics, \emph{Two distances and an error
+certificate for Kelvin's problem}, \texttt{sampling.tex}.
+\bibitem{sparse} Open Physics, \emph{Boundary codes and separators
+for a finite Kelvin certificate}, \texttt{sparse.tex}.
+\bibitem{prices} Open Physics, \emph{Wall jumps and directional fluxes
+in Kelvin's problem}, \texttt{prices.tex}.
+\end{thebibliography}
+\end{document}

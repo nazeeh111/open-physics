@@ -4,6 +4,22 @@ The [joint replay](../results/replay.txt) ran all arithmetic groups in 12,702.3 
 
 Separate automated readers received fixed sets of files and checked specific questions. Their most important findings and the ensuing changes are collected below. Some calculations were reimplemented, others were read or replayed, and some independent reruns were incomplete. These are AI-assisted technical checks. There has been no independent human peer review. A reader of an earlier draft did not thereby review a repair.
 
+## Gaussian comparison and geometric loss
+
+A reader checked the reduction for arbitrary chambers and another computed the [base integral](../investigations/checkclock/README.md) by a different quadrature. The periodic corollary treats unbounded representatives and the case of infinite perimeter. The [original conjecture](https://arxiv.org/pdf/2611.34898v1#page=20) and the [revised question](https://arxiv.org/pdf/2611.34898v2#page=20) have different scopes.
+
+The heavy-label equality example now specifies a centered simplex. Separate fixed-point checks of the [residual estimate](../investigations/offsets/README.md) covered 620 derivative intervals and 297 shifts. The checker enforces the minimum ratio above 1.024, its bin and the twelve-decimal endpoint. The [exterior argument](../investigations/gaussian/outside.pdf) keeps a single exterior and applies to isolated clusters.
+
+For the [geometric improvement](../investigations/invariants/README.md), readers checked the spectral estimate for one cell, the angular count, the scale conversion and the passage to arbitrary partitions. The three arithmetic programs reproduced the transcript. The text now specifies the repeated-window construction with fresh labels for **both** scores. An extra exterior would give a different perimeter charge.
+
+The [cubic proof](../investigations/cubic/README.md) is independent. Two readers detected a wrong rounding direction in a subtracted square. The repaired checker and a separate rational subdivision both give positive margins. The independent checker includes two tests that reject the old error. The [Lean proof](../formal/Wall.lean) covers the sharp wall coefficient in chosen coordinates.
+
+## Edge estimates and contact geometry
+
+The [boundary comparison](../investigations/interior/boundary.md) was replayed for the area integrals, the edge samples and the new elimination. Review identified the need for explicit axial, distortion and parameter assumptions. The [terminal calculation](../investigations/interior/terminal.pdf) reproduced all 399 panels with its shared coefficient inputs. The alternate regular-edge argument still requires the stated derivative estimate. The existence of a regular stationary solution remains an input.
+
+For the [388-cell comparison](../investigations/alternates/README.md), a separate calculation reconstructed incidence from face rings and confirmed the neighborhood counts. The [contact rigidity study](../investigations/contactnets/README.md) was checked on its 64 charts, 1,504 crossings and 184 winding tests. Its topological conclusions require the stated local and large-scale hypotheses.
+
 ## The construction
 
 **Area and volume.** A separate reconstruction used all eight sites to recover 552 oriented fans and the corrected lifted traces. A power expansion gave both cell volumes exactly one. Checking the two degree-16 Bernstein polynomials directly gave a minimum coefficient of about 0.00389739. Newton interpolation and exact integration reproduced both integer endpoints in [the primary calculation](../results/curved64.txt). A transformed eleven-point Gauss rule in each coordinate gave 5.2883389934192094, a numerical cross-check only.

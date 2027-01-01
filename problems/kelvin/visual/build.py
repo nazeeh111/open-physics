@@ -21,11 +21,12 @@ for line in (p.parent/'results/grid.txt').read_text().splitlines():
         grid[''.join(a[1:4])]=int(a[7])
 assert len(grid)==129
 frequency=read('frequency.js').replace('/*SHIFTS*/',json.dumps(grid,separators=(',',':')))
+wheels=read('wheels.js').replace('/*WHEEL_DATA*/',read('wheels.json'))
 s=read('template.html')
 payload=json.loads(read('models.json'))
 payload['S']['waves']+=json.loads(read('long.json'))
 payload.update(json.loads(read('crossings.json')))
-for k,v in [('STYLE',read('style.css')),('FONTS',fonts),('STUDIO',read('raster.js')+read('studio.js')),('SEQUENCE',read('sequence.js')+'\n'+read('travelling.js')),('LAYER_DATA',read('layers.json')),('UI',frequency+'\n'+read('ui.js')),('DATA',json.dumps(payload,separators=(',',':'))),('LICENSE',read('fonts/LICENSE.txt'))]:
+for k,v in [('STYLE',read('style.css')+'\n'+read('wheels.css')),('FONTS',fonts),('STUDIO',read('raster.js')+read('studio.js')),('SEQUENCE',read('sequence.js')+'\n'+read('travelling.js')),('LAYER_DATA',read('layers.json')),('UI',frequency+'\n'+wheels+'\n'+read('ui.js')),('DATA',json.dumps(payload,separators=(',',':'))),('LICENSE',read('fonts/LICENSE.txt'))]:
     assert s.count('/*'+k+'*/')==1
     s=s.replace('/*'+k+'*/',v)
 args.output.write_text(s)

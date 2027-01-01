@@ -4,6 +4,30 @@
 
 Run from a writable extraction of the research ZIP or from `problems/kelvin/`. Keep one copy pristine. Several discovery programs deliberately overwrite data in their working copy. The replay uses the distributed coefficients and does not run a solver.
 
+## Reproduce the unrestricted lower bound
+
+The following sequence is independent of the older joint replay. Use Python 3.11 or newer with assertions enabled and no third-party dependencies.
+
+```sh
+python3 -B investigations/gaussian/clock.py
+python3 -B investigations/checkclock/verify.py
+python3 -B investigations/offsets/check.py
+python3 -B investigations/offsets/residual.py
+python3 -B investigations/invariants/packing.py
+python3 -B investigations/invariants/radial.py
+python3 -B investigations/invariants/curvature.py
+```
+
+The first two check the [original score](investigations/gaussian/README.md) at nearby scales. The next two give [stronger scores](investigations/offsets/README.md), with lower endpoints 5.111022366888 and 5.111225676158. The last three establish the constants for the [geometric gain](investigations/invariants/README.md). Compare their concatenated output to [verification.txt](investigations/invariants/verification.txt). The paper proves how they combine to give a full perimeter density above 5.111525.
+
+For the separate [cubic flux estimate](investigations/cubic/README.md) use the three scripts in that folder. The [exterior estimate](investigations/gaussian/outside.pdf) uses the heavy-label score with the cost of a single exterior included.
+
+## Geometry and alternative arrangements
+
+See the [boundary comparison](investigations/interior/boundary.md) for the required coefficient files, compiler and sequence of replays. Run `python3 -B investigations/interior/terminal.py` to check the 399 panels at the ends of the edges against [terminal.txt](investigations/interior/terminal.txt). Run `python3 -B investigations/interior/gauge.py` to compare the regular-edge calculation against [gauge.txt](investigations/interior/gauge.txt). These still require the analytic assumptions of their papers.
+
+The [dodecagon study](investigations/alternates/README.md) includes the archived curved partitions, a second integration and the lifted neighborhood counts. Separate replays cover [contact rigidity](investigations/contactnets/README.md), [the seven-point graph bound](investigations/graphdual/README.md) and [radial excision](investigations/geogap/README.md).
+
 ## Arithmetic replay
 
 Use Python 3.11 or newer with assertions enabled and `PYTHONOPTIMIZE` unset. The reference run used CPython 3.14.7. For the smooth comparison also supply `c++` with C++17 and signed `__int128`, for example Apple Clang or GCC. Set `CXX` to an alternate compiler executable if needed. These checks use no network, external optimizer or numerical packages.
@@ -157,6 +181,8 @@ The wave and strip ledgers resume by key. For a fresh experiment, first move the
 To see a conservative lower comparison fail at the axial phase, run `./run src/continuum_test.py .15 2` in a fresh working copy. Negative directions of that loose estimate say nothing decisive about the sign of the true second variation. See [the refined trace bound](proofs/double.md) for how the failure informed the next calculation. Exploratory scripts in `src` record the stages of the search. The separate `proofs` scripts decide the finite inequalities.
 
 ## Lean
+
+From `formal/` run `lean -DwarningAsError=true Wall.lean` to check the sharp cubic wall coefficient in adapted coordinates, including failure for smaller constants. The [axiom report](results/lean-wall.txt) records the resulting dependencies.
 
 The [formal directory](formal) pins Lean 4.35.0 and mathlib at `56a005855ea17e0b0958f73ec801ae140b0a1679`. With the pinned dependencies available, run `lake build` inside `formal`. See the recorded [basic](results/lean.txt) and [collective](results/lean-collective.txt) axiom lists. The [reciprocal lemma](results/lean-reciprocal.txt) checks one discarded integration approach. [Chords.lean](formal/Chords.lean) uses only the Lean distribution. From `formal/` run `lean -DwarningAsError=true Chords.lean` to check the six-chord implication and the classification of linear bounds on those seven points. Its [transcript](results/lean-chords.txt) records the axiom dependencies. The formal work covers individual algebraic implications. The geometry, regularity, external theorems and full numerical certification remain outside Lean.
 
