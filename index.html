@@ -225,6 +225,54 @@ dt{font-weight:600;margin:12px 0 2px}dd{color:var(--label)}
 /* Give interaction instructions their own space below the projected model. */
 @media(min-width:821px){#scene canvas{height:calc(100% - 42px)}}
 @media(max-width:820px){#frame[data-strips=true] canvas{height:calc(100% - 44px)}}
+
+/* Keep the two projections on the same scale, including on narrow screens. */
+#wheelView{display:flex;flex-direction:column;flex:1;min-height:0;margin:16px 28px 12px;gap:12px}
+#wheelSteps{width:min(100%,350px);align-self:center}
+#wheelMaps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr);gap:clamp(12px,3.5vw,56px);flex:1;min-height:0}
+#wheelMaps figure{margin:0;display:flex;flex-direction:column;gap:10px;min-width:0;min-height:0}
+#wheelMaps figcaption{display:flex;align-items:baseline;justify-content:center;gap:12px;font-size:16px;font-weight:600}
+#wheelMaps figcaption span{font-size:13px;color:var(--sub);font-weight:400}
+.wheelMap{position:relative;flex:1;min-height:0}
+.wheelMap svg{position:absolute;width:100%;height:100%;inset:0;overflow:hidden}
+.wheelBars{height:clamp(32px,6vh,54px);max-width:460px;width:100%;align-self:center}
+.wheelBars svg{display:block;width:100%;height:100%}
+#wheelNote{font-size:13px;text-align:center;line-height:1.4}
+.shells{border-collapse:collapse;flex:none;font-size:13px;color:var(--label)}
+.shells caption{text-align:left;color:var(--ink);font-weight:600;font-size:14px;white-space:nowrap;margin-bottom:4px}
+.shells th,.shells td{padding:1px 0 1px 17px;text-align:right;font-weight:400}
+.shells th:first-child{padding-left:0;text-align:left}
+.shells thead th{border-bottom:1px solid var(--rule);color:var(--sub)}
+.shells tbody td{font-family:var(--mono)}
+.shells tbody td:last-child{font-weight:500;color:var(--accent)}
+@media(min-width:681px){
+  #frame[data-wheels=true] main{overflow-y:auto}
+  #frame[data-wheels=true] #work{min-height:590px}
+}
+@media(max-width:1020px){
+  #wheelView{margin:12px 20px;gap:9px}
+  #frame[data-wheels=true] .areas td{font-size:12px}
+}
+@media(min-width:681px) and (max-width:900px){
+  #frame[data-wheels=true] #work{min-height:690px}
+  #settings .choices [data-stack=wheels]{font-size:13px;gap:7px}
+  #frame[data-wheels=true] #readout{flex-wrap:wrap;gap:10px;padding:10px 0}
+  #frame[data-wheels=true] #readout p{max-width:none}
+  #wheelView{margin-block:8px;gap:6px}
+}
+@media(max-width:680px){
+  #frame[data-wheels=true] .intro{grid-template-columns:minmax(0,1fr)}
+  #wheelView{margin:10px 12px;gap:9px;flex:none}
+  #wheelMaps{flex:none;height:clamp(224px,61vw,340px);gap:10px}
+  #wheelMaps figure{gap:6px}
+  #wheelMaps figcaption{font-size:14px;gap:7px}
+  #wheelMaps figcaption span,#wheelNote{font-size:12px}
+  #frame[data-wheels=true] .areas td{font-size:clamp(9px,2.78vw,13px)}
+  #frame[data-wheels=true] .areas th{padding-right:6px}
+  #settings [data-stack=wheels]{grid-column:1/-1}
+  .shells{width:100%}
+  .wheelBars{height:32px}
+}
 </style>
 <meta property="og:title" content="Kelvin Atlas · The geometry of the Weaire–Phelan foam">
 <meta property="og:type" content="website">
@@ -280,6 +328,13 @@ dt{font-weight:600;margin:12px 0 2px}dd{color:var(--label)}
     <button title="Reset view" aria-label="Reset view" id="reset"><svg viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 1.5 7M3 4v6h6"/></svg></button>
    </div>
   </div>
+  <section id="wheelView" hidden aria-label="Compare dodecagon turns">
+   <div id="wheelSteps" class="segment" role="group" aria-label="Follow a path in the foam">
+    <button id="wheel0">Tiling</button><button id="wheel1">1 wall</button><button id="wheel2">2 walls</button><button id="wheel3">3 walls</button>
+   </div>
+   <div id="wheelMaps"></div>
+   <p id="wheelNote" aria-live="polite"></p>
+  </section>
   <div id="readout"></div>
  </section>
  <article hidden id="proof"></article>
@@ -290,7 +345,7 @@ dt{font-weight:600;margin:12px 0 2px}dd{color:var(--label)}
  <p>Each bubble has volume one. The quantity to minimize is the average area of its entire boundary. A shared wall contributes to both bubbles.</p>
  <dl><dt>Geometry</dt><dd>Drag the model or use the arrow keys. Select a cell to count its walls. Pull the cells apart or cut into the cluster. These display controls leave the reported areas unchanged.</dd>
  <dt>Waves</dt><dd>Choose a wavelength and play a calculated mode. A block contains eight cells. The displayed motion preserves volume to first order. Its amplitude is exaggerated. For 200 or more blocks the view follows four blocks in one cycle. Drag the block slider to move the window. Amber marks its location on a trace of one vertex’s vertical motion.</dd>
- <dt>Stacks</dt><dd>Switch between two parallel 15-cell repeats and one 30-cell crossing. Isolate the blue cells to see how their neighbors change. The area intervals come from the volume-corrected quadratic films in <code>investigations/challengers</code>. The other five structures show numerical estimates.</dd>
+ <dt>Stacks</dt><dd>Compare two parallel 15-cell repeats with one 30-cell crossing. Isolate the blue cells to see how their neighbors change. The area records are in <code>investigations/challengers</code>. In Dodecagon turns, follow the same path through two 388-cell foams. Each step crosses one shared wall in three dimensions. The map projects the cell sites onto the starting tiling. The full tests include cells above and below it and distinguish copies in adjacent repeats. See <code>investigations/alternates/wheels.pdf</code> for the proof. The other five structures show numerical estimates.</dd>
  <dt>Layers</dt><dd>Edit an eight-layer pattern. Each 1 removes a site and shifts the remaining sites. The walls are adjusted to keep unit volumes. The area comes from all eight layers in the periodic partition.</dd>
  <dt>Bounds</dt><dd>Magnify the area interval, then drag the point in the frequency map or move its three sliders. Teal marks the inner region and gold the outer region. The smooth comparison is conditional.</dd></dl>
  <p><a class="research-link" target="_blank" rel="noopener noreferrer" href="https://github.com/nazeeh111/open-physics/tree/main/problems/kelvin">Paper, proofs and code on GitHub ↗</a></p><p class="note">On the canvas use + and − to zoom, R to reset and Escape to clear selection. This offline atlas samples the project’s polynomial patches and displacement fields. It uses IBM Plex under the SIL Open Font License.</p>
@@ -836,6 +891,139 @@ function bindFrequency(){
 }
 
 
+/* The polygons, lifted walks and paired histograms come from wheels.py.
+   A projected site stands for a chamber, not a cross-section of its wall. */
+const wheelData={"fills":[[[[0.0,0.0],[1.0,0.0],[0.5,0.8660254]],[[1.0,0.0],[0.5,0.8660254],[1.3660254,1.3660254],[1.8660254,0.5]],[[1.0,0.0],[1.8660254,-0.5],[1.8660254,0.5]],[[0.0,0.0],[0.5,0.8660254],[-0.5,0.8660254]],[[0.5,0.8660254],[-0.5,0.8660254],[-0.5,1.8660254],[0.5,1.8660254]],[[0.5,0.8660254],[1.3660254,1.3660254],[0.5,1.8660254]],[[0.0,0.0],[-0.5,0.8660254],[-1.0,0.0]],[[-0.5,0.8660254],[-1.0,0.0],[-1.8660254,0.5],[-1.3660254,1.3660254]],[[-0.5,0.8660254],[-0.5,1.8660254],[-1.3660254,1.3660254]],[[0.0,0.0],[-1.0,0.0],[-0.5,-0.8660254]],[[-1.0,0.0],[-0.5,-0.8660254],[-1.3660254,-1.3660254],[-1.8660254,-0.5]],[[-1.0,0.0],[-1.8660254,0.5],[-1.8660254,-0.5]],[[0.0,0.0],[-0.5,-0.8660254],[0.5,-0.8660254]],[[-0.5,-0.8660254],[0.5,-0.8660254],[0.5,-1.8660254],[-0.5,-1.8660254]],[[-0.5,-0.8660254],[-1.3660254,-1.3660254],[-0.5,-1.8660254]],[[0.0,0.0],[0.5,-0.8660254],[1.0,0.0]],[[0.5,-0.8660254],[1.0,0.0],[1.8660254,-0.5],[1.3660254,-1.3660254]],[[0.5,-0.8660254],[0.5,-1.8660254],[1.3660254,-1.3660254]]],[[[0.0,0.0],[0.8660254,0.5],[0.0,1.0]],[[0.8660254,0.5],[0.0,1.0],[0.5,1.8660254],[1.3660254,1.3660254]],[[0.8660254,0.5],[1.8660254,0.5],[1.3660254,1.3660254]],[[0.0,0.0],[0.0,1.0],[-0.8660254,0.5]],[[0.0,1.0],[-0.8660254,0.5],[-1.3660254,1.3660254],[-0.5,1.8660254]],[[0.0,1.0],[0.5,1.8660254],[-0.5,1.8660254]],[[0.0,0.0],[-0.8660254,0.5],[-0.8660254,-0.5]],[[-0.8660254,0.5],[-0.8660254,-0.5],[-1.8660254,-0.5],[-1.8660254,0.5]],[[-0.8660254,0.5],[-1.3660254,1.3660254],[-1.8660254,0.5]],[[0.0,0.0],[-0.8660254,-0.5],[-0.0,-1.0]],[[-0.8660254,-0.5],[-0.0,-1.0],[-0.5,-1.8660254],[-1.3660254,-1.3660254]],[[-0.8660254,-0.5],[-1.8660254,-0.5],[-1.3660254,-1.3660254]],[[0.0,0.0],[-0.0,-1.0],[0.8660254,-0.5]],[[-0.0,-1.0],[0.8660254,-0.5],[1.3660254,-1.3660254],[0.5,-1.8660254]],[[-0.0,-1.0],[-0.5,-1.8660254],[0.5,-1.8660254]],[[0.0,0.0],[0.8660254,-0.5],[0.8660254,0.5]],[[0.8660254,-0.5],[0.8660254,0.5],[1.8660254,0.5],[1.8660254,-0.5]],[[0.8660254,-0.5],[1.3660254,-1.3660254],[1.8660254,-0.5]]]],"plans":[{"periods":[[7.46410162,0.0],[3.73205081,6.46410162]],"centers":[[0.0,0.0,1],[3.73205081,0.0,0],[1.8660254,3.23205081,0],[5.59807621,3.23205081,0]],"path":[[0.0,3.23205081,0.0,12],[0.0,3.73205081,0.25,14],[0.0,4.30940108,0.0,15],[0.0,4.84807621,0.0,14]],"shells":[[4,4,4],[18,28,2],[20,65,21]],"area":[5295111321693539,5295111321693643]},{"periods":[[7.46410162,0.0],[0.0,6.46410162]],"centers":[[0.0,0.0,1],[3.73205081,0.0,0],[1.8660254,3.23205081,0],[5.59807621,3.23205081,0]],"path":[[0.0,3.23205081,0.0,12],[0.0,3.73205081,0.25,14],[0.0,4.30940108,0.0,15],[0.0,4.88675135,0.0,15]],"shells":[[4,4,4],[18,28,2],[20,64,22]],"area":[5295111322400830,5295111322400969]}],"counts":[[[96,96],[96,96],[96,96],[36,36],[24,24],[24,24],[8,8],[8,8]],[[48,48],[48,48],[36,36],[36,36],[24,24],[24,24],[24,24],[24,24],[24,24],[24,24],[24,24],[12,12],[12,12],[12,12],[8,8],[8,8]],[[36,36],[36,36],[24,24],[24,24],[18,18],[12,12],[12,12],[12,12],[12,12],[12,12],[12,12],[12,12],[12,12],[12,12],[12,12],[12,12],[12,12],[12,12],[12,12],[12,12],[12,12],[8,8],[6,6],[6,6],[6,6],[2,2],[12,8],[6,8],[6,7],[6,4],[0,2],[0,1]]]};
+const wheelNames=['Aligned','Shifted'];
+const isWheels=()=>cfg.tab==='stacks'&&cfg.stack==='wheels';
+const wheelDecimal=x=>String(x).replace(/(\d{15})$/,'.$1');
+let wheelDepth=0;
+
+function wheelMap(side,depth){
+  const {periods:[a,b],centers,path}=wheelData.plans[side];
+  const w=depth?150:560,h=depth?132:514;
+  const origin=path[0][1]+(depth ? .81 : 0);
+  const project=([x,y])=>[100*x,100*(origin-y)].map(u=>+u.toFixed(3));
+  const points=path.slice(0,depth+1);
+  const title=wheelNames[side]+(depth?' walk. Face counts '+points.map(p=>p[3]).join(', '):' tiling. Gold wheels turn by 30 degrees.');
+  let svg='<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="'+[-w,-h,2*w,2*h].join(' ')+'"><title>'+title+'</title>';
+  const clip='wheelCrop'+side;
+  svg+='<defs><clipPath id="'+clip+'"><rect x="'+(-w)+'" y="'+(-h)+'" width="'+(2*w)+'" height="'+(2*h)+'"/></clipPath></defs>'+
+    '<g clip-path="url(#'+clip+')">';
+  // Unroll the triangular lattice. The two periods differ by one horizontal
+  // wheel step in their second vector. Gaps are the white triangles.
+  svg+='<g fill="none" stroke-linejoin="round" stroke-width="'+(depth?1.1:2.9)+'">';
+  for(let i=-2;i<=2;i++)for(let j=-1;j<=2;j++)for(const [u,v,turned] of centers){
+    const [x,y]=project([u+i*a[0]+j*b[0],v+i*a[1]+j*b[1]]);
+    if(Math.abs(x)>w+187||Math.abs(y)>h+187)continue;
+    const colors=turned?['#ffd989','#efac44','#fff1d1']:['#d1ece8','#7dc2bc','#e6f5f1'];
+    svg+='<g transform="translate('+x+' '+y+')" stroke="'+(turned?'#99591b':'#357775')+'">';
+    wheelData.fills[turned].forEach((poly,k)=>{
+      const xy=poly.map(([x,y])=>(x*100).toFixed(3)+','+(-y*100).toFixed(3));
+      svg+='<polygon points="'+xy.join(' ')+'" fill="'+colors[k%3]+'"/>';
+    });
+    svg+='</g>';
+  }
+  svg+='</g>';
+  if(depth){
+    // Keep the tiling legible behind the cell sites. The route starts at
+    // the marked edge midpoint. The first neighbor lies above this plane.
+    svg+='<rect x="-150" y="-132" width="300" height="264" fill="white" opacity=".36"/>';
+    const xy=points.map(p=>project(p).join(',')).join(' ');
+    for(const [color,width] of [['white',9],['#153d40',4]])
+      svg+='<polyline points="'+xy+'" stroke="'+color+'" stroke-width="'+width+'" fill="none"/>';
+    points.forEach((p,k)=>{
+      const [x,y]=project(p),end=k===depth;
+      const fill=k===3?'#994b12':end?'#126575':'#143d40';
+      svg+='<g transform="translate('+x+' '+y+')"><circle r="18.5" fill="'+fill+'" stroke="white" stroke-width="2.6"/>'+
+        '<text y="6.5" text-anchor="middle" font-size="19" font-weight="600" font-family="IBM Plex Sans, sans-serif" fill="white">'+p[3]+'</text></g>';
+    });
+  }else{
+    const [x,y]=project(path[0]);
+    svg+='<circle cx="'+x+'" cy="'+y+'" r="24" stroke="white" stroke-width="9" fill="#143d40"/>';
+  }
+  return svg+'</g></svg>';
+}
+
+function wheelBars(side,depth){
+  const pairs=wheelData.counts[depth-1];
+  const max=Math.max(...pairs.flat());
+  const pitch=384/pairs.length;
+  let svg='<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 384 58" preserveAspectRatio="none">'+
+    '<title>'+wheelNames[side]+' counts per profile, on a common scale from 0 to '+max+'</title>';
+  pairs.forEach((pair,i)=>{
+    const y=54*pair[side]/max;
+    const ink=pair[0]===pair[1]?'#287a7d':'#b46512';
+    svg+='<rect x="'+(i*pitch+1.5)+'" y="'+(55-y)+'" width="'+(pitch-3)+'" height="'+y+'" fill="'+ink+'">'+
+      '<title>Profile '+(i+1)+' · Aligned '+pair[0]+' · Shifted '+pair[1]+'</title></rect>';
+  });
+  return svg+'<path d="M0 56H384" stroke="#9cbab7" stroke-width="1.5"/></svg>';
+}
+
+function wheelReadout(depth){
+  const [a,b]=wheelData.plans;
+  const rows=wheelData.plans.map((plan,i)=>{
+    const cells=depth?plan.shells[depth-1].map(x=>'<td>'+x+'</td>').join(''):
+      '<td>['+plan.area.map(wheelDecimal).join(', ')+']</td>';
+    return '<tr><th scope="row">'+wheelNames[i]+'</th>'+cells+'</tr>';
+  });
+  if(!depth){
+    // The integers fit exactly in a Number. Subtract before rescaling.
+    const lo=(b.area[0]-a.area[1])/1e5,hi=(b.area[1]-a.area[0])/1e5;
+    return '<table class="areas"><caption>Certified mean full area per cell</caption>'+rows.join('')+'</table>'+
+      '<div><h3>A small difference in area</h3><p>For these two curved foams, shifting adds ('+lo.toFixed(5)+' to '+hi.toFixed(5)+') × 10⁻¹⁰ per cell. Follow the wall crossings to find where the neighbors change.</p></div>';
+  }
+  const shell='<table class="shells"><caption>Cells exactly '+depth+(depth===1?' wall':' walls')+' from the marked cell</caption>'+
+    '<thead><tr><th>Faces</th><th>12</th><th>14</th><th>15</th></tr></thead><tbody>'+rows.join('')+'</tbody></table>';
+  const title=['','All eight profiles match','All 16 neighborhood types match','Six cells remain unpaired on each side'][depth];
+  const result=['','The first test records how faces fit around the starting cell and how many faces each neighbor has.',
+    'The 61 cells around each marked site fit together in the same way, including the starting cell. The test compares the order of faces and all shared walls.',
+    'The path ends at a 14-face cell in the aligned foam and a 15-face cell in the shifted foam. The third test finds two profiles unique to the shifted foam.'][depth];
+  return shell+'<div><h3>'+title+'</h3><p>'+result+'</p></div>';
+}
+
+function showWheels(depth){
+  wheelDepth=depth;
+  const counts=wheelData.counts[depth-1];
+  $('#name').textContent='Dodecagon turns';
+  $('#lede').textContent=depth?
+    'Follow the path up the map. Each step crosses one wall in the 3D foam. Each number gives the face count of a cell.':
+    'Gold marks a 30° turn inside a fixed rim. In the shifted pattern, every other gold row moves one place along the triangular grid.';
+  $('#mLabel').textContent=depth?'Cells paired by this test':'Cells per repeat';
+  $('#mValue').textContent=depth?counts.reduce((n,[x,y])=>n+Math.min(x,y),0)+' / 388':'388';
+  for(let k=0;k<=3;k++){
+    const btn=$('#wheel'+k);
+    btn.setAttribute('aria-pressed',k===depth);btn.className=k===depth?'current':'';
+    btn.onclick=()=>showWheels(k);
+  }
+  $('#wheelMaps').innerHTML=wheelNames.map((name,i)=>{
+    const profiles=depth?'<span>'+counts.filter(p=>p[i]).length+' profiles</span>':'';
+    return '<figure><figcaption>'+name+profiles+'</figcaption><div class="wheelMap">'+wheelMap(i,depth)+'</div>'+
+      (depth?'<div class="wheelBars">'+wheelBars(i,depth)+'</div>':'')+'</figure>';
+  }).join('');
+  $('#wheelNote').textContent=depth?
+    'Each bar counts starting cells with one profile. Compare bars in the same position.'+(depth===3?' Gold marks unequal counts.':''):
+    'Each wheel contains six squares and twelve triangles. The dark dots mark the starting cells.';
+  $('#readout').innerHTML=wheelReadout(depth);
+}
+
+function saveWheels(){
+  const d=wheelDepth;
+  let svg='<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="800" viewBox="0 0 1300 800" font-family="sans-serif" fill="#112826">'+
+    '<rect width="1300" height="800" fill="white"/><text x="40" y="48" font-size="27">Dodecagon turns · '+(d?d+' wall crossing'+(d>1?'s':''):'388 cells per repeat')+'</text>';
+  for(let i=0;i<2;i++){
+    const x=40+i*640;
+    svg+='<text x="'+x+'" y="99" font-size="23">'+wheelNames[i]+'</text>'+
+      wheelMap(i,d).replace('<svg ','<svg x="'+x+'" y="120" width="580" height="520" ');
+    if(d)svg+=wheelBars(i,d).replace('<svg ','<svg x="'+x+'" y="656" width="580" height="62" ');
+    else svg+='<text x="'+x+'" y="692" font-size="22">Mean full area ['+wheelData.plans[i].area.map(wheelDecimal).join(', ')+']</text>';
+  }
+  svg+='<text x="40" y="770" font-size="19">'+$('#wheelNote').textContent+'</text></svg>';
+  const link=document.createElement('a');
+  link.href='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+  link.download='kelvin-dodecagons-'+d+'.svg';link.click();
+}
+
 const $=s=>document.querySelector(s), all=s=>document.querySelectorAll(s);
 const payload=JSON.parse($('#payload').textContent);
 dataInit(payload);
@@ -848,6 +1036,7 @@ const glyphs={
  long:'m9 2 10 2 3 8-5 8-6 2-9-4V9l7-7Zm-7 7 7 2 6-6 4-1M9 2l6 3m-6 6 2 6 6 3M2 18l9-1 6-6 5 1m-5-1-2-6',
  bcc:'m8 2 9 2 5 7-3 7-8 4-8-5-1-8 6-7Zm0 0 3 7-1 7 9 2m-17-9h9l6-5m-7 12-7 1m8 5-1-6',
  ST:'m3 6 9-4 9 4-9 4-9-4Zm0 6 9 4 9-4M3 18l9 4 9-4M3 6v12m18-12v12M12 10v12',
+ wheels:'M9.3 2h5.4l4.6 2.7L22 9.3v5.4l-2.7 4.6-4.6 2.7H9.3l-4.6-2.7L2 14.7V9.3l2.7-4.6Z M6.6 12l2.7-4.7h5.4l2.7 4.7-2.7 4.7H9.3Z M9.3 2v5.3m5.4 0V2m2.7 10L22 9.3M17.4 12l4.6 2.7M14.7 22v-5.3m-5.4 0V22M6.6 12 2 14.7M6.6 12 2 9.3',
  T:'m12 2 10 17H2L12 2ZM7 10.5h10L12 19l-5-8.5Z',
  Tt:'m2 5 10 15L22 5H2Zm0 14L12 4l10 15H2Z',
  play:'M6 4v16l13-8Z',pause:'M8 5v14m8-14v14',
@@ -870,6 +1059,7 @@ function stackSettings(){
   }).join('');
   $('#settings').innerHTML=group('30-cell comparison','<div class="segment">'+buttons+'</div>'+
     (isStrip()?'<label class="switch">15-face cells only<input type="checkbox" id="blueOnly"><i></i></label>':''))+
+    group('388-cell comparison',choices('stack',[['wheels','Dodecagon turns']]))+
     group('Numerical estimates',choices('stack',Object.entries(labels)));
   if(isStrip()){
     const toggle=$('#blueOnly');
@@ -957,14 +1147,17 @@ function showData(){
 function evidence(){
   const h=cfg.near;
   $('#settings').innerHTML=group('Area scale',splitButtons('Full gap','Close-up','near',h))+group('Convention','<p>Unit volume per cell. Each internal interface contributes one copy to each neighboring cell.</p>');
-  $('#proof').innerHTML='<h1>The gap that remains</h1><p>The optimum lies above <strong>4.92</strong> and at most <strong>5.28833899308713</strong>. A different foam could still do better. The threshold is just under nine millionths below this construction.</p><div class="scale">'+ruler(h)+'</div><button data-near="'+(h?0:1)+'" class="bordered">'+(h?'Show the full interval':'Magnify the last digits')+'</button>'+frequencySection()+'<h2>What the calculations establish</h2>'+
+  $('#proof').innerHTML='<h1>The gap that remains</h1><p>The optimum lies above <strong>5.111525</strong> and at most <strong>5.28833899308713</strong>. A different foam could still do better. The threshold is just under nine millionths below this construction.</p><div class="scale">'+ruler(h)+'</div><button data-near="'+(h?0:1)+'" class="bordered">'+(h?'Show the full interval':'Magnify the last digits')+'</button>'+frequencySection()+'<h2>What the calculations establish</h2>'+
     [
       ['An upper bound from one construction','The geometry view samples 9,936 curved polynomial patches, with a finer mesh near the ends of the junctions. The verifier checks their shared edges, the orientation of both sides, exact unit volumes and the integrated area. One verifier encloses the area in [5.288338993087122270, 5.288338993087124766]. A separate integration gives [5.288338993087123494677276, 5.288338993087123494677277]. Both intervals describe this partition alone.','investigations/refinement/refinement.pdf'],
       ['How far do the junctions have to move?','With the labelled triple curves fixed, changing the films spanning them cannot lower the full area below 5.288338907786260. The area stays above 5.28833 if each matched curve moves by at most 0.0001 and grows by at most half its original length. See the precise filling and localization assumptions.','investigations/refinement/junctions.py'],
       ['Can new contacts help?','Even if contacts change, the area stays at or above 5.288332123409 if all points, up to a set of density zero, stay within 0.00001 of their assigned reference chamber. Each label may receive at most one unit of volume. There is no restriction on the length of new junctions.','investigations/tubes/tubes.pdf'],
-      ['A lower bound for arbitrary partitions','Transport each chamber to a ball. At a shared wall two ideal ball vectors would point in opposite directions, but their axes would agree. A Fourier inequality measures how much the axes and lengths must depart from this ideal. The resulting bound also covers cells with distant pieces.','investigations/stronger/tensor.pdf · investigations/stronger/prices.pdf'],
-      ['An exact test on finite clusters','Each finite cluster must pay for its exposed boundary as well as its shared walls. A failed allocation of those areas identifies a finite counterexample. The converse also holds. The current bound rules out isolated clusters of up to 1,495 chambers at 5.288339 or less. It places no such cutoff on periodic tilings.','paper/tex/finiteclusters.tex · investigations/stronger/paired.pdf'],
+      ['A lower bound for arbitrary partitions','At each point, give more weight to nearby cells using a Gaussian. A theorem for Gaussian partitions bounds the local cost. Integrating over all centers and comparing each cell to a ball gives a bound above 5.09111. A cell carrying over half the local weight and the mass outside the two largest cells raise the bound above 5.11122. The cost of fitting all cells together pushes it past 5.111525. Distant disconnected pieces are allowed.','investigations/gaussian/gaussian.pdf · investigations/offsets/offsets.pdf · investigations/offsets/residual.pdf · investigations/invariants/rearrangement.pdf'],
+      ['What happens in high dimensions?','As the dimension grows, the least area divided by that of a ball of the same volume tends to the square root of two. This holds even without repeating the cells. It says how the ratio behaves in the limit and leaves the exact three-dimensional value open.','investigations/gaussian/gaussian.pdf'],
+      ['An independent obstruction using directions','Transport each chamber to a ball. At a shared wall two ideal ball vectors would point in opposite directions, but their axes would agree. A Fourier inequality measures how much the axes and lengths must depart from this ideal. The resulting bound also covers cells with distant pieces.','investigations/stronger/tensor.pdf · investigations/stronger/prices.pdf · investigations/cubic/cubic.pdf'],
+      ['An exact test on finite clusters','Each finite cluster must pay for its exposed boundary as well as its shared walls. A failed allocation of those areas identifies a finite counterexample. The converse also holds. The current bound rules out isolated clusters of up to 19,683 chambers of volume at most one at 5.288339 or less. It places no such cutoff on periodic tilings.','paper/tex/finiteclusters.tex · investigations/gaussian/outside.pdf'],
       ['How crossing two strips saves area','Switch between Parallel and Crossed in Stacks. Both contain the same numbers of cells of each type. The crossed arrangement has two fewer contacts between 15-faced cells and saves more than 0.00130583 per cell in these constructions. Both remain above Weaire–Phelan.','investigations/challengers/second.py'],
+      ['Area from the edges of a film','The edge geometry and pressure bound the three face areas. A disk estimate also controls the interior curvature from edge derivatives. The tests assume a nearby stationary solution with the specified regularity.','investigations/interior/areas.pdf · investigations/interior/curvature.pdf'],
       ['From local coefficients to every wavelength','An independent calculation checks 128 signed edge intervals under the stated derivative bounds. Only 73 feed the reconstruction of all 2,400 triangles. The existence of the exact equilibrium and several geometric hypotheses remain external.','investigations/robin/robin.pdf · investigations/rebuild/replay.py'],
       ['Why a ball cannot supply all the walls','A ball has the least area for one unit of volume. Its overlap with a translated copy predicts the fraction of two-point samples that would see the same cell. No random partition can match those predictions on a particular set of 3,079 points in one plane.','investigations/correlations/obstruction.md'],
       ['A stability theorem for two restricted models','The flat power diagram and a quadratic curved-film model each resist small volume-preserving disturbances at every wavelength. A term added to one side of a wall is removed from the other side. This lets a finite calculation control arbitrarily large repeats. The exact soap film has additional motions.','proofs/quadratic.md'],
@@ -983,15 +1176,20 @@ function evidence(){
   bindFrequency();
 }
 function ruler(h){
-  const t=h?['5.28833000000','5.28833899309']:['4.92','5.28833899309'];
+  const t=h?['5.28833000000','5.28833899309']:['5.111525','5.28833899309'];
   return '<svg viewBox="0 0 620 128" role="img" aria-label="'+(h?'Target to construction':'Unresolved interval')+'"><path d="M16 62H604" stroke="#bed5d4" stroke-width="6"/>'+Array.from({length:41},(_,i)=>'<path d="M'+(16+14.7*i)+' 71v'+(i%5?5:10)+'" stroke="#92b3b4"/>').join('')+'<path d="M16 45V74M604 45v29" stroke="#156979" stroke-width="2"/><text x="16" y="35" font-size="23" fill="#173b3d">'+t[0]+'</text><text x="604" y="35" text-anchor="end" font-size="23" fill="#173b3d">'+t[1]+'</text><g font-size="16" fill="#405654"><text x="16" y="108">'+(h?'Target':'Lower bound')+'</text><text x="604" y="108" text-anchor="end">Construction</text></g></svg>'
 }
 function tabs(){
   const s=cfg,mode=s.tab==='motion',comp=s.tab==='stacks',pr=s.tab==='proof';
   $('#frame').dataset.mode=s.tab;
   $('#frame').dataset.strips=String(isStrip());
+  $('#frame').dataset.wheels=String(isWheels());
   all('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===s.tab));
   $('#work').hidden=pr;$('#proof').hidden=!pr;$('#view').hidden=pr;$('#save').hidden=pr;
+  $('#wheelView').hidden=!isWheels();$('#scene').hidden=isWheels()||pr;
+  if(isWheels()){
+    $('#view').hidden=true;stackSettings();showWheels(0);return;
+  }
   if(pr){evidence();return}
   if(s.tab==='layers'){
     $('#settings').innerHTML=group('Eight layers',switchBits(s.bits)+'<p>Flip a digit. A 1 removes one site and shifts its neighbors. Each cell keeps exactly one unit of volume.</p>')+
@@ -1062,7 +1260,7 @@ function tick(t){
   }
 }
 function paint(setup=false){
-  if(cfg.tab==='proof')return;
+  if(cfg.tab==='proof'||isWheels())return;
   if(setup){scene.setup(cfg);compass()}scene.draw(cfg);overview()
 }
 function zoom(r){cfg.zoom=Math.max(.48,Math.min(3.5,cfg.zoom*r));paint(true)}
@@ -1094,6 +1292,7 @@ $('#in').onclick=()=>zoom(1.16);$('#out').onclick=()=>zoom(1/1.16);$('#reset').o
 $('#help').onclick=()=>{$('#guide').showModal();cfg.playing=false;playlabel()};
 $('#close').onclick=()=>$('#guide').close();
 $('#save').onclick=()=>{
+  if(isWheels())return saveWheels();
   let c=document.createElement('canvas');c.width=scene.W;c.height=scene.H;
   const ctx=c.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(scene.canvas,0,0);
   let a=document.createElement('a');a.href=c.toDataURL();a.download='kelvin-'+cfg.tab+'.png';a.click()
@@ -1126,7 +1325,7 @@ canvas.onkeydown=e=>{
   e.preventDefault();paint(true);
 };
 document.addEventListener('visibilitychange',()=>{if(document.hidden){cfg.playing=false;playlabel()}});
-tabs();new ResizeObserver(()=>{if(cfg.tab!=='proof'){scene.resize();paint(true)}}).observe($('#scene'));
+tabs();new ResizeObserver(()=>{if(cfg.tab!=='proof'&&!isWheels()){scene.resize();paint(true)}}).observe($('#scene'));
 </script>
 <!-- Copyright © 2017 IBM Corp. with Reserved Font Name "Plex"
 
