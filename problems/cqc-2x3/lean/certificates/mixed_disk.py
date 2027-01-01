@@ -33,7 +33,8 @@ def addresses(tag):
 # These blocks run two independent addresses per host. Shorter reductions
 # bound peak memory and retain all original terms and path arguments.
 COMPACT=addresses("medorder")|addresses("higher")
-MIXED=frozenset([997,1191])|addresses("loworder")|COMPACT
+PACKED=addresses("packed")
+MIXED=frozenset([997,1191])|addresses("loworder")|COMPACT|PACKED
 
 
 def intervals(text,prefix):
@@ -155,7 +156,7 @@ theorem found : ∀ q, (Visit.tree {label} value{i} q).atPath {k.path(bits)} =
   fun _ => rfl
 """
     require(int(tokens[1])==order,idx)
-    limit=96 if i in COMPACT else 155
+    limit=41 if i in PACKED else 96 if i in COMPACT else 155
     big=tokens[2] in {"M","N","G"} and max(int(tokens[4]),int(tokens[5]) if tokens[2]=="M" else 0)>limit
     if not big:
         body=path+f"""
@@ -186,8 +187,13 @@ theorem also (ok : Probe.check {rule} frame interval = true) :
     {goal} :=
   Visit.use_original found ready cost ok
 """
-    yield part(0),text(ns,[price,"GainCheckpoint"],body,["found","inputs","also"])
-    yield from blocks.units(ns,part,part(0),ticket,(s,t,w,r),goal)
+    if i in PACKED:
+        yield part(0),text(ns,[price,"LaneMotion"],body,["found","inputs","also"])
+        yield from blocks.units(ns,part,part(0),ticket,(s,t,w,r),goal,
+                                size=240,group=1,packed=True)
+    else:
+        yield part(0),text(ns,[price,"GainCheckpoint"],body,["found","inputs","also"])
+        yield from blocks.units(ns,part,part(0),ticket,(s,t,w,r),goal)
 
 
 def generate(i,entry):
@@ -197,7 +203,7 @@ def generate(i,entry):
     require(0<=i<1272 and (i<992)==(front is not None),"row kind")
     name=f"ProofDisk{i:04d}"
     parsed=name+"Part40000"
-    if max(map(k.cells,(back,front)))>(56 if i in COMPACT else 160):
+    if max(map(k.cells,(back,front)))>(56 if i in COMPACT or i in PACKED else 160):
         from chunk_reader import units
         yield from units(i,ds)
     else:

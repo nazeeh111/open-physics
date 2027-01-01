@@ -537,6 +537,13 @@ def main():
         if config.get("visits"):
             for m in ("ReadChunks","Visit"):
                 sector_replay.build(m,(HERE/"CQC"/(m+".lean")).read_text(),out,lib)
+        if config.get("packed"):
+            from test_lanes import MODS
+            if not (out/"CQC/SplitBlocks.olean").is_file():
+                load_blocks(out,lib)
+            for m in MODS:
+                if m.startswith("Lane"):
+                    sector_replay.build(m,(HERE/"CQC"/(m+".lean")).read_text(),out,lib)
         previous=resume(out,group)
     if config.get("reuse") == "typed":
         from typed_frontier import install

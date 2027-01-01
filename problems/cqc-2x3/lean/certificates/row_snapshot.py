@@ -51,7 +51,7 @@ def inspect(archive=None):
         for imp in re.findall(r"^import CQC\.(\w+)$", body, re.M):
             check(imp in {"RowIntervals", "RowParts", "ActiveMatrix", "SplitBlocks", "ParsedDisk", "ReadChunks",
                           "SeriesCheckpoint", "SingleTail", "ContactCheckpoint", "ProbeSplit", "MovingKeys", "TailPlan",
-                          "FastTrials","GainCheckpoint","ContactPath","Visit","BlockAssembly"} or imp in entries, imp)
+                          "FastTrials","GainCheckpoint","ContactPath","Visit","BlockAssembly","LaneMotion"} or imp in entries, imp)
         if m[3] or m[1] == "RowDone":
             continue
         side = m[1][5:]
@@ -129,6 +129,9 @@ def readers(data,names):
     """Optional reading lemmas required by the selected numerical proofs."""
     docs=[data["proofs"][n]["source"] for n in names]
     direct={n for text in docs for n in re.findall(r"^import CQC\.(\w+)$",text,re.M)}
+    if "LaneMotion" in direct:
+        direct.update(["GainCheckpoint","LaneDigits","LaneProduct","LaneSigns",
+                       "LaneArithmetic","LaneSizes","LaneJet"])
     if "BlockAssembly" in direct:
         direct.add("BlockAttachment")
     if "GainCheckpoint" in direct:
@@ -150,7 +153,8 @@ def readers(data,names):
         direct.add("MovingCheckpoint")
     return [m for m in ("ParsedDisk","ReadChunks","SeriesCheckpoint","SingleTail","ContactCheckpoint","ProbeSplit",
                          "MovingCheckpoint","MovingKeys","GainCheckpoint","ContactPath","TailPlan","HorizontalDyadic",
-                         "HorizontalSigns","HorizontalRoll","HorizontalProbe","FastTrials","Visit","BlockAttachment","BlockAssembly")
+                         "HorizontalSigns","HorizontalRoll","HorizontalProbe","FastTrials","Visit","BlockAttachment","BlockAssembly",
+                         "LaneDigits","LaneProduct","LaneSigns","LaneSizes","LaneArithmetic","LaneJet","LaneMotion")
             if m in direct]
 
 
