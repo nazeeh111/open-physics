@@ -369,7 +369,8 @@ def run_one(root, dest, i, entry, trace, timeout, subset="MD", previous=None):
             stream.write(body)
         start = time.monotonic()
         print("START", n, flush=True)
-        cmd = ["lean", "-DElab.async=false", "-j1", "-s131072", "-DwarningAsError=true",
+        stack = "-s786432" if n.endswith("Part40000") else "-s131072"
+        cmd = ["lean", "-DElab.async=false", "-j1", stack, "-DwarningAsError=true",
                "--root="+str(dest), "-o", str(obj), str(file)]
         try:
             with log.open("xb") as out:

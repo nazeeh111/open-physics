@@ -48,7 +48,11 @@ def make(i,entry):
     root=f"ProofDisk{i:04d}"
     tree=root+"Part40000"
     # A theorem parsed at this address anchors all arithmetic below it.
-    yield tree,typed_disk.source(i,ds)
+    # Long strings trigger deep normalization of the reader before
+    # the arithmetical lemmas are reached. Increase its depth alone.
+    original=typed_disk.source(i,ds)
+    require(original.count("maxRecDepth 131072")==1,i)
+    yield tree,original.replace("maxRecDepth 131072","maxRecDepth 1048576")
     old=previous(i,entry)
     units=front.make(i,entry,restored=old,budget=105,prefix=41000)
     node=f"(tests (Index.entry ({i} : Address)) value{i})"
