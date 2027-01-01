@@ -96,6 +96,12 @@ The spin identity follows from the commutation transform in [the earlier paper](
 
 The [pair spectrum paper](spectrum/README.md) uses the code and its spin reversal with weights zero and two. It bounds the eigenvalues and the kernel, rules out arbitrary three-versus-four products in that kernel and treats checks on individual missing vectors. Its single-vector conditions are distinct from the [checks on an encoded state](nullity/README.md). The finite certificates average several copies without assuming symmetry of the code.
 
+## Pair ranks and cuts
+
+The [three-qubit classification of Dür, Vidal and Cirac](https://arxiv.org/abs/quant-ph/0005115) and the [tree reduction of de Beaudrap, Ohliger, Osborne and Eisert](https://arxiv.org/abs/1005.3781) provide background. The [proof for the triple](cuts/high.tex) works out which transformations preserve a prescribed vacuum. The [component proof](cuts/large.tex) distinguishes entangled bras from product bras.
+
+The earlier [local fields paper](fields/README.md) treats six or seven connected sites. The [pair and cut paper](cuts/README.md) extends the boundary conclusion to four and five sites and handles all smaller components when every pair is singular. The [rank-two example](cuts/cuts.pdf#page=21) has a rank-four pair and therefore needs the separate cut argument.
+
 ## Local fields and pair constraints
 
 [De Beaudrap, Ohliger, Osborne and Eisert](https://arxiv.org/pdf/1005.3781#page=3) use invertible local maps to relate two-qubit constraints to symmetric subspaces. [Marconi and Imai](https://arxiv.org/pdf/2504.01578#page=3) relate symmetric border rank to a matrix rank for qubits. The [manuscript](fields/symmetric.tex) gives the short arguments for the tree and binary forms used here.

@@ -1574,3 +1574,63 @@ example (s : ℝ) (a : 1/10 ≤ s) :
 example (u v : ℝ) (a : 0 < u) (b : 0 < v) (h : u+v ≤ 1+1/84) (s : ℝ) :
     701/1000 < (1-s)^2/u + (s-1/40)^2/v :=
   Q733.LocalFields.equal_moments u v a b h s
+#check Q733.CutTests.proportional
+#print axioms Q733.CutTests.proportional
+#check Q733.CutTests.conic
+#print axioms Q733.CutTests.conic
+#check Q733.CutTests.transfer
+#print axioms Q733.CutTests.transfer
+#check Q733.CutTests.recover
+#print axioms Q733.CutTests.recover
+#check Q733.CutTests.common_root
+#print axioms Q733.CutTests.common_root
+#check Q733.CutTests.complementary
+#print axioms Q733.CutTests.complementary
+#check Q733.CutTests.quartic
+#print axioms Q733.CutTests.quartic
+#check Q733.CutTests.equal_mixed
+#print axioms Q733.CutTests.equal_mixed
+#check Q733.CutTests.three_leaves
+#print axioms Q733.CutTests.three_leaves
+#check Q733.CutTests.opposite
+#print axioms Q733.CutTests.opposite
+#check Q733.CutTests.pair_entries
+#print axioms Q733.CutTests.pair_entries
+#check Q733.CutTests.five_shift
+#print axioms Q733.CutTests.five_shift
+#check Q733.CutTests.five_low
+#print axioms Q733.CutTests.five_low
+
+/- Checks in the coordinate conventions of the paper. -/
+open Q733.CutTests in
+example {ι : Type} (a b c : ι → ℂ) (i j : ι)
+    (h : b i*c j-c i*b j ≠ 0) :
+    (∃ x y : ℂ, (x≠0 ∨ y≠0) ∧ ∀ t, a t*x^2+b t*(x*y)+c t*y^2=0) ↔
+    ((b i*c j-c i*b j)*(a i*b j-b i*a j)=(c i*a j-a i*c j)^2 ∧
+      ∀ k, a k*(b i*c j-c i*b j)+b k*(c i*a j-a i*c j)+c k*(a i*b j-b i*a j)=0) :=
+  common_root a b c i j _ _ _ rfl rfl rfl (Or.inl h)
+
+open Q733.CutTests in
+example : ∃ x y : ℂ, (x ≠ 0 ∨ y ≠ 0) ∧
+    ∀ t : Bool, ev 1 (if t then 1 else 0) 0 x y=0 :=
+  recover Bool (fun _ => 1) (fun t => if t then 1 else 0) (fun _ => 0)
+    0 0 1 (Or.inr (Or.inr one_ne_zero)) (by norm_num) (by intro t; simp)
+
+example (a b d c u x : ℂ) (nz : x≠0) (h : 2*a*u= -c*x)
+    (k : c*u=2*b*d*x) : c^2= -4*a*b*d :=
+  Q733.CutTests.quartic a b d c u x nz h k
+
+example (a b c x y z : ℂ) (ab : a≠b) (ac : a≠c) (bc : b≠c)
+    (p : x+y+z=0) (q : a*x+b*y+c*z=0) (r : a^2*x+b^2*y+c^2*z=0) :
+    x=0 ∧ y=0 ∧ z=0 := Q733.CutTests.three_leaves a b c x y z ab ac bc p q r
+
+example (H A B C : ℂ) (p : H+A+B+C=0) (q : H-A-B+C=0)
+    (r : H-A+B-C=0) (s : H+A-B-C=0) : H=0 :=
+  Q733.CutTests.opposite H A B C p q r s
+
+open Q733.LocalFields in
+example (a b c d e f x y z t : ℂ) (hm : minor a b c d e ≠ 0)
+    (h : hit a b c d e f x (2*y) (3*z) (4*t))
+    (p : b*x+c*y+d*z+e*t=0) (q : c*x+d*y+e*z+f*t=0)
+    (r : 3*d*x+2*e*y+f*z=0) : x=0 ∧ y=0 ∧ z=0 :=
+  Q733.CutTests.five_low a b c d e f x y z t hm h p q r

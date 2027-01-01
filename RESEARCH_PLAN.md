@@ -594,6 +594,8 @@ The [pair spectrum](problems/seven-qubit-qutrit/spectrum/spectrum.pdf) bounds ho
 
 [Local fields and pair constraints for a qutrit in seven qubits](problems/seven-qubit-qutrit/fields/fields.pdf) proves a lower bound after measuring one qubit and gives a graph test for states the error images could miss. The [calculator](problems/seven-qubit-qutrit/fields/checks/README.md) can exclude a whole complex span. The code question remains open. [Illustrated guide](problems/seven-qubit-qutrit/fields/README.md) · [Source and checks](problems/seven-qubit-qutrit/fields/arxiv/fields.tar.gz)
 
+[A full-rank pair in the error kernel of a seven-qubit code](problems/seven-qubit-qutrit/cuts/cuts.pdf) proves two necessary conditions. Every nonzero state missed by the pair images has a full-rank two-qubit reduction. Its amplitudes cannot fit in one row and one column of any three-versus-four cut. The code question remains open. [Guide](problems/seven-qubit-qutrit/cuts/README.md) · [Test a span](problems/seven-qubit-qutrit/cuts/checks/README.md) · [Source and checks](problems/seven-qubit-qutrit/cuts/arxiv/cuts.tar.gz)
+
 **Resolution.** An exact isometry with all tests certified settles existence. A negative proof must cover every complex rank-three subspace, including degenerate and non-codeword-stabilized codes. A small numerical residual or a search limited to one encoding family cannot decide between dimensions two and three.
 
 <a id="p15"></a>

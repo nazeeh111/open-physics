@@ -85,3 +85,4 @@ import Q733.FanoLines
 import Q733.LocalSpans
 import Q733.BorderRank
 import Q733.LocalFields
+import Q733.CutTests

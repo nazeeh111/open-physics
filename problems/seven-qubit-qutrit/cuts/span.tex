@@ -1,0 +1,151 @@
+\section{Testing a whole complex span}\label{sec:span}
+
+These criteria can be applied without a proposed encoder.
+One may want to rule out an entire subspace of potential
+missing directions. Testing its generators separately
+does not suffice. The product factors of
+Theorem~\ref{thm:cut} may even move with the coefficients.
+
+\subsection{A rank-two matrix}
+Take a three-versus-four flattening $M$ with rank two.
+The following criterion decides whether $M$ has the form
+$p h^\T+g v^\T$ with $p,v$ products of one-qubit vectors.
+It uses no conjugation.
+
+Choose two independent columns $u,w$ and two row indices
+$a,b$ giving a nonsingular minor on those columns. For
+$(x:y)\in\mathbb P^1$ put
+\begin{equation}\label{eq:producttest}
+  p=xu+yw,\qquad q^\T=p_a M_{b,\cdot}-p_b M_{a,\cdot}.
+\end{equation}
+Neither vector vanishes. Modulo the line of $p$, the
+matrix has rank one, and the row $q^\T$ spans its remaining
+row space. Thus the desired form is equivalent to finding
+a parameter for which \emph{both} $p$ and $q$ are products.
+For the converse direction, in any proposed decomposition
+of a rank-two matrix $p$ belongs to its column space and
+$q$ must be proportional to $v$.
+
+For each of the two vectors take all two-row minors of
+every one-qubit flattening. Their vanishing is equivalent
+to being a product, by successively splitting off the
+rank-one factors. We obtain a list of binary quadratics
+$F_j(x,y)$, allowing identically zero entries.
+
+\begin{proposition}\label{prop:root}
+The list has a common projective zero over $\CC$ if and
+only if the coefficient rows of all $xF_j,yF_j$ have
+rank less than four in the cubic monomial basis.
+\end{proposition}
+\begin{proof}
+A common zero gives a nonzero evaluation on cubics
+annihilating the rows. If the quadratics span at most a
+line then they have a common zero over $\CC$.
+If they span three dimensions, their multiples give all
+cubics. In dimension two take a basis $F,G$. Without
+a common zero they are relatively prime, so $LF+MG=0$
+for linear forms $L,M$ forces $L=M=0$.
+Thus $xF,yF,xG,yG$ are independent.
+\end{proof}
+
+\begin{figure}[ht]
+\centering\conicpicture
+\caption{Independent tests of the same product condition.
+Two independent quadratics give two lines in projective
+coordinates $(A:B:C)$. Their intersection must be on the
+conic $AC=B^2$ and on every remaining line.}
+\label{fig:conic}
+\end{figure}
+
+The independent checker exchanges the two sides, starting
+with products on the four sites. It uses exterior products to
+test matrix ranks. For two independent quadratic rows in
+the basis $x^2,xy,y^2$, their cross product $(A,B,C)$
+must satisfy $AC=B^2$ and annihilate every row. Conversely
+these equations produce the root $(A:B)$ if $A\ne0$
+and $(0:1)$ otherwise. If no two rows are independent the
+condition holds automatically.
+
+\subsection{From a matrix to every member}
+Use independent parameters for a basis of the input space.
+Each matrix entry becomes a linear form over the Gaussian
+rationals $\mathbb Q(\ii)$. Compute ranks over the field of
+rational functions in these parameters. If every pair has
+rank below four, all four-row minors vanish identically
+and Theorem~\ref{thm:pair} applies to the whole span.
+For any one of the 35 larger cuts, generic rank one is
+already excluded by~\cite{spectrum}. In generic rank two
+use~\eqref{eq:producttest} and Proposition~\ref{prop:root}
+symbolically.
+
+For clarity, choosing a pivot loses no exceptional members.
+Where the chosen two-row minor is nonzero the rank stays
+two. Vanishing of the cubic coefficient determinants is
+a polynomial identity, hence holds at every such parameter.
+The product lines exist individually over $\CC$ there.
+The set of matrices admitting these lines is closed,
+since the condition can be written as
+\[
+   ((I-\Pi_p)\otimes(I-\Pi_v)) f=0 ,
+\]
+where the $\Pi$'s are the orthogonal projectors onto
+the product lines. Those projectors range over compact
+sets, so convergent vectors admit a subsequence of
+convergent projectors. The condition extends to the limit.
+The nonvanishing locus of a nonzero minor is dense,
+proving the assertion everywhere. The same argument shows
+that failure on even one member disproves the corresponding
+whole-span test.
+
+\subsection{A moving example}
+Let $H'=\ket{0000}+\ket{0101}+\ket{1010}+\ket{1111}$
+and take
+\[
+   f(a,b)=(a\ket{000}+b\ket{100}) H'
+          +(a\ket{111}+\ii b\ket{011})\ket{0000}.
+\]
+For every nonzero $(a,b)$, the first triple factor is a
+product. The column planes of $f(1,0)$ and $f(0,1)$ have
+zero intersection, so no one triple line works for both.
+Moreover $H'$ has rank four across its first two versus
+last two bits. Contracting the triple to isolate $H'$
+shows that this example has a full-rank pair and border
+rank at least four. Theorem~\ref{thm:cut} nevertheless
+excludes the entire plane of vectors.
+
+Run the following from the extracted \texttt{anc} directory.
+\begin{verbatim}
+python3 -IB checks/span.py checks/example.json --verify --explain
+python3 -IB checks/controls.py
+\end{verbatim}
+The program first tries an exact specialization to discard
+failed tests cheaply. Only identities over the span can
+certify exclusion. A result of \emph{inconclusive} permits
+individual vectors or smaller subspaces to be excluded by
+the same criteria. It gives no evidence for an encoder.
+
+\subsection{Verification and scope}
+The accompanying programs use integer and rational arithmetic.
+The two implementations differ in the operator bases used
+for the finite ranks, and in the orientation, rank calculation
+and common-root criterion used for the subspace test.
+The project includes Lean~4 proofs of selected identities
+and of the conic criterion when two quadratic rows are
+independent. The reductions on arbitrary tensors, the table
+and the full theorems here are mathematical proofs with
+an exact finite calculation. Only the stated algebraic
+parts have been formalized.
+
+The remaining existence question includes the possibility
+that the pair images span all 128 dimensions. Deciding it
+requires either an isometry satisfying~\eqref{eq:code}
+or an obstruction that applies to every candidate code.
+
+\subsection*{Acknowledgments}
+The question is recorded by the Quantum Information and
+Quantum Computation Open Problem Zoo~\cite{zoo}. The
+proof builds on the cited earlier manuscripts and their
+exact certificates. OpenAI Codex assisted with the mathematical
+derivations, implementation, formalization and writing.
+Independent computational reviews identified a complementary
+sign and the need for all four terms in~\eqref{eq:cancel}.

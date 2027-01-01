@@ -1,0 +1,89 @@
+\section{The finite rank checks}\label{sec:finite}
+
+We give the full list and the test order so that the small
+calculation concluding Theorem~\ref{thm:cut} is reproducible.
+Write $T_*=e_{123}-e_1+e_2+e_3$. The entry $c$ is the
+constant in $h$ and ranges over $0,1$ except where specified.
+All sites within a block can be permuted. Here $D_1$ on four
+sites denotes the sum of the four singletons.
+
+\begin{table}[ht]
+\caption{The remaining cases and counts by first successful
+test. The last two columns count restrictions with two and
+three prescribed bits. The side test uses $\cE u$ for one
+of the two terms with the vacuum removed.}
+\label{tab:finite}
+\centering\small
+\begin{tabular}{@{}clrrrrr@{}}
+\toprule
+ &Choices&Total&Ball&Side&Two&Three\\
+\midrule
+F&Unordered pair in $\Gamma_0$, one fixed bit&56&27&7&4&18\\
+Q&Four edge patterns and a top&84&48&26&2&8\\
+C&Six triple forms, two choices of $b$&12&2&10&0&0\\
+E&Two triples, zero to two singletons&60&23&13&0&24\\
+I&Three patterns with isolates&30&28&0&0&2\\
+S&Star with two equal leaf values&32&18&6&0&8\\
+L&$\Gamma$ and $D_1$&11&11&0&0&0\\
+\midrule
+ &Total&285&157&62&6&60\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For F the extra fixed site is the last bit in block $B$.
+For Q take the top of $h$ and any initial segment of
+$e_{12},e_{13},e_{23}$. Use $g\in\Gamma^-$ or, for the
+four signed cases, $g=T_*$ and $c=2$.
+For C use the list of Lemma~\ref{lem:pencil} with
+$h=e_{134}+e_{234}+b(e_1+e_2)$ and $b=0,1$.
+For E add an initial segment of $e_3,e_4$ to $e_{134}+e_{234}$
+and the constant. For I use the three displayed forms without
+a constant. Both E and I use $\Gamma^-$. For S omit $W,w$
+from $\Gamma^-$, with $b_2=0,1$ and $b_3=b_4=0$.
+For L there is no constant.
+
+For each $f$ form the $128$ by $190$ matrix with columns
+$Ef$, $E\in\cP_0\cup\cP_2$. One may replace $Y$ by $XZ$
+to work entirely over the integers. Let its rank be $r$.
+In each test append columns and subtract $r$ from the new rank.
+\begin{enumerate}
+\item Append the ball of 29 basis vectors. A gain below two
+is a contradiction.
+\item Take $u=gv$ and then $u=p(h-cv)$, appending the 190
+columns $Eu$ to the original matrix in each test. Both
+vectors are nonzero products across the cut. A gain below
+two suffices.
+\item Prescribe two zero bits, then three zero bits, trying
+all choices. Append all strings with those bits zero. The
+required gains are at least three and two respectively.
+\end{enumerate}
+By Lemma~\ref{lem:rank}, each successful test excludes
+that case. Table~\ref{tab:finite} exhausts the list, proving
+Theorem~\ref{thm:cut}.
+
+\subsection{How to check the table}
+The first program uses integer elimination and records
+the two ranks for the first successful test.
+The independent program regenerates the vectors from the
+site sets, and applies $L,U,Z$ in place of the first
+operator basis. For each of the 570 ranks it obtains a
+lower bound by reduction modulo $1\,000\,000\,007$.
+It next produces one integer relation on the coordinates
+per nonpivot, with a nonzero coefficient at that nonpivot
+and zero coefficients at the others. It checks each relation
+against every original column over the integers. These
+independent relations give the matching upper bound.
+Rational reconstruction is only a way of finding the
+relations. The proof uses their exact products with the
+columns.
+
+In the extracted source, run the following from \texttt{anc}.
+\begin{verbatim}
+python3 -IB checks/ranks.py
+python3 -IB checks/ranks.py --json | python3 -IB audit/ranks.py
+\end{verbatim}
+Both calculations give a record digest beginning
+\texttt{4bf84f916c61893a}. The supplementary program
+\texttt{audit/identities.py} checks signs and selected
+coefficient identities separately.
