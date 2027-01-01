@@ -52,7 +52,7 @@ The gap is at least $r/(1+r)$ times the quantum mutual information. This can giv
 
 The theorem `Filled.classified` also gives the [classification of zero gap](../paper/cover.pdf) there. When both qubit means are nonzero, equality forces a product state. If one mean is zero, one of the two settings can reveal the whole quantum mutual information carried by a classical record. The record may be noisy. Empty columns and zero eigenvalues contribute zero, using [sums over the positive terms](certificates/CQC/MeasurementStatement.lean).
 
-**How this fits the larger proof.** The [327-row assembly](Hosted.md) includes these 26. The [456-row extension](Selection.md) leaves 1,297 in its residual test.
+**How this fits the larger proof.** The [327-row assembly](Hosted.md) includes these 26. The [599-row extension](Selection.md) leaves 1,154 in its residual test.
 
 **Unrestricted theorem.** The [preprint](../paper/cover.pdf) gives a computer-assisted proof for every state. In Lean, `Filled.remaining` proves an equivalence between the finite hypothesis of the global theorem and success on exactly **1,727 other addresses** when using this component alone. This count follows from `count_remaining`. It counts rows of this particular test. Other [unconditional analytic cases](Cover.md) can cover states outside the diagram.
 

@@ -20,6 +20,7 @@ import proof_export
 import radial_release as release
 import rebuild_rows
 import radial_library as imports
+import regional_sources
 import row_snapshot as ledger
 import sector_archive as first
 import sector_project as sector
@@ -27,7 +28,6 @@ import sector_replay as common
 from kernel_library import digest
 from record_replay import require
 
-EXTRA = ["StripGeometry",*imports.BRIDGE]
 
 def modules(ids):
     result=["RadialSelection","RadialArea","CheckedSelection"]
@@ -82,7 +82,8 @@ def inspect(folder=HERE):
 def prepare(dest):
     """Generate every source including all raw row data. Current proof binaries are not used."""
     packet,data,add,files,cache = selected()
-    sector.prepare(dest)
+    regional_sources.prepare(dest)
+    regional_sources.report(dest)
     src = dest/"CQC"
     rows = k.archive(dest)
     rebuild_rows.check(dest,data)
@@ -94,7 +95,7 @@ def prepare(dest):
         ledger.write(path,q["source"])
         require(digest(path)==q["sha256"],n)
         k.cap_replay.validate_report(path,q["report"])
-    for n in EXTRA+modules(packet["ids"]):
+    for n in [*ledger.readers(data,files), *modules(packet["ids"])]:
         sector.put(HERE/"CQC"/(n+".lean"),src/(n+".lean"))
     record = graph(src, "RadialRelease")
     require(set(files)<=set(record) and set(modules(packet["ids"]))<=set(record),"missing dependency")
@@ -155,9 +156,12 @@ def join(temp,pin):
     imports.install(temp,pin)
     work,lib=temp/"integration",temp/"library"
     link(data,files,caches,temp/"cached",work/"CQC")
+    readers=ledger.readers(data,files)
+    for n in readers:
+        common.build(n,(HERE/"CQC"/(n+".lean")).read_text(),work,lib)
     for n in sources:
         common.build(n,sources[n],work,lib)
-    imports.audit(work,lib,list(sources))
+    imports.audit(work,lib,readers+list(sources))
     print("Accepted",len(packet["ids"]),"distinct rows together.")
     print("Purity at most",packet["purity"],"including all ranks and arbitrary local frames.")
     print("Remaining rows",1753-len(packet["ids"]))
