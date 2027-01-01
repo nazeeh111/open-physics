@@ -171,7 +171,7 @@ def parts(i, t, side, size):
     return "\n".join(lines)+"\n"
 
 
-def decision(i, t, side):
+def decision(i, t, side, *, previous_plan=False):
     label, r, back, front = t
     if side == "Matrix" and (r["leaves"] > 1 or label[1] == "B"):
         return parts(i, t, side, 1)
@@ -180,6 +180,8 @@ def decision(i, t, side):
                      if l.startswith("p "))
         # Limit the number of leaf reductions sharing a kernel invocation.
         limit = 12 if degree <= 22 else 6 if degree <= 42 else 3 if degree <= 75 else 2
+        if previous_plan:
+            limit = 26 if degree <= 18 else 12 if degree <= 42 else 6 if degree <= 75 else 2
         if cells(back)+cells(front) > limit:
             return parts(i, t, side, limit)
     return iv.decision(i, label, side)
@@ -200,19 +202,19 @@ end {PROOF_NS}.Kernel
 """
 
 
-def unsplit(i, t):
-    return [(iv.named(i, side), decision(i, t, side)) for side in SIDES] + [
+def unsplit(i, t, *, previous_plan=False):
+    return [(iv.named(i, side), decision(i, t, side, previous_plan=previous_plan)) for side in SIDES] + [
         (f"RowDone{i:04d}", pair(i))]
 
 
-def stages(i, entry, *, original=False):
+def stages(i, entry, *, original=False, previous_plan=False, single_step=False):
     """Free the Lean reduction cache between expensive subtrees.
 
     Stages 0 and 1 check the matrix and the disk. Stage 2 joins both.
     The split points come from the original Lean source. No accepted
     theorem is replaced by an axiom or a precomputed truth value.
     """
-    for stage, (name, source) in enumerate(unsplit(i, entry)):
+    for stage, (name, source) in enumerate(unsplit(i, entry, previous_plan=previous_plan)):
         if 0 < i < 992 and stage == 0 and not original:
             from cut_jets import steps
             guards = {n:t for j,n,t in stages(i,entry,original=True) if j==0}
@@ -234,7 +236,7 @@ def stages(i, entry, *, original=False):
             imports = []
             # Each decision on a matrix cut gets an independent kernel.
             # Group at most two disk reductions in the same process.
-            size = 1 if stage == 0 else 2
+            size = 1 if stage == 0 else 3 if previous_plan else (1 if single_step else 2)
             if len(chunks) <= size:
                 yield stage, name, source
                 continue
@@ -261,7 +263,7 @@ def guard_only(entry):
 
 
 def modules(i, entry):
-    return [(n, s) for _, n, s in stages(i, entry)]
+    return [(n, s) for _, n, s in stages(i, entry, single_step=True)]
 
 
 def limits():
@@ -316,7 +318,7 @@ def run_one(root, dest, i, entry, trace, timeout, subset="MD", previous=None):
     env = dict(os.environ, LEAN_NUM_THREADS="1", LEAN_PATH=os.pathsep.join([str(dest), str(root)]))
     ok = True
     failed_stage = None
-    for j, n, body in stages(i, entry):
+    for j, n, body in stages(i, entry, single_step=True):
         if j == failed_stage:
             continue
         if j < 2 and "MD"[j] not in subset or j == 2 and subset != "MD":

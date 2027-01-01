@@ -29,6 +29,8 @@ def choices(t, i):
             yield n, batch.parts(i,t,side,1)
     yield from batch.unsplit(i,t)
     yield from batch.modules(i,t)
+    yield from ((n,s) for j,n,s in batch.stages(i,t) if j == 1)
+    yield from ((n,s) for j,n,s in batch.stages(i,t,previous_plan=True) if j == 1)
 
 
 def check(dest, data):
