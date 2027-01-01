@@ -1,5 +1,20 @@
 # Can seven qubits protect one logical qutrit?
 
+**Open · 1 January 2027.** Seven qubits can protect a logical qubit against one unknown error. Whether they can protect a qutrit remains undecided. No matrix here passes all 210 tests for three logical states. The current approaches have reached identifiable limits.
+
+**[What survived scrutiny and when to reopen](HANDOFF.md)** · [Earlier work](PRIOR.md) · [Methods and failed approaches](ROUTES.md) · [Verification record](VERIFICATION.md) · [Lean coverage](lean/README.md)
+
+| Start here | What the result establishes |
+| --- | --- |
+| [Repeated differences](measurements/README.md) · [PDF](measurements/measurements.pdf) · [Source and checks](measurements/arxiv/measurements.tar.gz) | For any possible code, at least half of the measurement probability lies on outcomes paired by a repeated low-weight Pauli translation. The bounds alone admit noncodes even in every allowed basis. |
+| [Three linear cuts](flags/README.md) · [PDF](flags/flags.pdf) · [Source and programs](flags/arxiv/flags.tar.gz) | A way to exclude or reconstruct qutrits in proposed spans. An explicit obstruction survives every degree of this test on the full space. |
+| [Where degeneracy enters](axes/README.md) · [Error spans](extension/README.md) | All 66 single-error images including identity must be independent. Error means may still be nonzero. Omitting any one of the 210 tests permits four dimensions. |
+
+For a proposed matrix, use the [exact checker](checks/README.md#checking-a-proposed-encoder). To test all superpositions of supplied columns, start with the [span calculator and independent verifier](flags/checks/README.md). The [numerical search](search/README.md) has resumable evidence and no accepted code.
+
+<details>
+<summary>Previous papers, source bundles and illustrated reading guide</summary>
+
 **Open.** The maximum protected dimension is two or three. The results here rule out rank degeneracy and several families of encoders. They also constrain what can be measured after erasures. The equations still have no certified solution or unrestricted contradiction.
 
 [Paper](paper/qutrit.pdf) · [LaTeX](paper/qutrit.tex) · [Source archive with certificates](paper/arxiv/qutrit.tar.gz) · [Lean 4](lean/README.md) · [Exact checks](checks/README.md) · [Search](search/README.md) · [Prior work](PRIOR.md)
@@ -65,6 +80,8 @@ For the link with entanglement, see [how errors reach 26 of 32 dimensions](reach
 [The two arrays](cuts/cuts.pdf#page=2) show what changing a row label from two bits to three reveals about a missing state. The [moving example](cuts/cuts.pdf#page=21) needs a different product line for each member of a complex family.
 
 [Figure 1](spaces/spaces.pdf#page=2) represents a whole qutrit by one point on a sphere. [Two eight-dimensional examples](spaces/README.md#two-searches-that-begin-the-same-way) show why the same first three steps can lead to different conclusions.
+
+</details>
 
 ## The problem
 

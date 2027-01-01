@@ -1,0 +1,96 @@
+\section{Checks and scope}\label{sec:checks}
+
+\subsection*{Two pencils in exact arithmetic}
+Here are small linear-algebra models to separate the role of
+the simple-root test from the need for multiplicities. Take
+basis $e_1,e_2,e_3,f_1,f_2,f_3,g,h$ paired by spin, with
+$\Theta e_i=f_i$ and $\Theta g=h$. Start with the eight
+traceless directions $\sum D_{ij}e_i\wedge f_j$. In the
+first model add $e_i\wedge g,f_i\wedge h$ for $i=1,2$.
+Take the covectors of $sT-U$ to vanish on $g,h$ and set
+\[
+\begin{array}{ll}
+a=(s,1,0),& b=(-s,7,0),\\
+c=(1,s,1),& d=(4,-7s,140).
+\end{array}
+\]
+Then $Q=7(s^2-9)(s^2-16)$ and $f=\prod_{j=1}^4(s^2-j^2)$.
+Every root gives a decomposable $Y$ with $\dim D_Y=4$.
+Only $\pm3,\pm4$ give support dimension six with $k(B)=8$.
+The other four give five and five.
+
+For the second model keep just the eight initial directions and
+take
+\[
+\begin{array}{ll}
+a=(s,1,0),& b=(1,-s,0),\\
+c=(0,s,1),& d=(-s,0,-1).
+\end{array}
+\]
+Here $Q=-s^4$, $f=s^4$. Ordinary eigenvectors alone
+miss two directions even after spin closure.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[txt,anchor=east] at (2.8,1.1) {Kernel of};
+\node[txt,anchor=east] at (2.8,.2) {Nullity};
+\node[txt,anchor=east] at (2.8,-.66) {Spin-closed support};
+\foreach \j/\s in {1/4,2/4,3/6,4/6}{
+ \pgfmathsetmacro{\ucoord}{2.1+2.41*\j}
+ \node[txt] at (\ucoord,1.1) {$A^{\j}$};
+ \node[site] at (\ucoord,.2) {\j};
+ \ifnum\s=4\def\col{warm}\else\def\col{teal}\fi
+ \node[site,fill=\col] at (\ucoord,-.66) {\s};
+ \ifnum\j<4
+ \draw[flow,guide] (\ucoord+.42,.2)--(\ucoord+1.95,.2);
+ \draw[flow,guide] (\ucoord+.42,-.66)--(\ucoord+1.95,-.66);
+ \fi}
+\end{tikzpicture}
+\caption{One root of multiplicity four. The ordinary
+eigenspace and even the next kernel miss two physical
+directions. The third power first gives the entire six-space.}
+\label{fig:defective}
+\end{figure}
+
+The independent program \texttt{audit/pencils.py} uses rational
+elimination. It checks injectivity, the final Wong space, the
+simple root lines and their wedge kernels, and the kernels of
+successive powers. In the first case eight distinct roots in
+dimension eight determine $f$. In the second case nullity four
+for $A^4$ on a four-space determines $f$. These models do not
+supply physical codes.
+
+\subsection*{Reproduction}
+From the extracted \texttt{anc} directory run
+\begin{verbatim}
+python3 -IB flags/checks/controls.py
+python3 -IB flags/audit/pencils.py
+\end{verbatim}
+The first command generates the physical examples, including
+a rank-losing reduction. It checks the exact $k$ values in
+Table~\ref{tab:examples}, tests altered records and compares
+the solver to an independent verifier. The solver acts on
+symmetric tensors using quadratic slices. The verifier uses
+partial traces, polynomial multiplication and elimination
+in the opposite order. The second command also checks the
+128 computational words against all 211 operators including
+identity, and directly computes all 210 compressions for the
+recovered pair witness.
+
+The software uses the earlier classifier for spin dimension
+at most six or modular upper bound on $k$ at most ten.
+It tries three cuts for upper bounds from 11 through 18,
+subject to the limits in the accompanying guide. Each
+trial uses the fixed spin-paired basis and integer coefficients
+in $[-6,6]$ generated from a recorded index. A lift is a
+proposal until certified in characteristic zero.
+Inconclusive records report bounds only.
+The grids of Section~\ref{sec:finite} are theoretical.
+
+\subsection*{Contributions}
+Nazeeh Abdul-Hadi directed the investigation. OpenAI Codex
+assisted with mathematical derivations, implementation,
+independent calculations and exposition. The earlier
+six-space classification is used as a separate result.
+The unrestricted problem remains open.

@@ -2,6 +2,14 @@
 
 The target is [QIQCOP op_4765bc6f2ac91d46](https://qiqc-op.com/problem/op_4765bc6f2ac91d46/), “Existence of a ((7,3,3)) qubit code”. Here 3 is the complex dimension of the protected space. The question allows arbitrary amplitudes and requires unassisted correction of every single-qubit error. Searches used the statement and the external identifier as well as the title, since the numbering differs between lists.
 
+## Status on 1 January 2027
+
+Matching the statement and title across [QIQCOP](https://qiqc-op.com/problem/op_4765bc6f2ac91d46/), the [open-physics branches](https://github.com/nazeeh111/open-physics/branches), primary papers and public proof discussions found no unrestricted resolution. The rational bound in [Table 1](https://arxiv.org/pdf/2603.19901#page=10) is still two to three. The [Physics Commons verifier by vxtL](https://github.com/OpenRSI-Foundation/physics-commons/issues/17883) checks a supplied triple and explicitly reports a partial result. See also the [problem history](https://aiproofwatch.com/problems/correcting-a-single-error-in-a-seven-qubit-encoding-of-a-qutrit). Issue status and problem status are separate.
+
+The [measurement paper](measurements/README.md) uses the graph-state normal form of [Van den Nest, Dehaene and De Moor](https://arxiv.org/pdf/quant-ph/0308151#page=3) and the size bound for binary Sidon sets recorded by [Czerwinski and Pott](https://arxiv.org/abs/2304.07906). Its bounds concern the normalized code projector, whereas the [earlier outcome bound](outcomes/README.md) concerns individual inputs under purity.
+
+The [technical supplement](flags/README.md) uses the previous [six-dimensional classification](spaces/README.md). For the general technique of linear equations on symmetric tensors see Johnston, Lovitz and Vijayaraghavan on [hierarchies](https://arxiv.org/abs/2210.16389) and [linear sections of varieties](https://arxiv.org/abs/2212.03851). The threshold of six, the recovery argument and the obstruction in the full seven-qubit space use the particular alternating forms here.
+
 ## What was already known
 
 | Evidence | What it establishes |

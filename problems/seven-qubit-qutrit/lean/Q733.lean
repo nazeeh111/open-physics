@@ -87,3 +87,4 @@ import Q733.BorderRank
 import Q733.LocalFields
 import Q733.CutTests
 import Q733.SpinSpaces
+import Q733.ThreeCuts

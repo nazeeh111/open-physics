@@ -4,6 +4,23 @@ The manuscript and the exact proof data travel together in [qutrit.tar.gz](paper
 
 The [companion verification record](leakage/README.md#reproduction) covers a second paper and its six certificates. Its independent calculation checks all 2,880 lower coefficients and 166 upper coefficients. The original paper and the archive listed below are unchanged.
 
+## Measurement bounds and their limits
+
+The [eight-page article](measurements/measurements.pdf) and its [14-member archive](measurements/arxiv/measurements.tar.gz) were compared file by file. The extracted source compiled to the same PDF bytes twice. All eight pages, both figures, eight external references and 23 embedded fonts were checked. See the [commands](measurements/checks/README.md).
+
+* The direct C++17 calculation covered all $2^{21}$ labelled graphs. A separate Python implementation built 1,044 permutation classes, weighted by automorphism counts. Both gave 1,351,132, 740,320 and 5,678 graphs for dimensions zero, one and two, plus 22 exceptions. Both checked the exceptional graph types.
+* Integer and rational arithmetic checked the binary Sidon enumeration, all 210 six-edge graphs on five vertices, the four positive differences in the tail estimate, the enumerator identity and the Haar net inequalities. The extension to every local rotation is proved in the paper.
+
+## Subspace tests and their limits
+
+The [twelve-page supplement](flags/flags.pdf) and its [19-member archive](flags/arxiv/flags.tar.gz) were also compared file by file and rebuilt to identical PDF bytes. All pages, three diagrams, the table, six external references and 28 embedded fonts were checked. Run the [two bundled programs](flags/checks/README.md#coverage-and-verification).
+
+* The verifier checked eleven physical inputs, including failed modular reduction, an inconclusive case and recovery from an eight-dimensional span. It rejected altered data and records. The command-line tests exercised inputs from a pipe and a file, resumption at index one and rejection of changed inputs.
+* A separate calculation formed the 210 compressions on the recovered three-plane. The sole failure was Z on the leftmost qubit. The same program checked all 128 basis words against the 211 operators including identity and both pencil examples in exact arithmetic.
+* The [Lean record](lean/README.md#three-linear-cuts) covers selected steps. All 694 registered declarations and eight new acceptance examples checked. The deliberately stronger lower bound seven failed. This does not certify the complete mathematical arguments in Lean.
+
+The [handoff](HANDOFF.md) distinguishes these results from the numerical observations. The saved best frame was rescored for all 210 tests. Earlier degree-eight records were checked against the preserved checker and coefficient files. No new numerical start was counted.
+
 ## Reconstructing qutrit codes
 
 The [paper](spaces/spaces.pdf) reconstructs all pair and full solutions in a given spin-invariant six-dimensional space. The mathematical procedure covers exterior nullity at most twelve. The [calculator](spaces/checks/README.md) guarantees a decision through ten and can settle some larger examples. The unrestricted problem remains open.

@@ -1723,3 +1723,83 @@ example (D y : ℝ) (h : 0 ≤ y) (d : 199/250 ≤ D) (c : y < 1 → D ≤ 10*y+
   escape_example D y h d c
 
 end
+#check Q733.ThreeCuts.room
+#print axioms Q733.ThreeCuts.room
+#check Q733.ThreeCuts.three_cuts
+#print axioms Q733.ThreeCuts.three_cuts
+#check Q733.ThreeCuts.six_quadrics
+#print axioms Q733.ThreeCuts.six_quadrics
+#check Q733.ThreeCuts.forced_equality
+#print axioms Q733.ThreeCuts.forced_equality
+#check Q733.ThreeCuts.tangent_bound
+#print axioms Q733.ThreeCuts.tangent_bound
+#check Q733.ThreeCuts.tangency
+#print axioms Q733.ThreeCuts.tangency
+#check Q733.ThreeCuts.odd_zero
+#print axioms Q733.ThreeCuts.odd_zero
+#check Q733.ThreeCuts.diagonal_to_odd
+#print axioms Q733.ThreeCuts.diagonal_to_odd
+#check Q733.ThreeCuts.odd_trace
+#print axioms Q733.ThreeCuts.odd_trace
+#check Q733.ThreeCuts.decomposable
+#print axioms Q733.ThreeCuts.decomposable
+#check Q733.ThreeCuts.linearized
+#print axioms Q733.ThreeCuts.linearized
+#check Q733.ThreeCuts.mixed_trace
+#print axioms Q733.ThreeCuts.mixed_trace
+#check Q733.ThreeCuts.mixed_support
+#print axioms Q733.ThreeCuts.mixed_support
+#check Q733.ThreeCuts.trace_split
+#print axioms Q733.ThreeCuts.trace_split
+#check Q733.ThreeCuts.separated
+#print axioms Q733.ThreeCuts.separated
+#check Q733.ThreeCuts.conic_counts
+#print axioms Q733.ThreeCuts.conic_counts
+#check Q733.ThreeCuts.lift_residue
+#print axioms Q733.ThreeCuts.lift_residue
+#check Q733.ThreeCuts.retained_root
+#print axioms Q733.ThreeCuts.retained_root
+#check Q733.ThreeCuts.separation_rank
+#print axioms Q733.ThreeCuts.separation_rank
+
+/-! Independent consumers for the three-cut calculation. -/
+section
+open Q733.ThreeCuts Module
+
+example (f : (Fin 8 → ℂ) →ₗ[ℂ] (Fin 3 → ℂ)) :
+    5 ≤ finrank ℂ (LinearMap.ker f) :=
+  three_cuts f
+
+example (w : (Fin 15 → ℂ) →ₗ[ℂ] (Fin 9 → ℂ)) :
+    6 ≤ finrank ℂ (LinearMap.ker w) :=
+  six_quadrics w
+
+example {X : Type} [AddCommGroup X] [Module ℂ X] [FiniteDimensional ℂ X]
+    (f : X →ₗ[ℂ] (Fin 4 → ℂ)) (b : Fin 4 → ℂ)
+    (h : finrank ℂ (LinearMap.ker f) ≤ 1) (k : b ∉ LinearMap.range f) :
+    finrank ℂ X ≤ 4 :=
+  tangent_bound f h b k
+
+example (x y : Fin 4 → ℂ) :
+    pair x y 0 1 * pair x y 2 3 - pair x y 0 2 * pair x y 1 3 +
+      pair x y 0 3 * pair x y 1 2 = 0 :=
+  decomposable x y
+
+example (D E F : Matrix (Fin 2) (Fin 2) ℂ) (d : D 0 1 = 0 ∧ D 1 0 = 0)
+    (e : E 0 1 = 0 ∧ E 1 0 = 0) (f : F 0 1 = 0 ∧ F 1 0 = 0) :
+    Matrix.trace ((Q733.J * D) * (Q733.J * E) * (Q733.J * F)) = 0 :=
+  odd_trace D E F d e f
+
+example (x y : Fin 3 → ℂ) :
+    ∑ i : Fin 4, leftFour x i * rightFour y i = Q733.SpinSpaces.dot x y :=
+  trace_split x y
+
+example (d m : ℕ) (h : 6 ≤ d) (u : d ≤ m) (v : m ≤ 6) :
+    d = 6 ∧ m = 6 := lift_residue d m h u v
+
+example (M : Matrix (Fin 3) (Fin 3) ℂ)
+    (h : ∀ i j, (if i = j then Matrix.trace M else 0) - M j i = 0) :
+    M = 0 :=
+  separation_rank M h
+
+end
