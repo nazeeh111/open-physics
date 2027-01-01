@@ -43,6 +43,8 @@ The listed result folders are defaults for new work. Existing folders containing
 
 **Arbitrary body counts.** [Long contact and force bounds](problems/saari/paper/contact.pdf) constructs actual motions with vanishing inertia derivatives through order $4N-7$ at zero angular momentum for each $N\ge3$. A separate estimate excludes a neighborhood of the minimum normalized potential for $N\ge4$. [Lean](problems/saari/lean/Saari/Clusters.lean) verifies the near-equidistance obstruction for the centers of four tight groups. Both [numerical examples](problems/saari/checks/contact/README.md) have provably nonconstant inertia.
 
+**Ordered masses.** The [46-page manuscript](problems/saari/paper/hierarchy.pdf) proposes rigidity for any finite body count when each mass from the third onward is sufficiently small relative to its predecessor and all distances have a bounded ratio at one instant. The leading mass ratio is arbitrary. [Two certified rotations](problems/saari/notes/restricted/sites.md) demonstrate sharp body counts. A separate [relative speed bound](problems/saari/notes/pair-frequency.md) applies to arbitrary positive masses and all length ratios. The [proof guide](problems/saari/notes/restricted/README.md) describes the limiting cases and the remaining problem.
+
 [Project](problems/saari/README.md) · [Illustrated guide](problems/saari/paper/inertia.pdf) · [Prior research](problems/saari/PRIOR.md) · [Proof map](problems/saari/notes/geometry/README.md) · [Verification](problems/saari/VERIFY.md)
 
 <a id="kelvin"></a>

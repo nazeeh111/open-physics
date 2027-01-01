@@ -38,7 +38,9 @@ For the **unrestricted Kelvin problem**, the [finite-cluster theorem](problems/k
 
 The first **19 derivatives** of inertia vanish exactly at the start of this orbit. One edge shrinks by **12.07%**. The twentieth derivative gives away the change. Two independent interval calculations certify that inertia increases throughout the animation.
 
-**How many measurements would catch it?** For every $N\ge3$, a [second manuscript](problems/saari/paper/contact.pdf) constructs nonconstant orbits with zero angular momentum and exactly the same inertia at any $4N-6$ prescribed times. In the [five-body example](problems/saari/checks/contact/README.md) one edge more than triples while relative inertia changes by less than $10^{-20}$.
+**How many measurements would catch it?** For every $N\ge3$, the [paper on high-order contact](problems/saari/paper/contact.pdf) constructs nonconstant orbits with zero angular momentum and exactly the same inertia at any $4N-6$ prescribed times. In the [five-body example](problems/saari/checks/contact/README.md) one edge more than triples while relative inertia changes by less than $10^{-20}$.
+
+**What happens as the masses get smaller?** With a bounded distance ratio at one instant and successively smaller masses from the third body onward, the [ordered-mass paper](problems/saari/paper/hierarchy.pdf) proposes a sharp limit of seven bodies. If the largest mass also dominates the second, the limit drops to five. [Watch both certified rotations](problems/saari/notes/restricted/README.md).
 
 The proposed spatial four-body proof is open for review. Lean verifies the mechanical reductions, a polynomial test for changing inertia and a [four-group obstruction](problems/saari/notes/clusters/centers.md) for any finite body count. The full algebraic proof still needs independent verification.
 

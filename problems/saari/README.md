@@ -2,7 +2,7 @@
 
 **Can gravity change the shape of a system while keeping its overall spread exactly fixed?**
 
-[Illustrated guide · 26 pages](paper/inertia.pdf) · [Arbitrary body counts](paper/contact.pdf) · [Four-body manuscript · 160 pages](paper/saari-four.pdf) · [Proof map](notes/geometry/README.md) · [Lean 4](lean/README.md) · [Reproduce the work](VERIFY.md)
+[Illustrated guide · 26 pages](paper/inertia.pdf) · [Ordered masses](paper/hierarchy.pdf) · [Exact near misses](paper/contact.pdf) · [Four-body manuscript · 160 pages](paper/saari-four.pdf) · [Proof map](notes/geometry/README.md) · [Lean 4](lean/README.md) · [Reproduce the work](VERIFY.md)
 
 [![Four unequal masses moving about their center of mass. The orange edge shortens by 12.07 percent while the change in scalar inertia rises to 1.122 times ten to the minus nine.](visualization/tetrahedron.gif)](visualization/README.md)
 
@@ -15,6 +15,18 @@
 **Proposed proof for independent review.** The argument allows unequal masses, flattened configurations and arbitrary angular momentum. The [manuscript](paper/saari-four.pdf) combines algebraic geometry, local expansions and exact polynomial calculations. Lean verifies the mechanical reductions and several separate theorems. The algebraic argument between those reductions still requires mathematical review and has no complete Lean verification.
 
 **Five or more bodies remain open here.** No counterexample is claimed. The near miss shows why a short sequence of derivatives or a very accurate numerical integration cannot decide the general question.
+
+## How many bodies can rotate together?
+
+**[Seven with a leading pair. Five with a single dominant mass.](notes/restricted/README.md)** These counts apply to a specific limit. Starting at the third body, each mass must be sufficiently small compared with the one before it. The longest-to-shortest distance ratio must be bounded at one instant. The first two masses can have any ratio. If the second is also sufficiently small compared with the first, the count drops from seven to five.
+
+[![Two certified Newtonian rotations with seven and five positive masses](visualization/rotations.gif)](notes/restricted/sites.md)
+
+The [46-page paper](paper/hierarchy.pdf) proposes that every constant-inertia orbit in this regime rotates rigidly. Both limiting counts are attained. The [two interval proofs](notes/restricted/sites.md) in the animation locate exact solutions near the displayed positions. The mass threshold in the theorem is qualitative.
+
+An estimate in the same paper applies to **all positive masses and all length ratios**. The maximum relative speed divided by separation is at most a constant depending only on $N$ times the [fastest pair frequency](notes/pair-frequency.md). A [second argument](notes/observation-bound.md) bounds how well rapid motion can imitate a polynomial trend. These results use no four-body classification.
+
+[Proof guide](notes/restricted/README.md) · [Source and checks](paper/hierarchy-source.zip) · [Collinear rotating centers](notes/restricted/collinear-centers.md) · [Local rigidity](notes/collinear-local.md)
 
 ## What a finite record can hide
 

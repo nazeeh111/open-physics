@@ -12,11 +12,17 @@ This project studies the scalar moment of inertia of Newtonian point masses in a
 
 **A moving line.** Jandhyala’s [December 27 preprint](https://hexagonmath.org/pdf/2612.09343v1) concerns planar motion of at least five bodies with all but one on a moving line. It reports Lean verification for the part with an instant of total collinearity. Its imaginary-time argument motivates the [rank test for time reversal](notes/reversal.md). The [moving-line note](notes/moving-line.md) investigates the spatial assumption.
 
+## Rotating centers and a mass hierarchy
+
+[Zhou’s November 2026 preprint](https://arxiv.org/abs/2611.33570) addresses stationary points and constant amended potential in the planar circular restricted problem. Our [planar argument](notes/restricted/restricted-plane.md) adapts the complex zero method to a finite sum of polynomial multiples of exponentials. The [spatial argument](notes/restricted/collinear-centers.md) permits a massless particle off the plane with the centers on a rotating line through the rotation center. Its observed quantity includes the **full squared radius**, including height. The spatial Jacobi potential uses squared distance to the axis. The distinction is required by the change of scalar inertia when a small positive mass is added.
+
+The [ordered-mass paper](paper/hierarchy.pdf) uses these test-particle statements to study systems of positive masses. Its assumptions on mass ratios and separation are given in the [proof guide](notes/restricted/README.md).
+
 ## Other points of comparison
 
 - [Moeckel’s three-body theorem](https://doi.org/10.3934/dcdss.2008.1.631) uses algebraic methods to settle the Newtonian three-body case. [Partially rigid motions](https://arxiv.org/abs/2407.17812) studies constraints on mutual distances.
 - [Chenciner’s Lagrange reduction](https://arxiv.org/abs/1111.1334) explains the relation between Gram variables, rotations and the equations of motion. [Montgomery’s oscillation theorem](https://arxiv.org/abs/1811.00608) addresses coplanarity under zero angular momentum.
-- [Diacu, Pérez-Chavela and Santoprete](https://arxiv.org/abs/0909.4909) cover collinear motions. [Zhou’s November 2026 result](https://arxiv.org/abs/2611.33570) addresses the planar circular restricted problem.
+- [Diacu, Pérez-Chavela and Santoprete](https://arxiv.org/abs/0909.4909) cover collinear motions.
 - [Tibboel’s withdrawal notice](https://arxiv.org/abs/2212.09718v7) identifies an earlier proposed general proof as incomplete.
 - The quantitative [contact bound](notes/contact.md) uses the multiplicity and polar arguments in [Binyamini’s paper](https://arxiv.org/abs/1406.1858). Its application to the reduced Newtonian chart is explained here separately.
 
