@@ -45,6 +45,8 @@ A second [paper by Nazeeh Abdul-Hadi](problems/quantum-ruler/docs/bonds.pdf) ask
 
 A long wave can hide from every test on a single repeating block. The [all-frequency comparison](problems/kelvin/proofs/directions.md) rules out an infinitesimal instability at any wavelength under the [stated smooth geometry assumptions](problems/kelvin/investigations/geometry/README.md). The [interactive atlas](https://nazeeh111.github.io/open-physics/) lets you separate the cells, change the wavelength and inspect the bounds between samples.
 
+**A local test with no common orientation.** Even when each ball of radius six chooses its own placement and names, an improving partition must fail a [quantitative comparison](problems/kelvin/investigations/patchfields/README.md) on a positive fraction of the observations to beat 5.28833. [Two exact calculations](problems/kelvin/investigations/patchfields/independent.md) checked 1,430,784 fine triangles of the reference. A [separate conditional result](problems/kelvin/investigations/orientation/linear.pdf) bounds the possible saving by the volume of the regions that fail a fixed test.
+
 **How little wall area can equal-volume cells have?** Our [lower bound for arbitrary partitions](problems/kelvin/investigations/transportclock/README.md) and [explicit construction](problems/kelvin/investigations/refinement/refinement.pdf) place the optimum between **5.180253 and 5.288338993087124**. Explore the 50-by-50 sampling table behind the lower bound under **Bounds** in the atlas. The construction misses 5.28833. No global minimizer has been identified.
 
 In high dimensions the optimum relative to an equal-volume ball [tends to √2](problems/kelvin/investigations/gaussian/gaussian.pdf). A [random lattice calculation](problems/kelvin/investigations/rays/README.md) shows how much area its flat walls cost. Moving the triple junctions then lowers the area while preserving every cell volume.
@@ -91,6 +93,8 @@ At **24.365% total Pauli error**, the depolarizing link can transmit quantum inf
 
 **[Can one input certify quantum capacity?](problems/qubit-capacity/occupancy/)** A single state that reaches a protected receiver subspace with high enough probability yields a code for an unknown qubit. The [23-page proof](problems/qubit-capacity/occupancy/main.pdf) gives a test for every finite-dimensional memoryless channel and a version for one-way distillation.
 
+[Two explicit Pauli channels](problems/qubit-capacity/biased/) have **zero stabilizer capacity** even though their environments cannot reproduce the receiver. The [strong converse](problems/qubit-capacity/graph/) also covers arbitrary subsets of a stabilizer basis. Whether general codes can transmit on either channel remains open.
+
 [Main paper](problems/qubit-capacity/paper/capacity.pdf) · [Two thresholds with a visible loss flag](problems/qubit-capacity/flags/) · [Exact checks](problems/qubit-capacity/checks/README.md) · [Formal coverage](problems/qubit-capacity/lean/README.md) · [Literature audit](problems/qubit-capacity/PRIOR.md)
 
 ---
@@ -128,6 +132,8 @@ The [many-factor bound for complex roots](problems/parallel-qsp/tradeoffs/fronti
 [Results and limits](problems/parallel-qsp/tradeoffs/README.md) · [Factorizer and certificates](problems/parallel-qsp/tradeoffs/software/README.md) · [Formal bounds](problems/parallel-qsp/tradeoffs/bridge/README.md) · [LaTeX and data](problems/parallel-qsp/tradeoffs/paper/arxiv/tradeoffs.tar.gz)
 
 **[The sharp exponent for parallel QSP](problems/parallel-qsp/paper/circles.pdf)** is one half for two threads, with arbitrary complex roots. At response degree $2D$ the worst minimum over single exact products is $D^{1/2+o(1)}$. A bound by a constant times $\sqrt D$ remains open. For a [degree-252 heat filter](problems/parallel-qsp/ratios/) a 736-byte certificate identifies the cheapest split among more than $10^{36}$ choices. The [Lean proof](problems/parallel-qsp/lean/PQSP/Ratio.lean) verifies the endpoint criterion and the optimality test.
+
+[When balanced polynomial factors cost a square root](problems/parallel-qsp/paper/loss.pdf) finds a sharp limiting constant for a class allowing every root to be distinct. The condition bounds the log cost of separating the polynomial into individual linear factors by $D^\delta$ for any fixed $0<\delta<2/3$. [Thirty exact examples](problems/parallel-qsp/limits/) show how moving a cluster by order $1/D$ changes the cheapest balanced split.
 
 [Two interior probes](problems/parallel-qsp/paper/probes.pdf) suffice for exact two-thread optima on [14 spectral windows](problems/parallel-qsp/probes/). At degree 140 the ideal trial rule gives 389,414 for cyclic assignment, 128,459 for the optimal split and at most 73,781 if one serial term is allowed in a signed mixture. [The formal tests](problems/parallel-qsp/lean/PQSP/Probes.lean) state the conditions for certifying a minimum.
 

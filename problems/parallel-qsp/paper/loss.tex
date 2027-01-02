@@ -1,0 +1,2640 @@
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs}
+\usepackage[letterpaper,textwidth=6.05in,textheight=8.8in,centering]{geometry}
+\providecommand{\DoNotLoadEpstopdf}{}
+\usepackage{tikz}
+\definecolor{ink}{HTML}{282F3A}
+\definecolor{ember}{HTML}{B33C19}
+\definecolor{ocean}{HTML}{235C77}
+\definecolor{stone}{HTML}{5A6471}
+\definecolor{rulegray}{HTML}{CBD0D5}
+\tikzset{hot/.style={draw=ember,line width=1.5pt},
+  other/.style={draw=ocean,line width=1pt,dash pattern=on 5pt off 3pt},
+  guide/.style={draw=rulegray,line width=.4pt},
+  leader/.style={draw=stone,line width=.5pt}}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,pdfauthor={Nazeeh Abdul-Hadi},
+ pdftitle={When balanced polynomial factors cost a square root}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\cheb}{\mathcal C}
+\newcommand{\cost}{\mathcal K}
+\newcommand{\As}{\mathcal A}
+\newcommand{\Wgt}{\mathcal W}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arsh}{\operatorname{arsinh}}
+\DeclareMathOperator{\sech}{sech}
+\numberwithin{equation}{section}
+\raggedbottom
+\setcounter{topnumber}{2}
+\renewcommand{\topfraction}{.8}
+\renewcommand{\textfraction}{.16}
+\DeclareMathOperator{\arctanh}{arctanh}
+\setlength{\emergencystretch}{2em}
+\pagestyle{headings}
+\setcounter{bottomnumber}{2}
+\renewcommand{\bottomfraction}{.65}
+
+
+\newcommand{\fint}{\mathop{\mathrm{avg}}\nolimits}
+\hypersetup{bookmarksnumbered=true,pdfdisplaydoctitle=true}
+
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\osc}{osc}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\pos}{\operatorname{pos}}
+\allowdisplaybreaks[2]
+\title[When balanced factors cost a square root]{When balanced polynomial factors\\
+cost a square root}
+\author{Nazeeh Abdul-Hadi}
+\date{January 2027}
+\keywords{Polynomial factors, uniform norms, weighted polynomials,
+logarithmic potentials, parallel quantum signal processing}
+\begin{document}
+\begin{abstract}
+Split a complex polynomial of degree $n$ into two factors of
+degrees differing by at most one. How small can we make the
+product of their uniform norms relative to the original norm?
+The worst minimum on a real interval has degree exponent one
+half. We determine its leading constant when the log cost of
+separating all the linear factors is at most $n^{2/3-\epsilon}$ for fixed $0<\epsilon<2/3$.
+There is no restriction on the number of distinct roots.
+The constant is the attained maximum of a variational problem
+for two finite lists on the half-line. We prove a bound independent
+of the support size, characterize sequences with a positive
+coefficient of $\sqrt n$, and show that the constants for fixed
+support eventually stabilize. For log costs $n^{\eta+o(1)}$ with
+$0<\eta<1$, attaining the one-half exponent requires
+$\eta=2j/(2j+1)$ for some positive integer $j$.
+The exceptional values are necessary conditions only.
+\end{abstract}
+\maketitle
+
+\section{How expensive is it to separate the roots?}\label{s:overview}
+
+A single simple zero can control this problem. Take
+$P(x)=x(x-c)^{n-1}$ on $[0,1]$, with $c$ slightly to the
+right of $1/2$. At zero the large power is as large as it
+can be, but $P$ vanishes. When the roots are divided into
+two nearly equal lists only one factor receives this zero.
+The other can take its maximum exactly where the original
+product vanishes. Moving $c$ to balance the two peaks of
+$P$ makes the loss of order $\sqrt n$. We will see how much
+of this picture persists when all the roots can move.
+
+Let $I=[0,1]$ and write $\|P\|=\max_I|P|$.
+For a nonzero complex polynomial $P$ of degree $n$ put
+\begin{equation}\label{splitcost16}
+ K_2(P)=\min_{\substack{P=FG\\|\deg F-\deg G|\le1}}
+               \frac{\|F\|\|G\|}{\|P\|}.
+\end{equation}
+This is a minimum over divisions of the list of roots, counting
+repetitions. We can assume $P$ monic, since constants cancel.
+Before choosing any split, compute
+\begin{equation}\label{lossdef16}
+       \mathcal L(P)=\log\frac{\prod_{P(z)=0}\|x-z\|}{\|P\|}
+              =\sum_{P(z)=0}\log\max(|z|,|1-z|)-\log\|P\|
+\end{equation}
+for monic $P$. We call it the \emph{linear-factor loss}.
+For nonmonic inputs use the monic associate. It measures the
+loss on a logarithmic scale if every occurrence becomes its
+own factor. The loss is at most $O(n)$ by integrating the log over
+$I$. Each bounded root costs $O(1)$ in this comparison by log
+integrability, and each root of modulus greater than two costs
+$O(1)$ by the triangle inequality. Both quantities are invariant under invertible
+affine changes of the real interval. In particular
+$0\le\log K_2(P)\le\mathcal L(P)$.
+
+\subsection{The results}
+The unrestricted worst minimum is $n^{1/2+o(1)}$
+\cite[Theorem~1.1]{Circle}. This identifies the degree
+exponent but allows additional factors such as $\log n$.
+Write $C_*$ for the constant defined below. The notation
+$a_n\gtrsim b_n$ means $a_n\ge c b_n$ for some fixed $c>0$
+eventually. We use $\lesssim$ for the reverse relation and
+$\asymp$ when both hold.
+
+\begin{theorem}[Leading constant]\label{main16}
+For every fixed $0<\delta<2/3$,
+\[
+        \lim_{n\to\infty}
+          \frac1{\sqrt n}
+          \sup_{\substack{\deg P=n\\\mathcal L(P)\le n^\delta}}
+                     K_2(P)=C_*<\infty .
+\]
+The same limit holds through even and through odd degrees. Within this class,
+if $K_2(P)\gtrsim\sqrt n$ then $\mathcal L(P)=O(\log n)$.
+All but a bounded number of the roots stay a fixed positive
+distance from both ends. The remaining roots have odd total
+multiplicity and lie within $O(1/n)$ of one end or the other.
+\end{theorem}
+
+The root assertion is part of an equivalence in
+Theorem~\ref{inverse16}. It includes a condition on the
+remaining roots which cannot simply be dropped.
+Section~\ref{s:example} computes the cost exactly on
+a family where moving every root of a large cluster
+by $O(1/n)$ changes the limiting coefficient.
+
+\begin{theorem}[Possible intermediate losses]\label{intermed16}
+If $\mathcal L(P)=n^{\eta+o(1)}$ for fixed $0<\eta<1$ and
+$K_2(P)\ge n^{1/2-o(1)}$, then
+\[
+                   \eta=\frac{2j}{2j+1}
+                       \quad\text{for some }j=1,2,\ldots .
+\]
+At both ends $e=0,1$ at least $n^{\eta-o(1)}$ roots lie
+within distance $n^{-1+\eta+o(1)}$ of $e$.
+\end{theorem}
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=1pt,y=1pt,text=ink,line cap=round,line join=round,font=\small]
+\node[inner sep=1pt,anchor=west,font=\small] at (4.000,103.000) {\textbf{Exponent of the linear-factor loss}};
+\node[inner sep=1pt,anchor=west,font=\small] at (4.000,39.000) {\textbf{}};
+\path[fill=ocean!14] (12.000,55.000) rectangle (266.667,65.000);
+\draw[draw=stone,line width=.7pt] (12.000,60.000) -- (394.000,60.000);
+\draw[draw=ember,line width=1.1pt] (266.667,54.000) -- (266.667,66.000);
+\draw[draw=ember,line width=1.1pt] (317.600,54.000) -- (317.600,66.000);
+\draw[draw=ember,line width=1.1pt] (339.429,54.000) -- (339.429,66.000);
+\draw[draw=ember,line width=1.1pt] (351.556,54.000) -- (351.556,66.000);
+\draw[draw=ember,line width=1.1pt] (359.273,54.000) -- (359.273,66.000);
+\draw[draw=ember,line width=1.1pt] (364.615,54.000) -- (364.615,66.000);
+\draw[draw=ember,line width=1.1pt] (368.533,54.000) -- (368.533,66.000);
+\draw[draw=ember,line width=1.1pt] (371.529,54.000) -- (371.529,66.000);
+\draw[draw=ember,line width=1.1pt] (373.895,54.000) -- (373.895,66.000);
+\draw[draw=ember,line width=1.1pt] (375.810,54.000) -- (375.810,66.000);
+\draw[draw=ember,line width=1.1pt] (377.391,54.000) -- (377.391,66.000);
+\draw[draw=ember,line width=1.1pt] (378.720,54.000) -- (378.720,66.000);
+\draw[draw=ember,line width=1.1pt] (379.852,54.000) -- (379.852,66.000);
+\draw[draw=ember,line width=1.1pt] (380.828,54.000) -- (380.828,66.000);
+\draw[draw=ember,line width=1.1pt] (381.677,54.000) -- (381.677,66.000);
+\draw[draw=ember,line width=1.1pt] (382.424,54.000) -- (382.424,66.000);
+\draw[draw=ember,line width=1.1pt] (383.086,54.000) -- (383.086,66.000);
+\draw[draw=ember,line width=1.1pt] (383.676,54.000) -- (383.676,66.000);
+\draw[draw=ember,line width=1.1pt] (384.205,54.000) -- (384.205,66.000);
+\draw[draw=ember,line width=1.1pt] (384.683,54.000) -- (384.683,66.000);
+\draw[draw=ember,line width=1.1pt] (385.116,54.000) -- (385.116,66.000);
+\draw[draw=ember,line width=1.1pt] (385.511,54.000) -- (385.511,66.000);
+\draw[draw=ember,line width=1.1pt] (385.872,54.000) -- (385.872,66.000);
+\draw[draw=ember,line width=1.1pt] (386.204,54.000) -- (386.204,66.000);
+\draw[draw=ember,line width=1.1pt] (386.510,54.000) -- (386.510,66.000);
+\draw[draw=ember,line width=1.1pt] (386.792,54.000) -- (386.792,66.000);
+\draw[draw=ember,line width=1.1pt] (387.055,54.000) -- (387.055,66.000);
+\draw[draw=ember,line width=1.1pt] (387.298,54.000) -- (387.298,66.000);
+\draw[draw=ember,line width=1.1pt] (387.525,54.000) -- (387.525,66.000);
+\draw[draw=ember,line width=1.1pt] (387.738,54.000) -- (387.738,66.000);
+\draw[draw=ember,line width=1.1pt] (387.937,54.000) -- (387.937,66.000);
+\draw[draw=ember,line width=1.1pt] (388.123,54.000) -- (388.123,66.000);
+\draw[draw=ember,line width=1.1pt] (388.299,54.000) -- (388.299,66.000);
+\draw[draw=ember,line width=1.1pt] (388.464,54.000) -- (388.464,66.000);
+\draw[draw=ember,line width=1.1pt] (388.620,54.000) -- (388.620,66.000);
+\draw[draw=ember,line width=1.1pt] (388.767,54.000) -- (388.767,66.000);
+\draw[draw=ember,line width=1.1pt] (388.907,54.000) -- (388.907,66.000);
+\draw[draw=ember,line width=1.1pt] (389.039,54.000) -- (389.039,66.000);
+\draw[draw=ember,line width=1.1pt] (389.165,54.000) -- (389.165,66.000);
+\draw[draw=ember,line width=1.1pt] (389.284,54.000) -- (389.284,66.000);
+\draw[draw=ember,line width=1.1pt] (389.398,54.000) -- (389.398,66.000);
+\draw[draw=ember,line width=1.1pt] (389.506,54.000) -- (389.506,66.000);
+\draw[draw=ember,line width=1.1pt] (389.609,54.000) -- (389.609,66.000);
+\draw[draw=ember,line width=1.1pt] (389.708,54.000) -- (389.708,66.000);
+\draw[draw=ember,line width=1.1pt] (389.802,54.000) -- (389.802,66.000);
+\draw[draw=ember,line width=1.1pt] (389.892,54.000) -- (389.892,66.000);
+\draw[draw=ember,line width=1.1pt] (389.979,54.000) -- (389.979,66.000);
+\draw[draw=ember,line width=1.1pt] (390.062,54.000) -- (390.062,66.000);
+\draw[draw=ember,line width=1.1pt] (390.141,54.000) -- (390.141,66.000);
+\draw[draw=ember,line width=1.1pt] (390.218,54.000) -- (390.218,66.000);
+\draw[draw=ember,line width=1.1pt] (390.291,54.000) -- (390.291,66.000);
+\draw[draw=ember,line width=1.1pt] (390.362,54.000) -- (390.362,66.000);
+\draw[draw=ember,line width=1.1pt] (390.430,54.000) -- (390.430,66.000);
+\draw[draw=ember,line width=1.1pt] (390.495,54.000) -- (390.495,66.000);
+\draw[draw=ember,line width=1.1pt] (390.559,54.000) -- (390.559,66.000);
+\draw[draw=ember,line width=1.1pt] (390.619,54.000) -- (390.619,66.000);
+\draw[draw=ember,line width=1.1pt] (390.678,54.000) -- (390.678,66.000);
+\draw[draw=ember,line width=1.1pt] (390.735,54.000) -- (390.735,66.000);
+\draw[draw=ember,line width=1.1pt] (390.790,54.000) -- (390.790,66.000);
+\draw[draw=ember,line width=1.1pt] (390.843,54.000) -- (390.843,66.000);
+\draw[draw=ember,line width=1.1pt] (390.894,54.000) -- (390.894,66.000);
+\draw[draw=ember,line width=1.1pt] (390.944,54.000) -- (390.944,66.000);
+\draw[draw=ember,line width=1.1pt] (390.992,54.000) -- (390.992,66.000);
+\draw[draw=ember,line width=1.1pt] (391.039,54.000) -- (391.039,66.000);
+\draw[draw=ember,line width=1.1pt] (391.084,54.000) -- (391.084,66.000);
+\draw[draw=ember,line width=1.1pt] (391.128,54.000) -- (391.128,66.000);
+\draw[draw=ember,line width=1.1pt] (391.170,54.000) -- (391.170,66.000);
+\draw[draw=ember,line width=1.1pt] (391.212,54.000) -- (391.212,66.000);
+\draw[draw=ember,line width=1.1pt] (391.252,54.000) -- (391.252,66.000);
+\draw[draw=ember,line width=1.1pt] (391.291,54.000) -- (391.291,66.000);
+\draw[draw=ember,line width=1.1pt] (391.329,54.000) -- (391.329,66.000);
+\draw[draw=ember,line width=1.1pt] (391.366,54.000) -- (391.366,66.000);
+\draw[draw=ember,line width=1.1pt] (391.401,54.000) -- (391.401,66.000);
+\draw[draw=ember,line width=1.1pt] (391.436,54.000) -- (391.436,66.000);
+\draw[draw=ember,line width=1.1pt] (391.470,54.000) -- (391.470,66.000);
+\draw[draw=ember,line width=1.1pt] (391.503,54.000) -- (391.503,66.000);
+\draw[draw=ember,line width=1.1pt] (391.535,54.000) -- (391.535,66.000);
+\draw[draw=ember,line width=1.1pt] (391.567,54.000) -- (391.567,66.000);
+\draw[draw=ember,line width=1.1pt] (391.597,54.000) -- (391.597,66.000);
+\draw[draw=ember,line width=1.1pt] (391.627,54.000) -- (391.627,66.000);
+\draw[draw=ember,line width=1.1pt] (391.656,54.000) -- (391.656,66.000);
+\draw[draw=ember,line width=1.1pt] (391.685,54.000) -- (391.685,66.000);
+\draw[draw=ember,line width=1.1pt] (391.713,54.000) -- (391.713,66.000);
+\draw[draw=ember,line width=1.1pt] (391.740,54.000) -- (391.740,66.000);
+\draw[draw=ember,line width=1.1pt] (391.766,54.000) -- (391.766,66.000);
+\draw[draw=ember,line width=1.1pt] (391.792,54.000) -- (391.792,66.000);
+\draw[draw=ember,line width=1.1pt] (391.817,54.000) -- (391.817,66.000);
+\draw[draw=ember,line width=1.1pt] (391.842,54.000) -- (391.842,66.000);
+\draw[draw=ember,line width=1.1pt] (391.866,54.000) -- (391.866,66.000);
+\draw[draw=ember,line width=1.1pt] (391.890,54.000) -- (391.890,66.000);
+\draw[draw=ember,line width=1.1pt] (391.913,54.000) -- (391.913,66.000);
+\draw[draw=ember,line width=1.1pt] (391.935,54.000) -- (391.935,66.000);
+\draw[draw=ember,line width=1.1pt] (391.957,54.000) -- (391.957,66.000);
+\draw[draw=ember,line width=1.1pt] (391.979,54.000) -- (391.979,66.000);
+\draw[draw=ember,line width=1.1pt] (392.000,54.000) -- (392.000,66.000);
+\draw[draw=ember,line width=1.1pt] (392.021,54.000) -- (392.021,66.000);
+\draw[draw=ember,line width=1.1pt] (392.041,54.000) -- (392.041,66.000);
+\draw[draw=ember,line width=1.1pt] (392.061,54.000) -- (392.061,66.000);
+\draw[draw=ember,line width=1.1pt] (392.080,54.000) -- (392.080,66.000);
+\draw[draw=ember,line width=1.1pt] (392.100,54.000) -- (392.100,66.000);
+\draw[draw=ember,line width=1.1pt] (392.118,54.000) -- (392.118,66.000);
+\draw[draw=ember,line width=1.1pt] (392.137,54.000) -- (392.137,66.000);
+\draw[draw=ember,line width=1.1pt] (392.155,54.000) -- (392.155,66.000);
+\draw[draw=ember,line width=1.1pt] (392.172,54.000) -- (392.172,66.000);
+\draw[draw=ember,line width=1.1pt] (392.190,54.000) -- (392.190,66.000);
+\draw[draw=ember,line width=1.1pt] (392.207,54.000) -- (392.207,66.000);
+\draw[draw=ember,line width=1.1pt] (392.223,54.000) -- (392.223,66.000);
+\draw[draw=ember,line width=1.1pt] (392.240,54.000) -- (392.240,66.000);
+\draw[draw=ember,line width=1.1pt] (392.256,54.000) -- (392.256,66.000);
+\draw[draw=ember,line width=1.1pt] (392.271,54.000) -- (392.271,66.000);
+\draw[draw=ember,line width=1.1pt] (392.287,54.000) -- (392.287,66.000);
+\draw[draw=ember,line width=1.1pt] (392.302,54.000) -- (392.302,66.000);
+\draw[draw=ember,line width=1.1pt] (392.317,54.000) -- (392.317,66.000);
+\draw[draw=ember,line width=1.1pt] (392.332,54.000) -- (392.332,66.000);
+\draw[draw=ember,line width=1.1pt] (392.346,54.000) -- (392.346,66.000);
+\draw[draw=ember,line width=1.1pt] (392.361,54.000) -- (392.361,66.000);
+\draw[draw=ember,line width=1.1pt] (392.374,54.000) -- (392.374,66.000);
+\draw[draw=ember,line width=1.1pt] (392.388,54.000) -- (392.388,66.000);
+\draw[draw=ember,line width=1.1pt] (392.402,54.000) -- (392.402,66.000);
+\draw[draw=ember,line width=1.1pt] (392.415,54.000) -- (392.415,66.000);
+\draw[draw=ember,line width=1.1pt] (392.428,54.000) -- (392.428,66.000);
+\draw[draw=ember,line width=1.1pt] (392.441,54.000) -- (392.441,66.000);
+\draw[draw=ember,line width=1.1pt] (392.453,54.000) -- (392.453,66.000);
+\draw[draw=ember,line width=1.1pt] (392.466,54.000) -- (392.466,66.000);
+\draw[draw=ember,line width=1.1pt] (392.478,54.000) -- (392.478,66.000);
+\draw[draw=ember,line width=1.1pt] (392.490,54.000) -- (392.490,66.000);
+\draw[draw=ember,line width=1.1pt] (392.502,54.000) -- (392.502,66.000);
+\draw[draw=ember,line width=1.1pt] (392.514,54.000) -- (392.514,66.000);
+\draw[draw=ember,line width=1.1pt] (392.525,54.000) -- (392.525,66.000);
+\draw[draw=ember,line width=1.1pt] (392.536,54.000) -- (392.536,66.000);
+\draw[draw=ember,line width=1.1pt] (392.548,54.000) -- (392.548,66.000);
+\draw[draw=ember,line width=1.1pt] (392.558,54.000) -- (392.558,66.000);
+\draw[draw=ember,line width=1.1pt] (392.569,54.000) -- (392.569,66.000);
+\draw[draw=ember,line width=1.1pt] (392.580,54.000) -- (392.580,66.000);
+\draw[draw=ember,line width=1.1pt] (392.590,54.000) -- (392.590,66.000);
+\draw[draw=ember,line width=1.1pt] (392.601,54.000) -- (392.601,66.000);
+\draw[draw=ember,line width=1.1pt] (392.611,54.000) -- (392.611,66.000);
+\draw[draw=ember,line width=1.1pt] (392.621,54.000) -- (392.621,66.000);
+\draw[draw=ember,line width=1.1pt] (392.631,54.000) -- (392.631,66.000);
+\draw[draw=ember,line width=1.1pt] (392.641,54.000) -- (392.641,66.000);
+\draw[draw=ember,line width=1.1pt] (392.650,54.000) -- (392.650,66.000);
+\draw[draw=ember,line width=1.1pt] (392.660,54.000) -- (392.660,66.000);
+\draw[draw=ember,line width=1.1pt] (392.669,54.000) -- (392.669,66.000);
+\draw[draw=ember,line width=1.1pt] (392.678,54.000) -- (392.678,66.000);
+\draw[draw=ember,line width=1.1pt] (392.687,54.000) -- (392.687,66.000);
+\draw[draw=ember,line width=1.1pt] (392.696,54.000) -- (392.696,66.000);
+\draw[draw=ember,line width=1.1pt] (392.705,54.000) -- (392.705,66.000);
+\draw[draw=ember,line width=1.1pt] (392.714,54.000) -- (392.714,66.000);
+\draw[draw=ember,line width=1.1pt] (392.722,54.000) -- (392.722,66.000);
+\draw[draw=ember,line width=1.1pt] (392.731,54.000) -- (392.731,66.000);
+\draw[draw=ember,line width=1.1pt] (392.739,54.000) -- (392.739,66.000);
+\draw[draw=ember,line width=1.1pt] (392.748,54.000) -- (392.748,66.000);
+\draw[draw=ember,line width=1.1pt] (392.756,54.000) -- (392.756,66.000);
+\draw[draw=ember,line width=1.1pt] (392.764,54.000) -- (392.764,66.000);
+\draw[draw=ember,line width=1.1pt] (392.772,54.000) -- (392.772,66.000);
+\draw[draw=ember,line width=1.1pt] (392.780,54.000) -- (392.780,66.000);
+\draw[draw=ember,line width=1.1pt] (392.787,54.000) -- (392.787,66.000);
+\draw[draw=ember,line width=1.1pt] (392.795,54.000) -- (392.795,66.000);
+\draw[draw=ember,line width=1.1pt] (392.803,54.000) -- (392.803,66.000);
+\node[inner sep=1pt,anchor=center,font=\footnotesize,text=ink] at (12.000,80.000) {$0$};
+\node[inner sep=1pt,anchor=center,font=\footnotesize,text=ink] at (139.333,80.000) {$1/3$};
+\node[inner sep=1pt,anchor=center,font=\footnotesize,text=ink] at (203.000,80.000) {$1/2$};
+\node[inner sep=1pt,anchor=center,font=\footnotesize,text=ink] at (266.667,80.000) {$2/3$};
+\node[inner sep=1pt,anchor=center,font=\footnotesize,text=ink] at (317.600,80.000) {$4/5$};
+\node[inner sep=1pt,anchor=center,font=\footnotesize,text=ink] at (341.429,80.000) {$6/7$};
+\node[inner sep=1pt,anchor=center,font=\footnotesize,text=ink] at (394.000,80.000) {$1$};
+\draw[draw=ink,line width=1pt] (12.000,55.000) -- (12.000,65.000);
+\draw[draw=ink,line width=1pt] (139.333,55.000) -- (139.333,65.000);
+\draw[draw=ink,line width=1pt] (203.000,55.000) -- (203.000,65.000);
+\draw[draw=ink,line width=1pt] (394.000,55.000) -- (394.000,65.000);
+\node[inner sep=1pt,anchor=west,font=\footnotesize,text=ocean] at (13.000,33.000) {Leading constant known for $\mathcal L\le n^\delta$};
+\node[inner sep=1pt,anchor=west,font=\footnotesize,text=ocean] at (13.000,18.000) {with fixed $0<\delta<2/3$.};
+\node[inner sep=1pt,anchor=west,font=\footnotesize,text=ember] at (253.000,33.000) {Necessary values inside $(0,1)$};
+\node[inner sep=1pt,anchor=west,font=\footnotesize,text=ember] at (253.000,18.000) {accumulate only at one.};
+\end{tikzpicture}
+\caption{If the exponent $\eta$ lies strictly between zero and one, a factorization cost $n^{1/2-o(1)}$ requires one of the marked values $2j/(2j+1)$. The graph records a necessary condition. No example is known here at any marked value.}\label{fig:ruler}
+\end{figure}
+
+Figure~\ref{fig:ruler} shows the exceptional values. The restriction arises because changing a signed count
+by two moves a log price by twice the log distance to an end.
+Either of two orientations can be used in a local factorization.
+The exceptional exponents are those for which changing the
+orientation moves the price by a whole number of these steps.
+We do not assert that the exception can occur. The case of a
+linear-factor loss $n^{1+o(1)}$ also remains outside the result.
+
+\subsection{A formula for the constant}
+For a finite list $A$ of complex numbers let $P_A$ be the
+monic product over that list. Write
+\[
+ V(A)=\max_{t\ge0}e^{-t}|P_A(t)|,\qquad
+ U(A)=\max_{t\ge0}e^{-t}|P_A(t)|^2.
+\]
+The weight is the same in both expressions, so $U(A)$ is
+generally different from $V(A)^2$. Empty lists have both
+values one. Take two lists $A,B$ of odd combined length $N$.
+Set
+\begin{equation}\label{definitionC16}
+ C(A,B)^2=
+ 2\!\!\min_{\substack{A'\subset A,\ B'\subset B\\
+ |A'|+|B'|=(N-1)/2}}\!
+          \frac{U(A')U(B')}{V(A)V(B)},\qquad
+ C_*=\sup_{A,B} C(A,B).
+\end{equation}
+All sublists select indexed occurrences. This is the endpoint
+problem of \cite{Join,Packets,Leading,Profiles,Cutoff}.
+It arises by magnifying a small neighborhood of each end
+until roots at distance $1/n$ have bounded coordinates.
+
+\begin{theorem}[Uniform cutoff]\label{cutresult16}
+For every $\epsilon>0$ there is a constant $C_\epsilon$
+such that, with $M$ the largest modulus in either list,
+\[
+                   C(A,B)^2\le C_\epsilon
+                     \frac{N^\epsilon}{\max(N,M)} .
+\]
+In particular the supremum in \eqref{definitionC16} is attained.
+\end{theorem}
+
+A numerical value for $C_*$ is unknown.
+The four-site result \cite[Theorem~1.1]{Leading} gives
+$C_*\ge 3.68343057\ldots$.
+For a bound of $r\ge2$ distinct root locations, let
+$W_r(n)$ denote the supremum of $K_2$ with
+that bound, with repetitions of any size. By
+\cite[Theorem~1.2]{Leading},
+\[
+  \lim_{\substack{n\to\infty\\n\ {\rm even}}}
+       W_r(n)/\sqrt n
+   =\max_{\#\operatorname{supp}A+\#\operatorname{supp}B\le r-1}
+          C(A,B).
+\]
+Here support means distinct entries and is counted separately
+on the two lists. By Theorem~\ref{cutresult16} we may take
+$r$ one greater than the support of a maximizing pair.
+Thus all these limits equal $C_*$ for sufficiently large
+fixed $r$. This argument does not interchange a limit in
+degree with a supremum over support size.
+
+\subsection{Direct parallel quantum signal processing}
+A real response $R$ of degree $2n$, nonnegative on the entire
+real line and normalized to have maximum one on the interval,
+is $|P|^2/\|P\|^2$ on the real line. To construct $P$ take
+half the multiplicity of each real root and one representative
+of each conjugate pair, counting multiplicity. Then
+\eqref{splitcost16} is exactly the minimum of $\|F\|\|G\|$
+subject to
+\[
+           R=|F|^2|G|^2,\qquad
+                    \deg F,\deg G\le\lceil n/2\rceil .
+\]
+Indeed the conjugate choices do not change any distance on
+the real line. They also do not change $\mathcal L$.
+For the direct prescription of Martyn, Rossi, Cheng, Liu and
+Chuang \cite[Theorem~3.2]{Martyn}, the range multiplier is
+$K_2^2$. At fixed confidence the sufficient number of independent
+ideal trials scales as $K_2^4$ for fixed sampling accuracy.
+This is a measurement guarantee under the assumptions of that
+prescription. It gives no lower bound on the number of trials
+required by other estimators and no hardware timings.
+A sum of products as in \cite[Section~4]{Martyn} can have a
+different price. This scalar problem is also distinct from
+synthesizing a multivariable signal transformation.
+
+\subsection{What we use from earlier work}
+Classical norm inequalities for prescribed factors
+\cite{Borwein,PR} involve a different extremum.
+The two-end constructions and the exact small-support results
+are due to \cite{Join,Packets,Leading}. The previous cutoff in
+\cite{Cutoff} replaces $N^\epsilon$ in
+Theorem~\ref{cutresult16} by a quasipolynomial function of
+support size. The many-factor estimate of \cite{Front} uses
+$\mathcal L$ to bound the degree exponent. For two factors its
+small-loss and general upper exponents agree.
+Here we use its observation about omitting a short initial
+range of scales.
+
+The main analytic input is the circle argument of \cite{Circle}.
+The paper is a sequel. We specify the changes in its estimates,
+including the exterior boundary terms and absolute normalization.
+We do not repeat the underlying construction of the disks and the
+feedback rounding. Sections~\ref{s:one} and~\ref{s:lists} prove the
+uniform cutoff. Sections~\ref{s:loss} and~\ref{s:inverse} give the
+leading constant and inverse result for a small fixed positive
+power. Sections~\ref{s:field}--\ref{s:spacing} extend them through
+every exponent strictly below $2/3$.
+Specifically Theorem~\ref{profilebound} proves
+Theorem~\ref{cutresult16}. Theorem~\ref{resonance16} proves
+Theorem~\ref{intermed16}, since a failure of either count
+would persist on a subsequence at some fixed positive exponent
+margin. Corollary~\ref{extend16} and Theorems~\ref{losssharp}
+and~\ref{inverse16} prove Theorem~\ref{main16}.
+
+
+\section{A prescribed deficit for one monic factor}\label{s:one}
+Throughout this section $I=[0,1]$. Let $Z$ be a list of
+$n$ complex numbers and put $P(z)=\prod_{\zeta\in Z}(z-\zeta)$.
+Write $R=\max(1,\max_Z|\zeta|)$. Let $a$ be zero or a fixed
+positive real number. We allow a weight, defining
+\[
+          \|P\|_a=\max_{x\in I} e^{-anx}|P(x)|.
+\]
+In all comparisons $n$ stays the size of the original list,
+even inside the norm of a smaller factor.
+
+\begin{theorem}\label{one}
+Fix $\eta>0$ and an integer $b\ge1$.
+For every integer $q$ with $-b\le q\le0$, $q\equiv n\pmod2$
+and $n+q\ge0$, one may choose $F$ monic, dividing $P$,
+of degree $(n+q)/2$, so that
+\begin{equation}\label{onegoal}
+ \frac{\|F^2\|_a}{\|P\|_a}\le C n^\eta,\qquad
+ \frac{\|(P/F)^2\|_a}{\|P\|_a}\le C n^{1+\eta}(2R)^C .
+\end{equation}
+Here $n\ge1$ and $C$ depends only on $\eta,b,a$.
+\end{theorem}
+
+The distinction between the two estimates is essential.
+A constant can be passed between unrestricted factors.
+Here the factors have prescribed leading coefficients.
+A zero of very large modulus may affect that normalization
+while having little effect on the ratio of its values
+at two nearby real points.
+
+\subsection{The proof we extend}
+We use the estimates and constructions in Sections 2--12 of
+\cite{Circle}, with the changes detailed below.
+Conjugate occurrences individually into the upper half-plane,
+which does not change any individual modulus on $I$.
+Set
+\[
+ U(v)=\tfrac12\log|P(v)\overline{P(\bar v)}|
+                          -an\Re v-\log\|P\|_a,\qquad
+ \mu=\tfrac1{2\pi}\Delta U.
+\]
+The measure puts half a unit at each occurrence and at
+its conjugate. The rational function used to count windings is
+\[
+  \mathcal D(v)=v(1-v)\left(\int\frac{d\mu(z)}{v-z}-an\right).
+\]
+Let $h(x)$ be the distance to $\{U\ge1\}$, capped at one.
+Smooth $\log|x-z|$ by averaging $\log|x+h(x)w-z|$ against
+a smooth radial probability density supported on $1/2\le|w|\le1$.
+Denote the result by $f_x(z)$. Then
+\begin{equation}\label{smooth16}
+ f_x(z)\ge\log|x-z|,\qquad
+                  \sum_Z f_x(z)-anx\le \log\|P\|_a+1 .
+\end{equation}
+These follow by circle means and symmetry. For the second
+inequality the linear term has mean $-anx$.
+At $x$ the log of the first ratio in \eqref{onegoal},
+with the numerator evaluated at $x$, is thus at most
+$1+S(x)$, where
+\[
+           S(x)=\sum_Z \sigma_z f_x(z)
+\]
+and a plus sign selects an occurrence for $F$. For the other
+ratio the bound is $1-S(x)$. It suffices to find signs of
+total $q$ with
+\begin{equation}\label{band}
+    -T-\eta T-C\log(2R)\le S(x)\le\eta T,\qquad
+                     T=\log(10n)
+\end{equation}
+for large $n$. For bounded $n$, select the $(n+q)/2$
+smallest moduli. The full norm dominates a constant
+times $\prod_Z(1+|z|)$ by integration of its logarithm on $I$.
+The product of the selected $1+|z|$ is at most that of
+the unselected ones. This proves both bounds in that case.
+
+Here is the role of the circle construction.
+It puts nested or disjoint disks around isolated test
+points. Each disk has a positive integer order $N_i$,
+the winding number of $\mathcal D$ on the circle. The
+proof first prescribes integer signed totals in $[0,N_i]$
+at selected disks. The remaining weights can be fractional.
+A minimax argument chooses those weights simultaneously
+for all tests. A local construction then changes them
+to signs. Our changes concern the total at the root of the
+tree, the minimax argument when the two test laws have
+unequal masses, and an additive constant in the rounding.
+We give the details in that order.
+
+\subsection{The weight and the initial count}\label{s:weight}
+Use the disks of Section 3 of \cite{Circle}, decreasing
+the fixed maximum permitted radius if necessary.
+Write $a_0$ for the small circle tolerance denoted
+by $a$ in that paper. It is chosen independently of
+the slope $a$ here. The
+local growth estimates there and in Section 2 still hold.
+Indeed the bound $\max_{|v-x|\le10} U(v)\le C_a n$
+follows by comparison with the real average of the
+logarithm as in the bounded-degree argument, term by term.
+The slit estimate in Section 2 uses only this bound,
+subharmonicity and $U\le0$ on the interval. It gives
+$h(x)\gtrsim_a n^{-2}$. Enlarge the fixed constant inside
+the final dyadic cutoff accordingly. The measure $\mu$ is
+unchanged by the linear term. The normalized local limits,
+the disk tests, and the argument using the harmonic
+extension of $\log|\mathcal D|$ in hidden disks use the
+complex gradient of $U$, which is exactly the new
+$\mathcal D/(v(1-v))$. The moment comparison with a
+sampled derivative and the comparison after bounded
+deletions have the same errors since the added field
+is held fixed. In particular every chosen winding is
+unchanged. In the local upper estimate for the logarithm
+of the derivative in Section 5 the harmonic remainder
+now includes the linear term. The same Harnack argument
+applies. At bounded distances where one uses total mass
+directly, the additional field in the gradient is $O_a(n)$.
+
+Let $\ell=1$ if $a=0$ and $\ell=2$ otherwise. The outer
+order at infinity is $\ell$, also after sampling or
+bounded deletions. In fact the derivative function there
+has leading term $-m v$ with $m=n+O(1)$ after sampling
+or deletions when $a=0$, and $an v^2$ when $a>0$.
+Choose the small order cutoff $L\ge\max(2,b)$.
+Use the reference, chain and reservation constructions
+of Sections 4, 6 and 10 of \cite{Circle}. Denote the
+large-population threshold by $k$ and the sampling
+probability by $\theta$. We may increase $k$ and decrease
+$\theta$ subject to their stated order of choice.
+
+At the outer node, the plane, the number $g$ of
+occurrences outside the maximal small-order disks must
+be at least $k$. Otherwise delete all these occurrences.
+The argument principle leaves at most $\ell$ such disks,
+since their positive orders sum to at most $\ell$.
+A disk with radius $r$ contains at most $C_a n\sqrt r$
+occurrences, by the mass and slit estimates at its center.
+Choose the fixed maximum radius so these disks can hold
+at most half the list. This contradicts $g<k$ for large
+$n$. A smaller maximum radius omits only a bounded number
+of dyadic levels from the local limit arguments. The same
+large-population conclusion holds when we retain only
+long chains.
+
+We may now prescribe $q$ at the plane. Everywhere else
+keep the counts and link signs from Section 6 of
+\cite{Circle}. Indeed, if the total required at the
+immediate child disks is $Q$, the order inequality is
+$Q\le\ell+2\theta g$. At least half the free occurrences
+are unreserved. The required total $q-Q$ has their parity
+and absolute value at most $b+\ell+2\theta g$. Choose
+$k$ large and $\theta$ small so it uses at most a tenth
+of those available occurrences. This also applies at
+the later choice of chain threshold. The outer inequality
+in the selection of reference occurrences only requires
+the outer order to be at most $L$.
+
+\subsection{The unequal test masses}\label{s:unequal}
+Let $C_1$ be a constant to be fixed. For fractional
+weights on the unreserved occurrences we seek
+\begin{equation}\label{frac16}
+ -T-C_1\log(2R)-\epsilon T\le
+   \sum\alpha_z f_x(z)\le\epsilon T
+\end{equation}
+for all $x$, for an arbitrarily small prescribed
+$\epsilon>0$. Use the compact polytope with integer
+counts on the longest retained chains and their
+prescribed link signs, as in Section 7 of \cite{Circle}.
+For finite sets of tests apply minimax to the two
+inequalities as separate rows. Thus let $\nu_+,\nu_-$
+be positive measures on $I$ of masses $p,1-p$
+respectively, $0\le p\le1$, with finite support.
+Use $\nu_+$ for the lower constraint. Write
+\[
+       F_0(z)=\int f_x(z)\,d\nu(x),\quad
+        \nu=\nu_+-\nu_-,\quad \omega=\nu_++\nu_- .
+\]
+Here $F_0$ is a potential and is distinct from the
+polynomial $F$. It suffices to give an allowed choice
+depending on these two measures such that
+\begin{equation}\label{du16}
+                 -\sum\alpha_z F_0(z)
+          \le p(T+C_1\log(2R))+\epsilon T .
+\end{equation}
+Indeed the finite intersection property then gives
+\eqref{frac16} on the whole interval.
+
+For each actual boundary let $F_i$ denote the angular
+mean of $F_0$ there. We describe the changes to the
+regional comparison to make explicit which estimates
+are still uniform. There is no assertion that
+$F_0$ is bounded at infinity. For references use
+\[
+             \widetilde F_0(z)=F_0(z)-(2p-1)\log^+|z|.
+\]
+On a bounded retained disk one can use $F_0$ without
+any subtraction. At the plane alone, estimate the
+reference values of $\widetilde F_0$ relative to zero.
+Indeed the reference proof in Section 4 of \cite{Circle}
+uses only the individual differences of each $f_x$ from
+its circle mean, and at the plane uses the bound
+$C+\log^+(1/(h(x)+|x-z|))$ after the displayed
+subtraction under the integral. All counting estimates
+are integrated against $\omega$ of mass at most two.
+The choice of threshold after the measures is therefore
+unchanged. In particular, for the $k$ references in
+the exterior region,
+\begin{equation}\label{mean16}
+       \frac1k\sum_{\rm references}|\widetilde F_0(z)|
+                 \le C(T/k+T/K)+\eta_0 T .
+\end{equation}
+Here $K$ is the separation parameter of that proof
+and $\eta_0$ can be made as small as needed. We use
+$F_0$, \emph{without} a subtraction, in all actual
+weight choices and in Green's identity.
+
+Each region is a starting disk with its next retained
+disks removed. Its free occurrences are the ones left
+in the region. In a bounded region one uses exactly
+the comparison in Section 7, including the small
+population rule, with the new measures. On the links
+one integrates the two-sided pointwise comparison of
+Section 6 against $\nu$. Thus the upper allowance on
+a link is the difference of boundary budgets times
+the mass of the spread \emph{positive} tests in the
+outer disk, up to the errors of that comparison.
+All unsigned errors still use $\omega$. The only
+exception is the exterior integral in Section 5,
+for which we give a separate calculation below.
+
+At the plane take a median $c$ of the $F_0$ values
+on unreserved free occurrences. Write $S'$ for the
+sum of $|F_0(z)-c|$ on those occurrences and $S_*$ for
+the sum on all free ones there. The matched reservations
+satisfy
+\[
+ S_*\le 2S'+E,\qquad E\le\beta T+o(T)
+\]
+by integrating their absolute matching error against
+$\omega$. Put $\psi_0(t)=(c-t)_+$. Assign total $q-Q$
+by equal weights on the unreserved free occurrences,
+then add half a vector of zero sum that is $1$ above
+the median, $-1$ below and in $[-1,1]$ at equality.
+The weights stay in $[-1,1]$. The contribution of
+the plane region, with child counts $q_j$, is
+\begin{align}
+ -\sum_j q_j F_j-\sum_{\rm free,\ unreserved}\alpha_z F_0(z)
+ &\le -q c+\sum_j N_j\psi_0(F_j)-\tfrac25 S' .\label{outer16}
+\end{align}
+This follows by subtracting the median in the second
+sum and using $0\le q_j\le N_j$. No term at infinity
+was used in writing the left side. The other boundary
+terms cancel between regions and links by the same
+finite identity as in \cite{Circle}. The positive
+part of the median satisfies
+\begin{equation}\label{c16}
+ c_+\le p\log R+C(T/k+T/K)+\eta_0 T+S_*/k .
+\end{equation}
+Indeed average $c\le F_0(z)+|F_0(z)-c|$ over the
+references and use \eqref{mean16} and $2p-1\le p$.
+
+\subsection{What happens on a large circle}\label{s:out}
+Let $D$ denote the sampled version of $\mathcal D$,
+using the small fixed sampling probability $\theta$ and
+weights $1/\theta$. Put
+\[
+             u=\log\max(1,|D|),\qquad B=\log(C_0 n).
+\]
+The crucial point is that the boundary term at infinity
+now cancels a radial integral. Dropping that term, or
+assuming the two test masses are equal, would lose
+control of the monic normalization.
+
+Use a smooth convex approximation $\psi$ of $\psi_0$
+by convolution with a probability density supported in
+$[-s,s]$, $0<s<1$, and put $\Psi=\psi(F_0)$, $w=-\psi'(F_0)$.
+Let $\nu^*$ be $\nu$ spread out by the test kernels
+and write
+\[
+       \Delta\Psi/(2\pi)=\lambda-w\nu^*,\qquad
+       d\lambda=\psi''(F_0)|\nabla F_0|^2\,dA/(2\pi).
+\]
+In particular $\lambda\ge0$. For $|v|>10$ we have
+$|\nabla F_0(v)|\le C/|v|$ with no cancellation
+assumption. Green's identity in the plane region
+truncated at radius $r$ takes the form
+\begin{align}
+ \int\Psi\,\frac{\Delta u}{2\pi}
+   =\int(u-B)\frac{\Delta\Psi}{2\pi}
+     +\frac1{2\pi}\int_{\partial}
+        \big(\Psi\partial_{\mathbf n}u
+           -(u-B)\partial_{\mathbf n}\Psi\big)\,dl .\label{green16}
+\end{align}
+We first estimate the integral on the right beyond
+radius ten. For $\rho\ge10$ and $\rho<|v|\le2\rho$,
+the sampled poles of modulus outside $[\rho/2,4\rho]$
+and the linear field together contribute at most
+$C_{a,\theta} n \rho^\ell$ to $|D|$. Let $\xi_\rho$
+be the part of the sampled measure in that band.
+For a sufficiently large $C_0$,
+\begin{equation}\label{outerweak}
+ \int_{\rho<|v|\le2\rho}
+       \big(u-B-\ell\log(|v|/10)\big)_+\,d\lambda
+              \le C_{a,\theta}\frac{\xi_\rho(\mathbb C)}
+                                              {n\rho^{\ell-1}} .
+\end{equation}
+To see this cover the annulus by a bounded number of
+disks of small fixed relative radius. The local weak
+estimate of Section 5 of \cite{Circle} uses the gradient
+bound $G=C/\rho$ on enlarged disks and no test sources
+there. In that proof this gives linear growth of $\lambda$
+with constant $C/\rho$ and the same bound on the Cauchy
+transform of each cutoff. Here the Cauchy kernel must
+exceed a constant times $n\rho^{\ell-2}$ before the
+displayed excess can be positive, because the multiplier
+$v(1-v)$ has modulus $O(\rho^2)$. Integrate the weak
+bound as in that estimate. The enlarged disks can stay
+outside radius four. The bound sums to $O_{a,\theta}(1)$
+over dyadic annuli by bounded overlap and the total
+sample mass. No location bound is used.
+
+It remains to keep the term $\ell\log(|v|/10)$
+itself. Put $m(t)=\operatorname{avg}_{|v|=t}\Psi$.
+For $r>10$, radial integration by parts gives exactly
+\[
+ \int_{10<|v|<r}\ell\log(|v|/10)\,d\lambda
+     =\ell\big(\log(r/10)\,r m'(r)-m(r)+m(10)\big).
+\]
+On the outer circle the boundary term in \eqref{green16} is
+\[
+          \ell m(r)-(\ell\log(r/10)+O(1))r m'(r)+o(1).
+\]
+Indeed $u=\ell\log |v|+\log n+O_a(1)+o(1)$ there
+and $r\partial_r u=\ell+O_Z(1/r)$ as $r\to\infty$ for
+a fixed instance and outcome. The constant term in
+$u$ is independent of angle, $\Psi=O_Z(1+\log r)$,
+and $r|\partial_r\Psi|\le C$. Consequently the sum
+of the outer boundary term and the exterior integral
+on the right of \eqref{green16} is bounded above by
+\[
+                   \ell m(10)+O(1)\le\ell c_+ +O(1).
+\]
+The bound is uniform as $s$ tends to zero. The limit in
+$r$ was taken first with $n$ and the sample fixed.
+
+For clarity, in the remainder of the plane region one
+has $u\ge0$ and $0\le w\le1$, so the interior integral
+costs at most $B$ times the positive test mass there,
+plus the integral excess over $B$ in the bounded part.
+The latter has the same small error as in Section 5 of
+\cite{Circle}. On a removed circle the first boundary
+term is $-N_j\psi(F_j)$ up to the same variation error
+as in Section 7. The second is at most
+$(B-b_j)\nu_+^*(B_j)$ up to that error, where $b_j$ is
+the mean log derivative on the circle. The left side
+of \eqref{green16} is bounded below by the negative of
+the sum of $\Psi$ over sampled poles in the region, since
+$u$ is subharmonic away from them. After the smoothing
+limit its expected cost is at most $2\theta S_*$.
+These steps control the child terms of \eqref{outer16}.
+After adding the other regions and links, the boundary
+budgets cancel, leaving $p\log n$. In particular the only
+additional terms before small errors are at most
+\[
+       -q c+\ell c_+ +2\theta S_*-\tfrac25 S'
+       \le (b+\ell)c_+ +2\theta S_*-\tfrac25 S' .
+\]
+This is where $q\le0$ is used. Apply \eqref{c16} and
+$S_*\le 2S'+E$. By increasing $k$ and taking $\theta$
+small we absorb all terms in $S'$. The remaining
+$p(b+\ell)\log R$ is allowed in \eqref{du16}.
+The other errors can be made smaller than $\epsilon T$
+by the parameter choices of Section 7 of \cite{Circle},
+with the fixed constants here included. This proves
+\eqref{frac16}.
+
+\subsection{Preserving the additive constant}
+We spell out why the final rounding works with the
+absolute normalization. The two charts from Section 5 used in Section 8
+of \cite{Circle} are a bounded chart for $|z|\le100$
+and the reciprocal coordinate for $|z|>100$. Only
+the exterior region uses the second chart. Add the
+single linear condition of preserving the sum against
+\[
+                  l(z)=\mathbf{1}_{\{|z|>100\}}\log|z|
+\]
+during all moment moves there, until the last choice.
+This leaves at most seven fractional entries per
+square, in place of six. The smooth estimates use
+the Taylor remainder after the original six moments
+have vanished and a fixed bound on the number passed
+up in each square. Their constants change by absolute
+factors only. Combine the last entries of the two
+charts. There are at most thirteen. Of all choices
+with the required integral total, select the smallest
+sum against $l$. Such a sum is at most the fractional
+one by filling the smallest entries first. Thus for
+the rounding error $E_0(g)=\sum(\sigma_z-\alpha_z)g(z)$
+on unreserved occurrences,
+\begin{equation}\label{last16}
+             -26\log R\le E_0(l)\le0 .
+\end{equation}
+The links have fixed signs and the reservations are
+on the bounded chart.
+
+The correction in Sections 8--12 of \cite{Circle}
+starts from the field $E_0(k_{2^{-j}}(x,\cdot)-l)$,
+where $k_s$ is the smoothed log at scale $s$. This
+field is absolutely bounded at the initial scale by
+the smooth estimates on the two charts. Its increments
+and derivatives use the same estimates. The classification
+and supply arguments use the slit bound, local mass and
+the harmonic remainder after subtracting the rescaled
+local poles, all unchanged as explained in Section~\ref{s:weight}.
+In particular the distributional equation for a
+rescaled $U$ is unchanged and the linear field belongs to
+the harmonic remainder throughout. The integral correction
+uses the increments, so the subtracted constant has no
+effect on it. The feedback estimate bounds the corrected
+field in absolute value at each stopping index. The initial
+value costs only $O(1)$ and the completed jumps have zero
+total. Thus the proof of the rounding lemma in Section 12
+there gives
+\[
+  \sup_{x\in I}\left|E_0(f_x-l)+
+              \sum_{\rm reserved}\sigma_z f_x(z)\right|
+                        \le\epsilon T+o(T).
+\]
+All uses of the fixed log error bounds in that proof
+allow the increased smooth constants above. Combining
+with \eqref{last16} and \eqref{frac16}, taking
+$2\epsilon<\eta$, proves \eqref{band} and hence
+Theorem~\ref{one}.
+
+
+\section{Two lists on the half-line}\label{s:lists}
+For a finite list $A$ of complex numbers set
+\[
+ P_A(t)=\prod_{\alpha\in A}(t-\alpha),\qquad
+ V(A)=\sup_{t\ge0}e^{-t}|P_A(t)|,\qquad
+ U(A)=\sup_{t\ge0}e^{-t}|P_A(t)|^2 .
+\]
+Here $U(A)$ concerns the square of the polynomial
+and the same exponential weight. Both values for
+the empty list are one. For $A,B$ of odd total length
+$N$, let $M$ denote the largest modulus in either list.
+The coefficient in the endpoint problem is given by
+\begin{equation}\label{profile}
+  C(A,B)^2=2\min_{|A'|+|B'|=(N-1)/2}
+               \frac{U(A')U(B')}{V(A)V(B)} .
+\end{equation}
+The minimum is over indexed sublists. Equal entries
+can be separated.
+
+\begin{theorem}\label{profilebound}
+For every $\epsilon>0$, uniformly over the lists,
+\[
+                 C(A,B)^2\le C_\epsilon
+                      \frac{N^\epsilon}{\max(N,M)}.
+\]
+In particular the supremum over \emph{all} odd lengths
+and arbitrary complex positions is finite and attained.
+\end{theorem}
+
+If the two selected lengths are doubled and compared with the
+original lengths, the two differences must add to minus one.
+Figure~\ref{fig:choices} shows how to put the shortage on either
+side while preserving the parity of each difference.
+
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=1pt,y=1pt,text=ink,line cap=round,line join=round,font=\small]
+\node[inner sep=1pt,anchor=west,font=\small] at (2.000,146.000) {\textbf{Two lists and a shared shortage}};
+\node[inner sep=1pt,anchor=west,font=\footnotesize,text=ink] at (9.000,112.000) {$A$};
+\draw[draw=stone,line width=.7pt] (34.000,112.000) circle (5.00pt);
+\draw[draw=stone,line width=.7pt] (58.000,112.000) circle (5.00pt);
+\draw[draw=stone,line width=.7pt] (82.000,112.000) circle (5.00pt);
+\draw[draw=stone,line width=.7pt] (106.000,112.000) circle (5.00pt);
+\draw[draw=stone,line width=.7pt] (130.000,112.000) circle (5.00pt);
+\fill[ocean] (34.000,77.000) circle (4.30pt);
+\fill[ocean] (58.000,77.000) circle (4.30pt);
+\draw[draw=rulegray,line width=.55pt] (82.000,77.000) circle (4.30pt);
+\draw[draw=rulegray,line width=.55pt] (106.000,77.000) circle (4.30pt);
+\draw[draw=rulegray,line width=.55pt] (130.000,77.000) circle (4.30pt);
+\node[inner sep=1pt,anchor=west,font=\footnotesize,text=ocean] at (152.000,77.000) {$-1$};
+\fill[ember] (34.000,46.000) circle (4.30pt);
+\fill[ember] (58.000,46.000) circle (4.30pt);
+\fill[ember] (82.000,46.000) circle (4.30pt);
+\draw[draw=rulegray,line width=.55pt] (106.000,46.000) circle (4.30pt);
+\draw[draw=rulegray,line width=.55pt] (130.000,46.000) circle (4.30pt);
+\node[inner sep=1pt,anchor=west,font=\footnotesize,text=ember] at (152.000,46.000) {$+1$};
+\node[inner sep=1pt,anchor=west,font=\footnotesize,text=ink] at (248.000,112.000) {$B$};
+\draw[draw=stone,line width=.7pt] (273.000,112.000) circle (5.00pt);
+\draw[draw=stone,line width=.7pt] (297.000,112.000) circle (5.00pt);
+\draw[draw=stone,line width=.7pt] (321.000,112.000) circle (5.00pt);
+\draw[draw=stone,line width=.7pt] (345.000,112.000) circle (5.00pt);
+\fill[ocean] (273.000,77.000) circle (4.30pt);
+\fill[ocean] (297.000,77.000) circle (4.30pt);
+\draw[draw=rulegray,line width=.55pt] (321.000,77.000) circle (4.30pt);
+\draw[draw=rulegray,line width=.55pt] (345.000,77.000) circle (4.30pt);
+\node[inner sep=1pt,anchor=west,font=\footnotesize,text=ocean] at (391.000,77.000) {$0$};
+\fill[ember] (273.000,46.000) circle (4.30pt);
+\draw[draw=rulegray,line width=.55pt] (297.000,46.000) circle (4.30pt);
+\draw[draw=rulegray,line width=.55pt] (321.000,46.000) circle (4.30pt);
+\draw[draw=rulegray,line width=.55pt] (345.000,46.000) circle (4.30pt);
+\node[inner sep=1pt,anchor=west,font=\footnotesize,text=ember] at (391.000,46.000) {$-2$};
+\node[inner sep=1pt,anchor=center,font=\footnotesize,text=stone] at (206.000,16.000) {Four selected entries in either row};
+\end{tikzpicture}
+\caption{Five entries on one side and four on the other. The two displayed count patterns both use four entries. Numbers to the right of each group give twice its selected size minus the original size. Positions represent counts only. The actual entries are chosen by a norm estimate.}\label{fig:choices}
+\end{figure}
+
+\subsection{One list}
+First we localize the maximum. For any polynomial
+$Q$ of degree at most $2m$, $m\ge1$, the maximum of
+$e^{-t}|Q(t)|$ is attained on $[0,16m]$. Indeed, for
+$t\ge m$ the interval growth estimate gives
+\[
+             |Q(t)|\le (4t/m)^{2m}\sup_{[0,m]}|Q|.
+\]
+For a proof put $t=m(2+w+w^{-1})/4$ with $w\ge1$.
+Divide by $w^{2m}$ and use the maximum principle on
+the exterior of the unit disk, including infinity.
+Since $w\le 4t/m$, the estimate follows. For $t\ge16m$
+we have $e^{m-t}(4t/m)^{2m}<1$, by evaluation at
+$16m$ and monotonicity.
+
+For a nonempty list of length $m$ and each admissible
+$q\in\{0,-1,-2\}$, Theorem~\ref{one} with $a=16$
+gives a sublist $A'$ of length $(m+q)/2$ with
+\begin{equation}\label{q16}
+                U(A')/V(A)\le C_\eta m^\eta m^q .
+\end{equation}
+Use $t=16m x$ and scale the roots accordingly. The
+ratio picks up $(16m)^q$ since the polynomials are
+monic. The same choice controls its complementary
+ratio by a fixed power of $2+m+\max|\alpha|$,
+with exponent depending on $\eta$ only. We always
+call a value of $q$ admissible when the stated
+sublist length is an integer between zero and $m$.
+For the empty list use $q=0$ directly.
+
+Let $H_1$ be the maximum of $m$ and the largest
+modulus. In a list of even length $m\ge2$ put
+$H_2=\max(m,\text{second largest modulus})$,
+counting multiplicity. The following table gives
+upper bounds on $U(A')/V(A)$ up to a factor
+$C_\eta m^\eta$.
+\begin{center}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+Length & $q$ & Upper bound \\
+\midrule
+Odd & $-1$ & $1/H_1$\\
+Odd & $1$ & $H_1$\\
+Even & $0$ & $H_2/H_1$\\
+Even & $-2$ & $1/(H_1 H_2)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every entry can retain a polynomial upper bound on
+the complementary ratio, with a fixed exponent
+depending only on $\eta$.
+
+Here are the details. If $H_1>32m$, remove a largest
+entry $\alpha$. On $[0,16m]$ the omitted factor has
+modulus between $H_1/2$ and $3H_1/2$. All the norms
+under consideration are attained on this interval.
+Thus omission from the chosen sublist costs a multiplier
+of at most $2/H_1$ on the reduced ratio, and restoration
+to that sublist costs at most $9H_1/2$. The complementary
+ratio has the other multiplier. On an odd list use
+\eqref{q16} with $q=0$ on the reduced list, and omit
+or restore the entry. If $H_1\le32m$, the negative odd
+case follows from \eqref{q16}. To obtain the positive
+odd case add any unused entry to this choice. On the
+interval it costs a multiplier at most $(48m)^2$.
+For the complementary bound in this operation, division
+by a factor on the interval is harmless at polynomial
+precision. More explicitly, if $W$ is a polynomial of
+degree at most $m$, then
+\begin{equation}\label{division}
+ \sup_{t\ge0}e^{-t/2}|W(t)|\le C m^2
+            \sup_{t\ge0}e^{-t/2}|(t-\alpha)W(t)|.
+\end{equation}
+Take a maximizing $t_0$ on the left. On $[t_0,t_0+1]$
+one has $|W|\le e^{1/2}|W(t_0)|$. The interval Markov
+inequality gives $|W'|\le 2e^{1/2}m^2 |W(t_0)|$ there.
+It applies to complex polynomials by taking the real
+part after a constant phase rotation at a derivative
+maximum. Take $s=1/(8e^{1/2}m^2)$. At $t_0$ and $t_0+s$
+the modulus is at least $|W(t_0)|/2$ and at one of them
+the omitted factor has modulus at least $s/2$. This
+proves \eqref{division}.
+
+For an even list with $H_1\le32m$ both entries follow
+from \eqref{q16}. Otherwise remove a largest entry and
+use the odd cases on the reduced list. Its first height
+is between $H_2/2$ and $H_2$. Omit the largest entry
+from both chosen sublists. This finishes the table.
+
+\subsection{Choosing the side}
+Call the odd list $A$ and the even list $B$. Write $H$
+for the first height of $A$. If $B$ is empty use the
+first row directly. Otherwise let $J_1,J_2$ be the
+heights of $B$. The two choices $(-1,0)$ and $(1,-2)$
+give bounds proportional to
+\[
+                    \frac{J_2}{H J_1},\qquad
+                    \frac{H}{J_1 J_2}.
+\]
+The smaller is at most $1/J_1$ by the geometric mean
+and at most $1/H$ by the first term alone. Since
+$\max(H,J_1)\ge\max(N/2,M)$, taking $2\eta=\epsilon$
+proves the estimate in Theorem~\ref{profilebound}.
+For the sublists just constructed the two individual
+complementary ratios have polynomial upper bounds in
+$2+N+M$. This statement concerns witnesses to the bound.
+An exact minimizer can behave differently.
+
+For fixed lengths the weighted norms are continuous
+in the labeled entries by localization and positive
+for every list. The minimum of the finite collection
+of ratios is continuous. With $\epsilon=1/2$ the
+estimate tends to zero uniformly as $\max(N,M)$ tends
+to infinity. Since a fixed pair gives a positive value,
+a maximizing sequence has bounded lengths and bounded
+entries. Pass to a subsequence of fixed lengths and
+then to limits of all coordinates to obtain attainment.
+
+For a single zero we have $C^2=2e$.
+For odd $N\ge3$ copies of zero on one side and no occurrences
+on the other, direct maximization gives
+$C^2=(2e/N)(1-1/N)^{N-1}\sim2/N$.
+For one entry $-M$ with $M\ge1$ we have $C^2=2/M$.
+These examples from \cite{Cutoff} show why both scales
+are needed. No computable absolute cutoff or numerical
+value of the unrestricted maximum is provided by
+the argument.
+
+\smallskip\noindent\textbf{Why we keep the witnesses.}
+Take $B$ empty and let $A$ consist of $s$ zeros
+and $s+1$ copies of $-4s$, where $s\ge1$.
+The unique minimizing sublist consists of all the
+zeros. Indeed its weighted square peaks at $2s$, and
+any exchange for a negative root strictly increases
+the value there. Write $F,G$ for this sublist and
+its complement. Then
+\[
+ U(F)=(2s/e)^{2s},\qquad U(G)=(4s)^{2s+2}.
+\]
+The latter maximum is at zero because
+$(2s+2)/(t+4s)\le1$. Since $V(A)^2\le U(F)U(G)$,
+the complementary ratio satisfies
+$U(G)/V(A)\ge4s(2e)^s$.
+
+
+\section{A sharp leading constant from the loss of linear factors}\label{s:loss}
+
+Return to $I=[0,1]$. Let $P$ be monic of degree $n$,
+with the roots in a list $Z$. For this section put
+\[
+  m_z=\max(|z|,|1-z|),\quad
+  \mathcal L=\sum_{z\in Z}\log m_z-\log\|P\|,\quad
+  M_0=\sum_{z\in Z}m_z^{-2}.
+\]
+Thus $\mathcal L\ge0$ is the log cost if one splits all the way
+down to individual linear factors. It is defined before choosing
+a balanced split. This quantity was used to bound powers for
+many factors in \cite{Front}. We now obtain the \emph{leading
+constant} for two factors when the log cost grows no faster
+than a small power. No bound on the number of sites is imposed.
+Write
+\[
+      C_*=\max_{A,B} C(A,B)
+\]
+for the maximum over the finite lists of odd combined length
+from Theorem~\ref{profilebound}.
+
+\begin{theorem}\label{losssharp}
+There is an absolute $\delta>0$ for which
+\[
+ \lim_{n\to\infty}\
+ \sup_{\substack{\deg P=n\\ \mathcal L(P)\le n^\delta}}
+                   \frac{K_2(P)}{\sqrt n}=C_* .
+\]
+This holds through all degrees. In particular the best limiting
+coefficient for the indicated class is attained by sequences
+with an absolute bound on the number of sites.
+\end{theorem}
+
+Figure~\ref{fig:windows} shows the two groups of roots near
+the endpoints. The argument treats them separately from all
+remaining roots.
+We retain the signed logarithm of the ratio of the two endpoint
+values of the remaining product. An error of order $\log n$
+in this quantity could change the degree exponent of the answer.
+
+\subsection{Notation and parameters}
+Write
+\[
+ d_z=\frac{|1-z|^2-|z|^2}{m_z^2},\qquad
+ D_\pm=\sum_z(\pm d_z)_+,\qquad Y=M_0+D_++D_-.
+\]
+Here $0<Y\le5n$. For the proof, $\mu$ below is a scalar, replacing
+the measure notation of Section~\ref{s:one}. Given a sequence with $K_2(P)\gtrsim\sqrt n$,
+we may assume $Y\ge M_0\ge n^{1/2}$ for large $n$. In fact
+$1+M_0$ is comparable to the effective degree in \cite{Circle}
+and the effective bound there with exponent $3/4$ suffices.
+For the upper bound it is enough to treat such sequences.
+Put $T=\log Y$.
+
+Use the bounds in Section~\ref{s:lists} with a fixed
+$\eta=1/8$ in the table for a single list. There is a fixed
+$C_0\ge2$ such that the table witnesses and their complements
+each have ratio at most
+\[
+           C_0(2+m+\max|\alpha|)^{C_0}
+\]
+for length $m$ and entries $\alpha$. This includes the empty
+list, with maximum modulus read as zero. Choose
+\[
+ 0<\beta<1/(20C_0),\qquad
+ 0<\xi<\beta/10,\qquad \delta=\xi/2.
+\]
+Then $\mathcal L\le n^\delta\le Y^\xi$. Set
+\[
+           X=Y^{-1+2\xi},\qquad R=Y^{-1+\beta},
+                      \qquad \mu=Y/2 .
+\]
+The interval $0\le x\le X$ will see all relevant maxima at
+the left end. Roots within distance $R$ there are treated as
+a list in the half-line problem. In these scale choices
+$X/R\to0$ and $\mu X\gg 1+\mathcal L+T$.
+
+\subsection{Localizing the maxima}
+The elementary inequality below can be summed over any sublist. For $0\le x\le1$,
+\begin{equation}\label{lossineq}
+  2\log\frac{m_z}{|x-z|}\ge
+           x(1-x)m_z^{-2}+(1-x)(d_z)_+ + x(-d_z)_+ .
+\end{equation}
+Use $-\log v\ge1-v$ on $v=|x-z|^2/m_z^2$, including zero
+by a limit. After reflection a maximizer of $|P|$ is in the
+left half. Therefore $D_+\le4\mathcal L$.
+
+For a split $P=FG$ into monic factors, if the sum of the
+right side of \eqref{lossineq} over the roots of $F$ at $x$
+exceeds $2\mathcal L+10T$, then
+\[
+               |F(x)G(y)|^2/\|P\|^2\le Y^{-10}
+                \qquad(0\le y\le1).
+\]
+The same holds with $F,G$ exchanged. These comparisons let us
+discard part of the interval for the whole optimization without
+assuming the individual maxima occur near an endpoint.
+
+First suppose $D_-\le 200(\mathcal L+T)$. We treat both ends.
+Let $A,B$ be the lists of $\mu z$ for $|z|\le R$ and
+$\mu(1-z)$ for $|1-z|\le R$, respectively. Call the remaining
+root list $C$. The number of roots within distance $1/4$ of
+either end is $O(\mathcal L+T)$ since $|d_z|$ is bounded below
+there. Thus the combined length $N$ is $O(Y^\xi)$ and the
+largest scaled modulus $M$ is at most $Y^\beta$. For any
+allocation of the lists write $A'$ for the part of $A$ given
+to $F$ and $B'$ for the part of $B$ given to $G$. Put
+\[
+          q_A=2|A'|-|A|,\qquad q_B=2|B'|-|B|.
+\]
+For the moment keep $|q_A|,|q_B|$ bounded.
+
+\subsection{Dividing the remaining roots}
+For each $z\in C$ put $a_z=\log(|z|/|1-z|)$.
+Give sign $\sigma_z=1$ to roots selected for $F$ and $-1$
+to those selected for $G$. Their required total is
+$(n\bmod 2)-q_A+q_B$, an integer of the correct parity.
+Define
+\[
+               S=\sum_{z\in C}\sigma_z a_z,\qquad
+               A_0=\max_{z\in C}|a_z| .
+\]
+Either sign can be prescribed for $S$ up to an additive
+$o(1)$, with
+\begin{equation}\label{shift16}
+  |S|\le A_0+o(1),\qquad
+  \left|\sum_{z\in C}\sigma_z m_z^{-2}\right|
+                    =O(Y^{4\xi}T),\qquad
+  A_0\le (1-\beta)T+O(1).
+\end{equation}
+The last assertion follows from the triangle inequality.
+Also $|a_z|=-\tfrac12\log(1-|d_z|)\le C_1 T |d_z|$
+for $z\in C$, by the last assertion and the linear bound
+for $|d_z|\le1/2$. Hence the sum of the absolute values
+is $O(Y^\xi T)$. At most $O(Y^{4\xi}T)$ terms exceed
+$Y^{-3\xi}$ in modulus. Give these terms signs greedily
+to minimize the absolute partial sum, giving a final error
+at most $A_0$. Reverse all these signs if necessary.
+
+There remain $g\ge cY$ entries. They
+require total $b=O(Y^{4\xi}T)$. Start with equal fractional
+signs $b/g$, and retain their sums against $1,a_z,m_z^{-2}$.
+An extreme point in $[-1,1]^g$ subject to these equations
+has at most three fractional coordinates, by linear dependence.
+Give these their integral signs preserving the total, possible
+by parity. Its contribution to $S$ is bounded in absolute value by
+\[
+            O(Y^{4\xi-1}T)\, O(Y^\xi T)+6Y^{-3\xi}=o(1).
+\]
+The inverse-square error is $O(|b|+1)$, proving
+\eqref{shift16}. In particular both allocated lists have
+inverse-square sum comparable to $Y$. For $X\le x\le1-X$
+the first term in \eqref{lossineq} therefore discards
+both lists. The same comparison shows that the norm of
+$P$ itself is attained in one of the two windows.
+
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=1pt,y=1pt,text=ink,line cap=round,line join=round,font=\small]
+\node[inner sep=1pt,anchor=west,font=\small] at (6.000,160.000) {\textbf{Which roots can affect both peaks?}};
+\draw[draw=stone,line width=.7pt] (14.000,99.000) -- (399.000,99.000);
+\draw[draw=ink,line width=1pt] (58.000,94.000) -- (58.000,104.000);
+\draw[draw=ink,line width=1pt] (353.000,94.000) -- (353.000,104.000);
+\fill[ember] (45.000,110.000) circle (2.40pt);
+\fill[ember] (45.000,88.000) circle (2.40pt);
+\fill[ember] (66.000,112.000) circle (2.40pt);
+\fill[ember] (66.000,86.000) circle (2.40pt);
+\fill[ember] (339.000,112.000) circle (2.40pt);
+\fill[ember] (339.000,86.000) circle (2.40pt);
+\fill[ocean] (135.000,123.000) circle (2.50pt);
+\fill[ocean] (191.000,136.000) circle (2.50pt);
+\fill[ocean] (242.000,120.000) circle (2.50pt);
+\fill[ocean] (278.000,89.000) circle (2.50pt);
+\fill[ocean] (194.000,89.000) circle (1.45pt);
+\fill[ocean] (200.000,106.000) circle (1.45pt);
+\fill[ocean] (206.000,102.000) circle (1.45pt);
+\fill[ocean] (212.000,98.000) circle (1.45pt);
+\fill[ocean] (218.000,94.000) circle (1.45pt);
+\fill[ocean] (194.000,90.000) circle (1.45pt);
+\fill[ocean] (200.000,107.000) circle (1.45pt);
+\fill[ocean] (206.000,103.000) circle (1.45pt);
+\fill[ocean] (212.000,99.000) circle (1.45pt);
+\fill[ocean] (218.000,95.000) circle (1.45pt);
+\fill[ocean] (194.000,91.000) circle (1.45pt);
+\fill[ocean] (200.000,108.000) circle (1.45pt);
+\fill[ocean] (206.000,104.000) circle (1.45pt);
+\fill[ocean] (212.000,100.000) circle (1.45pt);
+\fill[ocean] (218.000,96.000) circle (1.45pt);
+\fill[ocean] (194.000,92.000) circle (1.45pt);
+\fill[ocean] (200.000,109.000) circle (1.45pt);
+\fill[ocean] (206.000,105.000) circle (1.45pt);
+\fill[ocean] (212.000,101.000) circle (1.45pt);
+\fill[ocean] (218.000,97.000) circle (1.45pt);
+\draw[draw=ember,line width=.9pt,dashed] (58.000,99.000) circle (31.00pt);
+\draw[draw=ember,line width=.9pt,dashed] (353.000,99.000) circle (31.00pt);
+\path[fill=ember] (58.000,96.700) rectangle (70.000,101.300);
+\path[fill=ember] (341.000,96.700) rectangle (353.000,101.300);
+\node[inner sep=1pt,anchor=center,font=\footnotesize,text=ember] at (58.000,138.000) {List $A$};
+\node[inner sep=1pt,anchor=center,font=\footnotesize,text=ember] at (353.000,138.000) {List $B$};
+\node[inner sep=1pt,anchor=center,font=\footnotesize,text=ocean] at (205.000,67.000) {Outside roots $C$};
+\node[inner sep=1pt,anchor=center,font=\footnotesize,text=ink] at (58.000,57.000) {$0$};
+\node[inner sep=1pt,anchor=center,font=\footnotesize,text=ink] at (353.000,57.000) {$1$};
+\draw[draw=stone,line width=.6pt,->,>=stealth] (16.000,13.000) -- (166.000,13.000);
+\fill[ember] (41.000,23.000) circle (2.30pt);
+\fill[ember] (41.000,3.000) circle (2.30pt);
+\fill[ember] (89.000,23.000) circle (2.30pt);
+\fill[ember] (89.000,3.000) circle (2.30pt);
+\node[inner sep=1pt,anchor=center,font=\footnotesize,text=ink] at (91.000,35.000) {$t=\mu x$};
+\draw[draw=stone,line width=.6pt,->,>=stealth] (243.000,13.000) -- (393.000,13.000);
+\fill[ember] (268.000,23.000) circle (2.30pt);
+\fill[ember] (268.000,3.000) circle (2.30pt);
+\node[inner sep=1pt,anchor=center,font=\footnotesize,text=ink] at (318.000,35.000) {$t=\mu(1-x)$};
+\end{tikzpicture}
+\caption{Only roots near the ends enter the scaled lists. For the other roots, the signed log of the ratio of their distances to zero and one controls the crossed price. Disks and windows are schematic. The small diagrams show the inward coordinates.}\label{fig:windows}
+\end{figure}
+
+\subsection{Two local coordinates}
+At the left end, uniformly for $0\le x\le X$, we claim
+\begin{equation}\label{tay16}
+ \sum_{z\in C}\log\frac{|x-z|}{|z|}=-\mu x+o(1).
+\end{equation}
+It holds also for twice the sum on either part of the signed split.
+To check it, for $|z|\ge1/4$,
+\[
+   \Re(1/z)=\frac{1}{2m_z^2}+O(|d_z|),
+                         \qquad |z|^{-2}\le C_2 m_z^{-2}.
+\]
+Use $2\Re z=1-|1-z|^2+|z|^2$. The remaining $O(Y^\xi)$
+roots in $C$ have $|z|>R$. Thus the total linear error and
+Taylor remainder are at most
+\[
+ O\left(X(Y^{4\xi}T+Y^\xi/R)+X^2(Y+Y^\xi/R^2)\right)=o(1)
+\]
+using \eqref{shift16} in the signed estimates. The difference
+between $Y$ and $M_0$ and the missing inverse squares cost
+$O(XY^\xi)$. The argument at one is identical. The roots
+in $B$ contribute total absolute log $O(N(R+X))=o(1)$
+at zero and throughout its window, and similarly for $A$
+at the other end.
+
+Let $H_e$ be the maximum of $|P|$ on the window at $e$.
+Set
+\[
+ u=\frac{U(A')}{V(A)},\quad u'=\frac{U(A\setminus A')}{V(A)},
+ \quad v=\frac{U(B')}{V(B)},\quad v'=\frac{U(B\setminus B')}{V(B)} .
+\]
+In this notation set removal uses occurrences. Write
+$\theta=H_0H_1/\|P\|^2\le1$. Applying \eqref{tay16} with
+$t=\mu x$ at zero and $t=\mu(1-x)$ at one gives
+\begin{align}
+ H_0&=(1+o(1))\prod_{z\in C}|z|\,\mu^{-|A|}V(A),\notag\\
+ H_1&=(1+o(1))\prod_{z\in C}|1-z|\,\mu^{-|B|}V(B).
+ \label{edge-peak16}
+\end{align}
+Each window contains the whole interval $[0,16N]$ in the
+local coordinate, so the localization proof in
+Section~\ref{s:lists} justifies the half-line maxima, including
+for each squared factor. The four ways to pair the two
+windows now give
+\begin{equation}\label{price16}
+ K_2(P)^2\le Y^{-10}+(1+o(1))
+ \max\left\{uu',vv',\
+      \theta e^S\mu^{-q_A-q_B}uv,\
+      \theta e^{-S}\mu^{q_A+q_B}u'v'\right\}.
+\end{equation}
+For example, the squared left norm of $F$ divided by
+$H_0$ is asymptotic to
+$\prod_{z\in C}|z|^{\sigma_z}\mu^{-q_A}u$.
+Multiplying by the corresponding ratio on the right for $G$
+explains the sign in $e^S$. We have only dropped the factors
+$H_e^2/\|P\|^2\le1$ in the same-window terms.
+This is the two-end calculation in \cite{Leading,Packets}
+with growing lists and individually signed background roots.
+
+\subsection{The two parities}
+Use the table witnesses of Section~\ref{s:lists}. All
+four individual ratios are at most $Y^{1/10}$ for large $Y$
+by the choice of $\beta$. If $N$ is even and both lengths
+are even, take $q_A=q_B=0$. If both are odd use $-1$ on
+the list of greater first height and $+1$ on the other.
+In either case
+\[
+          q_A+q_B=0,\qquad uv\le C_3(1+N)^{1/4}.
+\]
+Choose $S\ge-o(1)$ in \eqref{shift16}. Then the third
+term of \eqref{price16} is $O(Y^{1-\beta+\xi/4})$, and
+the fourth is $O(Y^{1/5})$. Thus $K_2(P)^2=o(Y)$.
+
+For odd $N$, exchange the names of the ends if necessary
+and apply the two choices in Section~\ref{s:lists}. We have
+\[
+         q_A+q_B=-1,\qquad
+         uv\le C_4 N^{1/4}/\max(N,M).
+\]
+Choose $S\le o(1)$. The fourth term is $O(Y^{1/5-\beta})$
+and the third at most $(1+o(1))\mu uv$. In particular if
+$N+M$ tends to infinity then $K_2(P)^2=o(Y)$.
+
+The only remaining subsequences have bounded $N,M$ with
+$N$ odd. In this compact range choose sublists actually
+attaining the minimum defining $C(A,B)$, still with
+$q_A+q_B=-1$. The two complementary ratios are now
+uniformly bounded by compactness, and the required
+imbalance on $C$ remains bounded. We make the outside choice
+after fixing the two sublists. Since
+$Y=M_0+O(Y^\xi)\le 4n+o(n)$, we obtain
+\begin{equation}\label{sharp16}
+  \frac{K_2(P)^2}{n}
+       \le \frac{Y}{4n}\,\theta\, C(A,B)^2+o(1)
+       \le C_*^2+o(1).
+\end{equation}
+
+\subsection{If one end has too large a loss}
+We supply the argument omitted so far when
+$D_->200(\mathcal L+T)$. Here we take only the left list
+$A$ and put everything else in $C$. Again $|A|=O(Y^\xi)$
+by $D_+\le4\mathcal L$. Use $q_A=0$ or $-1$ according
+to parity and the corresponding table witness. Balance
+the signs on $C$ by the extreme point argument with
+rows $1,m_z^{-2},(-d_z)_+$. Both weighted sums split
+to within $O(1)$ of half. Therefore the right half is
+discarded by the $D_-$ term of \eqref{lossineq}. On
+$[X,1/2]$ its combination with the $M_0$ term gives a
+lower bound $cYX$ in each part. Near zero
+\eqref{tay16} holds with this same $\mu=Y/2$. Indeed
+for $d_z\le0$ the derivative coefficient $\Re(1/z)$
+is exactly $(m_z^{-2}+(-d_z)_+)/2$. On $d_z>0$ the
+total error is $O(Y^\xi/R)$ as before. All pairings
+outside the left window are negligible. The same-window
+term $uu'\le Y^{1/5}$ gives $K_2(P)^2=o(Y)$ also here.
+
+\subsection{A matching construction}
+This proves the upper bound in Theorem~\ref{losssharp}.
+For the lower bound take any fixed odd pair of lists $A,B$
+with lengths $j,k$, so $j+k$ is odd. In $[0,1]$ coordinates
+place roots at $\alpha/(2n)$ for $\alpha\in A$ and
+$1-\alpha/(2n)$ for $\alpha\in B$. Give all other
+$n-j-k$ occurrences to one real point $c_n$ satisfying
+\[
+       \left(\frac{c_n}{1-c_n}\right)^{n-j-k}
+               =(2n)^{j-k}V(B)/V(A).
+\]
+This is the construction of \cite{Join,Leading}. Now
+$c_n=1/2+O((\log n)/n)$, $Y=4n+O(\log n)$ and
+$\mathcal L=O(\log n)$ by testing on the left window
+at a fixed positive scaled point avoiding the finitely
+many roots. Formula \eqref{edge-peak16} gives
+$H_0/H_1\to1$. Every allocation of the fixed lists has
+bounded central imbalance and $S=o(1)$, for either parity
+of $n$. In the two crossed products in \eqref{price16}
+we have asymptotic equalities for the corresponding tests,
+and $q_A+q_B$ is odd. If its absolute value exceeds one,
+one of the two prices divided by $n$ tends to infinity.
+Otherwise orient the factors to have sum $-1$. The price
+divided by $n$ tends to $2uv$. Each choice of sublists
+of combined size $(j+k-1)/2$ is feasible for large $n$,
+and there are only finitely many such choices.
+Consequently $K_2(P)/\sqrt n\to C(A,B)$, including for
+odd $n$. Choose a maximizing pair to finish the proof.
+
+
+\section{What it takes to keep a positive coefficient}\label{s:inverse}
+
+The preceding proof also gives an inverse result. The relevant
+statistic on the remaining roots is the total deviation of their
+log endpoint ratios from a median. It records how much can be
+gained by choosing the signs of individual roots.
+
+Continue to use the sets $A,B,C$ defined by the two disks of
+radius $R$, regardless of which end has a larger value. Put
+\[
+ J(C)=\min_{v\in\mathbb R}\sum_{z\in C}|a_z-v|,
+ \qquad b(C)=\sum_{z\in C}a_z+
+        (|B|-|A|)\log\mu+\log\frac{V(A)}{V(B)} .
+\]
+Here $b(C)$ estimates the log ratio of the two peak values,
+including the endpoint factors. Require the estimates below
+only for sufficiently large $n$.
+
+\begin{theorem}\label{inverse16}
+Suppose $\deg P=n\to\infty$ and $\mathcal L(P)\le n^\delta$
+as in Theorem~\ref{losssharp}. Then $K_2(P)\gtrsim\sqrt n$
+if and only if all the following conditions hold.
+\begin{enumerate}
+ \item $M_0\gtrsim n$.
+ \item The combined length $N$ is odd and bounded, and
+       all scaled entries of $A,B$ are bounded.
+ \item $|b(C)|+J(C)$ is bounded.
+\end{enumerate}
+In this case $\mathcal L(P)=O(\log n)$. If in addition
+$M_0/(4n)\to1$, then
+\begin{equation}\label{identity16}
+       K_2(P)^2/n
+        =\exp(-|b(C)|-J(C))\, C(A,B)^2+o(1).
+\end{equation}
+In particular, convergence to $C_*$ after division by $\sqrt n$
+is equivalent to the three conditions together with
+\[
+       M_0/(4n)\to1,\qquad b(C)\to0,\qquad J(C)\to0,
+                  \qquad C(A,B)\to C_* .
+\]
+\end{theorem}
+
+\begin{proof}
+Suppose first that $K_2(P)\gtrsim\sqrt n$. The alternatives in
+the proof of Theorem~\ref{losssharp} give the first two conditions,
+$D_++D_-=O(Y^\xi)$ and $\theta\gtrsim1$.
+Indeed one could otherwise pass to a subsequence contradicting
+the estimates there, including \eqref{sharp16}. Thus $Y\asymp n$
+and \eqref{edge-peak16} gives $|b(C)|=O(1)$.
+
+We first show $A_0=O(1)$. If it tends to infinity along a
+subsequence, start the large-term construction of \eqref{shift16}
+with one contribution $-A_0$. Treat the remaining large terms
+as a separate list, giving a sum between $-A_0$ and zero.
+Complete with small terms as before. Then
+\[
+                     -2A_0-o(1)\le S\le-A_0+o(1).
+\]
+Take $q_A+q_B=-1$. The third term of \eqref{price16} is
+$o(Y)$, and the fourth is at most $O(Y^{1-2\beta})$. The
+same-window terms are bounded. This contradicts the hypothesis.
+Thus the roots of $C$ stay uniformly away from both ends, since
+the smaller distance is at least $e^{-A_0}/2$.
+
+For any bounded prescribed total of the correct parity the
+smallest possible $S$ now satisfies
+\begin{equation}\label{medianshift16}
+                     S_{\min}=-J(C)+o(1).
+\end{equation}
+Indeed the minimum uses plus signs on the smallest entries in
+the sorted list of $a_z$. For total zero on an even list this
+gives $-J(C)$ exactly. For an odd list omit its middle entry
+first. Changing a bounded number of signs nearest the middle
+costs $o(1)$, since all those order statistics tend to zero
+by $\sum|a_z|=O(Y^\xi T)$ and $|C|\gtrsim n$.
+
+If $J(C)\to\infty$ along a subsequence,
+put $r=\min(\sqrt{J(C)},\sqrt T)$. Mix the minimizing signs
+with the constant fractional signs having the same total,
+giving the former weight $r/J(C)$. Round at an extreme point
+as in \eqref{shift16}, preserving the total. The resulting
+signs have
+\[
+             S=-r+O(1),\qquad
+             \sum_{z\in C}\sigma_z m_z^{-2}=o(Y).
+\]
+Here rounding costs only $O(1)$ by the bound on $A_0$.
+The estimates in \eqref{tay16} for the selected parts now
+hold on every fixed compact interval of the scaled variable,
+and their left sides are at most $-t/2$ on $0\le t\le\mu X$
+for large $n$. Indeed the linear coefficients are
+$\mu+o(\mu)$ and the remainders are $O(Y x^2)$ in left
+coordinates, with the analogous estimates on the right.
+Since $N,M$ are bounded, a fixed polynomial times $e^{-t/2}$
+controls all the tails after scaling. The normalized half-line
+maxima are bounded below on the compact range of lists, so
+the errors in \eqref{price16} remain relative $o(1)$.
+With $q_A+q_B=-1$ both crossed terms are now $o(Y)$, a
+contradiction. This proves the necessity of the three conditions.
+
+Conversely, assume the three conditions. We have
+$\sum_C a_z=O(\log n)$ by $|b(C)|=O(1)$ and compactness of
+the lists. If $v$ is a median then
+$|C||v|\le|\sum_C a_z|+J(C)$, whence
+\[
+                  \sum_C|a_z|=O(\log n),\qquad A_0=O(1).
+\]
+In particular $D_++D_-=O(\log n)$ by $|d_z|\le2|a_z|$
+on $C$. The two windows therefore apply, and
+$\theta=\exp(-|b(C)|)+o(1)$. In \eqref{edge-peak16}
+compare $\prod_C|z|$ with $\prod_C m_z$ and note that
+the endpoint factors contribute at most $O(\log n)$ to
+the log loss. This proves $\mathcal L=O(\log n)$.
+
+For every balanced allocation the total of the signs on $C$
+is bounded, and $|S|=O(1)$ by subtracting the median.
+The log modulus of any product on a sublist of $C$ varies by at most $O(1)$
+within distance $O(1/\mu)$ of either end, by the uniform
+distance bound. In the two crossed evaluations we can
+therefore use the maximizing points of the two squared
+list polynomials with their exponential weights. They
+lie in a fixed compact interval in scaled coordinates.
+This gives lower bounds by fixed positive multiples
+of the respective crossed expressions in \eqref{price16}.
+All the list ratios are uniformly bounded above and below,
+and $q_A+q_B$ is odd. One of these bounds is at least
+$c\mu\gtrsim n$ for every allocation. This proves sufficiency.
+
+Finally suppose $M_0/(4n)\to1$. Every balanced assignment
+then has $\sum_C\sigma_z m_z^{-2}=o(n)$, since
+$\sum_Z(4-m_z^{-2})=o(n)$. The compact convergence and
+tail estimates just used in the proof of necessity apply
+uniformly. All balanced assignments also have enough mass
+in \eqref{lossineq} to discard the intermediate interval.
+Consequently the crossed expressions have relative errors
+$o(1)$ for the actual paired window maxima. Since a split
+with $|q_A+q_B|>1$ costs more than order $n$ in the square,
+orient the factors to have $q_A+q_B=-1$. The only leading
+term is $\theta e^S\mu uv$. Minimizing $S$ by
+\eqref{medianshift16} and $uv$ by \eqref{profile} gives
+\eqref{identity16}. Necessity of $M_0/(4n)\to1$ for
+convergence to $C_*$ follows from \eqref{sharp16}, and
+the remaining equivalence follows from \eqref{identity16}.
+\end{proof}
+
+
+\section{Keeping the field of the other roots}\label{s:field}
+
+We will apply the monic argument to an interval which shrinks
+with the degree. On that interval the remaining roots act as
+a weight. Replacing the logarithm of that weight by a linear
+function would generally give an error much larger than one.
+We therefore give a local version with the actual field included.
+
+\begin{lemma}\label{field16}
+Let $\Lambda\to\infty$, $m=\Lambda^{1+o(1)}$ and
+$m=o(\Lambda)$. Let $r\in[20,21]$ and let $Z$ be a list
+of $m$ points in the open disk of radius $r$ about zero.
+On a neighborhood of the closed disk let $G$ be holomorphic
+and real on the real axis. Assume
+\begin{equation}\label{outerfield16}
+   \max_{|v|\le r}|G'(v)+\Lambda|=o(\Lambda),\qquad
+            \sum_{z\in Z}\frac1{r-|z|}=o(\Lambda).
+\end{equation}
+Write $\|Q\|_G=\max_{0\le x\le1}e^{G(x)}|Q(x)|$ and
+$P(v)=\prod_{z\in Z}(v-z)$. For any bounded integer
+$q$ of the parity of $m$ and any fixed positive integer $J$
+there is a signing $\sigma_z=\pm1$ of total $q$ such that,
+with $F$ the monic factor on the plus signs,
+\begin{align}
+ \|F^2\|_G&\le\Lambda^{o(1)}\|P\|_G,\qquad
+ \|(P/F)^2\|_G\le\Lambda^{1+o(1)}\|P\|_G,\label{fieldnorm16}\\
+ \left|\sum_{z\in Z}\sigma_z\Re(z^j)\right|
+             &\le\Lambda^{o(1)}\qquad(1\le j\le J).\label{fieldmoment16}
+\end{align}
+The bounds are along the specified sequence. The sign of $q$ is unrestricted. Figure~\ref{fig:local} shows the geometry.
+\end{lemma}
+
+\begin{proof}
+In this proof use $T=\log(10\Lambda)$.
+Repeat the proof of Theorem~\ref{one}, making the following
+changes. The potential and derivative are
+\[
+ U(v)=\tfrac12\log|P(v)\overline{P(\bar v)}|+
+        \Re G(v)-\log\|P\|_G,\qquad
+ \mathcal D(v)=v(1-v)
+         \left(G'(v)+\int\frac{d\mu(z)}{v-z}\right).
+\]
+Here $\mu$ again denotes the symmetrized counting measure. We use the same
+height capped at one and the same kernels. Their mean identity
+now uses that $\Re G$ is harmonic. On $|v|\le r$ the positive
+part of $U$ is $O(\Lambda)$ by comparison with the real average.
+Thus in the slit, compactness and moment arguments one can use
+$\Lambda$ for the large parameter. The actual mass is eventually at most
+$\Lambda$. In particular $h(x)\gtrsim\Lambda^{-2}$ and every
+circle at small radius $s$ in the construction surrounds at
+most $C\Lambda\sqrt s$ occurrences. The field has zero Laplacian,
+and sampling or deleting poles leaves it unchanged. The local
+gradient estimate by the harmonic remainder and the sampling
+estimates are therefore the same as for the linear weight.
+Only centers near the interval are used for the small circles.
+No continuation outside the large disk is needed.
+
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=1pt,y=1pt,text=ink,line cap=round,line join=round,font=\small]
+\node[inner sep=1pt,anchor=west,font=\small] at (4.000,147.000) {\textbf{The shrinking window}};
+\node[inner sep=1pt,anchor=west,font=\small] at (231.000,147.000) {\textbf{The same window after scaling}};
+\draw[draw=stone,line width=.7pt] (10.000,67.000) -- (181.000,67.000);
+\draw[draw=stone,line width=.65pt,dashed] (72.000,67.000) circle (55.00pt);
+\draw[draw=ocean,line width=1.45pt,line width=3pt] (72.000,67.000) -- (95.000,67.000);
+\fill[ember] (77.000,75.000) circle (1.95pt);
+\fill[ember] (85.000,82.000) circle (1.95pt);
+\fill[ember] (94.000,87.000) circle (1.95pt);
+\fill[ember] (112.000,52.000) circle (1.95pt);
+\fill[ember] (69.000,91.000) circle (1.95pt);
+\draw[draw=rulegray,line width=.55pt] (151.000,70.000) circle (2.00pt);
+\draw[draw=rulegray,line width=.55pt] (142.000,90.000) circle (2.00pt);
+\draw[draw=rulegray,line width=.55pt] (170.000,51.000) circle (2.00pt);
+\draw[draw=rulegray,line width=.55pt] (145.000,106.000) circle (2.00pt);
+\node[inner sep=1pt,anchor=east,font=\footnotesize,text=ink] at (70.000,57.000) {$0$};
+\node[inner sep=1pt,anchor=west,font=\footnotesize,text=ink] at (100.000,55.000) {$w_e$};
+\draw[draw=stone,line width=.7pt] (245.000,67.000) -- (416.000,67.000);
+\draw[draw=stone,line width=.65pt,dashed] (307.000,67.000) circle (57.00pt);
+\draw[draw=ocean,line width=1.45pt,line width=3pt] (307.000,67.000) -- (330.000,67.000);
+\fill[ember] (312.000,75.000) circle (1.95pt);
+\fill[ember] (320.000,82.000) circle (1.95pt);
+\fill[ember] (329.000,87.000) circle (1.95pt);
+\fill[ember] (347.000,52.000) circle (1.95pt);
+\fill[ember] (304.000,91.000) circle (1.95pt);
+\draw[draw=rulegray,line width=.55pt] (386.000,70.000) circle (2.00pt);
+\draw[draw=rulegray,line width=.55pt] (377.000,90.000) circle (2.00pt);
+\draw[draw=rulegray,line width=.55pt] (405.000,51.000) circle (2.00pt);
+\draw[draw=rulegray,line width=.55pt] (380.000,106.000) circle (2.00pt);
+\node[inner sep=1pt,anchor=east,font=\footnotesize,text=ink] at (305.000,57.000) {$0$};
+\node[inner sep=1pt,anchor=west,font=\footnotesize,text=ink] at (335.000,55.000) {$1$};
+\node[inner sep=1pt,anchor=west,font=\footnotesize,text=ink] at (34.000,-9.000) {External roots supply a weight};
+\node[inner sep=1pt,anchor=west,font=\footnotesize,text=ink] at (254.000,-9.000) {The field is nearly linear};
+\end{tikzpicture}
+\caption{The local problem keeps the chosen roots and the actual harmonic field of all other roots. The drawing is schematic. The proof chooses an outer radius between $20$ and $21$ in scaled coordinates so that derivatives from nearby poles are small on that circle.}\label{fig:local}
+\end{figure}
+
+\smallskip\noindent\textbf{The initial scale and count.}
+Allow small-order circles only at radii below a cutoff $r_0$
+tending to zero with
+\[
+         |\log r_0|=o(T),\qquad \Lambda\sqrt{r_0}=o(m).
+\]
+For instance take $r_0=(m/\Lambda)^4/T^4$.
+This is the short initial omission of \cite[Section~15]{Front}. For clarity, discard the first
+$O(1+|\log r_0|)$ scales in the proof of the reference lemma
+of \cite{Circle}. At each test the counted strings have bounded
+overlap, so their total loss is $o(T)$. Trim also a fixed number
+of adjacent scales so that the appearance of a circle there
+would use only allowed radii. In the rounding classification
+charge the blocks meeting the omitted range, enlarged by the
+fixed threshold and window sizes and a buffer of $\sqrt T$ steps,
+by the bounded step estimates. Their cost is $o(T)$. Outside this
+range the required chain segments in the compactness argument
+are still available. The marks and cell supplies use the same
+height and the remaining circles only. These changes are made
+at fixed auxiliary parameters before taking a diagonal sequence.
+
+On $|v|=r$ the derivative including the endpoint factors equals
+\[
+              -\Lambda v(1-v)(1+o(1))
+\]
+uniformly, even after the allowed deletions or sampling with
+fixed weights bounded by $1/\theta$, by \eqref{outerfield16}.
+Its winding is two. Hence the argument at the plane in
+Section~\ref{s:weight} works with outer order two. Indeed
+deleting fewer than $k$ free occurrences leaves at most two
+maximal disks and their total population is $o(m)$. This
+is impossible. We can thus prescribe any bounded $q$ at
+the outer node. References are now in a bounded disk, so the
+bound on $c_+$ in \eqref{c16} holds also for $|c|$, with
+$\log R$ replaced by a constant. This deals with either sign
+of $q$.
+
+\smallskip\noindent\textbf{The new linear tests.}
+In the fractional minimax problem add both signs of the tests
+$T^{-10}\Re(z^j)$ with allowed upper error $\epsilon T$,
+$1\le j\le J$. With total weight one over all constraints,
+the potential used in place of $F_0$ is
+\[
+     \Phi(v)=\int f_x(v)\,d(\nu_+-\nu_-)(x)
+             +T^{-10}\sum_{j=1}^J a_j\Re(v^j),
+        \qquad \sum_j |a_j|\le1.
+\]
+One can have total log-test mass less than one. With
+$p=\nu_+(I)$ we require the upper bound $pT+\epsilon T$
+in \eqref{du16}. All reference estimates still apply.
+Here are details concerning uniformity in the number of regions.
+
+The added terms are harmonic, with bounded-chart derivatives
+through order three $O_J(T^{-10})$. A circle mean equals the
+center value. On the references of a disk of radius $s$ the
+additional difference from that mean is $O_J(sT^{-10})$.
+The sum of radii of all disks is $O(T)$ by separation at
+each level. The same bound suffices for the signed link errors.
+On an empty link use its two center values. For a consecutive
+link the zero-sum parts on the fixed radial rectangles give
+$O_J(sT^{-10})$ per rectangle by the moment estimate,
+after subtracting a constant. The bounded number of singleton
+terms, with the child count, give the same bound by the gradient
+estimate. Thus the added errors sum to $o(1)$ at fixed parameters.
+
+In Green's identity $\Delta\Phi$ is the original difference
+of spread laws. The excess estimate on the bounded disk needs
+only the gradient bound on the test potential and the density
+bound on its Laplacian. To bound the added gradient augment
+$\omega$ by one unit mass at a fixed test just in these estimates.
+The function $\int (|v-x|+h(x))^{-1}\,d\omega(x)$ is then
+bounded below by an absolute positive constant for $|v|\le r$.
+The excess sum has the same bound after adjusting $C_0$,
+since the enlarged measure still has bounded mass.
+Away from the small disks, even in the portion near $|v|=r$,
+the estimates are local in the test potential and the Cauchy
+transform of the poles. More explicitly, for $|v|\ge 4$ there
+are no test sources, and the measure $\lambda$ of the convex
+composition has uniformly bounded mass on this part, by a
+smooth cutoff and the gradient bound. For its weak estimate
+use finitely many disks of small fixed radius with enlarged
+disks outside $|v|=3$. The test potential is defined beyond
+the large circle as well. The field term inside the circle
+is $O(\Lambda)$ in the derivative, and the pole mass is
+$O(\Lambda)$. Thus the integral of the log excess there is
+$O(1)$ by the same weak estimate. There is no need to extend
+the field to apply it.
+
+\smallskip\noindent\textbf{The outer boundary.}
+Use $B=\log(C_0\Lambda)$ in the outer region. On its outer
+circle $\Psi=\psi(\Phi)$ has size $O(1)+|c|$ and bounded first
+derivatives, and $u-B=O(1)$. The boundary integral in
+\eqref{green16} is $O(1)+O(|c|)$. To see this for the normal
+derivative term, write the sampled derivative on the circle as
+$-\Lambda v(1-v)(1+\zeta(v))$ with $|\zeta|=o(1)$.
+The last factor has a single-valued argument of size $o(1)$
+on the circle. By the Cauchy--Riemann equations its contribution
+to $\partial_{\mathbf n}u$ is the tangential derivative of
+this argument. Integration by parts on the circle bounds its
+integral against $\Psi$ by $o(1)$. This avoids any need for
+a uniform second derivative of $G$ on the outer circle.
+The multiple of $|c|$, including $|q c|$, is absorbed by the
+same median gain as in Section~\ref{s:unequal}. This proves
+the required fractional bound.
+
+\smallskip\noindent\textbf{Smooth tests after rounding.}
+We explain why the signed corrections in Sections 8--12
+of \cite{Circle} cost at most a fixed power of $T$ on a fixed
+smooth function on the bounded disk, including the matching
+errors of the reservations. The ordinary moment rounding
+costs $O(1)$ by the smooth estimate. For marks at clearance
+$v$ there are $O(T^{40}/v)$ boxes in a band of height $O(v)$
+and bounded length, each of side $vT^{-20}$. The intended
+pairs and their unreserved partners in a designated subbox
+are within $O(vT^{-100})$. There are $O(T)$ clearance levels
+and $O(T^2)$ reserved occurrences per box. This gives $o(1)$
+matching and movement costs on Lipschitz functions. At step
+radius $s$ of the feedback, every transferring group has
+zero total, bounded coefficients and diameter $O(s)$ with
+constants fixed, and there are $O(1/s)$ groups by separation.
+Thus marks cost $O(T)$ on a smooth function.
+
+For the cell correction at mesh $u$ the top centers form
+a separated set of size $O(1/u)$. Each cell of signed
+total $2e$ acts on a Lipschitz function as $2e$ copies
+at its center with error $O(u)$ times the Lipschitz constant.
+Indeed, at terminals this is the Lipschitz estimate of
+Section 10 of \cite{Circle}, with total movement at most
+$O(T^{-8})$ times terminal size, including the matches.
+In the recursion the sum of child sizes is at most half
+the parent size and the parent replacement error is at
+most a constant times its size. The cell totals are jumps
+of a bounded step function of compact support, so the main
+sum is bounded by integration by parts along the real axis.
+This gives $O(1)$ per block on smooth functions. All these
+estimates also apply to the assumed small matching errors
+with $T^{-10}$ times the additional functions. Thus the
+fractional moment bounds survive with error at most a fixed
+power of $T$. The proof of the signed band itself uses the
+original log tests exactly as before, with bounded chart and
+no additive constant from remote roots. Letting tolerances
+decrease sufficiently slowly gives \eqref{fieldnorm16}
+and \eqref{fieldmoment16}.
+\end{proof}
+
+
+\section{Localization at the last densely occupied scale}\label{s:exterior}
+
+We now remove most of the small-power restriction in
+Theorem~\ref{losssharp}. Let $0<\alpha\le\gamma<1$.
+Throughout this section suppose, seeking necessary conditions,
+that along a sequence of monic polynomials
+\begin{equation}\label{candidate16}
+ K_2(P)\ge n^{1/2-o(1)},\qquad
+            n^\alpha\le\mathcal L(P)\le n^\gamma .
+\end{equation}
+Use $m_z,M_0,d_z,D_\pm,Y,T$ from Section~\ref{s:loss}.
+The effective-degree bound of \cite{Circle} implies
+$n=Y^{1+o(1)}$ and $M_0=Y^{1+o(1)}$. Pass to a subsequence so
+$\mathcal L=Y^{\eta+o(1)}$, $\alpha\le\eta\le\gamma$.
+By reflection arrange $D_+\le4\mathcal L$. Use the following
+two cases after further extraction.
+\begin{enumerate}
+ \item If $D_->200(\mathcal L+T)$ use just the left end.
+ \item Otherwise use both ends. Then $M_0=Y-o(Y)$.
+\end{enumerate}
+The ends in use will be called the selected ends.
+The number of roots within distance $r_*=1/8$ of any selected
+end is $O(\mathcal L+T)$ by the bound on $|d_z|$ there.
+
+\subsection{A scale for each end}
+Write $d=|z-e|$ when discussing one end $e$.
+An exponent $t\in(0,1)$ is attainable if along some subsequence
+at least $Y^{t-o(1)}$ roots have $d\le Y^{-1+t+o(1)}$.
+Take $b_e$ to be the supremum of these exponents and zero,
+and put $s_e=1-b_e$. In particular $b_e\le\eta$.
+If $b_e>0$ it is attainable by diagonal extraction.
+Choose the subsequence attaining it before processing the
+next end. Then every positive $b_e$ is attained on the final
+sequence and no larger exponent is attainable even on a
+subsequence. In this convention the numbers can depend on
+the extraction.
+
+Choose
+\[
+ w_e=Y^{-1+b_e+o(1)},\qquad
+ \Lambda_e=Y w_e/2
+\]
+so that $\Lambda_e$ tends to infinity faster than any fixed
+power of $T$, and, suppressing subscripts,
+\begin{align}
+ \#\{d\le 50w\}&=o(\Lambda/T^4),&
+ \sum_{50w<d\le r_*}d^{-1}&=o(Y),\label{pickscale16}\\
+ \#\{d\le w\}&\ge Y^{b_e-o(1)}
+                         &&\text{if } b_e>0. \notag
+\end{align}
+Indeed take $w=Y^{-1+b_e+\lambda}$ first with fixed
+$0<\lambda<s_e/2$. At $50w$ the count has a fixed power
+saving against $Yw$. The sum over larger dyadic shells has
+a fixed power saving against $Y$. Otherwise a violating
+shell with limiting exponent $t\ge b_e+\lambda$ would
+give an attainable $t>b_e$, unless $t=1$, which is excluded
+by the total count $O(Y^{\eta+o(1)})$. Now decrease $\lambda$
+to zero sufficiently slowly.
+
+There exists $r_e\in[20,21]$ with
+\[
+                 \sum_{d\le50w}
+              \frac1{|d/w-r_e|}=o(\Lambda).
+\]
+Remove the intervals of radius $Y^{-3}$ around the scaled
+distances. Their combined length tends to zero, and on the
+remainder the integral of each term is $O(T)$. We may
+therefore choose a radius there, avoiding all roots.
+Figure~\ref{fig:selection} illustrates the scale choice. Call the roots
+with $d<r_e w_e$ the list $Z_e$, its size $m_e'$, and the
+others, excluding also the other selected list if present,
+the outside list $C$. The two lists at the ends are disjoint.
+Use the scaled coordinates $y=x/w_0$ on the left and
+$y=(1-x)/w_1$ on the right. The same maps take the roots of
+each list to their scaled positions.
+
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=1pt,y=1pt,text=ink,line cap=round,line join=round,font=\small]
+\node[inner sep=1pt,anchor=west,font=\small] at (5.000,158.000) {\textbf{Logarithmic scales near the left end}};
+\draw[draw=stone,line width=.7pt,->,>=stealth] (17.000,41.000) -- (389.000,41.000);
+\draw[draw=stone,line width=.7pt] (17.000,38.000) -- (17.000,45.000);
+\node[inner sep=1pt,anchor=center,font=\footnotesize,text=stone] at (17.000,29.000) {$0$};
+\draw[draw=stone,line width=.7pt] (163.400,38.000) -- (163.400,45.000);
+\node[inner sep=1pt,anchor=center,font=\footnotesize,text=stone] at (163.400,29.000) {$b_0$};
+\draw[draw=stone,line width=.7pt] (280.520,38.000) -- (280.520,45.000);
+\node[inner sep=1pt,anchor=center,font=\footnotesize,text=stone] at (280.520,29.000) {$\eta$};
+\draw[draw=stone,line width=.7pt] (383.000,38.000) -- (383.000,45.000);
+\node[inner sep=1pt,anchor=center,font=\footnotesize,text=stone] at (383.000,29.000) {$1$};
+\draw[draw=ocean,line width=1.45pt] (18.000,138.000) -- (37.000,138.000);
+\node[inner sep=1pt,anchor=west,font=\footnotesize,text=ink] at (45.000,138.000) {Count up to radius $\min(r_*,Y^{-1+t})$, on a log scale};
+\draw[draw=ember,line width=1.45pt,dash pattern=on 4pt off 2pt] (18.000,117.000) -- (37.000,117.000);
+\node[inner sep=1pt,anchor=west,font=\footnotesize,text=ink] at (45.000,117.000) {Threshold $t$};
+\draw[draw=ember,line width=1.45pt,dash pattern=on 4pt off 2pt] (17.000,41.000) -- (383.000,103.000);
+\draw[draw=ocean,line width=1.45pt] (17.000,44.100) -- (71.900,44.100) -- (71.900,54.640) -- (126.800,54.640) -- (126.800,65.800) -- (218.300,65.800) -- (218.300,72.000) -- (309.800,72.000) -- (309.800,85.640) -- (383.000,85.640);
+\draw[draw=stone,line width=.6pt,dashed] (163.400,41.000) -- (163.400,65.800);
+\fill[ink] (163.400,65.800) circle (2.40pt);
+\node[inner sep=1pt,anchor=center,font=\footnotesize,text=stone] at (203.000,7.000) {Exponent $t$ in the radius $Y^{-1+t}$};
+\end{tikzpicture}
+\caption{The chosen $b_0$ is the last exponent at which the population can reach the diagonal after passing to subsequences. The blue staircase is a schematic count exponent. The total population in a fixed short neighborhood has exponent at most $\eta$.}\label{fig:selection}
+\end{figure}
+
+\subsection{Checking the external field}
+In left coordinates take the real part of the field $G$ in
+Lemma~\ref{field16} to be the symmetrized log modulus of
+the product on all roots outside $Z_0$, evaluated at $w_0 v$.
+Each term is harmonic on a neighborhood of the closed disk
+$|v|\le r_0$, so this specifies a holomorphic function real on
+the diameter. We claim that \eqref{outerfield16} holds.
+
+For the near roots outside the circle and at distance at most
+$r_*$ use \eqref{pickscale16} and the choice of $r_0$.
+The sum of absolute derivatives in scaled coordinates is
+$o(\Lambda_0)$. For $|z|>r_*$ the physical derivative of
+the symmetric log at zero is $-\Re(1/z)$, and on the disk
+the error in this derivative is $O(w_0 m_z^{-2})$.
+As in Section~\ref{s:loss},
+\[
+       2\Re(1/z)= m_z^{-2}+(-d_z)_+ +O((d_z)_+)
+                 \qquad (|z|>r_*).
+\]
+The near roots contribute $o(Y)$ to $M_0+D_++D_-$,
+and $D_+=o(Y)$. Thus the derivative in scaled coordinates
+is $-\Lambda_0+o(\Lambda_0)$ uniformly. This proves the
+claim since the sum in \eqref{outerfield16} is bounded by
+the choice of circle. Reflection gives the claim at a selected
+right end. Here the extra term $D_-$ in the reflected error
+is also $o(Y)$.
+
+\subsection{Control of each factor outside the windows}
+Use signs $\sigma=1,-1$ for membership in $F,G$, respectively.
+From here on $G$ denotes the second factor.
+We shall ensure that on $C$
+\begin{equation}\label{largeparts16}
+  \sum_C\sigma m_z^{-2}=o(Y),\qquad
+  \sum_C\sigma (-d_z)_+=O(1)
+       \quad\text{in the one-end case}.
+\end{equation}
+Use the first condition in both cases. No sign assumptions
+are needed on the lists $Z_e$ for the following localization.
+In the one-end case the second condition and \eqref{lossineq}
+discard the right half for both factors. At fixed distance
+from the selected ends any remaining middle interval can
+also be discarded by \eqref{lossineq}, since in each part
+the sum of $m_z^{-2}+(-d_z)_+$ is $Y/2+o(Y)$.
+Here and below discarded points have paired price at most
+$Y^{-10}$ in squared units, or are beaten by some point in
+the same factor's window.
+
+We show that a factor's maximum in a short fixed left
+neighborhood occurs with $0\le x\le w_0$. The physical
+log derivative contributed by its roots of modulus $>r_*$
+is at most $-cY$ on this neighborhood. This follows from
+the derivative calculation just made, \eqref{largeparts16}
+and the fact that at most $o(Y)$ roots are in the selected
+lists. Decrease the fixed neighborhood length so that the
+second derivative bound $O(Y)$ preserves the sign.
+The other roots outside $Z_0$ together can gain at most
+$x\sum_{r_0w_0\le d\le r_*}1/d=o(Yx)$ relative to their
+values at zero. On $[0,w_0/2]$ their loss relative to zero
+is $o(Yw_0)$ by the same estimate. For a root of $Z_0$,
+the gain at $x\ge w_0$ relative to its mean log on
+$[0,w_0/2]$ is at most $C+\log(x/w_0)$ by scaling and
+log integrability. Since $m_0'=o(Yw_0)$, the combined
+gain is $o(Yx)$. Comparing the log of the factor at such
+$x$ with the mean thus proves the assertion. The argument
+uses the far part's derivative on $[0,x]$ to gain at least
+$cY(x-w_0/2)$ in this comparison. Reflection handles the
+other selected end, and the argument also applies to the
+full polynomial. Consequently the relevant windows are
+exactly $[0,w_0]$ and, if selected, $[1-w_1,1]$.
+
+\subsection{Signing the outside roots}
+In the two-end case set $a_z=\log(|z|/|1-z|)$ on $C$ as
+before. We need signs on $C$ with bounded prescribed total
+of the proper parity, satisfying \eqref{largeparts16} and
+\begin{equation}\label{outside16}
+     \sum_C\sigma_z a_z=O(T),\qquad
+     \sum_C\sigma_z\log\frac{|x-z|}{|e-z|}=o(T)
+                  \quad (x\ \text{in the window of }e).
+\end{equation}
+Use just the second estimate in the one-end case. We can
+also require that the first sum, divided by $T$, have the
+same limit after changing the prescribed total by any
+bounded even amount. The bound implicit in $O(T)$ for
+one fixed initial total of magnitude at most one is absolute.
+
+Here are details. Start with equal fractional signs giving
+the total. Use the two-chart moment rule in
+\cite[Section~5]{Circle} on $C$, adding the rows
+$m_z^{-2}$, $(-d_z)_+$ and, if applicable, $a_z$ to
+the usual six moments until the last rounding. In each
+square and at the last step this changes the fixed bound
+on the number of fractional entries by at most three.
+Thus the first two row sums have errors $O(1)$, and
+the last $O(T)$ since $|a_z|\le T+O(1)$. The assertion
+for log differences in \eqref{outside16} follows from
+the smooth moment estimate. Indeed for the bounded chart
+take dyadic rings at distance comparable to $d$ from the
+end. On them the log difference times a smooth partition
+of unity is $O(w_e/d)$ with derivatives of order $j\le3$
+costing an additional $d^{-j}$. Use a bounded number of
+dyadic squares of side comparable to $d$ on each ring,
+and sum $O(w_e/d)$ geometrically from $d\gtrsim w_e$.
+In the reciprocal chart the smooth norm of the difference
+is $O(w_e)$. The initial fractional signs contribute
+$O(1)$ by the uniform bound on each log difference.
+This proves the assertions. Finally in the two-end case
+all but $o(n)$ outside roots have $|a_z|=o(1)$ uniformly
+after a suitable choice of threshold, by $D_++D_-=o(Y)$.
+There are therefore enough of either sign at such roots
+to make any bounded adjustment of the total at cost $o(1)$
+in the first sum and $O(1)$ in the others.
+
+\subsection{Independent choices on the end lists}
+Work in the coordinates of a selected end. If $b_e>0$
+then $m_e'=\Lambda_e^{1+o(1)}$ by \eqref{pickscale16}.
+Apply Lemma~\ref{field16} with integer $J$ large enough
+that $(J+1)(1-\gamma)>2$. Its moment bounds imply that
+the signed log of this list, in the opposite window,
+is $o(1)$ uniformly whenever that window is present.
+For instance near $x=1$, with $z=w_0 v$ on the left,
+\[
+    \log|x-z|=\log x-\sum_{j=1}^J
+          \frac{(w_0/x)^j}{j}\Re(v^j)+O_J(w_0^{J+1}).
+\]
+Use bounded signed total and $\Lambda_e^{o(1)}=Y^{o(1)}$,
+and sum the remainders over at most $n=Y^{1+o(1)}$ terms.
+On its own window we have the two bounds of the lemma
+with the actual exterior log divided equally between the
+two factors. Swapping signs reverses these two bounds.
+We can prescribe any fixed bounded total of the right
+parity for either orientation by reversing a choice made
+with the opposite total.
+
+If $b_e=0$, the number of occurrences and $\Lambda_e$ are
+both at most $Y^{o(1)}$. Use total zero for even size and
+total one for odd size. The signed contribution to the
+opposite window is $o(1)$ for any such assignment. On
+its own window both squared norms with the exterior weight
+can be bounded by $Y^{o(1)}$ times the full local norm.
+To verify this, repeat the smoothed log test in scaled
+coordinates. Its height is at least $c\Lambda_e^{-2}$,
+since $\Lambda_e\to\infty$ and $m_e'=o(\Lambda_e)$.
+Round equal fractional signs of the required total by
+the ordinary moment argument. On each dyadic scale the
+smoothed log increment costs $O(1)$ and there are
+$O(1+\log\Lambda_e)=o(T)$ scales. The initial fractional
+contribution has the same bound by the bounded total and
+bounded root locations. Empty lists need no choices.
+One can also use the opposite total by negating the signs.
+
+Write $H_e$ for the norm of $P$ on the window, $F_e,G_e$
+for the two separate norms there, and
+\[
+     S_e=\sum_{z\in C}\sigma_z\log|e-z|,
+       \qquad q_e=\sum_{Z_e}\sigma_z.
+\]
+Although the separate $S_e$ need not be small, their
+difference is controlled by \eqref{outside16}. For each
+end choose $\tau_e=0$ or $1$ independently. On restoring
+the scale and actual assignment of the exterior terms,
+we have
+\begin{align}
+ \log(F_e^2/H_e)&\le S_e+
+                     (-q_e s_e+\tau_e b_e)T+o(T),\notag\\
+ \log(G_e^2/H_e)&\le -S_e+
+                     (q_e s_e+(1-\tau_e)b_e)T+o(T).
+                                                  \label{fourlogs16}
+\end{align}
+Indeed $q_e\log w_e=-q_e s_e T+o(T)$ and
+$\log\Lambda_e=b_e T+o(T)$. For $b_e=0$ the orientation
+does not affect these estimates. Choose the final total
+on $C$ to make the global signed count $n\bmod 2$.
+This gives a balanced factorization. The two-end correction
+of that total changes the limiting normalized difference
+by zero, as proved above.
+
+
+\section{An arithmetic restriction on the two scales}\label{s:spacing}
+
+The four inequalities \eqref{fourlogs16} have a useful consequence.
+As illustrated in Figure~\ref{fig:intervals}, any same-end comparison has a strict power saving under
+\eqref{candidate16}, since $b_e<1$. In particular the
+one-end case is impossible. The crossed comparisons have a
+common adjustable shift. There are exceptional scales at which
+the step size of this shift needs attention.
+
+\begin{theorem}\label{resonance16}
+Under \eqref{candidate16}, after extraction as in
+Section~\ref{s:exterior}, both ends must be selected and
+\begin{equation}\label{reslist16}
+         \eta=b_0=b_1=\frac{2j}{2j+1}
+                  \qquad\text{for some integer }j\ge1 .
+\end{equation}
+In particular $\eta\ge2/3$. The outside list can be chosen so that $-\log|z-e|=o(T)$
+for all its roots approaching either end.
+\end{theorem}
+
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=1pt,y=1pt,text=ink,line cap=round,line join=round,font=\small]
+\node[inner sep=1pt,anchor=west,font=\small] at (6.000,124.000) {\textbf{An interval of possible values, in units of log degree}};
+\node[inner sep=1pt,anchor=west,font=\footnotesize,text=ink] at (6.000,92.000) {Left end};
+\draw[draw=rulegray,line width=.55pt] (96.000,92.000) -- (370.000,92.000);
+\draw[draw=ocean,line width=1.45pt] (137.100,92.000) -- (276.100,92.000);
+\fill[ocean] (137.100,92.000) circle (2.30pt);
+\fill[ocean] (276.100,92.000) circle (2.30pt);
+\node[inner sep=1pt,anchor=center,font=\footnotesize,text=ocean] at (206.600,103.000) {$b_0$};
+\node[inner sep=1pt,anchor=west,font=\footnotesize,text=ink] at (6.000,57.000) {Right end};
+\draw[draw=rulegray,line width=.55pt] (96.000,57.000) -- (370.000,57.000);
+\draw[draw=ember,line width=1.45pt] (213.820,57.000) -- (291.820,57.000);
+\fill[ember] (213.820,57.000) circle (2.30pt);
+\fill[ember] (291.820,57.000) circle (2.30pt);
+\node[inner sep=1pt,anchor=center,font=\footnotesize,text=ember] at (252.820,68.000) {$b_1$};
+\draw[draw=stone,line width=.6pt,dashed] (137.100,84.000) -- (137.100,36.000) -- (291.820,36.000) -- (291.820,49.000);
+\draw[draw=stone,line width=.7pt,<->,>=stealth] (137.100,26.000) -- (291.820,26.000);
+\node[inner sep=1pt,anchor=center,font=\footnotesize,text=stone] at (214.460,12.000) {one crossed comparison};
+\end{tikzpicture}
+\caption{At each end, the right endpoint of a segment is an upper bound for $\log(F_e^2/H_e)/T$. The left endpoint is the negative of an upper bound for $\log(G_e^2/H_e)/T$. The two crossed differences sum to the lengths $b_0+b_1$. The arrangement illustrates the bookkeeping in \eqref{fourlogs16}.}\label{fig:intervals}
+\end{figure}
+
+\subsection{The step sizes}
+Pass to limits of the parities and to a limit
+$d=(S_0-S_1)/T+o(1)$ using the initial choice on $C$.
+Recall that changing the required total by a bounded
+even integer preserves the limit. Set
+\[
+        t=d-q_0s_0+q_1s_1+\tau_0 b_0+(1-\tau_1)b_1.
+\]
+In units of $T$ the two crossed log costs in the square
+are bounded by $t$ and $b_0+b_1-t$, up to $o(1)$, because
+$H_0H_1\le\|P\|^2$. We have a contradiction if
+\begin{equation}\label{open16}
+                           b_0+b_1-1<t<1 .
+\end{equation}
+Its interval has length $s_0+s_1$.
+
+If $s_0\ne s_1$, at the end with smaller $s_e$ we have
+$b_e>0$ and can change $q_e$ by any bounded even integer.
+The step $2s_e$ is strictly shorter than the interval,
+so \eqref{open16} is achievable. If $s_0=s_1=s<1$
+write $b=1-s$. Now the step equals the length. The only
+failure occurs if $t$ is congruent to one modulo $2s$.
+Changing just $\tau_0$ shifts it by $b$ as in Figure~\ref{fig:step}. Thus a necessary
+condition is $b\in2s\mathbb Z$, which is \eqref{reslist16}.
+
+There is a further restriction here. Suppose a remaining
+root has $-\log|z-e|/T\to u>0$. Necessarily $u\le s$
+since it lies outside $Z_e$. Flip its sign and restore
+the count on the nearly equidistant roots of $C$ as in
+Section~\ref{s:exterior}. The bounds there are unchanged
+except that $d$ shifts by $\pm2u$, after extracting the
+original sign. Hence $u=s$ is necessary. This possible equality can be absorbed into the end lists.
+Indeed take \emph{all} roots of distance less than $Y^{-s/2}$
+from the end. By the exclusion just proved, and the definition
+of the original window, their maximum distance is at most
+$Y^{-s+o(1)}$. The total number is $Y^{b+o(1)}$ by
+attainability and maximality of $b$. Increase the window
+by a subpower factor, if necessary, to include all these
+roots well inside, with $m_e'=o(\Lambda_e/T^4)$.
+No other outside root approaches either end at a positive
+limiting depth. All scale estimates still hold. This proves
+the assertion on the outside roots for $b>0$.
+
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=1pt,y=1pt,text=ink,line cap=round,line join=round,font=\small]
+\node[inner sep=1pt,anchor=west,font=\small] at (2.000,141.000) {\textbf{The shift enters the interval}};
+\path[fill=ocean!9] (58.600,44.000) rectangle (143.400,113.000);
+\draw[draw=stone,dashed,line width=.55pt] (58.600,44.000) -- (58.600,113.000);
+\draw[draw=stone,dashed,line width=.55pt] (143.400,44.000) -- (143.400,113.000);
+\draw[draw=rulegray,line width=.55pt] (11.000,99.000) -- (190.000,99.000);
+\fill[stone] (58.600,99.000) circle (2.70pt);
+\fill[stone] (143.400,99.000) circle (2.70pt);
+\draw[draw=rulegray,line width=.55pt] (11.000,64.000) -- (190.000,64.000);
+\fill[ember] (37.400,64.000) circle (2.70pt);
+\fill[ember] (122.200,64.000) circle (2.70pt);
+\node[inner sep=1pt,anchor=center,font=\footnotesize,text=ink] at (58.600,31.000) {$1/5$};
+\node[inner sep=1pt,anchor=center,font=\footnotesize,text=ink] at (143.400,31.000) {$1$};
+\node[inner sep=1pt,anchor=center,font=\footnotesize,text=stone] at (101.000,11.000) {$b=3/5$};
+\node[inner sep=1pt,anchor=west,font=\small] at (218.000,141.000) {\textbf{The shift hits a boundary}};
+\path[fill=ocean!9] (281.667,44.000) rectangle (352.333,113.000);
+\draw[draw=stone,dashed,line width=.55pt] (281.667,44.000) -- (281.667,113.000);
+\draw[draw=stone,dashed,line width=.55pt] (352.333,44.000) -- (352.333,113.000);
+\draw[draw=rulegray,line width=.55pt] (227.000,99.000) -- (406.000,99.000);
+\fill[stone] (281.667,99.000) circle (2.70pt);
+\fill[stone] (352.333,99.000) circle (2.70pt);
+\draw[draw=rulegray,line width=.55pt] (227.000,64.000) -- (406.000,64.000);
+\fill[ember] (281.667,64.000) circle (2.70pt);
+\fill[ember] (352.333,64.000) circle (2.70pt);
+\node[inner sep=1pt,anchor=center,font=\footnotesize,text=ink] at (281.667,31.000) {$1/3$};
+\node[inner sep=1pt,anchor=center,font=\footnotesize,text=ink] at (352.333,31.000) {$1$};
+\node[inner sep=1pt,anchor=center,font=\footnotesize,text=stone] at (317.000,11.000) {$b=2/3$};
+\end{tikzpicture}
+\caption{Each row shows one arithmetic progression of possible upper bounds for a crossed price. Hitting the shaded open interval proves a strict power saving. The lower row in each panel is shifted by $b$. At $b=2/3$ this equals one full step.}\label{fig:step}
+\end{figure}
+
+\subsection{A reserve of small adjustments}
+
+It remains to prove that $\eta=b$. This will also exclude
+$b=0$ because $\eta\ge\alpha>0$. Suppose $\eta>b$,
+allowing $s=1-b=1$. Take $q_e\in\{0,1\}$ according to
+parity and use $\tau_0=\tau_1=0$. If $|\log(H_0/H_1)|$
+exceeds a sufficiently large constant times $T$, the
+crossed terms are negligible for the initial choice,
+since $H_0H_1/\|P\|^2$ equals the exponential of minus
+this absolute log. Thus $|\log(H_0/H_1)|=O(T)$ along
+the sequence. Each list contains at most $Y^{b+o(1)}$
+entries. Comparing each window maximum with the mean log
+on that window gives
+\begin{equation}\label{outsidefull16}
+    \log H_e=\sum_C\log|e-z|+O(Y^{b+o(1)}).
+\end{equation}
+In fact the error on the outside terms is $O(Yw_e)$
+by the derivative estimate. The omitted list at the other
+end costs $O(m'_{1-e})$ and the list at this end costs
+$O(m'_e T)$ by log integrability in scaled coordinates.
+Subtract each estimate from $\sum_Z\log m_z$.
+The two end lists contribute at most $O(Y^{b+o(1)})$
+to this last sum. It follows that
+\[
+       \sum_C (a_z)_+=Y^{\eta+o(1)},\qquad
+       \sum_C (-a_z)_+=Y^{\eta+o(1)}.
+\]
+
+Set $c=(\eta-b)/4$. Entries with $|a_z|>(s-c)T$
+lie within $O(Y^{-s+c})$ of an end by the triangle
+inequality. Their count is at most $Y^{b+c+o(1)}$
+by maximality of $b$, so they contribute at most
+$Y^{b+c+o(1)}$ in absolute sum. The entries with
+$|a_z|\le Y^{-s+2c}$ contribute at most $Y^{b+2c+o(1)}$.
+The terms between these two cutoffs therefore still
+give $Y^{\eta+o(1)}$ of either sign.
+
+Choose a median of all outside entries. If it is nonpositive,
+choose positive entries between the cutoffs, stopping when
+their total first reaches $KT$ for a sufficiently large fixed
+$K$. If the median is positive do the same with negative terms,
+using absolute values. Choose for each a distinct partner of
+the other weak sign and absolute value $o(1)$. Indeed there
+are at least $|C|/2-o(n)$ such entries after choosing a suitable
+vanishing threshold by $D_++D_-=o(Y)$. Only
+$O_K(TY^{s-2c})=o(Y)$ are needed. We have pairs of absolute
+difference at most $(s-c)T+o(1)$ and total absolute difference
+at least $KT$.
+
+Temporarily omit the pairs, to be given opposite signs,
+and apply the outside assignment to the remaining roots.
+Its bound on $|S_0-S_1|$ is still $C T$ with $C$ independent
+of $K$, since the final number of fractional entries and
+the prescribed total are absolutely bounded.
+The omitted pairs contribute $o(Y)$ to the inverse-square
+condition. They contribute $o(1)$ to the signed log variations
+on the windows, whichever member takes which sign. Indeed
+entries with $|a_z|\le1$ have distances bounded below by a
+positive constant, and their number times $\max w_e$ is
+$o(1)$. There are only $O_K(T)$ other entries in these pairs,
+each staying at distance $\gtrsim Y^{-s+c}$ from the ends.
+
+Start with every pair contributing its negative difference
+to $S_0-S_1$ and reverse one pair at a time. For $K$ large
+the endpoints of this increasing sequence straddle
+$(q_0-q_1)sT$. The steps are at most $2(s-c)T+o(T)$.
+Hence we can make $|t-b|\le s-c$ in the limit.
+This is a strict instance of \eqref{open16}. This proves
+$\eta=b$ and completes Theorem~\ref{resonance16}.
+
+\begin{corollary}\label{extend16}
+Let $E$ be a compact subset of $(0,1)$ disjoint from
+$\{2j/(2j+1): j\ge1\}$. There are $c_E,C_E>0$ such that
+\[
+        K_2(P)\le C_E n^{1/2-c_E}
+      \quad\text{if}\quad \frac{\log\mathcal L(P)}{\log n}\in E.
+\]
+In particular both Theorems~\ref{losssharp} and~\ref{inverse16}
+hold with \emph{any} fixed $0<\delta<2/3$ in their hypotheses.
+For the latter theorem keep the original choices defining
+$Y,\mu,R,A,B,C$.
+\end{corollary}
+\begin{proof}
+Otherwise a sequence in the indicated compact set would
+have $K_2\ge n^{1/2-o(1)}$. Pass to a limiting exponent
+there and use Theorem~\ref{resonance16}. A constant covers
+bounded degrees by the product estimate from integrating
+the log on $I$. This proves the first assertion. Apply it
+to the closed interval from the small positive exponent
+of Theorem~\ref{losssharp} up to any given larger
+$\delta<2/3$. This proves the extension of the limiting maximum
+and the necessity in Theorem~\ref{inverse16}. For sufficiency
+the three conditions themselves imply $\mathcal L=O(\log n)$.
+In fact the median calculation bounds $\sum_C|a_z|$ by
+$O(\log n)$ and keeps those roots a fixed distance from
+both ends. Test at distance $O(1/n)$ of zero away from the
+bounded number of exceptional roots by at least $c/n$,
+using a fixed $c>0$ sufficiently small. Each outside log
+costs at most $|a_z|+O(1/n)$ compared to its preferred
+endpoint. The remaining roots cost only $O(\log n)$ in all.
+The original sufficiency result now applies.
+\end{proof}
+
+
+\section{An exact example with every root distinct}\label{s:example}
+
+Can splitting a tight cluster into distinct roots change the
+coefficient of $\sqrt n$? The following calculation isolates the
+effect of the median term in Theorem~\ref{inverse16}. It also
+gives a finite check that does not use the asymptotic theorem.
+
+Let $p\ge8$ be an integer. Take either $n=2^p$ or $n=2^p+1$,
+and write $k=n-1$ and $q=\lfloor n/2\rfloor$.
+For $\gamma\in[0,4]$ define
+\[
+ \begin{split}
+ L_p&=2\sum_{i=0}^p\frac{3^{-2i-1}}{2i+1},
+           \qquad H=\lfloor k(1+(p+1)L_p)\rfloor,\\
+ r_j&=1+\frac{H+\gamma(2j-k-1)}{k^2},\qquad
+ z_j=\frac{r_j}{1+r_j}\quad(1\le j\le k),\\
+ P(x)&=x\prod_{j=1}^k(x-z_j).
+ \end{split}
+\]
+At $\gamma=0$ there are only two distinct roots. For
+$\gamma>0$ all $n$ roots are distinct, and the diameter of
+the cluster of $k$ roots tends to zero at rate $O(1/n)$.
+The ratios $r_j$ are nondecreasing. Here
+$L_p=\log 2+O(9^{-p})$ by integration of the geometric
+series for $2/(1-t^2)$ up to $t=1/3$.
+
+\begin{prop}\label{cluster16}
+For all sufficiently large $p$, uniformly in the stated range,
+\begin{equation}\label{clusterprice16}
+  K_2(P)=\prod_{j=1}^q r_j,\qquad
+  \frac{K_2(P)}{\sqrt n}=\sqrt{2\mathrm e}\,
+                              \exp(-\gamma/4)+o(1).
+\end{equation}
+A minimizing split takes the $q$ smallest $z_j$ in one
+factor and the remaining roots, including zero, in the other.
+\end{prop}
+\begin{proof}
+We give a finite sufficient test. Suppose $1<r_j<3$ and
+for $E=\{1,\dots,k\}$ and $E=\{q+1,\dots,k\}$ we have
+\begin{equation}\label{ratioE}
+  \prod_{j\in E}r_j\le \mathrm e\sum_{j\in E}(1+1/r_j).
+\end{equation}
+Then $x\prod_{j\in E}(x-z_j)$ has its maximum modulus
+at one. In fact for $x\ge1/2$ we have
+$|x-z_j|\le1-z_j$, since $1/2<z_j<3/4$.
+For $0\le x\le1/2$ divide by the absolute product at one.
+The ratio is bounded by
+\[
+ \left(\prod_{j\in E}r_j\right)x
+          \exp\left(-x\sum_{j\in E}1/z_j\right)\le1
+\]
+by \eqref{ratioE}. The remaining factor has maximum modulus
+at zero since every $z_j>1/2$. The proposed split thus has
+cost $\prod_{j\le q}r_j$. For any split test the factor without
+the zero at zero and the factor with it at one. The first
+contains at least $q$ roots and hence the price is at least
+the same product. This proves the finite assertion.
+
+Put $h=1+(p+1)\log 2=\log(2\mathrm e k)+O(1/k)$.
+Uniformly we have $r_j=1+(h+O(1))/k$. More precisely
+$\sum_j(r_j-1)=H/k=h+O(1/k)$. Therefore
+\[
+ \sum_j\log r_j\le \log(2\mathrm e k)
+                 -\frac{h^2}{2k}+O(h/k),\qquad
+ \log\left(\mathrm e\sum_j(1+1/r_j)\right)
+              =\log(2\mathrm e k)+O(h/k).
+\]
+This proves \eqref{ratioE} for the full list. For the
+shorter list the left side of \eqref{ratioE} is $O(\sqrt k)$
+and the right side has order $k$. Finally
+\[
+   \sum_{j\le q}\log r_j
+         =qH/k^2-\gamma q(k-q)/k^2+O(h^2/k)
+         =\tfrac12\log(2\mathrm e n)-\gamma/4+o(1).
+\]
+This gives \eqref{clusterprice16}.
+\end{proof}
+
+In Theorem~\ref{inverse16} these lists have a single endpoint
+entry at zero, $C(A,B)=\sqrt{2\mathrm e}$, and
+$M_0/(4n)\to1$. We have $\mathcal L=\sum_j\log r_j=O(\log n)$.
+The imbalance $b(C)$ tends to zero because
+$V(\{0\})=\mathrm e^{-1}$ and $\mu\sim2n$.
+The sum of absolute deviations of $\log r_j$ from a median
+tends to $\gamma/2$, by replacing each log by $r_j-1$
+at total error $O(h^2/k)$. Thus \eqref{identity16} gives
+exactly the same coefficient. The individual displacements
+vanish and the effect on the limiting cost persists, as shown in
+Figure~\ref{fig:ratios}.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=1pt,y=1pt,text=ink,line cap=round,line join=round,font=\small]
+\node[inner sep=1pt,anchor=west,font=\small] at (3.000,157.000) {\textbf{Normalized optimum $K_2/\sqrt n$}};
+\node[inner sep=1pt,anchor=west,font=\small] at (229.000,157.000) {\textbf{Loss before the split}};
+\draw[draw=rulegray,line width=.55pt] (24.000,34.000) -- (191.000,34.000);
+\node[inner sep=1pt,anchor=east,font=\footnotesize,text=stone] at (20.000,34.000) {$0$};
+\draw[draw=rulegray,line width=.55pt] (24.000,72.000) -- (191.000,72.000);
+\node[inner sep=1pt,anchor=east,font=\footnotesize,text=stone] at (20.000,72.000) {$1$};
+\draw[draw=rulegray,line width=.55pt] (24.000,110.000) -- (191.000,110.000);
+\node[inner sep=1pt,anchor=east,font=\footnotesize,text=stone] at (20.000,110.000) {$2$};
+\draw[draw=rulegray,line width=.55pt] (24.000,129.000) -- (191.000,129.000);
+\node[inner sep=1pt,anchor=east,font=\footnotesize,text=stone] at (20.000,129.000) {$2.5$};
+\node[inner sep=1pt,anchor=center,font=\footnotesize,text=stone] at (24.000,22.000) {$8$};
+\node[inner sep=1pt,anchor=center,font=\footnotesize,text=stone] at (65.750,22.000) {$10$};
+\node[inner sep=1pt,anchor=center,font=\footnotesize,text=stone] at (107.500,22.000) {$12$};
+\node[inner sep=1pt,anchor=center,font=\footnotesize,text=stone] at (149.250,22.000) {$14$};
+\node[inner sep=1pt,anchor=center,font=\footnotesize,text=stone] at (191.000,22.000) {$16$};
+\draw[draw=ink,line width=1pt] (24.000,119.307) -- (44.875,120.526) -- (65.750,121.340) -- (86.625,121.860) -- (107.500,122.163) -- (128.375,122.346) -- (149.250,122.457) -- (170.125,122.519) -- (191.000,122.555);
+\fill[ink] (24.000,119.307) circle (1.80pt);
+\fill[ink] (65.750,121.340) circle (1.80pt);
+\fill[ink] (107.500,122.163) circle (1.80pt);
+\fill[ink] (149.250,122.457) circle (1.80pt);
+\fill[ink] (191.000,122.555) circle (1.80pt);
+\node[inner sep=1pt,anchor=west,font=\footnotesize,text=ink] at (194.000,122.555) {$0$};
+\draw[draw=ocean,line width=1.45pt] (24.000,86.396) -- (44.875,86.850) -- (65.750,87.179) -- (86.625,87.402) -- (107.500,87.535) -- (128.375,87.617) -- (149.250,87.669) -- (170.125,87.699) -- (191.000,87.717);
+\fill[ocean] (24.000,86.396) circle (1.80pt);
+\fill[ocean] (65.750,87.179) circle (1.80pt);
+\fill[ocean] (107.500,87.535) circle (1.80pt);
+\fill[ocean] (149.250,87.669) circle (1.80pt);
+\fill[ocean] (191.000,87.717) circle (1.80pt);
+\node[inner sep=1pt,anchor=west,font=\footnotesize,text=ocean] at (194.000,87.717) {$2$};
+\draw[draw=ember,line width=1.45pt,dash pattern=on 4pt off 2pt] (24.000,66.101) -- (44.875,66.240) -- (65.750,66.359) -- (86.625,66.448) -- (107.500,66.502) -- (128.375,66.538) -- (149.250,66.561) -- (170.125,66.575) -- (191.000,66.583);
+\fill[ember] (24.000,66.101) circle (1.80pt);
+\fill[ember] (65.750,66.359) circle (1.80pt);
+\fill[ember] (107.500,66.502) circle (1.80pt);
+\fill[ember] (149.250,66.561) circle (1.80pt);
+\fill[ember] (191.000,66.583) circle (1.80pt);
+\node[inner sep=1pt,anchor=west,font=\footnotesize,text=ember] at (194.000,66.583) {$4$};
+\node[inner sep=1pt,anchor=center,font=\footnotesize,text=ink] at (107.500,3.000) {$p=\log_2 n$};
+\draw[draw=rulegray,line width=.55pt] (239.000,34.000) -- (406.000,34.000);
+\node[inner sep=1pt,anchor=east,font=\footnotesize,text=stone] at (235.000,34.000) {$0$};
+\draw[draw=rulegray,line width=.55pt] (239.000,67.929) -- (406.000,67.929);
+\node[inner sep=1pt,anchor=east,font=\footnotesize,text=stone] at (235.000,67.929) {$5$};
+\draw[draw=rulegray,line width=.55pt] (239.000,101.857) -- (406.000,101.857);
+\node[inner sep=1pt,anchor=east,font=\footnotesize,text=stone] at (235.000,101.857) {$10$};
+\draw[draw=rulegray,line width=.55pt] (239.000,129.000) -- (406.000,129.000);
+\node[inner sep=1pt,anchor=east,font=\footnotesize,text=stone] at (235.000,129.000) {$14$};
+\node[inner sep=1pt,anchor=center,font=\footnotesize,text=stone] at (239.000,22.000) {$8$};
+\node[inner sep=1pt,anchor=center,font=\footnotesize,text=stone] at (280.750,22.000) {$10$};
+\node[inner sep=1pt,anchor=center,font=\footnotesize,text=stone] at (322.500,22.000) {$12$};
+\node[inner sep=1pt,anchor=center,font=\footnotesize,text=stone] at (364.250,22.000) {$14$};
+\node[inner sep=1pt,anchor=center,font=\footnotesize,text=stone] at (406.000,22.000) {$16$};
+\draw[draw=ink,line width=1pt] (239.000,82.413) -- (259.875,87.394) -- (280.750,92.272) -- (301.625,97.083) -- (322.500,101.847) -- (343.375,106.586) -- (364.250,111.311) -- (385.125,116.026) -- (406.000,120.737);
+\fill[ink] (239.000,82.413) circle (1.80pt);
+\fill[ink] (280.750,92.272) circle (1.80pt);
+\fill[ink] (322.500,101.847) circle (1.80pt);
+\fill[ink] (364.250,111.311) circle (1.80pt);
+\fill[ink] (406.000,120.737) circle (1.80pt);
+\node[inner sep=1pt,anchor=center,font=\footnotesize,text=ink] at (322.500,3.000) {$p=\log_2 n$};
+\end{tikzpicture}
+\caption{Even degrees $n=2^p$. The three curves on the left have $\gamma=0,2,4$ from top to bottom. On the right the three losses are indistinguishable at this scale, so only the curve at $\gamma=0$ is drawn. Points at even $p$ are independently checked in the data files.}\label{fig:ratios}
+\end{figure}
+\section{What was checked}\label{s:scope}
+
+At $n=65{,}536$, for example, the exact products give
+\[
+\begin{array}{c|ccc}
+  \gamma&0&2&4\\ \hline
+  K_2(P)/\sqrt n&2.3304039689&1.4135921067&0.8574574839
+\end{array}
+\]
+with error less than $10^{-10}$, rounded down.
+For $p=8,10,12,14,16$, both choices of $n$ and
+$\gamma=0,2,4$, we check the finite hypotheses
+\eqref{ratioE} by integer arithmetic. One program computes
+the exact reciprocal sums and uses the first seventeen
+terms of the series for $\mathrm e$. A second program
+replaces every $1/r_j$ by $1/r_k$ in the lower estimate
+and uses $\mathrm e>2.71828$. The latter inequality follows
+already from summing the terms through $1/11!$.
+It also checks both decimal endpoints by squaring and
+clearing denominators. At each input the root at zero,
+the arithmetic progression specifying all other roots
+and the number selected specify the exact split. The
+polynomial identity holds by construction.
+
+\newpage
+The \href{https://github.com/nazeeh111/open-physics/tree/main/problems/parallel-qsp/limits}{finite calculations}
+use the standard Python library. Two Lean files check parts of the argument.
+\href{https://github.com/nazeeh111/open-physics/blob/main/problems/parallel-qsp/lean/PQSP/Spacing.lean}{Spacing}
+covers the integer progression argument, its boundary example,
+the four-price comparison and elementary inequalities for
+linear factors.
+\href{https://github.com/nazeeh111/open-physics/blob/main/problems/parallel-qsp/lean/PQSP/Cluster.lean}{Cluster}
+proves the finite test in Proposition~\ref{cluster16} for
+lists of real ratios. It proves the factor identity in modulus,
+the interval bounds and a matching lower bound for every
+balanced partition. Both parities are included. These proofs
+take the site and product inequalities as hypotheses. The
+numerical checks, compactness, estimates for harmonic fields
+and asymptotic arguments lie outside this formalization.
+
+This paper does not give an effective cutoff in
+Theorem~\ref{cutresult16}, a numerical value of $C_*$ or a
+constant-times-square-root bound without a restriction on
+$\mathcal L$. Proving or disproving that last bound remains
+a separate problem. Theorem~\ref{intermed16} and the two-end
+geometry show what a sequence violating it would have to do
+at intermediate powers.
+
+\section*{Acknowledgments}
+The application is due to Martyn, Rossi, Cheng, Liu and
+Chuang. The weighted formula, the existing finite-support
+analysis and the loss statistic are used as credited above.
+Generative AI assisted with the mathematical development,
+software, formal proofs, figures, exposition and internal
+checks. An independent AI check supplied the example at
+the end of Section~\ref{s:lists}, which distinguishes useful
+witnesses from exact minimizers. The preprint has not
+received external peer review.
+
+\clearpage
+\begin{thebibliography}{99}
+\small\raggedright\setlength{\itemsep}{3pt}
+\bibitem{Join}
+N.~Abdul-Hadi, \emph{A near-linear bound for two-thread polynomial factorization in parallel quantum signal processing}, preprint, 2026.
+\href{https://github.com/nazeeh111/open-physics/blob/536c3c14b8a15c47b053b3267def0b40667c08a2/problems/parallel-qsp/paper/endpoints.pdf}{Archived version}.
+
+\bibitem{Packets}
+N.~Abdul-Hadi, \emph{Sharp costs and short optimality certificates for parallel quantum signal processing}, preprint, 2026.
+\href{https://github.com/nazeeh111/open-physics/blob/374dffa8048b5105f17a4c570d3d8b337301e0d7/problems/parallel-qsp/paper/packets.pdf}{Archived version}.
+
+\bibitem{Leading}
+N.~Abdul-Hadi, \emph{Sharp constants for balanced polynomial factors at finitely many root locations}, preprint, 2026.
+\href{https://github.com/nazeeh111/open-physics/blob/374dffa8048b5105f17a4c570d3d8b337301e0d7/problems/parallel-qsp/tradeoffs/leading/leading.pdf}{Archived version}.
+
+\bibitem{Profiles}
+N.~Abdul-Hadi, \emph{Quantitative bounds for endpoint profiles of balanced polynomial factors}, preprint, 2026.
+\href{https://github.com/nazeeh111/open-physics/blob/374dffa8048b5105f17a4c570d3d8b337301e0d7/problems/parallel-qsp/tradeoffs/profiles/profiles.pdf}{Archived version}.
+
+\bibitem{Cutoff}
+N.~Abdul-Hadi, \emph{Length and location cutoffs for weighted polynomial factors}, preprint, 2026.
+\href{https://github.com/nazeeh111/open-physics/blob/374dffa8048b5105f17a4c570d3d8b337301e0d7/problems/parallel-qsp/tradeoffs/cutoff/cutoff.pdf}{Archived version}.
+
+\bibitem{Circle}
+N.~Abdul-Hadi, \emph{The sharp degree exponent for balanced polynomial factors on an interval}, preprint, 2027.
+\href{https://github.com/nazeeh111/open-physics/blob/374dffa8048b5105f17a4c570d3d8b337301e0d7/problems/parallel-qsp/paper/circles.pdf}{Archived version}.
+
+\bibitem{Front}
+N.~Abdul-Hadi, \emph{Many balanced factors of polynomials with complex roots}, preprint, 2027.
+\href{https://github.com/nazeeh111/open-physics/blob/374dffa8048b5105f17a4c570d3d8b337301e0d7/problems/parallel-qsp/tradeoffs/frontier/frontier.pdf}{Archived version}.
+
+\bibitem{Borwein}
+P.~B.~Borwein, \emph{Exact inequalities for the norms of factors of
+polynomials}, Canad. J. Math. \textbf{46} (1994), 687--698.
+\doi{10.4153/CJM-1994-038-8}.
+
+\bibitem{Martyn}
+J.~M.~Martyn, Z.~M.~Rossi, K.~Z.~Cheng, Y.~Liu and I.~L.~Chuang,
+\emph{Parallel quantum signal processing via polynomial factorization},
+Quantum \textbf{9} (2025), 1834. \doi{10.22331/q-2025-08-27-1834}.
+\arx{2409.19043}.
+
+\bibitem{PR}
+I.~E.~Pritsker and S.~Ruscheweyh, \emph{Inequalities for products of
+polynomials I}, Math. Scand. \textbf{104} (2009), 147--160.
+\arx{1307.5455}.
+\end{thebibliography}
+\end{document}

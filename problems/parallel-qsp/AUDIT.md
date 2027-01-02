@@ -1,12 +1,22 @@
 # What the checks establish
 
+## A leading constant under a bound on the loss
+
+The [paper](paper/loss.pdf) proves a variational formula over finite endpoint lists and proves that a maximum exists. Its proof does not supply an effective bound on the list lengths or a computed value of the maximum. The condition in Theorem 1.1 is on the cost of making every linear factor separate. The result is for one exact balanced split.
+
+The [source archive](paper/arxiv/loss.tar.gz) was compiled in two fresh directories. The PDFs agreed byte for byte. Every page was inspected, including all eight figures. The bibliography has ten cited items. Programmatic checks verified the internal PDF destinations and the seven versioned repository links. Separate internal AI readings of the monic estimate and half-line bound led to clarifications and the counterexample distinguishing the sublists used in the upper bound from the exact minimizers. The later estimates, including the localization and spacing argument, were checked internally. The manuscript has had no external peer review.
+
+The [growing-support calculation](limits/) checks 30 finite instances with two programs that use different lower bounds for the derivative sum. [Nine regression tests](software/test_midpoints.py) and [a separate arithmetic check](software/profile_arithmetic.py) exercise damaged data, 3,807 small labelled choices and 74,271 rational progression cases. These checks concern finite implications.
+
+The [Lean library](lean/) at this release reports 290 declarations with standard kernel dependencies. [Spacing](lean/PQSP/Spacing.lean) and [Cluster](lean/PQSP/Cluster.lean) add 30. The second proves the finite optimality test, including the continuous upper bound and comparison against every legal partition in the list model. The asymptotic estimates and data files are outside Lean.
+
 ## Interior probes and spectral windows
 
 The [14-page paper](paper/probes.pdf) and its [source archive](paper/arxiv/probes.tar.gz) were built twice from the packaged LaTeX, with identical output and no diagnostics from [the build checker](paper/build.py). I inspected every rendered page, checked the four figures and followed the 58 PDF destinations programmatically. The bibliography has 14 cited items, including six versioned repository links. The [benchmark](probes/) gives explicit coordinates, rational maxima for both factors and the full polynomial, and continuous error bounds against a Gaussian in squared eigenvalue.
 
 Two independent internal AI reviews addressed the mathematics and the implementation. The first contributed the compactness argument in Section 3.4. The second found that a separate bracket replay accepted a mapping in place of a score list, a helper could round integer inputs, and a neutral combination was missed. The repaired readers require the documented list shapes and exact arithmetic, and the constructor tries all neutral types. [Twelve tests](software/test_probe.py) include the counterexamples. All fourteen exact certificates passed the revised reader and a [separate calculation](probes/check.py) using the cheapest required changes. The latter was also retested in Z-Factor.
 
-The [Lean library](lean/) now reports 260 declarations. [Probes](lean/PQSP/Probes.lean) adds 29, including sufficient optimality tests for odd row size and total score zero. The two interval maxima are hypotheses of these tests. The packet inequality is a separate theorem. The fourteen JSON certificates are checked separately by Python. The ideal trial comparisons assume the normalization and word dictionary in Section 5. No device was measured. The preprint has had no external peer review.
+At that release the [Lean library](lean/) reported 260 declarations. [Probes](lean/PQSP/Probes.lean) adds 29, including sufficient optimality tests for odd row size and total score zero. The two interval maxima are hypotheses of these tests. The packet inequality is a separate theorem. The fourteen JSON certificates are checked separately by Python. The ideal trial comparisons assume the normalization and word dictionary in Section 5. No device was measured. The preprint has had no external peer review.
 
 ## Unrestricted two-factor exponent
 

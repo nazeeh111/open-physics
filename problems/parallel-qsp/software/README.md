@@ -4,6 +4,10 @@ Run the commands here from `problems/parallel-qsp/software/`. The programs use t
 
 ## Choose a method
 
+- For a zero at one end and the remaining roots near the midpoint, see [the finite product test](../limits/). The programs `profile_samples.py` and `profile_verify.py` independently check the stated progression family. The latter uses a simpler sufficient condition for the two maxima at one.
+
+- For nonreal sites with two interior peaks, see [the two-probe certificate](../probes/). It can prove the optimum when a single count constraint or one multiplier misses it. A check of the winning rows on the full interval is essential.
+
 - For two factors with $1+a^2+h\ge 4a^2+2|a|$ at every quadratic $(x-a)^2+h$, try [endpoint ratios](../ratios/). The program `ratio_split.py` combines equal integer scores. Its independent reader certifies the best cost bracket by exact arithmetic. The scores may be arbitrary.
 - For two factors and rational projections and squared heights, the [lift method](../lift/) tries two sorts before branching on counts. It proves exact minimizing allocations on 16 heat filters including one with 2,046 different quadratic factors. The independent reader can also check a sufficient geometric condition for the sharp exponent. Use `--exact` for an optimality claim. The [small window](../lift/other/window.json) exercises interior maxima and resumption.
 

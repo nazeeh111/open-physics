@@ -16,6 +16,23 @@ The first error probability with zero unassisted quantum capacity satisfies **$0
 
 The result improves [Osman's lower bound](checks/osman/README.md) by about $7.68\times10^{-7}$ in total error probability. It leaves the sign at $0.24365$ open.
 
+## Two channels that rule out every stabilizer basis
+
+[All-length entropy bound](biased/main.pdf) · [The two exact tests](biased/README.md) · [Coding theorem](graph/main.pdf) · [Strong converse and checks](graph/README.md)
+
+The following Pauli laws lie outside the antidegradable set. Their probabilities are ordered as $I,X,Y,Z$.
+
+| Law | Pauli probabilities | Upper bound on coherent information |
+|---|---|---|
+| One absent Pauli error | $(20199,2,0,19799)/40000$ | $-(3/800000)^n S(\rho)$ |
+| All four probabilities positive | $(275137475,49,1,274862475)/550000000$ | $-(1/440000000)^n S(\rho)$ |
+
+The bounds hold at **every block length** $n$ for any input $\rho$ diagonal in the joint eigenbasis of a maximal family of commuting Pauli operators. The basis may entangle all $n$ qubits and the distribution may be arbitrary. Every mixed input in this class gives strictly negative coherent information.
+
+A second paper shows that codes built from any subset of one such basis have exactly the stabilizer capacity on every memoryless Pauli channel. Above this rate their Bell fidelity decays exponentially, even with an unrestricted decoder. For both laws in the table this applies at **every positive rate**.
+
+Either channel would settle the existence question if the zero-capacity proof extended to arbitrary inputs. A reliable isometric code of growing dimension $D$ would need to occupy at least $D^{2-o(1)}$ vectors in every stabilizer basis. The two **unrestricted** capacity signs remain open.
+
 ## Can one input certify quantum capacity?
 
 [Read the 23-page paper](occupancy/main.pdf) · [Receiver test and checks](occupancy/README.md) · [Restrictions on one codeword](letters/README.md)
@@ -109,6 +126,7 @@ A useful test must say which inputs or measurements it covers. These companion p
 
 | Question | Answer | Paper |
 |---|---|---|
+| Does entanglement across many outputs imply transmission? | No. At one quarter total error the capacity is zero, yet a noisy W state remains a fixed distance from mixtures of products on groups of sublinear size. The proof locates the sharp noise threshold for this input. | [Collective spins](fluctuations/README.md) · [PDF](fluctuations/main.pdf) |
 | Can most random stabilizer codes transmit at the proposed noise? | At 60,000 sites encoding 9,000 qubits, all but at most a $2^{-10}$ fraction of check spaces allow 8,192 equal receiver marginals. The paper also gives finite-length expansions for stabilizer transmission to either output in specified noise ranges. | [Random codes](random/README.md) · [PDF](random/main.pdf) |
 | Can a single symmetric codeword prevent reliable transmission? | Yes. At the proposed noise it limits Bell fidelity to below $0.915332$ at every length from two onward. The second vector and recovery may be arbitrary. | [One codeword](letters/README.md) · [PDF](letters/main.pdf) |
 | Which observables approximate a reliable decoder? | With exponentially small Bell error, every sublinear Pauli degree captures exponentially little of a decoded traceless unitary in the norm weighted by the receiver state. | [Pauli degree](modular/README.md) · [PDF](modular/main.pdf) |

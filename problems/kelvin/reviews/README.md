@@ -4,6 +4,16 @@ The [joint replay](../results/replay.txt) ran all arithmetic groups in 12,702.3 
 
 Separate automated readers received fixed sets of files and checked specific questions. Their most important findings and the ensuing changes are collected below. Some calculations were reimplemented, others were read or replayed, and some independent reruns were incomplete. These are AI-assisted technical checks. There has been no independent human peer review. A reader of an earlier draft did not thereby review a repair.
 
+## Local comparisons and insertions
+
+Two implementations checked the [nodal field certificate](../investigations/patchfields/README.md). The [independent calculation](../investigations/patchfields/independent.md) reconstructs the fan incidence, exact volume adjustment, flux integrals and divergence bound. Three damaged data tests were rejected. Both implementations obtained the same full flux interval and separate component bound. A further test kept joint coefficients on 749 cases. The paper uses the separate bounds.
+
+The [radial window](../investigations/roundwindow/radial.py) was replayed. A separate reader checked the transform, tail, interpolation, range estimates and final radius, and compared selected coefficients at higher precision. The [linear defect comparison](../investigations/orientation/README.md) had separate readings for the edge matching, first variations, patch estimates and unlabelled limit. Revisions specify the sum over neighboring patches and use closed supports near omitted cells. The marked estimate and local recovery are hypotheses.
+
+For the [insertion study](../investigations/partialsearch/README.md), four geometry and polynomial scripts and the separate numerical comparison were replayed. Independent quadrature tests seven selected tuples. It does not establish numerical optimality on the entire grid. Two readers checked the cluster inequalities and geometric signs. The text now requires local additivity of perimeter when grouping infinitely many pieces.
+
+For the [Gaussian method ceiling](../investigations/adaptive/ceiling.pdf), a separate reader checked the dual bound, both end ranges and the division into 404 panels. The exact replay matched [the recorded table](../investigations/adaptive/ceiling.txt).
+
 ## The two sampling tables
 
 The first formulation used a constant clock rate. Both the [expanding spherical sample](../investigations/multiscore/README.md) and the [table comparison](../investigations/transportclock/README.md) preserve the required winning probabilities in their respective sampling laws. A reader checked that the upper test for optimizing the balanced table applies Jensen’s inequality to the weighted average on each panel. The proof now specifies that average. The optimization is a tool for lower bounds.
@@ -28,7 +38,7 @@ The [cubic proof](../investigations/cubic/README.md) is independent. Two readers
 
 ## Edge estimates and contact geometry
 
-The [boundary comparison](../investigations/interior/boundary.md) was replayed for the area integrals, the edge samples and the new elimination. Review identified the need for explicit axial, distortion and parameter assumptions. The [terminal calculation](../investigations/interior/terminal.pdf) reproduced all 399 panels with its shared coefficient inputs. The alternate regular-edge argument still requires the stated derivative estimate. The existence of a regular stationary solution remains an input.
+The [boundary comparison](../investigations/interior/boundary.md) was replayed for the area integrals, the edge samples and the new elimination. Review identified the need for explicit axial, distortion and parameter assumptions. The [terminal calculation](../investigations/interior/terminal.pdf) reproduced all 399 panels with its shared coefficient inputs. The [new reference construction](../investigations/interior/construction.md) includes the fourth-order interval check on 3,109 panels. A repeat agreed throughout. The signed control gave overlap at 132 entries and disjointness on sign reversal at 115. A review identified a separate check needed for unshifted points, now included on 144 panels. The existence of a regular stationary solution remains an input.
 
 For the [388-cell comparison](../investigations/alternates/README.md), a separate calculation reconstructed incidence from face rings and confirmed the neighborhood counts. The [contact rigidity study](../investigations/contactnets/README.md) was checked on its 64 charts, 1,504 crossings and 184 winding tests. Its topological conclusions require the stated local and large-scale hypotheses.
 
