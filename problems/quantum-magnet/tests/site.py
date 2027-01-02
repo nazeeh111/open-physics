@@ -11,7 +11,7 @@ def render():
     files = base+"/blob/main/problems/quantum-magnet/paper/"
     bundle = "https://raw.githubusercontent.com/nazeeh111/open-physics/main/problems/quantum-magnet/quantum-magnet.zip"
     anchors = re.findall(r'href="\.\./paper/([a-z]+)\.pdf"', html)
-    require(set(anchors) == set(MODELS) and len(anchors) == len(MODELS)+1, "preprint links")
+    require(sorted(anchors) == sorted([*MODELS,"screening","incidence"]), "preprint links")
     require(all((ROOT/"paper"/(s+".pdf")).is_file() for s in anchors), "missing paper")
     public = html.replace('href="../paper/', 'href="'+files)
     intro = "Read the main proof</a>"

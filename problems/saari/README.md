@@ -2,7 +2,7 @@
 
 **Can gravity change the shape of a system while keeping its overall spread exactly fixed?**
 
-[Illustrated guide · 26 pages](paper/inertia.pdf) · [Four derivatives of shape](paper/shape.pdf) · [The 32nd derivative](paper/observation.pdf) · [Ordered masses](paper/hierarchy.pdf) · [Exact near misses](paper/contact.pdf) · [Four-body manuscript · 160 pages](paper/saari-four.pdf) · [Proof map](notes/geometry/README.md) · [Lean 4](lean/README.md) · [Reproduce the work](VERIFY.md)
+[Illustrated guide · 26 pages](paper/inertia.pdf) · [Affine relations](paper/affine.pdf) · [Four derivatives of shape](paper/shape.pdf) · [The 32nd derivative](paper/observation.pdf) · [Ordered masses](paper/hierarchy.pdf) · [Exact near misses](paper/contact.pdf) · [Four-body manuscript · 160 pages](paper/saari-four.pdf) · [Proof map](notes/geometry/README.md) · [Lean 4](lean/README.md) · [Reproduce the work](VERIFY.md)
 
 [![Four unequal masses moving about their center of mass. The orange edge shortens by 12.07 percent while the change in scalar inertia rises to 1.122 times ten to the minus nine.](visualization/tetrahedron.gif)](visualization/README.md)
 
@@ -15,6 +15,16 @@
 **Proposed proof for independent review.** The argument allows unequal masses, flattened configurations and arbitrary angular momentum. The [manuscript](paper/saari-four.pdf) combines algebraic geometry, local expansions and exact polynomial calculations. Lean verifies the mechanical reductions and several separate theorems. The algebraic argument between those reductions still requires mathematical review and has no complete Lean verification.
 
 **Five or more bodies remain open here.** No counterexample is claimed. The near miss shows why a short sequence of derivatives or a very accurate numerical integration cannot decide the general question.
+
+## When does an affine prediction fail?
+
+[![A six-body orbit where a fixed relation breaks before the change appears in scalar inertia](visualization/six.gif)](notes/affine/six.md)
+
+The open circle is the position of body 4 predicted from bodies 1, 2 and 3 using their initial affine relation. The prediction is exact through three derivatives. **It fails at order four, two orders before the spread changes.** The [interval calculation](notes/affine/six.md) follows the motion until the prediction misses by almost one length unit while scalar inertia changes by less than one percent.
+
+For any fixed positive masses and a generic spatial configuration of **five or more** bodies, the [proposed proof](paper/affine.pdf) rules out constant inertia if all affine relations are preserved. From six bodies on it forces pure scaling without assuming constant inertia. A [separate linear test](notes/affine/rank.md) is verified in [Lean 4](lean/Saari/AffineTest.lean). The paper also studies [complex force cancellation](notes/affine/spatial-forces.md) when those relations can change.
+
+[Explore the proof and its limits](notes/affine/README.md) · [Source, Lean and checks](paper/affine-source.zip) · [Replay the results](VERIFY.md#fixed-affine-relations-and-complex-forces)
 
 ## A single-instant test in Lean
 

@@ -142,6 +142,30 @@ theorem plane_spatial (hn : 2 ≤ n) (sol : SolutionOn G m S q v)
   letI : Nontrivial (Fin n) := Fin.nontrivial_iff_two_le.mpr hn
   exact (sol.rotating_of_plane hI a b c hb hplane).angular_velocity
 
+/-- A single rank test for a Newtonian motion keeping fixed affine relations. -/
+theorem affine_rank {d : ℕ} (hn : 2 ≤ n) (sol : SolutionOn G m S q v)
+    (hI : ∀ r ∈ S, inertia m (centered m (q r)) = I)
+    (b : Fin n → R3) (R : Fin d → Fin n → ℝ)
+    (hR : ∀ k, (∑ i, R k i) = 0 ∧ (∑ i, R k i • b i) = 0)
+    (hA : ∀ r ∈ S, ∃ (A : R3 →ₗ[ℝ] R3) (z : R3), Function.Injective A ∧
+      ∀ i, q r i = A (b i) + z)
+    {t : ℝ} (ht : t ∈ S)
+    (hrank : Function.Injective (Saari.Secants.weight (AffineTest.allowed m b)
+      (AffineTest.measure G m b R) (Saari.Secants.diagonal (AffineTest.lengths (q t))))) :
+    ConstantAngularVelocity m S q v := by
+  letI : Nontrivial (Fin n) := Fin.nontrivial_iff_two_le.mpr hn
+  exact (sol.rotating_of_affine_test hI b R hR hA ht hrank).angular_velocity
+
+#print axioms Saari.Secants.coeff_diag
+#print axioms Saari.Secants.coeff_identity
+#print axioms Saari.Secants.zero_step
+#print axioms Saari.Secants.constant
+#print axioms AffineTest.rel_acceleration
+#print axioms AffineTest.measure_zero
+#print axioms AffineTest.squares_mem
+#print axioms SolutionOn.rotating_of_affine_test
+#print axioms affine_rank
+
 theorem two_spatial {m : Fin 2 → ℝ} {q v : ℝ → Fin 2 → R3}
     (sol : SolutionOn G m S q v) (hI : ∀ r ∈ S, inertia m (centered m (q r)) = I) :
     ConstantAngularVelocity m S q v :=

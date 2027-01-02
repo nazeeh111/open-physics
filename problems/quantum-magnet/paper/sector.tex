@@ -1,0 +1,1496 @@
+% Compile with pdfLaTeX, three passes.
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage{microtype,tikz}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{definition}{Definition}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\ad}{ad}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\R}{\mathcal R}
+\newcommand{\LL}{\mathcal L}
+\DeclareMathOperator{\rank}{rank}
+
+
+\title{A long-lived qubit in a rare thermal sector}
+\author{}
+\date{1 January 2027}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+How much can the cost of preparing a Gibbs state tell us
+about passive quantum storage? We construct a periodic
+four-dimensional commuting model with two properties.
+Its Gibbs state has a superpolynomially accurate approximation
+by a mixture of local circuits of polylogarithmic depth.
+Nevertheless one can store a qubit entangled with a reference
+for time exponential in the linear size under a complete
+single-site heat bath. The encoder selects a rare control
+sector at subextensive but divergent free-energy cost.
+For this model on odd tori we also bound the optimal lifetime
+from both sides. Its logarithm divided by $bL$ tends to four
+as the dimensionless check strength $b$ and the side $L$ both
+grow. The construction uses four spatial dimensions throughout.
+\end{abstract}
+
+An ordered control changes which set of checks is charged.
+A color permutation on odd cycles makes one choice rare
+without introducing a size-dependent coupling. The logical
+carriers in that sector are those of the four-dimensional
+toric code \cite{4d}. We compare a circuit description of
+the bulk of the equilibrium state, in the spirit of \cite{h},
+with a channel experiment in a selected sector. A related
+question is the mixing time within a logical sector
+\cite{sector}. Our preparation ensemble allows global classical
+randomness. It gives no bound on the cost of sampling the
+classical labels or cooling into the chosen sector.
+
+The example tests a possible shortcut to a thermal impossibility
+theorem. Small absolute trace error in a preparation can hide
+all the weight of a metastable sector. A conclusion about
+arbitrary encoders needs control on the sector they occupy.
+Neither the four-dimensional geometry nor the preparation
+cost here suggests a three-dimensional device.
+
+
+\section{A shallow trace approximation can omit a long-lived sector}
+\label{sec:tracesector}
+
+The accuracy of an equilibrium preparation and the free energy
+available to a memory encoder play different roles.  We give a
+commuting example in which a shallow circuit may leave out a set
+of control configurations of very small Gibbs probability.
+An encoder can choose that set deliberately.  The local bath
+then takes exponentially long to erase a qubit there.
+
+\begin{theorem}\label{thm:tracesector}
+There is a fixed translation-invariant finite-range commuting
+interaction on four-dimensional periodic boxes of odd side $L$,
+with a fixed finite dimension per site, having the following
+properties.  Write $N=L^4$, $H=(\log L)^2$, and let $\tau$
+be the Gibbs state in dimensionless energy units.  The statements
+hold for all sufficiently large odd $L$.
+\begin{enumerate}
+\item There is a state $\xi$ with
+\[
+ \|\xi-\tau\|_1\le e^{-cH},\qquad
+ \xi\le (1+e^{-cH})\tau,\qquad
+ D(\xi\|\tau)\le e^{-cH}.
+\]
+It is an exact classical mixture of outputs of bounded-range
+unitary circuits on product inputs.  The gates may depend on
+the entire classical draw.  Depth $O(H^{12})$ suffices, and
+each input cell influences only a ball of radius $O(H)$,
+common to all branches, of volume $m=O(H^4)$.
+\item With independent, energy-resolved, full single-site
+Pauli noise at rates $a(x)=(1+e^x)^{-1}$ for energy increase
+$x$, a passive qubit has recovered Bell overlap at least
+$1-e^{-cL}$ through time $e^{cL}$.  Its initial joint deficit
+$D_*=D(\rho_{SR}\|\tau\otimes\rho_R)$ is $\Theta(L^2)$.
+\end{enumerate}
+There is also a simpler family for \emph{all} large $L$ in
+which just one spatially uniform field depends on size.  It
+has the same conclusions with $D_*=\Theta(H)$ and
+$\|\xi-\tau\|_1=e^{-\Theta(H)}$.
+\end{theorem}
+
+Here the trace norm has no factor of $1/2$.
+Both constructions use arbitrary classical randomness in the
+preparation, with no quantum postselection or discarded outputs.
+There is no positive lower comparison $\xi\ge a\tau$.
+The examples concern growing causal volumes and an encoder
+whose total free energy grows.  They leave the question at
+fixed causal volume separate.  In particular the cost in the
+field example grows on the scale of the logarithm of the inverse
+trace error.
+
+\subsection{The interaction and its classical labels}
+
+Use the cubical torus $(\mathbb Z/L)^4$ with positively oriented
+coordinate cells.  The root of a cell is its initial vertex.
+All chains below have coefficients in $\mathbb F_2$, so adding
+sets means symmetric difference.  Each vertex carries a control
+spin $c_x=\pm1$, a four-valued color $t_x$ stored in two qubits,
+and two species of qubits on the six plaquettes rooted there.
+Call the species data and auxiliary.  All these spins are
+physical and noisy, with dimension $q=2^{15}$ per site.
+Classical variables in a Hamiltonian denote diagonal operators.
+
+For an edge $e$ let $A_e(P)$ be the product of $P$ on the
+plaquettes incident on $e$.  For a cube $u$ let $B_u(Z)$ be
+the product of data $Z$ on its boundary.  Subscripts $\mathrm d$
+and $\mathrm a$ specify the species.  With $P_x^\pm=(1\pm c_x)/2$
+and $x(e)$ the root, take
+\begin{align}
+ K={}&-J\sum_{\langle x,y\rangle} c_xc_y+h\sum_x c_x
+       +K_{\rm col}-b\sum_u B_u(Z) \notag\\
+ &-b\sum_e\left[
+     P_{x(e)}^+ A_e(X_{\mathrm d})
+       +P_{x(e)}^- A_e(Z_{\mathrm a})\right].
+ \label{eq:traceham}
+\end{align}
+The first sum counts every nearest-neighbor bond once.
+The constants $b$ and then $J$ will be sufficiently large.
+In the field example take $K_{\rm col}=0$ and $h=H/N$.
+For the fixed interaction take $h=0$.  In each plane parallel
+to the first two axes, use
+\[
+ K_{\rm col}=-g\sum_{x,\ j=1,2}
+ \mathbf 1\{c_x=c_{x+e_j}\}
+ \mathbf 1\{t_{x+e_j}=\pi^{\mathbf 1\{j=1,\ c_x=+\}}t_x\}.
+\]
+The sum covers all planes.  The permutation $\pi$ interchanges
+two colors and fixes the other two.  Choose $g$ large and
+fixed before choosing $J$.  Thus in a plus region a horizontal bond
+rewards a permuted color match.  In a minus region it rewards
+an ordinary match.  Every term in \eqref{eq:traceham} commutes
+with every other one.  In particular an edge and a cube have
+either zero or two common plaquettes in the two checks.
+
+Record $c,t$ and the signs of \emph{all} the checks, including
+ones whose coefficients vanish.  The syndrome is the set of
+negative signs.  Write $s$ for the data edge syndrome, $z$
+for the data cube syndrome viewed as dual edges, and $s'$ for
+the auxiliary edge syndrome.  The possible values of $s,s'$
+are the boundaries of plaquette sets on the primal torus.
+The possible values of $z$ are such boundaries on the dual
+torus.  All combinations are allowed with the same multiplicity.
+
+Indeed a data $Z$ error on a plaquette set changes $s$ by
+its boundary, and a data $X$ error changes $z$ by the dual
+boundary.  The relations among the edge checks are exactly
+the kernel of the transpose of the plaquette boundary map.
+The cube checks have the dual description.  There are no
+further mixed relations since a Pauli product equal to a
+scalar must have both its $X$ and $Z$ exponents zero.
+Expanding the projector for the independent positive checks
+gives positive rank by the trace of the identity term.
+The error operations give equal ranks for every allowed pair.
+With $\partial_j$ the boundary map on $j$-cells, the number
+of encoded qubits in the positive data sector is
+\[
+ 6N-\operatorname{rank}\partial_2-
+                \operatorname{rank}\partial_3=6 .
+\]
+This is the dimension of second homology.  To see the count,
+split the cellular chain complex of a circle into cancelling
+pairs and one generator in each of degrees zero and one.
+In the tensor product of four copies the surviving degree-two
+generators correspond to the six choices of two axes.
+The auxiliary signs follow directly by evaluating $Z$ checks
+on computational words.
+
+Let $\nu$ be the Gibbs law of all these labels and $\nu_0$
+the law with $h=0$, keeping the same $K_{\rm col}$.
+Conditional on $c$, the three syndromes and the colors
+are mutually independent.  Write $E_\pm$ for the edges whose
+roots have the indicated sign.  The weight of $s$ is
+proportional to
+\[
+                w(s)=e^{-2b|s\cap E_+|}.
+\]
+The corresponding charged sets for $s'$ and $z$ are $E_-$
+and all dual edges, respectively.  In particular the two
+edge partition factors are interchanged under $c\mapsto-c$.
+We will also use their classical representation.  Up to
+constants independent of $c$, they are the product of
+\[
+ Z(E)=\mathbb E_u\exp\!\left(b\sum_{e\in E}
+                             \prod_{p\supset e}u_p\right),
+                    \qquad E=E_+,E_- ,
+\]
+using two independent fields of fair plaquette signs.
+Their sign syndromes are uniform on the boundary space
+before weighting, since a linear map has fibers of equal size.
+
+\subsection{Control walls and the two sectors}
+
+A wall bond joins unequal controls.  Connect two wall bonds
+when their endpoints are within graph distance $R_0=20$
+of one another, using the minimum over endpoints.  A wall
+is a connected component for this adjacency.  For a vertex
+set $D$ let $\delta D$ be the set of bonds crossing it.
+Every prescribed cut satisfies
+\begin{equation}\label{eq:tracecut}
+ \nu_0\{\delta D\text{ consists of wall bonds}\}
+       \le e^{-\kappa|\delta D|},\qquad
+                   \kappa=2J-4\log2 .
+\end{equation}
+There is no dependence on $b$ or $g$ in this cost. Take the
+smaller of $D$ and its complement, write $k=|\delta D|$ and
+compare each control word in the event with the word flipped
+on $D$. The control interaction gains $2Jk$ and the map on
+words is injective.
+
+In the classical edge partition sum exchange the two plaquette
+fields at roots in $D$. An edge term is preserved except possibly
+when a plaquette root and the edge root are separated by the cut.
+For a bond $\{x,x-e_j\}$ this affects at most the three outgoing
+edges at $x$ in the other directions. Delete those at most $3k$
+factors on both sides, leaving identical products. Restoring a
+factor $e^{b\chi}$, with $\chi$ a product of field signs, multiplies
+the sum by $\cosh b+\sinh b\,\mathbb E\chi$, between $\cosh b$
+and $e^b$. Indeed each present factor has nonnegative binary
+Fourier coefficients, so their product does too and
+$\mathbb E\chi\ge0$. The ratio costs at most $2^{3k}$.
+
+For the colors first drop the newly eligible cut bonds after
+flipping, a lower bound on the new weight. Inside $D$ relabel
+colors by $\pi$ on alternate first coordinates. All original
+bonds then agree in the two sums except possibly horizontal
+bonds internal to $D$ on the chosen periodic seam. The seam
+can be chosen with at most $|D|/L$ such bonds. To see that
+$|D|/L\le k$, averaging $|D\mathbin{\triangle}(D+y)|$ over
+translations gives $2|D|(1-|D|/N)\ge|D|$, while telescoping
+the coordinate shifts bounds each difference by $Lk$.
+Expand the remaining eligible factors as
+$1+(e^g-1)\mathbf 1\{\text{match}\}$. For the same set of
+selected bonds each connected component has either four or
+two consistent colorings. Its path permutations are generated
+by $\pi$, whose two fixed points always work. Only components
+meeting a changed seam bond can have different counts in the
+two sums. Thus the color ratio costs at most $2^k$. Combining
+both estimates proves \eqref{eq:tracecut}.
+
+Each wall separately has even parity around every elementary
+plaquette, by the choice of adjacency.  It is a cut exactly
+when its four parities along the fundamental cycles vanish.
+In that case integration along a path from a fixed origin is
+independent of the path, since plaquettes and fundamental
+cycles generate the cycle space.  A nonzero parity requires
+at least $L^3$ bonds, by evaluating it on parallel lines.
+For a small fixed $\delta_0>0$ a wall $\gamma$ of size
+$k<\delta_0 L$ lies in a box of diameter at most $C_0 k$
+by connectedness.  Its parities vanish by testing lines
+outside the box.  Write $\gamma=\delta D_\gamma$, using the
+unique filling empty outside the box, enlarging it by one
+layer if needed.  Thus $|D_\gamma|\le C_1 k^4$.  Fix
+$\delta_0$ small enough that all such boxes and their
+two-layer enlargements have diameter less than $L/500$ for
+large $L$.
+
+The number of connected bond sets of size $k$ is at most
+$4N C_2^k$, by a traversal of a doubled spanning tree
+in a bounded-degree graph.  For some $a>0$ and
+$1\le u\le \delta_0 L$ this gives
+\begin{equation}\label{eq:tracewalls}
+ \nu_0\{\text{a wall has size at least }u\}
+                        \le C N e^{-a u}.
+\end{equation}
+Indeed every individual cut is covered by \eqref{eq:tracecut}.
+If any wall has nonzero parity, there is a nonempty minimal
+zero-sum collection of such walls, since the whole disagreement
+set is a cut.  A minimal dependence in $\mathbb F_2^4$ uses
+at most five vectors.  The union is a cut and its size is
+at least $L^3$.  Counting up to five connected sets and
+summing \eqref{eq:tracecut} bounds this event by
+$e^{-\Omega(L^3)}$ for sufficiently large $\kappa$.
+
+If every wall has size below $\delta_0 L$, flipping all its
+fillings (with multiplicity modulo two) leaves a constant
+spin.  Denote the two resulting events by $G_+$ and $G_-$,
+according to this constant, called the background sign.
+Flipping one prescribed small filling deletes exactly its
+wall and preserves the background sign.  In particular,
+for any prescribed collection of distinct small walls,
+\begin{equation}\label{eq:tracecondition}
+ \nu_0\{\gamma_1,\ldots,\gamma_j\text{ occur as walls}
+             \mid G_\pm\}
+       \le \exp\!\left(-\kappa\sum_i|\gamma_i|\right).
+\end{equation}
+Apply the injection for \eqref{eq:tracecut} successively
+to those fillings, each of which is the smaller side of its
+cut.  The image remains in the same conditioning event.
+This estimate has no inverse probability of the chosen sector.
+
+The small fillings are nested or disjoint.  Indeed, the
+indicator of a second filling is constant on all endpoints
+of a given wall.  Otherwise a path of length at most $R_0$
+between successive bonds in that wall would meet the second
+wall.  Starting outside both boxes, a path can therefore
+change either of the two membership bits only at one fixed
+value of the other.  If both bits can first change at zero,
+the two sets are disjoint.  If one requires the other bit
+to be one, that set is contained in the other.  Requiring
+both bits to be one before either can change is impossible.
+Two disjoint maximal fillings are more than $R_0$ apart,
+since a path between them crosses both walls.  All vertices
+of the minority sign lie in these maximal fillings.
+
+\subsection{Paths through the minority regions}
+
+We record a path estimate for two uses below.
+Suppose that outside the maximal fillings a prescribed
+collection of $j$ marked bonds, at fixed controls, has
+probability at most $e^{-a_0 j}$.  This means a joint
+bound on all $j$ marks, with no independence required.
+A path may use marked bonds and may travel freely inside
+the fillings or across their boundaries.  Under
+$\nu_0(\cdot\mid G_\pm)$ the probability of such a path
+of diameter at least $L/100$ is $e^{-\Omega(L)}$ if
+$a_0,\kappa$ are sufficiently large.  The same argument
+allows a two-layer enlargement of the fillings or paths
+on a translated lattice of bounded offset with marks
+on the corresponding bonds.
+
+Here are the counting details.  For a path between distant
+points retain every marked bond with both endpoints outside
+the enlarged regions.  Replace every visit to a region,
+including its entry and exit, by the entire wall of the
+underlying maximal filling.  A crossing bond of an enlarged
+region lies within a bounded distance of the original wall.
+The same is true of a crossing on a translated lattice,
+using nearest lattice vertices to define membership.
+Thus the retained marks and whole walls form a connected
+set for a fixed, possibly enlarged, adjacency distance.
+Endpoint portions inside regions lose at most $2L/500$
+in the endpoint separation.  A single region cannot
+contain the whole path.  Consequently the set has at least
+$c_0 L$ distinct labels, allowing separate types for marks
+and wall bonds.  A fixed candidate with $j$ marks and $k$
+wall bonds costs at most $e^{-a_0j-\kappa k}$ by conditioning
+on the controls and then using \eqref{eq:tracecondition}.
+The wall bonds in the candidate specify the component
+collection by their original adjacency.  There are at most
+$CN C_3^{j+k}$ connected candidates at that size.  Summing
+proves the estimate.
+
+For data in $G_+$ the edge marks are the charged defects
+of $s$.  For any $T\subseteq E_+$ and $V$ the binary
+space of plaquette boundaries,
+\begin{equation}\label{eq:tracecoset}
+ \nu_0(T\subseteq s\mid c)
+ \le e^{-2b|T|}\,
+       \frac{\sum_{v\in V+T}w(v)}{\sum_{v\in V}w(v)}
+ \le e^{-2b|T|}.
+\end{equation}
+For the first inequality toggle $T$.  For the second,
+each one-bit factor of $w$ has nonnegative coefficients
+in the basis $1,(-1)^x$, so all binary Fourier coefficients
+are nonnegative.  Summing over $V$ retains just the
+characters trivial on $V$, multiplied by $|V|$.
+A translate can only change their signs.  The dual
+syndrome satisfies the same estimate on every bond.
+All edges with both endpoints outside the maximal fillings
+are charged in $G_+$.  Applying the path estimate, and the
+ordinary connected-set count for the dual lattice, gives
+\begin{equation}\label{eq:tracesyn}
+ \nu_0\{\max(d(s),d(z))\ge L/100\mid G_+\}\le e^{-c_1 L},
+\end{equation}
+where $d$ is the largest component diameter under ordinary
+edge connectivity, zero for an empty syndrome.
+To choose the constants, fix the geometric
+adjacencies and $\delta_0$, take $b$ and, when used, $g$
+large, and then take $J$ large enough for all the counts.
+
+\subsection{Why the plus sector is rare}
+
+First consider the size-dependent field.  At $h=0$ the
+edge partition factors give spin-flip symmetry, so each
+$G_\pm$ has probability $1/2+O(e^{-a'L})$.  With probability
+$1-e^{-\Omega(L)}$ the sign of the magnetization agrees
+with the background sign and its absolute value is at
+least $N/2$.  For this, put $\lambda=L^{-3}$ and let $U$
+be the sum of $|D_\gamma|$ over small walls.  Expand the
+product of $1+(e^{\lambda|D_\gamma|}-1)$ over the walls
+that occur.  Summing over prescribed collections by
+\eqref{eq:tracecut} gives
+\[
+ \mathbb E_{\nu_0}e^{\lambda U}
+ \le\exp\!\left(4N\sum_{1\le k<\delta_0 L}
+ C_2^k e^{-\kappa k}(e^{\lambda C_1 k^4}-1)\right)
+ \le e^{\lambda N/8}.
+\]
+The last step uses $\lambda k^4\le\delta_0^3 k$ and
+$e^x-1\le xe^x$ for $x\ge0$, increasing $J$ if needed.
+Thus $\nu_0(U>N/4)\le e^{-L/8}$.  Use \eqref{eq:tracewalls}
+for the remaining large-wall event.
+
+Tilting by $e^{-h\sum_x c_x}$ with $h=H/N$ changes
+probabilities, including probabilities conditional on
+either $G_\pm$, by factors between $e^{-2H}$ and $e^{2H}$.
+The typical minus and plus weights just obtained give
+\begin{equation}\label{eq:tracebias}
+        \tfrac13 e^{-2H}\le\nu(G_+)
+               \le 3e^{-H}+e^{-\Omega(L)}.
+\end{equation}
+In fact the normalizer is at least $e^{H/2}/3$ and a
+typical plus configuration has weight at most $e^{-H/2}$
+in the tilt.
+
+For the fixed interaction suppose now that $L$ is odd.
+The small filling estimates and \eqref{eq:tracesyn}
+are unchanged.  We show
+\begin{equation}\label{eq:tracefixed}
+              \nu(G_+)=e^{-\Theta(L^2)} .
+\end{equation}
+In the color partition sum at fixed $c$ expand each eligible
+bond factor as $1+(e^g-1)\mathbf 1\{\text{match}\}$.
+An eligible bond has equal endpoint controls and direction
+$1$ or $2$.  Call the selected bonds open.  In each connected
+component of open bonds a starting color determines all the
+others.  There are four consistent choices, except that
+in a plus component with an odd horizontal winding cycle
+there are just two.  Indeed horizontal steps apply $\pi$,
+and on an odd torus their number on a closed path has
+the parity of its winding in the first direction.
+
+For $c\in G_-$ all plus components are confined to small
+boxes.  Every open component then has four choices.
+At fixed $c$ the expansion defines a probability law on
+open subsets $O$ with weights
+$(e^g-1)^{|O|}4^{\#\text{components}}$, including isolated
+vertices.  Conditional on the other bonds, the probability
+of closing an eligible bond is at most $4/(e^g+3)$,
+since opening it merges at most two components.  For
+$-c$ the same expansion loses a factor of two per open
+component containing a cycle of odd horizontal winding.
+Write $W$ for their number over the $L^2$ planes.
+All noncolor factors in the controller marginal agree for
+$c$ and $-c$.  Consequently
+\begin{equation}\label{eq:tracecolors}
+ \frac{\nu(G_+)}{\nu(G_-)}
+       =\mathbb E[2^{-W}\mid G_-],
+\end{equation}
+where the expectation first draws controls and then the
+open bonds just described.
+
+In a given plane consider the dual edges crossing bonds
+outside $O$, including ineligible bonds.  If this dual graph
+has no homologically nonzero cycle modulo two, the open
+cycles span the two-dimensional homology of the plane.
+Indeed otherwise a nonzero linear combination of the two
+seam crossings vanishes on every open cycle.  On the open
+graph this bond function is the difference of a vertex
+function, obtained by integrating along paths.  Subtracting
+that difference on the whole plane gives a nontrivial
+closed bond function supported on the unused edges, hence
+a nontrivial dual cycle.  Moreover cycles representing two
+independent classes have mod-two intersection one, as
+seen on the coordinate loops.  They must lie in the same
+open component.  Every cycle in another component pairs
+to zero with both, so is trivial.  Such a plane therefore
+contributes exactly one to $W$.
+
+A nonzero dual cycle has diameter at least $L/100$.
+Apply the path count in $G_-$ to these planar dual paths.
+Identify each dual vertex with the lower corner of its
+square and enlarge every maximal filling by two layers.
+A dual step between outside vertices crosses a bond with
+both endpoints in the minus background, hence an eligible
+bond.  Its mark is that it was closed.  The conditional
+closure bound gives a joint cost at most
+$[4/(e^g+3)]^j$ for $j$ prescribed eligible closures, by
+successive conditioning.  This proves that except with
+probability $e^{-\Omega(L)}$ all planes contribute exactly
+one.  In particular \eqref{eq:tracecolors} is at least
+$(1-e^{-\Omega(L)})2^{-L^2}$.
+
+For the matching order in the exponent, suppose at least
+$L^2/2$ planes have a nonzero dual cycle.  Take a connected
+set of labels from the path count in each such plane,
+retaining each wall at most once per plane.  The sum of
+their sizes is at least $c_2L^3$.  A closed-bond mark belongs
+to just one plane.  A wall of size $k$ can occur only in
+planes within a fixed distance of some bond of the wall,
+since the path must enter or leave its enlarged filling.
+Thus it can occur in at most $C k\le C L$ planes.
+The union contains at least $c_3 L^2$ distinct labels.
+Every connected component of that union has size at least
+$c_0 L$.  For total size $n$ the number of possibilities
+is at most
+\[
+    2^n C_4^n(CN)^{n/(c_0 L)}\le C_5^n .
+\]
+Here we ordered the components, chose a composition of
+$n$, and counted each connected set from an anchor.
+Each union pays the same joint bound as before for its
+distinct closures and full walls.  Summation at large
+fixed $g,J$ gives probability $e^{-\Omega(L^2)}$.
+Otherwise $W\ge L^2/2$.  This proves the upper bound
+in \eqref{eq:tracefixed} by \eqref{eq:tracecolors}, and
+\eqref{eq:tracewalls} gives $\nu(G_-)=1-o(1)$, completing
+the lower bound as well.
+
+\subsection{Preparing the retained part of equilibrium}
+
+In either version let $A$ be the control event $G_-$ with
+every wall of size less than $M=\lceil C_6 H\rceil$.
+For a sufficiently large constant $C_6$, the preceding
+estimates and \eqref{eq:tracewalls} give
+$p=\nu(A^c)\le e^{-c_4 H}$, including the factor $e^{2H}$
+in the field version.  In that version
+\eqref{eq:tracebias} gives $p\ge e^{-O(H)}$.
+With $P_A$ the classical projector, set
+\[
+ \xi=\frac{P_A\tau P_A}{1-p}.
+\]
+The two sectors are orthogonal and commute with $\tau$.
+Hence $\|\xi-\tau\|_1=2p$, $D(\xi\|\tau)=-\log(1-p)$,
+and $\xi\le\tau/(1-p)$.  There is no lower comparison
+because $\tau$ is faithful and $p>0$.
+
+An exact preparation ensemble for $\xi$ uses unrestricted
+classical probabilities.  First fix
+the controls in $A$, the colors and the auxiliary
+computational word.  All active data $X$ checks have roots
+in maximal fillings.  Their plaquettes are within one layer
+of those fillings.  Every other data qubit is diagonal in
+the $Z$ basis, so include its word in the classical draw.
+The remaining Hamiltonian splits over the separated
+fillings, since no cube term touches two of their one-layer
+enlargements.  Within a filling the conditional terms are
+commuting Pauli operators on $n=O(M^4)$ qubits.  Conditioning
+on exterior $Z$ entries preserves commutation as none of
+those entries carries an active $X$.
+
+A common eigenbasis can be prepared by $O(n^2)$ arbitrary-pair
+Clifford gates.  Rotate a nonidentity generator to a $Z$
+product, use controlled bit flips to reduce it to a single
+$Z$, and remove that $Z$ from the other commuting generators
+by multiplication.  Recurse on the remaining qubits and
+reverse the resulting circuit.  Include the eigenword in
+the classical draw with its conditional Gibbs probability.
+Work separately in each connected component of the graph
+joining qubits in a common term.  Its edges have bounded
+range, so routing a gate by swaps and undoing the swaps
+costs $O(n)$ gates.  Sequential work in a filling and
+parallel work across fillings give depth $O(M^{12})$.
+Only sites in the same enlarged filling can affect one
+another.  A ball of radius $CM$ about each input site
+therefore covers its physical influence for all branches.
+This is an ensemble description, with no claim of an
+efficient classical sampling algorithm.
+
+\subsection{Storage in the omitted sector}
+
+We finish the proof of Theorem~\ref{thm:tracesector}.
+On every site take the Hermitian Pauli basis $P/\sqrt q$.
+For every energy difference $x$, including zero, use
+the independent jump $\sqrt{a(x)}(P/\sqrt q)(x)$, where
+$(x)$ retains the transitions increasing $K$ by $x$.
+The relation $a(x)=e^{-x}a(-x)$ gives stationarity of
+$\tau$ by pairing opposite transitions.  In particular
+$a(x)\ge e^{-|x|}/2$.  No added drift is needed.
+
+Each site Pauli maps a full label sector to another such
+sector by flipping definite signs and computational bits.
+On any one sector a resolved jump therefore acts as a
+scalar times that Pauli or as zero.  The sum of the
+jump effects $J^\dagger J$ is scalar there as well.
+Thus for an initial classical mixture of sectors the
+Lindblad evolution is exactly a classical jump process
+on the labels with the indicated Pauli operations on the
+state inside them.  This follows also by expanding the
+gain terms in time order between the scalar loss evolutions.
+The label process has stationary law $\nu$ and exit rate
+at most $qN$, since each of the $q^2$ basis elements per
+site contributes at most $1/q$ on a sector.  This argument
+does not require the encoded state to be mixed within
+a sector.
+
+For each connected syndrome component of diameter less
+than $L/100$ choose a deterministic plaquette filling
+inside a contractible box about it, using the same choice
+whenever the component recurs.  This is possible because
+an edge boundary has even degree at every vertex, so
+each component is a cycle, and the box has zero first
+homology.  A box within distance $4L/100$ of any chosen
+vertex in the component suffices.  Correct the primal
+syndrome by a data $Z$ on the chosen faces and the dual
+one by a data $X$ on the corresponding dual faces.
+Call the combined Pauli correction $C_{s,z}$.  For other
+syndromes choose any filling of each full boundary.
+
+Suppose both syndromes before and after a site Pauli have
+only small components.  The logical action of the jump
+between the two corrected descriptions is then trivial.
+More explicitly, with $P_{\rm d}$ the data part of the Pauli,
+\[
+             C_{s_1,z_1}P_{\rm d}C_{s_0,z_0}^\dagger
+\]
+is scalar on the positive data code.  Indeed unchanged
+component fillings cancel.  Every changed component meets
+a fixed neighborhood of the jump, so all its fillings,
+old and new, fit together inside a contractible box.
+The resulting primal and dual surfaces have zero boundary
+and hence are boundaries of three-chains in that box.
+They give products of cube and edge stabilizers, respectively.
+The statement holds for coherent superpositions and for an
+untouched reference.
+
+We check that a trajectory started in $G_+$ rarely leaves
+the range of this argument.  A one-site control flip
+toggles at most eight bonds.  A new wall is assembled from
+those bonds and parts of at most a fixed number $C_7$ of
+old walls if it contains a newly added bond.  This follows
+by counting their neighbors in the bounded-degree bond
+graph.  A wall without any added bond is contained in an
+old wall.  Hence creation of a wall of size at least
+$\delta_0 L$ requires an old wall of size at least
+$c_5 L$ for a fixed $c_5>0$.  When both configurations
+have only small walls their background signs agree.
+The changed walls and their fillings are all near the
+flipped site, within distance less than $L/10$ by the
+choice of $\delta_0$.  Evaluating the corrected background
+far away gives the same value on both sides.
+
+Let $\mathcal B\subset G_+$ consist of labels having a
+wall of size at least $c_5 L$ or a component of either
+data syndrome of diameter at least $L/100$.
+By \eqref{eq:tracecondition}, the connected-set count
+and \eqref{eq:tracesyn},
+\[
+             \nu(\mathcal B\mid G_+)\le e^{-c_6 L},
+\]
+since even in the field version the reweighting costs
+at most $e^{2H}$.  A trajectory starting in $G_+$ cannot
+leave it without visiting $\mathcal B$ first.  In the
+stationary process the incoming flux to $\mathcal B$
+equals the outgoing flux and is at most $qN\nu(\mathcal B)$.
+Counting possible initial membership and subsequent
+entrances and then conditioning the initial labels gives
+\[
+ \Pr_{\nu(\cdot\mid G_+)}
+ \{\mathcal B\text{ is visited by time }t\}
+          \le (1+qNt)\nu(\mathcal B\mid G_+).
+\]
+In particular no inverse probability of a rare control
+sector remains in the final bound.
+
+For the encoder, draw the full labels from $\nu(\cdot\mid G_+)$.
+In the positive data code put the input in one logical qubit
+and take the other five maximally mixed.  Apply
+$C_{s,z}^\dagger$ and take the auxiliary system maximally
+mixed in its specified sign sector, with the controls and
+colors in the drawn words.  No record is needed during
+storage.  At readout measure the data syndromes, correct
+and decode.  Along every trajectory avoiding $\mathcal B$
+this deterministic recovery is exact, because the corrected
+logical action at each jump is scalar.  The last probability
+bound proves the claimed Bell overlap for a sufficiently
+small $c>0$.
+
+Finally, with half a Bell pair as input, the physical
+marginal is exactly the Gibbs state conditioned on $G_+$.
+The initial mutual information with the reference is
+$2\log 2$, since the logical qubit is perfectly recoverable.
+Thus
+\[
+        D_*=-\log \nu(G_+)+2\log 2 .
+\]
+Equations \eqref{eq:tracebias} and \eqref{eq:tracefixed}
+give the two stated costs.  In both cases the cost per
+site vanishes, although the total cost diverges.
+\hfill$\square$
+
+\section{Matching upper bound and the onset of loss}
+\label{sec:sectorclock}
+
+The same membrane that gives a protected logical operation
+also limits the storage time. Here we keep the bath and its
+clock exactly as in Theorem~\ref{thm:tracesector}. Write
+$\Phi_t$ for the storage channel, $d=L^2$ for the number of sites
+on a coordinate plane and $D=q^N$ for the sample dimension. Put
+\[
+ B_L=4b(L+1),\qquad
+ T_L=4q\left(24e^{12b}+e^{B_L}\right).
+\]
+
+\begin{theorem}\label{thm:sectortime}
+For either choice of field and colors, there is an
+entanglement-breaking channel $\Psi_t$ such that
+\[
+ \|\Phi_t-\Psi_t\|_\diamond
+ \le \sqrt{D/\lambda_{\min}(\tau)}\,e^{-t/T_L}.
+\]
+At every fixed positive accuracy this takes time $O(L^4e^{4bL})$.
+In particular the best time for a fixed recovered Bell overlap
+strictly between $1/2$ and $1$ is $\exp(\Theta(L))$ in the
+regimes of Theorem~\ref{thm:tracesector}, allowing arbitrary
+encoders and recoveries.
+\end{theorem}
+
+\begin{proof}
+Use the inner product $\langle U,V\rangle_\tau=\Tr\tau U^\dagger V$
+and induced norm $\|U\|_\tau$. For local commuting Pauli observables
+take all control, color and auxiliary $Z$'s, and all edge and cube
+checks of the data. Denote this list by $\mathcal S$. These
+operators commute with $K$ even when the edge penalty is inactive.
+For each pair of directions $i,j$ there are $d$ parallel logical $Z$
+membranes. Each acts on all $ij$ plaquettes with the other two
+coordinates fixed. There are also $d$ parallel logical $X$ membranes
+on $ij$ plaquettes with $i,j$ coordinates fixed and the other
+two varying. Their boundaries vanish on the primal and dual
+lattices respectively. In either family two translates differ by
+a product of checks, by filling the slab between them. A logical
+$X$ meets a logical $Z$ of its own type on exactly one plaquette.
+The other types use disjoint orientations. Thus one representative
+of each family gives six Pauli pairs on every joint eigenspace
+of $\mathcal S$, whose dimension is $2^6$.
+
+Let $\mathcal M$ be the average of conjugations by the group
+generated by $\mathcal S$ and all twelve logical representatives.
+It measures the joint signs of $\mathcal S$ and outputs the
+normalized identity within each resulting block. In fact the
+average by $\mathcal S$ removes interblock entries and the
+logical Paulis span all matrices on each block. Every generator
+commutes with $K$. Each resolved jump is a Pauli times a diagonal
+function of the $\mathcal S$ signs. Conjugation by a generator
+therefore changes a jump at most by a sign, so $\mathcal M$
+commutes with the dynamics, in both pictures.
+
+For a generator $g$, $(I+\mathrm{Ad}_g)/2$ is an orthogonal
+projection in the weighted inner product. All these projections
+commute, even for anticommuting Paulis, and their product is
+$\mathcal M$. Bound the complement of the product by the sum
+of the complements and average the choice of representatives.
+With $\Gamma$ running over all twelve families including translates,
+\[
+ 4\|U-\mathcal M U\|_\tau^2
+ \le \sum_{g\in\mathcal S}\|[g,U]\|_\tau^2
+   +d^{-1}\sum_\Gamma\|[\Gamma,U]\|_\tau^2 .
+\]
+We give a path comparison that charges only the maximum
+prefix energy. This matters when the temperature also varies.
+Write $g=P_m\cdots P_1$ as elementary one-qubit Paulis, put
+$V_j=P_j\cdots P_1$, $V_0=I$, and assume that the energy of
+\emph{each} label after any prefix is at most its original
+energy plus $B$. For a step $P=P_j$ starting after
+$V=V_{j-1}$, write $\Pi_\lambda$ for the full label projections,
+$\tau=\sum_\lambda w_\lambda\Pi_\lambda$ and
+$x_\lambda=K(P\lambda)-K(\lambda)$ using $K$ also for
+the energy function. The two consecutive prefix bounds give
+\begin{equation}\label{eq:twowayprefix}
+ w_{V^{-1}\lambda}
+ \le e^B\min(w_\lambda,w_{P\lambda})
+ \le 2e^B w_\lambda a(x_\lambda).
+\end{equation}
+
+For clarity, let $D_x=\sum_{x_\mu=x}\Pi_\mu$, including the
+inactive check labels. Then
+$P D_{-x}P=D_x$. We need the comparison
+\begin{equation}\label{eq:pairedjumps}
+ \sum_\lambda w_\lambda a(x_\lambda)
+       \|[P,U]\Pi_\lambda\|_2^2
+ \le 4q\sum_x\|[J_{P,x},U]\|_\tau^2 ,
+\end{equation}
+where $\|\cdot\|_2$ is the Hilbert--Schmidt norm.
+In fact for $x=x_\lambda$, $A=U\Pi_\lambda$ and
+$C=P U P\Pi_\lambda$ one has
+\[
+ \begin{aligned}
+ P[P D_x,U]\Pi_\lambda&=D_x A-C,\\
+ [P D_{-x},U]P\Pi_\lambda&=D_x C-A .
+ \end{aligned}
+\]
+Their difference is $(I+D_x)(A-C)$, of norm at least
+$\|A-C\|_2=\|[P,U]\Pi_\lambda\|_2$. Bound its square by twice
+the sum of squares. The reverse contributions have the same
+weighted sum as the forward ones, by changing $\lambda$ to
+$P\lambda$ and using $w_\lambda a(x)=w_{P\lambda}a(-x)$.
+Including all input projections in each frequency's norm and
+using $J_{P,x}=\sqrt{a(x)/q}\,P D_x$ proves
+\eqref{eq:pairedjumps}. In particular this calculation applies
+to coherences between different energies and labels.
+
+Expand the commutator of the product, use Cauchy--Schwarz and
+apply \eqref{eq:twowayprefix} and \eqref{eq:pairedjumps} to each
+right factor. Left multiplication by a unitary costs nothing.
+Thus
+\[
+ \|[g,U]\|_\tau^2
+ \le m\sum_{j=1}^m\|[P_j,U]V_{j-1}\|_\tau^2
+ \le 8qm e^B\sum_{j=1}^m\sum_x\|[J_{P_j,x},U]\|_\tau^2 .
+\]
+
+For a data check take the six faces of a primal or dual cube.
+Start with three faces meeting at one corner and finish with
+the opposite three. The successive boundary lengths are
+$4,6,6,6,4,0$, so $B=12b$ suffices. Each elementary data $X$
+occurs in four edge checks and each data $Z$ in four cube checks.
+For a membrane, add plaquettes row by row. Every prefix has at
+most $2L+2$ boundary edges. A full band has two interfaces of
+length $L$, and a partial next row adds at most two edges, also
+at the periodic join. Thus $B=B_L$ suffices. Every data $X$ and
+every data $Z$ appears in just one membrane of its respective
+kind. The length $d$ cancels the averaging factor. The remaining
+single-qubit generators commute with $K$. Combining the bounds,
+\[
+ 4\|U-\mathcal M U\|_\tau^2
+   \le 8q(24e^{12b}+e^{B_L})\sum_J\|[J,U]\|_\tau^2 .
+\]
+The last sum includes all jumps. For $U_s=\Phi_s^\dagger U$
+stationarity and the Lindblad product rule give
+\[
+ -\frac{d}{ds}\|U_s\|_\tau^2=\sum_J\|[J,U_s]\|_\tau^2 .
+\]
+Since $\ker\mathcal M$ is invariant, its norm contracts by
+$e^{-t/T_L}$. All estimates hold with an idle reference of
+dimension $D$, using weight $\tau\otimes I/D$. This weighted
+norm is at most the operator norm and at least
+$\sqrt{\lambda_{\min}(\tau)/D}$ times it. Apply the estimate to
+$(I-\mathcal M)U$ with the reference implicit. By operator and
+trace norm duality, testing the diamond norm with a reference of
+the input dimension, this gives the claimed bound for
+$\Psi_t=\mathcal M\Phi_t$. Finally $\|K\|=O(N)$ gives
+$\log(D/\lambda_{\min}(\tau))=O(N)$, and a separable state
+has Bell overlap at most $1/2$.
+\end{proof}
+
+
+\paragraph{A bound independent of the level spacings.}
+One can also remove the dependence on the smallest Gibbs
+weight from the time estimate. Let $r$ be the number of
+distinct energies. For $0<\eta<1$ the diamond error is at most
+$\eta$ after
+\begin{equation}\label{eq:sectorlevels}
+     r T_L \log(2r D/\eta).
+\end{equation}
+Indeed list the energies $E_1<\cdots<E_r$ in increasing order,
+with Gibbs eigenvalues $w_j$ per eigenvector. Work with the
+idle reference of dimension $D$. Each of the $r$ equal time
+intervals contracts the weighted norm on $\ker\mathcal M$ by
+$\delta=\eta/(2rD)$ and contracts operator norm by unital
+complete positivity. Start with an operator of norm at most
+one in the kernel. At step $j$ its residual $Y$ has only
+right columns of energies $\ge E_j$ and still has norm at most
+one. Thus $\|Y\|_{\tau\otimes I/D}\le\sqrt{D w_j}$. In the
+evolved operator $V$, the columns of energies $\le E_j$ have
+operator norm at most
+$\sqrt{D/w_j}\|V\|_{\tau\otimes I/D}\le D\delta$.
+Discard them and use $V\Pi_{>E_j}$ as the next residual.
+Right multiplication by any energy projection preserves the
+kernel since it commutes with the twirling unitaries. After
+$r$ intervals no residual remains. The total discarded error
+is at most $rD\delta$, by operator-norm contraction. Applying
+this to the complement of the twirl costs at most a factor
+of two. Trace duality proves \eqref{eq:sectorlevels}.
+For $h=0$ the disagreement count, the total number of charged
+defects and the number of rewarded color bonds give
+$r=O(N^3)$, independent of the strengths.
+
+\subsection{The initially occupied sector}
+
+For the specified encoding in $G_+$, take one coordinate pair as
+the logical qubit. Let $F_*(t)$ be the best Bell overlap at time
+$t$ over all recovery channels, with no bath record. Write
+$p_+=\nu(G_+)$. In fact
+\[
+ F_*(t)\le \frac14+\frac{3}{4\sqrt{p_+}}\,e^{-t/T_L}.
+\]
+To see this, each of the three initial sample Pauli correlations
+with the transposed reference Pauli is represented in the
+$\tau$ inner product by $P_{G_+}R/p_+$. Here $R$ is the corresponding
+logical Pauli conjugated back by the correction in each syndrome.
+Indeed the conditional state is a corrected Bell pair times
+maximally mixed spectators, with the conditional thermal label law.
+The representing operator has weighted norm $p_+^{-1/2}$ and
+$\mathcal M$ sends it to zero. Apply the weighted contraction of
+Theorem~\ref{thm:sectortime} to the pulled-back recovered Pauli, whose
+operator norm is at most one, and use the four-term Bell projector.
+
+The initial right derivative also has matching exponential order.
+With the exceptional event $\mathcal B$ defined
+in the storage proof, one has
+\begin{equation}\label{eq:sectorflux}
+  (d/64)e^{-B_L}\le -F_*'(0+)
+    \le 2qN\,\nu(\mathcal B\mid G_+).
+\end{equation}
+For each full label the corrected output is a mixture of four
+Bell states with a common spectator state. A recovery gets at most
+the largest of their four weights, attained by a Pauli choice.
+Indeed the four overlaps after any common recovery sum to one
+on the four normalized inputs, since their sum has a maximally
+mixed reference independent of the sample. The labels are
+orthogonal, so one may optimize separately. The resulting finite
+sum of maxima of analytic functions has a right derivative.
+Every label in $G_+$ starts with a strictly positive weight on
+the identity alone. Hence for small enough $t$ at fixed $L$ its
+best choice remains the identity in the corrected frame.
+
+Follow a row-ordered logical membrane from each such label,
+updating only data plaquettes. The controls stay fixed. On
+return to the initial syndrome the product of corrected steps
+is the logical Pauli, up to phase. At least one step changes
+the chosen logical qubit. Each elementary flip can be multiplied
+by any of $2^9$ products of control, color and auxiliary $Z$'s at
+its site, without changing this action or the label rates per
+jump. Their combined rate for energy change $x$ is
+$2^9 a(x)/q=a(x)/64$. At each step the preceding prefix is a
+bijection of labels in $G_+$. Weighting the intermediate label by
+its conditional probability times this rate gives at least
+$e^{-B_L}/128$ times the original label probability, by
+\eqref{eq:twowayprefix}. Summing over the sites of the membrane,
+and then over starting labels, gives at least $e^{-B_L}/128$ for
+the conditional one-jump error flux. The $d$ parallel
+membranes have disjoint sites, and the dual family uses distinct
+Pauli axes, giving the lower bound. For the upper bound use
+the stated correction with no further optimization. A harmful
+single jump starts or ends in $\mathcal B$, since leaving $G_+$
+also requires starting there. Bound the two fluxes by stationarity
+before conditioning. No-jump histories always recover perfectly.
+This proves \eqref{eq:sectorflux} and hence
+$-F_*'(0+)=e^{-\Theta(L)}$ at fixed couplings in the regime
+of Theorem~\ref{thm:tracesector}.
+
+\subsection{What changes if the initial syndrome is empty?}
+
+As a separate test use the fixed interaction, any odd $L\ge3$,
+uniform controls of sign $\sigma$, and a constant color fixed by
+$\pi$. Set $s=s'=z=\varnothing$ and use the same Bell encoding
+on this single label with the identity correction. Denote the
+best overlap by $F_{\sigma,0}(t)$. Now the first nonzero power
+of the failure at fixed size is
+\[
+  1-F_{\sigma,0}(t)=\Theta_L(t^m),\qquad m=(d+1)/2,\quad t\downarrow0.
+\]
+Indeed every nontrivial data logical acts on at least $d$ roots.
+It anticommutes with a logical membrane and hence with every one of
+its $d$ disjoint translates. Correct each data syndrome pair using
+a Pauli supported on the fewest distinct roots. At most $m-1$
+jumps are corrected perfectly, since two such explanations differ
+on fewer than $d$ roots. The failure is at most the upper tail
+$\Pr\{\mathrm{Poisson}(qNt)\ge m\}$.
+
+For a lower bound take one coordinate $Z$ membrane and its
+conjugate $X$ membrane. Within either membrane let $\ell(A)$
+count the nearest-neighbor bonds cut by a subset $A$ of its
+$L$ by $L$ grid. Put $E(A)=2b\ell(A)$ except for the $Z$ membrane
+at $\sigma=-$, where $E(A)=0$. This is the actual energy increment
+on the path applying just the flips in $A$. For each membrane set
+\[
+ u(\varnothing)=1,\qquad
+ u(A)=\frac1{|A|}\sum_{i\in A}
+  u(A\setminus\{i\})\,a\big(E(A)-E(A\setminus\{i\})\big).
+\]
+The probability of exactly the indicated flips, each once, in any
+order and with any of the $2^9$ diagonal decorations above, and no
+other jumps, is at least $e^{-qNt}(t/64)^{|A|}u(A)$. This follows
+by integrating over the ordered times and grouping by the last
+flip. Complementary subsets produce identical final labels and
+orthogonal Bell alternatives, so every decoder loses at least the
+smaller of their probabilities. These trajectory events are
+disjoint across pairs and the two membrane choices. Consequently
+\[
+ 1-F_{\sigma,0}(t)\ \ge\
+ e^{-qNt}\sum_{\text{two membranes}}\sum_{|A|=m}
+   \min\{(t/64)^m u(A),(t/64)^{m-1}u(A^c)\}.
+\]
+All factors $u$ are strictly positive. This proves the claimed
+power, without identifying the full leading coefficient. The
+small-time estimates are for fixed $L$ and give no storage-time
+scaling on their own.
+
+\section{The coefficient of the thermal exponent}
+\label{sec:sectoractivate}
+
+Let $\tau_f$ be the longest time with recovered Bell overlap
+at least $f$, optimized over all encodings and deterministic
+recoveries. Here $1/2<f<1$ is fixed. We use the interaction of
+Theorem~\ref{thm:tracesector} with $h=0$ on odd tori. Times
+are in the specified heat-bath clock.
+
+\begin{theorem}\label{thm:sectoractivate}
+Suppose $J\ge b/2$ and $g\ge0$. For all sufficiently large $b$
+and all sufficiently large odd $L$, uniformly in the strengths,
+\[
+ 4b(L+1)-C L e^{-2b}-C\log L
+ \le \log\tau_f
+ \le 4b(L+1)+C\log L .
+\]
+Consequently $\log\tau_f/(bL)\to4$ whenever both $b$ and $L$
+diverge. At each fixed odd $L\ge3$ under the same hypotheses,
+\[
+          \tau_f=\Theta_{L,f}\!\left(e^{4b(L+1)}\right)
+                             \qquad(b\to\infty).
+\]
+\end{theorem}
+
+The upper bounds follow from \eqref{eq:sectorlevels} and the
+separable Bell ceiling. For the large-size lower bound we retain
+the conditional thermal preparation but specify the logical
+signs when a correction loop is large. This part allows $g=0$,
+even though the rare-sector conclusion needs sufficiently
+large $g$. At fixed size we give a simpler lower bound starting
+from one ground label. Counting all labels in that proof would
+lose an exponential in volume at growing size.
+
+\subsection{Projection to a membrane}\label{sec:areaq}
+
+Use the logical pair of type $(1,2)$. Project a primal plaquette
+set to the $(1,2)$ torus by retaining only faces of type $(1,2)$
+and summing their multiplicities modulo two over coordinates
+$3,4$. This sends its boundary to the analogously projected
+edge set. Indeed every dropped face contributes zero or two
+identical surviving edges. For dual plaquettes use the $(3,4)$
+projection on the dual torus. A site Pauli changes at most
+one projected face in each picture.
+
+For a homologically trivial group $C$ of syndrome components
+there is a filling. Its projection is determined by the projected edges
+up to adding the full projected torus, since any closed face
+set there has equal adjacent entries. The two possibilities
+are realized by multiplying by the relevant logical membrane.
+Choose the projection $A(C)$ of smaller area. This choice fixes
+one logical sign. For a corrected closed primal surface the
+projected bit at any one face is its intersection with a
+transverse $X$ membrane, and the dual statement holds as well.
+Thus vanishing of both corrected projections gives trivial
+action on the selected qubit.
+
+For a projected face set of area $a\le L^2/2$, write $\ell$
+for the length of its boundary. We use
+\begin{equation}\label{eq:sectorarea}
+ a\le L\ell/4,\qquad
+ a=(L^2-1)/2\ \Longrightarrow\ \ell\ge 2L+2 .
+\end{equation}
+If $r$ rows and $s$ columns contain both values, then
+$\ell\ge2(r+s)$. If either count equals $L$, this gives the
+first inequality, and in the second case the other count is
+nonzero because $a$ is not divisible by $L$. Otherwise pure
+rows and pure columns exist and have a common value. At least
+$a$ cells differ from it and are confined to the $rs$
+intersections. Hence $\ell\ge4\sqrt a$, proving both bounds
+since $4\sqrt{(L^2-1)/2}>2L$ and $\ell$ is even.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.50cm,y=.50cm]
+\foreach \addfaces/\shiftx/\areanum/\cutnum in
+  {0/0/10/10,2/8/12/12,3/16/13/12} {
+ \begin{scope}[shift={(\shiftx,0)}]
+ \fill[black!18] (0,0) rectangle (5,2);
+ \fill[black!18] (0,2) rectangle (\addfaces,3);
+ \draw[step=.50cm,thin,black!40] (0,0) grid (5,5);
+ \draw[line width=1.1pt] (0,0)--(5,0) (\addfaces,2)--(5,2);
+ \ifnum\addfaces>0
+  \draw[line width=1.1pt] (0,2)--(0,3)--(\addfaces,3)--(\addfaces,2);
+ \fi
+ \node[below,font=\small] at (2.5,-.15)
+   {$a=\areanum$, $\ell=\cutnum$};
+ \end{scope}
+}
+\draw[->] (5.45,2.5)--(7.55,2.5);
+\draw[->] (13.45,2.5)--(15.55,2.5);
+\end{tikzpicture}
+\caption{A logical membrane projected onto a periodic square
+of side five. Gray cells record the accumulated error, and heavy
+lines count boundary edges once, including those along a seam.
+Adding a partial row costs two extra edges. Between the last
+two masks, the smaller-area correction switches to the complement.
+This identifies a change in the recovered logical sign.}
+\label{fig:sectorcut}
+\end{figure}
+
+\subsection{A larger range of control walls}
+\label{sec:expandedplus}
+
+For this estimate only, enlarge the permitted size of a wall to
+$k<K_*=9L/2$. For sufficiently large $L$ each such wall is a
+cut because $k<L^3$. Its smaller filling $D$ meets at most
+$k/6$ coordinate slices in each direction. In fact a full
+three-dimensional slice is impossible. Some other slice has
+at most $L^3/2$ vertices of $D$ since $D$ is the smaller side.
+At least $L^3/2$ parallel lines would then each supply two
+cut bonds. Every nonempty proper three-dimensional slice has at
+least six internal cut bonds. If it varies in all three directions
+each supplies two, and if it is invariant in one direction any
+mixed line has at least $L$ translates. Thus $D$ has at most
+$(k/6)^4$ vertices, is the unique smaller side and contains
+no full coordinate line.
+
+Use these fillings to define $\widehat G_+$ as for $G_+$.
+The nesting and separation proof is unchanged, since one can
+start outside any two such fillings by the volume bound.
+Deleting prescribed walls preserves the background sign, so
+\eqref{eq:tracecondition} holds on $\widehat G_+$ as well.
+It contains $G_+$, with
+$\nu(\widehat G_+)/\nu(G_+)\le2$ for large $L$ and $b$.
+Indeed under $\widehat G_+$ the probability of any wall of
+size $\ge\delta_0L$ is at most
+$4N\sum_{k\ge\delta_0L} C_2^k e^{-\kappa k}$
+and the original and enlarged fillings agree on smaller walls.
+
+Before a potential control flip, mark all old walls adjacent
+to any of the at most eight toggled bonds, including walls
+containing them. Only a bounded number of walls can be marked.
+If their total size is below $K_*-8$, all new affected walls
+have combined size below $K_*$. The affected old and new fillings
+together cover fewer than $2(K_*/6)^4=2(3/4)^4N$ vertices.
+Evaluate the corrected background outside this union and the
+flipped site. It is unchanged. Consequently leaving
+$\widehat G_+$ requires a prior label at which some site has
+marked total at least $K_*-8$. Call this the control event.
+Counting boundedly many connected walls under $\widehat G_+$
+bounds its probability by
+\[
+ L^{C}\sum_{k\ge K_*-8} C_3^k e^{-bk}
+          \le L^C e^{-4b(L+1)}
+\]
+for large $L,b$, using $\kappa=2J-4\log2\ge b-4\log2$ and
+increasing constants depending only on geometry.
+
+\subsection{Decoding many loops}
+
+In each data syndrome use every homologically trivial component
+as a singleton group. If exactly two other components occur,
+group them together, as their homologies must agree. There
+cannot be just one other component since the whole syndrome is a
+boundary. Within each group choose a filling with the smaller
+projected area from Section~\ref{sec:areaq}. Add the group
+fillings modulo two. When three or more nontrivial components
+occur use any full correction. The small components of
+Theorem~\ref{thm:tracesector} may keep their original box
+fillings, whose projections already have smaller area.
+
+In either syndrome declare an event when
+\begin{enumerate}
+\item at least three components have nonzero homology, or
+\item in the absence of the first case some selection of whole
+groups, using at most $50$ components, has projected fillings
+whose sum modulo two has area at least $(L^2-1)/2$.
+\end{enumerate}
+A jump with neither event on either side preserves the chosen
+logical qubit. Cancel all groups that recur unchanged. Every
+changed component meets an endpoint of a toggled edge, of
+which there are at most $6\cdot4\cdot2=48$ vertices in either
+picture. Including unchanged components whose partner changed
+adds at most two components per side. The two resulting
+projected areas plus at most one projected face of the jump
+sum to less than $L^2$. Since the corrected difference is closed,
+its projection vanishes in both pictures.
+
+\paragraph{Paying for projected edges.}
+For a witness of the first event choose three nontrivial
+components. For the second use the selected components.
+Keep all edges of a selected primal component whose roots are
+outside the maximal fillings in $\widehat G_+$, so these
+edges are charged. For every omitted edge use as labels the
+entire wall of the maximal filling containing its root. For
+dual components retain all edges. Write $m,w$ for the numbers
+of distinct retained edges and wall bonds respectively. Count
+each label only once, even when several components visit the
+same filling. Set
+\[
+                 n=m+w/2 .
+\]
+This is an integer since a cut on the eight-regular torus has
+even size. The probability of a prescribed witness union under
+$\widehat G_+$ is at most
+\begin{equation}\label{eq:sectorpay}
+           e^{-2bm-\kappa w}\le 2^{4w}e^{-2bn}.
+\end{equation}
+Condition on controls where the retained marks are charged
+and use \eqref{eq:tracecoset}, then \eqref{eq:tracecondition}
+for the prescribed walls. Types distinguish retained and wall
+labels, and the wall subset determines the individual walls by
+their original adjacency. Only the union must be counted.
+
+For a recorded filling, every occupied coordinate value along
+one axis costs at least six wall bonds by the slice bound.
+Thus each winding component uses $L$ distinct axial coordinates
+in a winding direction, supported by its retained edges and at
+most $w/6$ additional coordinates. For the first event summing
+over three components gives $n\ge3L$.
+
+For the second event let $i,j$ be the axes of projection,
+and $w_i,w_j$ the wall counts in those directions.
+Every projected vertex met by a filling has a lift in it.
+Through that lift each of the two transverse lines meets the
+cut at least twice. These lines are distinct for distinct
+projected vertices. Therefore all recorded fillings together
+contribute at most $(w-w_i-w_j)/4$ projected vertices,
+each with at most two possible outgoing edges. The perimeter
+of the projected filling sum for \emph{any} subset of the chosen
+groups is at most
+\[
+             m+(w-w_i-w_j)/2\le n .
+\]
+This also bounds the union of their projected boundary supports.
+
+We claim $n\ge2L+2$. Otherwise, if $w>0$, the absence of full
+lines gives $w_i,w_j\ge2$, so every subset perimeter is below
+$2L$. Its smaller area is then at most $L^2/4$ by the pure
+row and column argument. The smaller choices are additive
+modulo two. Indeed for any two projected boundaries and their
+sum, the three smaller fillings have total area less than
+$L^2$ and their sum is closed. They therefore sum to zero.
+The entire chosen sum has area at most $L^2/4$, a contradiction.
+When $w=0$, the \emph{sum} of group perimeters is at most $m$
+by disjointness of the original edges, hence at most $2L$ by
+parity. If one perimeter equals $2L$, all others vanish and
+\eqref{eq:sectorarea} excludes the event. Otherwise the smaller
+areas sum to at most $\sum_C\ell_C^2/16\le L^2/4$, also impossible.
+
+\paragraph{An axis with almost all the edges.}
+In the range $n<9L/4$ some subset of groups must have every row
+mixed or every column mixed. Otherwise each smaller choice has
+area at most $n^2/16<81L^2/256$, and three such areas again sum
+to less than $L^2$. Additivity gives the same contradiction.
+Consequently there are at least $2L$ distinct projected boundary
+edges parallel to one axis, say $i$. Write $e$ for the number
+of retained edges off that axis and $\Delta=n-2L\ge2$. There
+is only one possible outgoing $i$ edge per projected vertex.
+Hence
+\begin{equation}\label{eq:sectorstraight}
+ 2L\le m-e+(w-w_i-w_j)/4,\qquad
+ e+(w+w_i+w_j)/4\le\Delta.
+\end{equation}
+
+\subsection{Counting contours close to the minimum}
+
+Here we detail the entropy estimate. The number of selected
+components is bounded. To count the union of labels, take an
+Euler circuit of each selected component, which is possible
+because every vertex has even degree. Preserve every run of
+retained edges as a separate path, using distinct copies of
+repeated vertices until its two ends are attached to the wall
+trees. In particular a change of pairing at a wall cannot
+divide a retained run. A transition between retained and omitted
+edges gives a contact with a recorded wall. Indeed one root
+is outside the filling, the other inside. At the shared vertex
+the edge whose root is on the opposite side is a crossing bond,
+with that vertex its nonroot endpoint. Distinct transitions
+charge distinct crossing bonds since each edge is traversed
+once and has only one nonroot endpoint. Consecutive omitted
+edges use the same filling by separation. Thus every wall has
+an even number of contacts.
+
+Link each retained run endpoint to its contact bond, regarded
+as a node of the wall. Replace the wall by a spanning tree on
+its bond nodes using the fixed bounded adjacency. Root this tree.
+Use a parent edge once when its child subtree has an odd number
+of contacts, twice otherwise. Every node now has even total
+degree, counting contacts. Retained runs with no transitions
+remain closed, and a wall used only by entirely omitted circuits
+can be toured by doubling its tree. These replacements produce
+at most $50$ connected graphs, since each initial circuit still
+maps into a connected graph. The graphs have Euler tours using
+each retained edge once and in total at most $3w$ other steps.
+Their steps are between a bounded number of choices from
+each labeled vertex or bond. Recording a tour records the
+retained edges and all wall nodes it visits.
+
+This alone gives at most $L^C C_4^n$ possible unions at cost
+$n$, by choosing starting labels and lengths and specifying
+each step. For $n\ge9L/4$ summing \eqref{eq:sectorpay} with
+this count gives at most $L^C e^{-4b(L+1)}$ at large $L,b$.
+
+For smaller $n$ use \eqref{eq:sectorstraight}. In tours
+containing retained $i$ edges, start on such an edge. Mark
+each maximal nonempty run of all other steps between successive
+axial stretches, reading cyclically. Runs containing an
+off-axis retained edge number at most $e$. A pure wall run
+uses two contacts with retained axial edges. When the shared
+vertex is outside the filling, the charged cut bond points out
+of it. There are $w/2$ outward bonds in total, by counting both
+types of directed transition on each periodic line. When the
+shared vertex is inside the filling, the charged bond is the retained
+axial edge pointing in, with at most $w_i/2$ possibilities.
+Thus the total number $k$ of marked runs satisfies
+\[
+                 k\le e+(w+w_i)/4\le\Delta .
+\]
+This count uses the distinct original contact bonds at the
+endpoints, regardless of their new pairing in the Euler tours.
+
+Each axial stretch has only one sign since no retained edge
+is repeated. Mark positions after the axial edges, numbering
+those edges consecutively over all tours. There are at most
+$\binom{3L}{k}$ choices. The lengths of the marked runs,
+their step choices, tours with no axial edge and the signs
+of the axial stretches cost at most $L^C C_5^{\Delta}$ further
+possibilities. Indeed there are at most $e+3w=O(\Delta)$
+nonaxial steps including connectors, and the number of ordered
+compositions of their total is at most exponential in that
+total. The starting labels, lengths and division into boundedly
+many tours cost only a polynomial in $L$.
+
+Absorb the factor $2^{4w}$ of \eqref{eq:sectorpay} into this
+exponential in $\Delta$. With $h=\Delta-2$, the near-minimal
+contribution is bounded by
+\[
+ L^C e^{-4b(L+1)}
+   \sum_{h\ge0}(C_6e^{-2b})^h
+          \sum_{k=0}^{h+2}\binom{3L}{k}
+ \le L^{C'} \exp\!\left[-4b(L+1)+C'L e^{-2b}\right].
+\]
+For the last inequality lower the binomial index by two,
+stopping at zero, at cost at most $(3L)^2$. Sum the geometric
+tail in $h$ for each reduced index and use the binomial theorem.
+
+The bound also covers the control event and larger witnesses.
+The trajectory cannot leave $\widehat G_+$ or change
+the chosen logical qubit before visiting an exceptional label
+in $\widehat G_+$. Count stationary entrances as in the storage proof
+and condition initially on $G_+$. This multiplies the conditional
+exceptional probability by at most $2(1+qNt)$ since
+$\nu(\widehat G_+)/\nu(G_+)\le2$. This gives the claimed
+large-size lower bound.
+
+\subsection{Cooling at fixed size}
+
+Start at a single minimum-energy label. Take all controls plus,
+all colors equal to a fixed point of $\pi$, and all syndromes
+empty. Correct at readout by choosing the smaller projected
+area for the \emph{whole} syndrome in each picture. These two
+choices are independent since one adjusts a primal and a dual
+logical sign. In the accumulated data error, each projected
+area starts at zero and changes by at most one at a jump.
+Failure requires at least one to have passed $(L^2-1)/2$.
+At that area the projected perimeter is at least $2L+2$.
+
+Write $w$ for the number of disagreeing control bonds. If no
+coordinate line is entirely negative, the primal perimeter
+is at most $|s\cap E_+|+w/2$. Indeed for every projected vertex
+with some negative control above it, use the two transverse
+lines through that control. Their four or more cut bonds pay
+for both possible projected outgoing edges there. All other
+contributions are charged. The dual perimeter is at most $|z|$.
+The energy above the minimum is at least
+\[
+               2Jw+2b\big(|s\cap E_+|+|z|\big).
+\]
+
+If an entirely negative coordinate line ever appears, then
+immediately before the first such jump $L-1$ sites of the
+line are negative. From each of those sites all three transverse
+lines have at least two wall bonds. These give $6(L-1)$ distinct
+wall bonds, enough for $L\ge5$. For $L=3$, if only one line
+becomes entirely negative, immediately afterwards its three
+vertices give $18$ transverse wall bonds. If two or more lines
+become entirely negative, take two of them. Immediately before
+the jump their four negative sites give $16$ distinct wall bonds
+along the two remaining axes. Thus every failed trajectory visits
+energy at least $B_L$ above the minimum when $J\ge b/2$.
+
+The ratio of the Gibbs probability of that high-energy event
+to the probability of the initial label is at most
+$|\Lambda|e^{-B_L}$, where $\Lambda$ is the finite set of full
+labels, all of equal block dimension. The initial label is
+outside the event. The stationary entrance argument gives
+failure at most $qNt|\Lambda|e^{-B_L}$. This proves the
+fixed-size lower bound.
+\hfill$\square$
+
+\section{Exact finite checks}
+\label{sec:sectorchecks}
+
+Run \texttt{./run experiments/sector.py} to check the data in
+\texttt{runs/sector.json} with integer and rational arithmetic.
+For the finite examples take $(b,g,J)=(1,4,12)\log2$.
+These values are test inputs, without an assertion that they
+meet a large-size cooling threshold.
+
+\paragraph{Colors and winding.}
+On a $3$ by $3$ periodic plane we enumerated all $4^9$ color
+words, directly counting satisfied bonds. Independently we
+enumerated all $2^{18}$ possible open sets, recording components
+and cycle winding parities. The two calculations agree as
+polynomials in $e^g-1$, both for homogeneous controls and for a
+single reversed control, in each orientation of the background.
+In $75\,460$ open sets the unused dual graph had no cycle of
+nonzero homology. All had exactly one open component with odd
+horizontal winding. For homogeneous controls the ratio of plus
+to minus color weights is
+\[
+ \frac{1181971950226006012883}{2362167414283771021508}
+      =0.5003760\ldots .
+\]
+The full $3^4$ ratio of the two constant control words is its
+ninth power, $0.00196638\ldots$, as the edge factors cancel.
+This compares two specified words and does not sum over walls.
+
+\paragraph{Geometry.}
+Binary elimination of the primal boundary maps gives
+$\operatorname{rank}\partial_2=\operatorname{rank}\partial_3=240$
+at $L=3$ and $765$ at $L=4$, leaving six logical qubits in
+each data code. We checked all translated membrane pairings,
+reduction of their differences to checks and every row-ordered
+prefix. At $L=3$ all $55\,296$ subsets of the individual
+membranes, counting translates and both types, had the predicted
+perimeter. An independent row transfer recurrence on the projected
+torus keeps the least perimeter at fixed area and first and last
+rows, adding the periodic join at the end. At sides $3,4,5$ the
+minimum perimeter at area $\lfloor L^2/2\rfloor$ is respectively
+$8,8,12$. The even side illustrates why the fixed-size proof
+distinguishes parity. For each of the $65\,535$ nonempty subsets
+of a $2^4$ box inside the $3^4$ torus, we checked the transverse
+line count for all twelve choices of projection and direction.
+For all $63\,004$ supports of at most seven edges in the $3$ by
+$3$ projection we enumerated the face masks with boundary inside
+the support. In every case the smaller representatives were
+closed under addition and had areas at most three.
+
+\paragraph{Thermal steps.}
+In a homogeneous zero-syndrome label with fixed-point color,
+we counted all $4^{15}$ one-site Pauli actions, grouping the
+$2^9$ diagonal decorations. Direct boundary columns and an
+independent count on the six edges of the complete graph of
+four directions gave identical energy histograms. For instance
+each selected face toggles its two rooted edge directions and
+two unrooted edges. The total jump intensity per site, including
+scalar jumps, is between $0.555895712$ and $0.555895713$ in
+either background. In \eqref{eq:pairedjumps} an eight-level
+example with permutation $P$ interchanging consecutive even and
+odd labels starting at zero and energies
+$(0,8,3,2,1,9,4,4)\log2$ tests $U=E_{ij}+sP E_{ij}P$ on matrix
+units for $s=0,\pm1$. The largest ratio of the left side to $q$
+times the commutator sum on the right was $2056/901$, so a
+factor one would fail here.
+
+At $L=3$ direct sums over $36\,288$ ordered paths reproduced
+the subset recursion for all complementary four- and five-face
+sets on the chosen pair. For one membrane the sum of $u(A)$ over
+the $126$ five-face choices is
+\[
+ \frac{29266173}{333584701636}\quad\text{when charged},\qquad
+ \frac{63}{16}\quad\text{when inactive}.
+\]
+Both are coefficients in a lower bound for the loss in units
+of $(t/64)^5$. Neither is a fit to a storage lifetime.
+
+\paragraph{Scope.}
+The sharp constants use the stated energy-resolved bath and
+odd periodic sizes. Robustness of the activation coefficient
+under a generic noncommuting perturbation is open. This
+AI-assisted draft is a mathematical benchmark.
+
+\small
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{4d} R. Alicki, M. Horodecki, P. Horodecki and
+R. Horodecki. On thermal stability of topological qubit in
+Kitaev's 4D model. \arxiv{0811.0033}.
+\bibitem{h} M. B. Hastings. Topological order at non-zero
+temperature. \arxiv{1106.6026}.
+\bibitem{sector} T. Bergamaschi, R. Gheissari and Y. Liu.
+Rapid mixing for Gibbs states within a logical sector.
+A dynamical view of self-correcting quantum memories.
+\arxiv{2507.10976}.
+\end{thebibliography}
+\end{document}

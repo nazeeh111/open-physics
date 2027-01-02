@@ -57,5 +57,6 @@ if __name__=='__main__':
     parser.add_argument('--source',default='paper')
     args=parser.parse_args()
     target=ROOT/'work'/'pages';target.mkdir(parents=True,exist_ok=True)
-    data={n:audit(ROOT/args.source/(n+'.pdf'),target) for n in ('screening','domains','cooling','criterion','equilibrium','hierarchy','patterns','persistence','sideinfo')}
+    from verify import MODELS
+    data={n:audit(ROOT/args.source/(n+'.pdf'),target) for n in MODELS}
     (target/'audit.json').write_text(json.dumps(data,indent=2)+'\n')

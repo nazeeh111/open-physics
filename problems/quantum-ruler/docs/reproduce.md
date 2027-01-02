@@ -1,4 +1,17 @@
-# Reproduce Quantum Ruler 1.0.0
+# Reproduce Quantum Ruler
+
+**Revised ladder paper.** The [two-field research supplement](plateau.md#two-fields) is in the [plateau-v2 source](https://github.com/nazeeh111/quantum-ruler/tree/plateau-v2). It requires Python and NumPy. From that checkout run
+
+```sh
+python3 -m tools.two_fields | diff - reports/two-fields.json
+python3 -m tools.check_two_fields
+python3 -m unittest discover -s tests -p test_two_fields.py
+python3 -S -m tools.manuscripts --only plateau
+```
+
+The first comparison should produce no differences. The last command also requires TeX Live. The original software release and its nine-page paper are preserved separately.
+
+## Version 1.0.0
 
 For the complete experiment use the [source release](https://github.com/nazeeh111/quantum-ruler/releases/tag/v1.0.0). The wheel contains the installed instrument, its material parameters and numerical constants. The source also contains the examples, proof reconstruction, papers, atlas and tests. The standalone HTML needs no Python installation.
 

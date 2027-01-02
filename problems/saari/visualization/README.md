@@ -86,3 +86,18 @@ python3 -B render_three.py --check
 ~~~
 
 [three.py](three.py) proves strict shortening of side 2–3 and strict increase in inertia over the whole positive-time interval through 4. It verifies [the numerical samples](three.json) against integer intervals. [render_three.py](render_three.py) verifies the camera, center of mass, physical invariants and chart values before comparing each rendered frame and duration. To regenerate, use `python3 -B three.py --write` and then `python3 -B render_three.py`.
+
+## Predicting the fourth body
+
+[![Six masses and a ring predicting one position from three others](six.gif)](../notes/affine/six.md)
+
+All six dots represent gravitating point masses. The ring predicts body 4 from the initial affine relation involving bodies 1, 2 and 3. It has no mass. The error and the relative change in inertia are computed in three dimensions. The left view uses a fixed orthographic projection, with tails joining previous samples.
+
+Run these checks from `problems/saari`. The [first](six.py) uses integer interval arithmetic and the standard library. The [second](render_six.py) needs Pillow and Matplotlib. It retests the camera, energy, angular momentum, center, prediction and measurements before comparing all frames in RGB and all durations. The original rendering uses the bundled DejaVu and STIX fonts. Different rendering environments can affect exact raster comparison.
+
+~~~sh
+python3 -B visualization/six.py
+python3 -B visualization/render_six.py --check
+~~~
+
+The [66 samples](six.json) run from 0 through 6.5 in steps of 0.1. One step is displayed every 100 milliseconds, with longer pauses at each endpoint. To regenerate the files use `six.py --write` and then `render_six.py` in this directory. The [proof of the initial derivative orders](../notes/affine/six.md) uses the exact equations for the masses and the rotation vector.

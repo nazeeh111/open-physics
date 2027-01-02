@@ -1,0 +1,605 @@
+% Run pdfLaTeX three times. Arithmetic verification: python3 -B quantile.py
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs}
+\usepackage[letterpaper,textwidth=6.22in,textheight=8.95in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Coupling Gaussian clocks to distance in Kelvin's problem},pdfauthor={Open Physics}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\phibar}{\overline\Phi}
+\newcommand{\calK}{\mathcal K}
+\newcommand{\eps}{\varepsilon}
+\allowdisplaybreaks[2]
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\title[Gaussian clocks and distance]{Coupling Gaussian clocks to distance\\ in Kelvin's problem}
+\author{Open Physics}
+\date{1 January 2027}
+\thanks{AI-assisted research draft. The comparison uses the Gaussian
+multi-bubble theorem and the Gaussian coordinate selection argument of
+Novaga and Song. All numerical comparisons use integer enclosures.}
+\subjclass[2020]{49Q20, 52C22, 60G15, 65G30}
+\keywords{Kelvin problem, Gaussian partition, rearrangement, cumulative hazard}
+\begin{document}
+\begin{abstract}
+We prove a full perimeter density greater than $5.172$ for
+arbitrary partitions of three-dimensional space into sets of
+unit volume. In a Gaussian comparison, each label must win a race
+of clocks with a prescribed probability. We couple the ringing
+time to the distance of a Gaussian sample from its center. Earlier
+times give greater weight to nearby labels. The cumulative kernels
+are radially decreasing, so the expected score can still be
+compared to that of a ball by rearrangement. A finite arithmetic
+certificate evaluates a mixture of this rule and the original
+exponential race. The argument requires neither connected cells
+nor a periodic arrangement.
+\end{abstract}
+\maketitle
+
+\section{The bound}
+
+For a countable measurable partition of $\R^n$ into sets $E_i$
+of volume one, its full perimeter in an open cube $Q$ is
+$\sum_i |D\one_{E_i}|(Q)$. Each interior wall contributes twice.
+The chambers may be unbounded or disconnected. Write $K_n$ for the
+infimum of the upper limiting full perimeter per volume in growing
+centered cubes.
+
+\begin{theorem}\label{thm:main}
+In dimension three every such partition satisfies
+\[
+        \liminf_{\ell\to\infty}
+          \frac1{\ell^3}\sum_i |D\one_{E_i}|(Q_\ell)>5.172 ,
+\]
+where $Q_\ell$ is the open cube of side $\ell$ centered at zero.
+In particular $K_3>5.172$.
+\end{theorem}
+
+The argument starts with the Gaussian comparison of Novaga and
+Song \cite[Section~2.1]{NS}. At every center $y$ a Gaussian sample
+assigns probability $p_i(y)$ to cell $i$. Selecting one of
+independent standard normals with these prescribed probabilities
+gives a lower bound on Gaussian perimeter. Their exponential race
+makes the instantaneous rate of clock $i$ equal to $p_i(y)$ at
+all times. The two-stage rule in \cite{offsets} changes the rates
+in response to a particularly large mass. It continues to use just
+the mass vector at $y$.
+
+Here the rates use more of the partition. Two cells may have the
+same Gaussian mass at $y$ and have quite different fractions on
+the spheres centered at $y$. We let those fractions influence
+the rates. The key is to keep rearrangement available at each
+time. We give the general mechanism in Section~\ref{sec:clock},
+a choice of kernels in Section~\ref{sec:coupling}, and an explicit
+evaluation in Sections~\ref{sec:radial}--\ref{sec:verify}.
+
+\section{A family of spatial kernels}\label{sec:clock}
+
+Let $\Phi,\phi$ be the standard normal distribution function
+and density in dimension one, $\phibar=1-\Phi$, and $\gamma_\sigma$
+the density of the centered Gaussian of covariance $\sigma^2 I_n$
+in $\R^n$. Define
+\begin{equation}\label{eq:L}
+ f(x)=\Phi^{-1}(e^{-x}),\qquad L(x)=\int_0^x f(u)\dd u,\qquad
+ C_t(q)=L(tq)-qL(t)\quad (0\le q\le1).
+\end{equation}
+The function $L$ is concave and $L(0)=0$, so $C_t$ is concave,
+nonnegative and zero at both endpoints. If $T$ has exponential
+law of mean one then
+\begin{equation}\label{eq:center}
+              \E L(T)=\int_0^\infty e^{-t} f(t)\dd t=0 ,
+\end{equation}
+since $f(T)$ is standard normal. The integrals are absolutely
+convergent, by the same observation with $|f|$ in place of $f$.
+
+For $t>0$ let $k_t$ be rotationally invariant probability measures
+in $\R^n$, measurable in $t$. They may be singular. Suppose
+\begin{equation}\label{eq:admissible}
+ \int_0^\infty e^{-t} k_t\dd t=\gamma_\sigma\,\dd x,\qquad
+ \int_0^t k_u\dd u=K_t(x)\dd x,
+\end{equation}
+where $K_t$ is radial and nonincreasing in radius for each $t$.
+For simplicity assume also that $k_t\ge\alpha\gamma_\sigma\,\dd x$
+for an $\alpha>0$. The normalized density $K_t/t$ has mass one.
+For a bounded measurable set $E$ write
+\[
+        \lambda_E(t,y)=(\one_E*K_t)(y),\qquad
+        q_E(t,y)=\lambda_E(t,y)/t .
+\]
+
+\begin{proposition}\label{prop:kernel}
+For $E_1,\ldots,E_m$ bounded, disjoint, of finite perimeter and
+volumes in $(0,1]$, put $\Omega=\bigcup_i E_i$. Let $B_*$
+be a ball of volume one. Then
+\begin{align}
+ \sum_i P(E_i)+P(\Omega)&\ge |\Omega|\,\mathcal B,\notag\\
+ \mathcal B&=\frac{\sqrt2}{\sigma}
+       \int_0^\infty e^{-t}
+                   \int_{\R^n} C_t(q_{B_*}(t,y))\dd y\dd t .
+                   \label{eq:bound}
+\end{align}
+Every unit-volume partition of space has lower limiting
+full perimeter density at least $\mathcal B$.
+\end{proposition}
+
+\begin{proof}
+Include the exterior $E_0=\R^n\setminus\Omega$ as an additional
+label, using the same definitions by convolution. Fix $y$ and
+set $p_i=(\one_{E_i}*\gamma_\sigma)(y)$.
+The Gaussian multi-bubble theorem of Milman and Neeman \cite{MN}
+and the score argument of Novaga and Song
+\cite[Lemma~2 and Proposition~3]{NS} give
+\begin{equation}\label{eq:NS}
+ \sigma\sum_{i=0}^m\int\gamma_\sigma(x-y)\dd|D\one_{E_i}|(x)
+                       \ \ge\ \sqrt2\,\E\xi_I
+\end{equation}
+for independent standard normals $\xi_i$ and any choice of
+index $I$ with $\Pr(I=i)=p_i$.
+Indeed after the change of variables $x\mapsto(x-y)/\sigma$
+the left side is full standard Gaussian perimeter. If necessary
+take the product with extra Gaussian coordinates so the dimension
+is at least $m$, preserving masses and perimeter. The minimizing
+simplicial cluster chooses the largest $\xi_i+b_i$ with offsets
+giving the masses. Gaussian integration by parts identifies its
+full perimeter with $\sqrt2$ times the expected selected
+coordinate before adding offsets. Another selection cannot increase
+this expectation since the mean offset is fixed.
+
+Write $\lambda_i(t)=\lambda_{E_i}(t,y)$. These functions are
+absolutely continuous, sum to $t$, vanish at zero, and have
+derivatives $a_i(t)=(\one_{E_i}*k_t)(y)\ge\alpha p_i>0$ almost
+everywhere. One may take Borel representatives forming an exact
+partition. The cumulative measures in \eqref{eq:admissible}
+ignore modifications on null sets. Let clock $i$ ring when
+$\lambda_i(t)$ reaches $-\log\Phi(\xi_i)$. These thresholds
+are independent exponentials of mean one. The first clock to
+ring wins. Its time $T$ and index $I$ have joint law
+\[
+             \Pr\{I=i,T\in\dd t\}=e^{-t}a_i(t)\dd t .
+\]
+The first condition in \eqref{eq:admissible} gives exactly
+$\Pr(I=i)=p_i$. Moreover, as in the cumulative hazard formulation
+of \cite[Section~2]{offsets},
+\begin{align}
+ \E \xi_I
+ &=\sum_i\int_0^\infty e^{-t} f(\lambda_i(t))a_i(t)\dd t
+   =\sum_i \E L(\lambda_i(T))
+   =\sum_i \E C_T(q_{E_i}(T,y)).\label{eq:score}
+\end{align}
+For the second equality integrate $f$ from zero to
+$\lambda_i(T)$ and use Fubini. Absolute convergence follows
+from $\lambda_i(T)\le T$ and \eqref{eq:center} with $|f|$.
+The last equality uses $\sum_i q_{E_i}=1$ and \eqref{eq:center}.
+The subtraction in $C_t$ permits us to drop the exterior term
+\emph{before} integration over $y$.
+
+Integrate \eqref{eq:NS} and \eqref{eq:score} over $y$.
+Tonelli's theorem for the nonnegative terms gives
+\[
+ \sigma\left(\sum_{i=1}^m P(E_i)+P(\Omega)\right)
+ \ge\sqrt2\sum_{i=1}^m\int_0^\infty e^{-t}
+               \int C_t(q_{E_i}(t,y))\dd y\dd t .
+\]
+For each fixed $t$ use the radial nonincreasing probability
+density $K_t/t$. The Riesz rearrangement argument of
+\cite[Proposition~4]{NS} applies. Namely, the integral of
+$q_E$ over any set of finite volume is at most the integral of
+$q_{E^*}$ over the centered ball of that volume, where $E^*$
+is the centered ball of volume $|E|$. Apply this to superlevel
+sets of $q_E$ to compare integrals of $(q_E-a)_+$ from above.
+The first moments agree, so the integrals of $\min(q_E,a)$
+compare from below. Approximate the concave $C_t$ from below
+by its piecewise linear interpolants on nested dyadic grids.
+This proves $\int C_t(q_E)\ge\int C_t(q_{E^*})$.
+
+For $v=|E|\le1$ write $E^*=v^{1/n}B_*$. We also have
+\[
+               v^{-1}\int C_t(q_{E^*})\ge\int C_t(q_{B_*}).
+\]
+To see this, take $X$ uniform in $B_*$, and $Z,Z'$ independent
+with density $K_t/t$ and independent of $X$. Then
+$v^{1/n}X+Z$ has density $q_{E^*}/v$, and the value of $q_{E^*}$
+at this random point is
+\[
+             \Pr\{Z-Z'\in v^{1/n}(B_*-X)\mid X,Z\}.
+\]
+This increases with $v$, while $C_t(q)/q$ decreases in $q>0$.
+Taking expectations proves the claim. This argument requires
+no convolution semigroup. Summing proves \eqref{eq:bound}.
+
+Finally, restrict an arbitrary unit-volume partition to a cube
+of side $\ell$. If its summed interior perimeter is finite,
+batch consecutive positive-volume pieces up to the volume cap
+of one, closing a batch when the next piece would violate it.
+Successive closed batches have combined volume above one.
+There are finitely many batches, possibly with an infinite
+last batch. Merging never increases interior perimeter, by
+subadditivity and lower semicontinuity. The summed exterior
+traces and the perimeter of the union cost at most
+$4n\ell^{n-1}$ by the trace formula. Apply the finite comparison,
+divide by $\ell^n$ and pass to the lower limit.
+\end{proof}
+
+\section{Matching clock times and radii}\label{sec:coupling}
+
+Let $n\ge2$. For a Gaussian of coordinate standard deviation
+$\sigma$ write $\Psi(d)$ for the probability of radius at least
+$d$, and $g(d)=-\Psi'(d)$ for its radial density. Put
+$t(d)=-\log\Psi(d)$ with inverse $d(t)$. If $T$ is exponential
+of mean one, $d(T)$ has radial density $g$. Denote the uniform
+probability on the sphere of radius $d$ by $\nu_d$.
+
+\begin{lemma}\label{lem:quantile}
+For $0\le\beta<1$ take
+\begin{equation}\label{eq:rates}
+               k_t=(1-\beta)\gamma_\sigma\,\dd x+\beta\nu_{d(t)} .
+\end{equation}
+These rates satisfy the hypotheses of Proposition~\ref{prop:kernel},
+with cumulative density
+\begin{equation}\label{eq:K}
+ K_t(x)=(1-\beta)t\,\gamma_\sigma(x)+
+      \beta\,\one_{\{|x|<d(t)\}}\frac{\gamma_\sigma(x)}{\Psi(|x|)} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The exponential mixture is the original Gaussian by the radius
+law. For the cumulative kernel change variables using
+$\dd t=g(d)\dd d/\Psi(d)$. The second density in \eqref{eq:K}
+is radial and nonincreasing, since for $d>0$
+\begin{align*}
+ \Psi(d)&\ge \frac{\sigma^2}{d}g(d),\\
+ \frac{\dd}{\dd d}\log\frac{\gamma_\sigma(d)}{\Psi(d)}
+            &=-d/\sigma^2+g(d)/\Psi(d)\le0 .
+\end{align*}
+Here $\gamma_\sigma(d)$ denotes its radial value.
+For the first inequality replace $r^{n-2}$ by $d^{n-2}$ in the
+integral of $g(r)$ over $r\ge d$ and integrate the remaining
+$r\exp(-r^2/(2\sigma^2))$ exactly.
+\end{proof}
+
+The case $\beta=0$ is the ordinary exponential race. At
+$\beta>0$ the extra part of the rate is exactly the fraction
+of each label on a sphere of growing radius. Its integral
+through time has a different radial profile from a Gaussian.
+The proof compares balls separately for each of those profiles.
+It therefore uses information unavailable to a selection rule
+based solely on the Gaussian masses at a center.
+
+\section{The radial integral in dimension three}\label{sec:radial}
+
+Put $R=(3/(4\pi))^{1/3}$, the radius of a unit-volume ball,
+and choose
+\begin{equation}\label{eq:choice}
+            s=\sigma/R=8/25,\qquad \beta=123/200 .
+\end{equation}
+We use units of $R$ for all distances below, so the comparison
+ball has radius one. In these units the survival and density are
+\[
+           Q(d)=2[\phibar(v)+v\phi(v)],\qquad
+           g(d)=2v^2\phi(v)/s,\qquad v=d/s.
+\]
+Write $t(d)=-\log Q(d)$, $p(r)$ for the mass in the unit ball of
+a Gaussian centered at distance $r$, and $A(r)$ for a primitive
+of $r^2 p(r)$, zero at $r=0$. The formulas from
+\cite[Section~5]{offsets} are
+\begin{align}
+ p(r)&=\sum_{e=\pm1} e\left[\phibar(z_e)-\frac sr\phi(z_e)\right],
+        \qquad z_e=(r-e)/s,\label{eq:p}\\
+ A(r)&=\frac13+\frac13\sum_{e=\pm1}e
+       \left[(r^3-e)\phibar(z_e)-s(r^2+er+1-s^2)\phi(z_e)\right].
+                                                           \label{eq:A}
+\end{align}
+For \eqref{eq:p} integrate the two-dimensional Gaussian on the
+disks perpendicular to the center direction. Formula \eqref{eq:A}
+follows by differentiation. At zero use
+$p(0)=2\Phi(1/s)-1-2\phi(1/s)/s$.
+
+Let $b(r,d)$ be the fraction of the sphere of radius $d$ centered
+at distance $r$ that lies inside the unit ball, and define
+\begin{align*}
+ B(r,d)&=\int_0^r z^2 b(z,d)\dd z ,\\
+ C(r,x)&=\int_0^x b(r,d)\frac{g(d)}{Q(d)}\dd d,\qquad
+ D(r,x)=\int_0^x B(r,d)\frac{g(d)}{Q(d)}\dd d,\\
+ U(r,x)&=\int_0^x B(r,d)g(d)\dd d.
+\end{align*}
+The cumulative hazard of the unit ball is
+\begin{equation}\label{eq:haz}
+           \lambda(t(x),r)=(1-\beta)t(x)p(r)+\beta C(r,x).
+\end{equation}
+It increases with $t$ and decreases with $r$ by
+Lemma~\ref{lem:quantile} and radial monotonicity of convolution.
+For the latter one may integrate intersections of two balls
+over superlevel sets. We will use the following primitive for
+the first moment of the hazard.
+\begin{align}
+ V(r,x)&=\int_0^{t(x)} e^{-t}\int_0^r z^2\lambda(t,z)\dd z\dd t
+ \notag\\
+   &=(1-\beta) A(r)[1-(1+t(x))Q(x)]
+                 +\beta\,[U(r,x)-Q(x)D(r,x)] .\label{eq:V}
+\end{align}
+For the second term switch the order of integration, so at
+each $d\le x$ the time integral is $Q(d)-Q(x)$.
+
+The required inputs are one-dimensional integrals with eight
+weights. For $d<|1-r|$ one has
+$b(r,d)=\one_{\{r<1\}}$ and $B(r,d)=\min(1,r^3)/3$.
+For $d>1+r$ both vanish. In the remaining open interval,
+\begin{align}
+ b(r,d)&=\tfrac12+(1-r^2)/(4rd)-d/(4r),\label{eq:cap}\\
+ 48 B(r,d)&=-3(1-r^2)^2/d+8(1+r^3)-6(1+r^2)d+d^3.
+                                                \label{eq:lens}
+\end{align}
+Indeed \eqref{eq:cap} is the spherical cap fraction and
+$4\pi B(r,d)$ is the common volume of balls of radii $1,r$
+at center distance $d$, by Fubini. Integrating \eqref{eq:cap}
+or summing the two caps gives \eqref{eq:lens}.
+Consequently we need just the cumulative integrals of
+\begin{equation}\label{eq:mom}
+         d^k g(d)/Q(d),\qquad d^k g(d),
+                    \qquad k\in\{-1,0,1,3\}.
+\end{equation}
+
+For $K_3$ the right side of \eqref{eq:bound} now reads
+\begin{equation}\label{eq:target}
+ \frac{\sqrt2(36\pi)^{1/3}}s\, I,\qquad
+ I=\int_0^\infty e^{-t}\int_0^\infty
+                   r^2 L(\lambda(t,r))\dd r\dd t .
+\end{equation}
+In fact $\int_0^\infty r^2\lambda(t,r)\dd r=t/3$, and the
+subtracted term integrates to zero by \eqref{eq:center}.
+The negative part is integrable by $L(\lambda)\ge
+(\lambda/t)L(t)$ and \eqref{eq:center}.
+
+\subsection{Truncation and rectangular chords}
+
+Set $x_*=12/5$, $r_*=1+x_*$ and $t_*=t(x_*)$. We check
+$25<t_*<27$ and $Q(x_*)<10^{-10}$. For $r>r_*$ and $t\le t_*$
+the spherical part of the cumulative hazard vanishes and
+$p(r)\le Q(x_*)$. Thus $\lambda<\log 2$ and $L(\lambda)\ge0$.
+For $t>t_*$ use $f(u)\ge-\sqrt{2u}$, from the elementary Gaussian
+tail bound $\Phi(-z)\le e^{-z^2/2}$ for $z\ge0$.
+Then $L(t)\ge-t^2$ for $t\ge1$. The entire omitted contribution
+is at least
+\begin{equation}\label{eq:tail}
+               -\frac{Q(x_*)}3(27^2+2\cdot27+2).
+\end{equation}
+
+Take $N=480$, $r_j=j/N$ and $x_i=i/N$, with $0\le j\le1632$
+and $0\le i\le1152$. Each rectangle
+$[r_{j-1},r_j]\times[t(x_{i-1}),t(x_i)]$ has measure
+\[
+   m=\frac{r_j^3-r_{j-1}^3}{3}[Q(x_{i-1})-Q(x_i)]
+\]
+under $r^2 e^{-t}\dd r\dd t$. Its first moment $m_1$ of
+$\lambda$ is the mixed difference of \eqref{eq:V} at its four
+corners. Choose
+\[
+  0\le l\le \lambda(t(x_{i-1}),r_j),\qquad
+  u\ge \lambda(t(x_i),r_{j-1}),\qquad l<u .
+\]
+By monotonicity these enclose the range on the entire rectangle.
+If $a\le L(l)$ and $b\le L(u)$, concavity gives the lower bound
+\begin{equation}\label{eq:rect}
+             \frac{au-bl}{u-l}\,m+\frac{b-a}{u-l}\,m_1
+\end{equation}
+on the integral on this rectangle. In particular we need
+only the zeroth and first moments and two lower bounds for $L$.
+The chord remains valid across a sign change of $L$.
+
+\section{Arithmetic certificate}\label{sec:verify}
+
+The script \texttt{quantile.py} uses only integers and rational
+numbers, with assertions enabled. Here are the analytic error
+estimates and the conventions for rounding. In the final grid
+calculation let $W=10^{18}$. An approximation at this scale
+stands for an integer divided by $W$ with absolute error at most
+$1/W$, unless a larger error is explicitly given.
+
+\subsection{Elementary enclosures}
+
+Use $D_0=2^{150}$ for normal and logarithm endpoints and
+$D_1=2^{220}$ for the positive series. Machin's formula with
+48 alternating terms and the next term bounds $\pi$.
+A square test at both endpoints brackets $1/\sqrt{2\pi}$ by
+adjacent multiples of $1/D_1$. For $0\le z\le14$ the script
+computes
+\[
+ A_*=\sum_{j\ge0}\frac{z^{2j}}{(2j+1)!!},\qquad
+ B_*=\sum_{j\ge0}\frac{z^{2j}}{2^j j!},\qquad
+ \phi(z)=\frac1{\sqrt{2\pi}B_*},\qquad
+ \Phi(z)=\frac12+z\phi(z)A_*.
+\]
+The last identity follows by differentiation. All terms are
+rounded outwards. After term $j$ with $j\ge z^2$, at most twice
+the first omitted term bounds either remaining tail.
+Negative arguments use symmetry. For $-\log p$ first reduce
+$p$ by powers of two to $[1/2,1]$ and evaluate the positive
+series for $2\operatorname{arctanh}w$ with $0\le w\le1/3$
+through degree 101, including $\log 2$ itself. The omitted tail
+is at most $3/(103\cdot3^{103})<1/D_0$.
+These enclosures suffice for the endpoint values of $t,Q,p,A$.
+The program verifies the error $1/W$ for each of these inputs.
+
+\subsection{Eight radial moments}
+
+For each panel of width $1/N$ on $0\le d\le12/5$ we apply
+eight-point Gauss--Legendre quadrature to all eight functions
+in \eqref{eq:mom}. We give a common analytic bound, including
+the apparent singularity at zero. In the variable $z=d/s$ the
+functions have the form $2s^{k-1}z^{k+2}\phi(z)$, with or without
+division by $\Psi_0(z)=2(\phibar(z)+z\phi(z))$.
+For $0\le v\le7.5$ and $|z-v|\le1/20$ one has
+\[
+ |\phi(z)|\le e^{v/20+1/800}\phi(v)<1.5\phi(v),\qquad
+ |\Psi_0(z)-\Psi_0(v)|
+       \le\frac{1.5}{20}(v+.05)^2\,2\phi(v) .
+\]
+This uses $\Psi_0'(z)=-2z^2\phi(z)$. For $v\ge.5$ divide the
+last estimate by $\Psi_0(v)\ge2v\phi(v)$. The ratio is below
+$.6$ since $(v+.05)^2/v$ increases there. For smaller $v$ use
+$\Psi_0(v)\ge1-v^3/3$. Thus $|\Psi_0(z)|\ge .4\Psi_0(v)$.
+
+All eight moduli are below $5000$. For the functions without
+division use $1.5 s^{k-1}(7.55)^{k+2}$. With division and
+$v\ge.5$ use
+\[
+      \frac{1.5}{.4}s^{k-1}\frac{(v+.05)^{k+2}}v .
+\]
+This is bounded by checking the endpoints in $v$ for the four
+exponents. The range $v\le.5$ again uses $1-v^3/3$.
+In particular the functions are analytic on disks of radius
+$s/20$ in the physical integration variable $d$.
+Cauchy's estimate bounds the sixteenth derivative by
+$5000\cdot16!/(s/20)^{16}$.
+
+For clarity, the quadrature error on a panel of length $b$ is
+bounded by
+\[
+     \frac{b^{17}\sup|F^{(16)}|}{17\binom{16}8^2\,16!}.
+\]
+Indeed use Hermite interpolation in value and first derivative
+at the eight nodes. Its pointwise remainder is bounded by the
+derivative bound divided by $16!$ times the square of the monic
+Legendre polynomial of degree eight on the panel. The integral
+of that square is $b^{17}/(17\binom{16}8^2)$ by its leading
+coefficient and norm. The quadrature is exact on the interpolant.
+Consequently at every grid endpoint the cumulative error is at most
+\begin{equation}\label{eq:Gauss}
+        \frac{(12/5)5000}{17\binom{16}8^2}
+               \left(\frac{20}{Ns}\right)^{16}<10^{-19}.
+\end{equation}
+
+The program locates the four positive roots of $P_8$ by sign
+changes on disjoint intervals followed by 133 bisections,
+and uses symmetry for the other four. The weights on $[0,1]$
+are $1/((1-x^2)P'_8(x)^2)$ for roots $x$ on $[-1,1]$.
+The uncertainty in $P'_8$ is bounded using the sum of absolute
+coefficients of $P''_8$. In the argument $d/s$ of $\phi,\Phi$
+the node error is below $2^{-130}$. The program uses the same
+error for each function value by the real derivative bounds.
+Each weighted contribution is enclosed at scale $2^{135}$
+and \eqref{eq:Gauss} is added at every cumulative endpoint.
+The final $1/W$ error for each moment is checked explicitly.
+The two zeroth moments are also compared against $t(x)$ and
+$1-Q(x)$ independently at every endpoint.
+
+\subsection{Lower chords for the clock score}
+
+Use $a(z)=-\log\Phi(z)$ and $R(z)=\phi(z)/\Phi(z)$ in this
+subsection. Integration by parts gives
+\begin{equation}\label{eq:Ltable}
+             L(a(z))=z a(z)+\int_z^\infty a(v)\dd v .
+\end{equation}
+The function $a$ is convex because
+$a''(z)=R(z)(z+R(z))>0$. The factor $z+R(z)$ is the mean of
+$z-Z$ for a standard normal conditioned on $Z\le z$.
+Use knots $z$ from $7$ to $-7$ in steps of $1/1024$.
+Drop the nonnegative integral above $7$. On $[z,7]$ the
+trapezoidal sum exceeds the integral by at most
+\[
+           \frac{a'(7)-a'(z)}{8\cdot1024^2}
+                           \le\frac{R(z)}{8\cdot1024^2},
+\]
+by integrating the second derivative against the interpolation
+kernel $(v-l)(r-v)/2$ on a panel $[l,r]$. This bounds
+\eqref{eq:Ltable} from below.
+
+The stored argument $x$ is the lower endpoint for $a(z)$ rounded
+down at scale $W$. The check $x\ge a(8)$ gives $f(x)\le8$.
+Subtract $8(a(z)-x)$ using the upper endpoint of $a(z)$ to get a
+valid lower value at $x$. Include the origin with value zero.
+The knots increase strictly and reach beyond 27. Interpolate
+the lower values by straight lines with downward rounding. The
+result is a lower bound by concavity of $L$.
+
+\subsection{The signed moment calculation}
+
+All breakpoints $|1-r_j|$ and $1+r_j$ in \eqref{eq:cap}
+and \eqref{eq:lens} are grid points. Here we detail the errors
+from using the cumulative inputs, in units of $1/W$.
+For $j>0$ a difference of two moments has error at most two,
+so the error for $C(r_j,x_i)$, including a final division rounded
+down, is at most
+\[
+             3+\frac{|1-r_j^2|+1}{2r_j}<490 .
+\]
+For $j=0$ just use the zeroth moment up to $\min(1,x_i)$.
+Similarly either $D$ or $U$ costs at most
+\[
+   1+\frac13+
+   \frac{3(1-r_j^2)^2+8(1+r_j^3)+6(1+r_j^2)+1}{24}<50
+\]
+in these units, since $0\le r_j\le3.4$.
+
+We use deliberately loose bounds for the products.
+The factors satisfy $p,Q\le1$, $A,U\le1/3$, $D\le t/3$
+and $t<27$. Thus the error of the computed hazard
+\eqref{eq:haz} is below 1000 units, and the error of $V$
+in \eqref{eq:V} is below 200 units. For example
+$1-(1+t)Q$ costs at most 30 units, and $QD$ costs at most
+60, before the final rounded division. Enlarge the two hazard
+corners by 1000 units in opposite directions and clip the lower
+one at zero. The code checks $0\le l<u<27$.
+The rectangle's first moment has error at most 800 units from
+the four corners. Its measure has error below two units including
+the final floor, since the factor multiplying a difference of
+survival values is at most $3.4^2/N$.
+
+The checker verifies the absolute slope and intercept bounds
+10 and 500 respectively in \eqref{eq:rect} for every rectangle.
+Thus subtracting 10000 units from the downward rounded result
+covers the input errors even with signed coefficients.
+No assumption about signs of either lower value for $L$ is needed.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:main}]
+The script checks 1152 time panels and 1632 radial panels,
+giving $1{,}880{,}064$ rectangles. As consistency checks, the
+zeroth moments in \eqref{eq:mom} are compared with the survival
+function and its logarithm at every node. The sum of the
+lower estimates in \eqref{eq:rect} after rounding corrections
+and subtraction of the tail allowance \eqref{eq:tail} gives
+\[
+                              I\ge .241998957614751.
+\]
+The final comparison uses the unrounded integer sum in units
+of $1/W$. Taking the sixth power in \eqref{eq:target} leaves
+$8(36\pi)^2(I/s)^6$. The rational lower endpoint for $\pi$ and
+integer bisection give
+\[
+                              K_3>5.172049102074.
+\]
+Proposition~\ref{prop:kernel} gives the same bound for every lower
+limiting density. This proves the theorem.
+\end{proof}
+
+For reproduction run \texttt{python3 -B quantile.py} with
+assertions enabled. There is no fitted parameter file and no
+numerical optimization in the verifier. The figures report
+downward rounding of a lower estimate, with no implication
+that the estimate is sharp.
+
+\begin{thebibliography}{9}
+\bibitem{MN} E.~Milman and J.~Neeman,
+\emph{The Gaussian double-bubble and multi-bubble conjectures},
+Ann. of Math. (2) \textbf{195} (2022), 89--206.
+\href{https://doi.org/10.4007/annals.2022.195.1.2}{doi:10.4007/annals.2022.195.1.2}.
+\bibitem{NS} M.~Novaga and L.~Song,
+\emph{Asymptotic isoperimetry for parallelohedra},
+\href{https://arxiv.org/abs/2611.34898v2}{arXiv:2611.34898v2},
+2 December 2026.
+\bibitem{offsets} Open Physics,
+\emph{A heavy-label correction to the Gaussian clock bound},
+companion research draft, \texttt{offsets.tex}.
+\end{thebibliography}
+\end{document}

@@ -4,7 +4,25 @@
 
 Run from a writable extraction of the research ZIP or from `problems/kelvin/`. Keep one copy pristine. Several discovery programs deliberately overwrite data in their working copy. The replay uses the distributed coefficients and does not run a solver.
 
-## Reproduce the unrestricted lower bound
+## The strongest estimate here
+
+Use Python 3.11 or newer, assertions enabled and a C++17 compiler with 128-bit integers. Run these commands from the project root.
+
+```sh
+python3 -B investigations/transportclock/verify.py
+python3 -B investigations/transportclock/free.py
+python3 -B investigations/transportclock/cost.py
+python3 -B investigations/assignment/check.py
+python3 -B investigations/layercheck/certify.py
+python3 -B investigations/layercheck/certify.py --free
+python3 -B investigations/transportclock/gain.py
+```
+
+The [table guide](investigations/transportclock/README.md) links the individual transcripts and the two search programs. The last command combines conservative decimal inputs. It does not execute its prerequisites. The first numerical proof yields **5.180205**. The [independent integration](investigations/layercheck/README.md) strengthens the conclusion to **5.180253**. The actual area factor is needed in both cases. For the earlier rule using a growing radius, run `python3 -B investigations/multiscore/quantile.py` and compare the [quantile transcript](investigations/multiscore/quantile.txt).
+
+The [high-dimensional estimates](investigations/rays/README.md) have analytic proofs. The sampling diagnostic uses NumPy and is independent of the proofs. The joint replay and its saved timing below cover the original arithmetic groups. These newer calculations are run separately.
+
+## Earlier unrestricted lower estimates
 
 The following sequence is independent of the older joint replay. Use Python 3.11 or newer with assertions enabled and no third-party dependencies.
 
@@ -181,6 +199,8 @@ The wave and strip ledgers resume by key. For a fresh experiment, first move the
 To see a conservative lower comparison fail at the axial phase, run `./run src/continuum_test.py .15 2` in a fresh working copy. Negative directions of that loose estimate say nothing decisive about the sign of the true second variation. See [the refined trace bound](proofs/double.md) for how the failure informed the next calculation. Exploratory scripts in `src` record the stages of the search. The separate `proofs` scripts decide the finite inequalities.
 
 ## Lean
+
+[Layers.lean](formal/Layers.lean) proves conservation, signed chord inequalities, a mixed-deficit comparison and the conditional numerical conclusions using the first set of lower integrals. To verify both actual integer arrays, use the short Python replay at the end of that file with the pinned `lean` executable on the path. Compare the [complete table transcript](results/lean-layers.txt). The table proofs use kernel reduction and no axioms. The mathematical estimates for the integrals remain separate inputs.
 
 From `formal/` run `lean -DwarningAsError=true Wall.lean` to check the sharp cubic wall coefficient in adapted coordinates, including failure for smaller constants. The [axiom report](results/lean-wall.txt) records the resulting dependencies.
 

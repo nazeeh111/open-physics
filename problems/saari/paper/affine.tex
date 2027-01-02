@@ -1,0 +1,1233 @@
+\documentclass[10pt,reqno]{amsart}
+% Omit the path-dependent PDF trailer identifier for clean builds.
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,graphicx,booktabs,array,longtable,microtype,xcolor}
+\usepackage[letterpaper,top=28mm,bottom=29mm,left=29mm,right=29mm,headheight=12pt]{geometry}
+\definecolor{deep}{RGB}{9,82,80}
+\definecolor{dim}{RGB}{54,74,79}
+\usepackage[unicode,bookmarksnumbered,colorlinks,linkcolor=deep,urlcolor=deep,citecolor=deep]{hyperref}
+\hypersetup{pdftitle={Which shapes can gravity deform affinely?},
+ pdfauthor={Open Physics research notes},pdfsubject={Research manuscript, 1 January 2027}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newcommand{\fileref}[1]{\texttt{\small #1}}
+\newcommand{\stage}[1]{\clearpage\phantomsection
+ \pdfbookmark[0]{#1}{stage\thepage}
+ \noindent{\color{deep}\sffamily\small\bfseries\MakeUppercase{#1}}\par
+ \vspace{3pt}{\color{deep}\hrule height .55pt}\medskip}
+\newsavebox{\eqbox}
+\newcommand{\block}[3]{%
+ \par\addvspace{6pt}\begingroup
+ \sbox{\eqbox}{$\displaystyle #3$}%
+ \dimen0=\linewidth\relax
+ \if\relax\detokenize{#2}\relax\else\advance\dimen0 by -43pt\fi
+ \noindent\hbox to \linewidth{\hfil
+ \ifdim\wd\eqbox>\dimen0
+ \typeout{FIT #1 width=\the\wd\eqbox, available=\the\dimen0}%
+ \resizebox{\dimen0}{!}{\usebox{\eqbox}}%
+ \else\usebox{\eqbox}\fi
+ \hfil\if\relax\detokenize{#2}\relax\else\llap{\normalfont(#2)}\fi}\par
+ \endgroup\addvspace{6pt}\noindent\ignorespaces}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2.5pt plus 1pt}
+\setlength{\parindent}{12pt}
+\allowdisplaybreaks
+\raggedbottom
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+\title[Affine relations in Newtonian motion]{Which shapes can gravity deform affinely?}
+\author{Open Physics research notes}
+\date{1 January 2027. Research manuscript for independent review.}
+\subjclass[2020]{70F10, 70F15, 14H05, 34M35}
+\keywords{Saari's conjecture, affine dependence, Newtonian gravity, force cancellation}
+\begin{document}
+\begin{abstract}
+For each fixed set of positive masses, consider a generic configuration spanning three-space. If at least five bodies keep all their affine relations, their scalar inertia cannot stay constant. With six or more bodies we obtain homothety without the inertia hypothesis. With eight or more, the exceptional templates can be chosen independently of the masses. The five-body argument uses the time derivatives of a Gram matrix at a pole of an algebraic distance curve. We also prove a linear test in Lean~4, certify a six-body motion where affine prediction fails before scalar inertia detects the change, and bound complex force cancellation for up to six spatial bodies at generic masses.
+\end{abstract}
+\maketitle
+
+\noindent\textbf{A prediction that lasts for three derivatives.}
+The first three bodies determine a prediction for the fourth by their initial affine relation. A tilt of the common starting spin makes the scalar inertia stationary through order five. Body four leaves the prediction at order four.
+
+
+\begin{center}\setlength{\unitlength}{1pt}\begin{picture}(414,128)
+\color{deep!65}\linethickness{.65pt}
+\qbezier(71.534,62.144)(63.079,75.049)(54.623,87.953)
+\qbezier(54.623,87.953)(38.960,102.073)(23.296,116.192)
+\qbezier(23.296,116.192)(47.415,89.168)(71.534,62.144)
+\color[RGB]{161,60,27}\linethickness{.85pt}
+\put(108.823,44.381){\circle{11}}
+\color{deep}
+\put(71.534,62.144){\circle*{6}}
+\color{deep}
+\put(54.623,87.953){\circle*{6}}
+\color{deep}
+\put(23.296,116.192){\circle*{6}}
+\color[RGB]{161,60,27}
+\put(108.823,44.381){\circle*{7}}
+\color{dim!65}
+\put(104.822,106.275){\circle*{5}}
+\color{dim!65}
+\put(50.169,38.964){\circle*{5}}
+\color{deep}\put(69,20){\makebox(0,0){\small $t=0.0$}}
+\put(69,6){\makebox(0,0){\small error $0.0000$}}
+\color{deep!65}\linethickness{.65pt}
+\qbezier(243.873,75.010)(216.425,79.375)(188.976,83.740)
+\qbezier(188.976,83.740)(174.814,94.341)(160.651,104.943)
+\qbezier(160.651,104.943)(202.262,89.976)(243.873,75.010)
+\color[RGB]{161,60,27}\linethickness{.85pt}
+\qbezier(222.406,44.852)(220.293,45.275)(218.179,45.698)
+\put(218.179,45.698){\circle{11}}
+\color{deep}
+\put(243.873,75.010){\circle*{6}}
+\color{deep}
+\put(188.976,83.740){\circle*{6}}
+\color{deep}
+\put(160.651,104.943){\circle*{6}}
+\color[RGB]{161,60,27}
+\put(222.406,44.852){\circle*{7}}
+\color{dim!65}
+\put(222.773,87.965){\circle*{5}}
+\color{dim!65}
+\put(162.454,44.694){\circle*{5}}
+\color{deep}\put(207,20){\makebox(0,0){\small $t=4.5$}}
+\put(207,6){\makebox(0,0){\small error $0.1961$}}
+\color{deep!65}\linethickness{.65pt}
+\qbezier(392.881,81.018)(359.200,80.521)(325.519,80.024)
+\qbezier(325.519,80.024)(317.185,85.411)(308.850,90.798)
+\qbezier(308.850,90.798)(350.866,85.908)(392.881,81.018)
+\color[RGB]{161,60,27}\linethickness{.85pt}
+\qbezier(345.668,52.677)(335.422,55.328)(325.176,57.978)
+\put(325.176,57.978){\circle{11}}
+\color{deep}
+\put(392.881,81.018){\circle*{6}}
+\color{deep}
+\put(325.519,80.024){\circle*{6}}
+\color{deep}
+\put(308.850,90.798){\circle*{6}}
+\color[RGB]{161,60,27}
+\put(345.668,52.677){\circle*{7}}
+\color{dim!65}
+\put(348.048,74.581){\circle*{5}}
+\color{dim!65}
+\put(296.095,55.311){\circle*{5}}
+\color{deep}\put(345,20){\makebox(0,0){\small $t=6.5$}}
+\put(345,6){\makebox(0,0){\small error $0.9992$}}
+\end{picture}
+\par\smallskip
+\begin{minipage}{.93\linewidth}\small\color{dim}
+The open circle is the predicted position, the orange dot is body four. All six bodies gravitate. The camera is fixed and the errors use the full three-dimensional positions. At the last frame the prediction misses by almost one length unit while inertia has increased by less than one percent.
+\href{https://github.com/nazeeh111/open-physics/blob/main/problems/saari/visualization/six.gif}{Watch the certified orbit.}
+\end{minipage}\end{center}
+
+
+\section{A fixed relation is a constraint on acceleration}
+
+Take $N$ point masses $m_i>0$ and gravitational constant $G>0$. In a barycentric inertial frame,
+\[
+ \ddot q_i=-G\sum_{j\ne i}m_j(q_i-q_j)/r_{ij}^3,\qquad
+ r_{ij}=|q_i-q_j|,\qquad I=\sum_i m_i|q_i|^2 .
+\]
+The solutions considered here are collision-free on an interval with interior. A relative equilibrium has $\dot q_i=\omega\times q_i$ for a single constant vector $\omega$. Saari's conjecture asks whether constancy of $I$ implies relative equilibrium. The virial equation $I''=4E+2U$ and conservation of energy $E=T-U$ give $2T=U$ constant, where $T$ is kinetic energy and $U=G\sum_{i<j}m_i m_j/r_{ij}$. Each $r_{ij}$ is bounded below by $Gm_i m_j/U$. Position and velocity bounds follow from $I$ and $T$. Hence every such real orbit continues for all time and its centered phase closure is compact and avoids collisions.
+
+A stronger constraint is to keep a whole list of distances. Between this and a single scalar lies a different experiment. Place the first four bodies as an affine frame. Measure the remaining bodies in that frame. The frame itself can tilt, stretch, shear and turn. Can the rest follow with their coordinates fixed?
+
+A template $b$ is a labeled configuration. An affine relation is a real list $a$ with $\sum a_i=\sum a_i b_i=0$, with the second zero a vector. If all such relations hold on $q$ then $q_i=Xb_i+y$ by linear extension on the columns $(b_i,1)$. If a relation persists, it holds also on velocities and accelerations. Differentiating through the equations of motion thus gives a measurement of the inverse cubes of the lengths. This yields the following three conclusions.
+
+\begin{theorem}\label{thm:fixed}
+For each fixed positive mass vector and $N\ge5$, consider a generic real template spanning three-space. No constant-inertia Newtonian solution through the template keeps all of its affine relations. For $N\ge6$ keeping those relations forces homothety in the center frame without assuming constant inertia. For $N\ge8$ a single generic set of templates suffices for all positive mass vectors.
+\end{theorem}
+
+Generic here means away from a proper algebraic subset. In the second assertion the allowed metric up to scale belongs to a finite set for each template and mass vector. Section~\ref{sec:many} proves both larger-body assertions. For five bodies the three scalar constraints from just one relation leave more freedom. In Section~\ref{sec:five} the constraints at complex infinity first reduce the distance record to an algebraic curve. The leading term of a fourth-order differential identity then prevents a pole.
+
+\begin{theorem}\label{thm:local}
+For an individual template, injectivity of the inverse-cube measurement on trace-free quadratic changes, with weights given in Section~\ref{sec:rank}, at any one instant implies rigidity under the affine and constant-inertia hypotheses there.
+\end{theorem}
+
+This statement admits an elementary proof with divided differences, formalized in Lean~4. A separate argument also tests finite-order persistence of the relations at a single point. Section~\ref{sec:six} quantifies the distinction on the trajectory in the opening figure.
+
+\begin{theorem}\label{thm:force}
+For $2\le N\le6$ and generic positive masses, constant inertia and an entire continuation of the centered Cartesian positions imply a relative equilibrium in three-space.
+\end{theorem}
+
+This last assertion imposes no affine condition on the labels. It follows from a lower bound on the forces at a complex distance zero. The inverse cubes again enter as edge coefficients. In Section~\ref{sec:plane} we establish the needed planar estimate. In Section~\ref{sec:space} we differentiate a formal leading balance with respect to the mass parameters and classify the small ranks that evade reduction to a plane.
+
+\subsection*{Context and limitations}
+The planar work of Mitra and Cao \cite{mitra} motivates using projective distance closures and eliminating velocities at infinity. Liu and Liu \cite{liu} use a graph of valuations in the planar central configuration problem. Their subsequent work \cite{dziobek} studies central configurations in affine dimension $N-2$ using an affine dependence. Here a relation can persist without centrality, and a common matrix of force coefficients controls the permitted changes of metric. We use the usual reduction to Gram matrices, as in Chenciner \cite{chenciner}. Unless stated otherwise, equation numbers refer to the current section.
+
+Neither a fixed dependence nor long-range analytic continuation in complex time follows from the real virial identity. In particular every four-point configuration spanning space has no nontrivial affine dependence. The results here do not assume a resolution for that case or imply the unrestricted conjecture.
+
+
+\section{A test at one real configuration}\label{sec:rank}
+
+The generic theorem of Section 4 leaves an algebraic exceptional set. Here is a test for an individual template. It uses the real equations and can be applied at any one time. The first result is verified in Lean 4. A second result uses derivatives at one time alone and is given as a mathematical proof.
+
+\subsection{What to compute}
+
+Fix positive masses, a template of distinct points $b_i$ in $\mathbb R^d$, and any finite collection of affine relations, written as rows of $R$. This means
+
+\block{affine-rank-1}{}{
+\sum_i R_{ki}=0,\qquad \sum_i R_{ki}b_i=0
+}
+
+for each row $k$. Write $u_{ij}=b_i-b_j$. Every occurrence of a pair array below has diagonal zero. The linear measurement of an array $a$ is the list of vectors
+
+\block{affine-rank-2}{}{
+(M a)_k=-G\sum_i R_{ki}\sum_{j\ne i}m_j a_{ij}u_{ij}.
+}
+
+Let $D$ be the space of arrays
+
+\block{affine-rank-3}{}{
+z_{ij}=u_{ij}^{\mathsf T}H u_{ij},\quad H=H^{\mathsf T},
+       \qquad \sum_{i<j}m_i m_j z_{ij}=0 .
+}
+
+The last equation removes the change of scale as measured by scalar inertia. One can equivalently take the span of all squared-length arrays of linear images of the template, then impose this one equation. Indeed positive semidefinite matrices are of the form $A^{\mathsf T}A$ and span all symmetric matrices. In three dimensions $D$ has dimension at most five. If the template affinely spans space, polarization on a frame gives equality.
+
+At a collision-free configuration with lengths $r_{ij}$ the test asks whether
+
+\block{affine-rank-4}{1}{
+z\in D,\qquad M\big((z_{ij}/r_{ij}^5)_{ij}\big)=0
+                  \quad\Longrightarrow\quad z=0.
+}
+
+This is matrix rank over the reals. In three dimensions with a spanning template, make six columns using the monomials $x^2,y^2,z^2,xy,xz,yz$ on each difference. Stack the inertia row and the three scalar rows for each chosen relation. The required rank is six. The symbol $z$ in the list of monomials denotes a coordinate.
+
+\subsection{A rank test anywhere along an affine motion}
+
+\textbf{Theorem.} Suppose a collision-free Newtonian solution in real Euclidean space has constant scalar inertia about the center of mass. Suppose at every time of its interval the positions are images of the template by an affine transformation with injective linear part. If (1) holds at one time, all distances are constant and the centered motion has a single constant skew-symmetric generator. In space this is an ordinary rotation.
+
+An affine transformation here can change with time, and the chosen rows need not be all relations. If the hypotheses hold just on a subinterval with interior, the conclusion propagates on the original connected collision-free interval by analyticity. The Lean statement uses the hypotheses on the given interval.
+
+\textbf{Proof.} At an arbitrary time write $q_i=A b_i+y$. Every specified relation vanishes on the positions. Twice differentiating that identity shows that it vanishes on the accelerations too. The Newtonian equation therefore gives
+
+\block{affine-rank-5}{}{
+A\,(M(r_{ij}^{-3}))_k=0
+}
+
+for every row $k$. Hence the measured inverse cubes vanish identically. No derivatives of $A$ were needed.
+
+Fix the time of (1) and let $x$ be its length array. At any other time let $y$ denote the length array there. The increment $z=y^2-x^2$ belongs to $D$ by the pair formula for inertia. For a single positive pair of lengths,
+
+\block{affine-rank-6}{}{
+x^{-3}-y^{-3}=c(x,y)(y^2-x^2),\qquad
+      c(x,y)=\frac{x^2+xy+y^2}{x^3y^3(x+y)},\qquad
+      c(x,x)=\frac{3}{2x^5}.
+}
+
+Thus $M((c(x_{ij},y_{ij})z_{ij})_{ij})=0$. By (1) this linear map on $D$ is injective at $y=x$. Injectivity persists for $y$ near $x$ since the source is finite dimensional. It follows that $y=x$ whenever $y$ is sufficiently close to $x$. The set of times with those lengths is both open and closed in the interval. It contains the chosen time, so it is the whole interval. The rigid motion theorem completes the proof.
+
+The abstract secant argument applies on any connected parameter space with squared-length increments in a prescribed subspace and a fixed linear measurement of inverse cubes. The values of the measurement may be nonzero constants.
+
+\subsection{A test using just one instant of an unrestricted motion}
+
+No assumption that the template is kept for a time interval is needed in the next argument. At the instant in question use the actual positions as $b_i$. Write $s_{ij}=r_{ij}^2$. A superscript in parentheses denotes a time derivative. Say the affine relations hold through order $l$ when
+
+\block{affine-rank-7}{2}{
+\sum_i a_i q_i^{(j)}=0 \quad (1\le j\le l)
+     \quad\text{whenever}\quad \sum_i a_i=0,\quad \sum_i a_i b_i=0 .
+}
+
+Here \textbf{all} affine relations are tested, even if the matrix in (1) uses only a subset. This is equivalent to writing each derivative list through order $l$ as $q_i^{(j)}=A_j b_i+y_j$. Indeed the specified values on columns $(b_i,1)$ then respect every linear dependency and so define a linear map on their span, which can be extended.
+
+\textbf{Finite-order theorem.} In three dimensions assume (1). If (2) holds through order six and the first four scalar inertia derivatives vanish, the motion is a relative equilibrium. Under constant scalar inertia it is enough for (2) to hold through order five. If the positions at the instant are coplanar, the latter order can be lowered to four.
+
+To see the mechanism take any $k\ge1$. Assume (2) through order $k+2$ and scalar inertia derivatives zero through $k$. We show that all $s^{(j)}$ vanish for $1\le j\le k$. First $M(r^{-3})=0$ by the second derivative in (2). Proceed by induction on $j$. In the $j$th derivative of the acceleration equation summed with a row of $R$, the left hand side is zero by (2). The term where all $j$ derivatives land on the edge vectors is $A_j M(r^{-3})$, also zero. Every intermediate term vanishes because the lower derivatives of $s$ vanish. The one remaining term is
+
+\block{affine-rank-8}{}{
+-\tfrac32 M\big((s_{ab}^{(j)}/r_{ab}^{5})_{ab}\big)
+}
+
+by differentiating the inverse cubes. Here $s^{(j)}$ is in $D$, since differentiating squared norms of the differences gives quadratic forms on the $u_{ij}$ by (2), and the inertia row is zero. The test gives $s^{(j)}=0$, completing the induction.
+
+For $k=4$ use the sharp theorem on four derivatives. For $k=3$, or $k=2$ at a coplanar instant, use the respective constant-inertia refinements. Only the first conclusion uses the formally verified four-derivative theorem. The induction and the refinements in this section have not been formalized. The separate tests are proved in the companion manuscript~\cite{shape}.
+
+\subsubsection{A sign test that saves one derivative in space}
+
+Suppose also that the template spans space and that the acceleration at the instant is $-D_0 b_i+y$ with positive definite symmetric part $(D_0+D_0^{\mathsf T})/2$. Then (2) through order \textbf{four} and just $I'=I''=0$ are already impossible. Indeed the induction would give $s'=s''=0$. The velocity has form $A_1 b_i+y_1$, so the first derivatives force $A_1$ skew by polarization on a frame. The second force $A_1^{\mathsf T}A_1=(D_0+D_0^{\mathsf T})/2$ by the same polarization. A skew matrix in odd dimension has a kernel, giving the contradiction.
+
+The six-body trajectory of Section 3 passes the linear test (1) and preserves all affine relations through order three. Its first five scalar inertia derivatives vanish. It shows the need for care with a test that stops after three derivatives of the affine relations.
+
+\section{The fourth point leaves its predicted path}\label{sec:six}
+
+Four points start in a plane. The first three determine a unique prediction for the fourth if they keep the original affine relation. Two more bodies start on opposite sides of that plane. All six velocities at first look like one uniform rotation. How long does that prediction remain accurate?
+
+In the example below the prediction is exact through the first three derivatives. It fails at order \textbf{four}. The scalar moment of inertia about the center of mass has its first change at order \textbf{six}. We give the exact initial data by a linear solve and two positive square roots. Time evolution uses all fifteen pair forces.
+
+\subsection{Six bodies and two relations}
+
+Use $G=1$. Before centering take the positions in this order:
+
+\block{affine-six-1}{}{
+(-1,3,0),\ (1,1,0),\ (3,1,0),\ (-2,0,0),\ (0,0,2),\ (0,0,-2).
+}
+
+Call these $b_i$. The first three points and the fifth form an affine frame. A basis of affine relations is
+
+\block{affine-six-2}{}{
+R_1=(1,-7,4,2,0,0),\qquad R_2=(1,-5,2,0,1,1) .
+}
+
+In particular the predicted fourth position is $q_4^*=(-q_1+7q_2-4q_3)/2$.
+
+Set the last two masses to one temporarily. Solve for the other four by the four linear equations
+
+\block{affine-six-3}{}{
+\sum_i R_{ki}\sum_{j\ne i} m_j
+        \frac{b_{i,d}-b_{j,d}}{|b_i-b_j|^3}=0,
+        \qquad k=1,2,\quad d=x,y .
+}
+
+Reflection gives the remaining $z$ equations. Normalize the resulting masses to sum one. The certificate (\fileref{six.py}) proves the matrix invertible and every normalized mass greater than $1/10$. To six decimal places the resulting list is
+
+\block{affine-six-4}{}{
+(0.294653,0.181711,0.122563,0.129597,0.135738,0.135738).
+}
+
+Use the defining equations for reproduction. The rounded masses would lose the exact zeros.
+
+Let $p_i$ be the centered positions and $a_i$ their accelerations. The accelerations obey both relations. In particular they are given by one affine map of the positions. The one-point rank test of Section 2 here has six pivots after adding the inertia row, certified by interval elimination. The negative linear part of the acceleration map has columns
+
+\block{affine-six-5}{}{
+d_x=(a_2-a_3)/2,\qquad d_y=d_x+(a_2-a_1)/2,\qquad d_z=(a_6-a_5)/4 .
+}
+
+By reflection its symmetric part has separate horizontal and vertical blocks. The certificate checks positive definiteness by the two horizontal leading minors and the vertical entry. This is a full-dimensional example of the sign test in the finite-order argument of Section 2. Even if velocities were chosen differently, preserving both affine relations to order four with $I'=I''=0$ would be impossible here.
+
+\subsection{Tilting the rotation axis}
+
+Write $I_0=\sum m_i |p_i|^2$, let $U_0$ be the initial positive potential, and put $D=\sum m_i |a_i|^2$. Define
+
+\block{affine-six-6}{}{
+B_d=I_0-\sum_i m_i p_{i,d}^2,\qquad
+ C_d=U_0+\sum_i m_i p_{i,d}a_{i,d},\qquad
+ H_d=D B_d-U_0 C_d,\qquad d=x,z .
+}
+
+The strict inequality $D I_0>U_0^2$ certified in the code proves the forces are not central. Choose
+
+\block{affine-six-7}{}{
+h=\sqrt{-H_x/H_z},\qquad
+ \Omega=\sqrt{U_0/(B_x+h^2B_z)}\,(1,0,h),\qquad
+ v_i=\Omega\times p_i.
+}
+
+Both radicands are positive. Numerically $\Omega$ is about $(0.1784421,0,0.1105181)$.
+
+These choices explain the exact zeros. First $I'=0$ by orthogonality. Mixed $xz$ entries vanish under reflection, so $\sum m_i |v_i|^2=U_0$, giving $I''=0$. Write the force operator at the initial instant as
+
+\block{affine-six-8}{}{
+(A f)_i=\sum_{j\ne i}m_j(f_i-f_j)/|b_i-b_j|^3.
+}
+
+It is symmetric in the mass inner product and commutes with any common linear map on physical vectors. Every squared distance has zero first derivative, so $U'=0$, $A'=0$, and $q_i'''=\Omega\times a_i$ at time zero. This proves (2) of the rank argument of Section 2 through order three. For the fourth point it means $q_4-q_4^*$ and its first three derivatives all vanish.
+
+At zero the second derivative of potential is
+
+\block{affine-six-9}{}{
+U''=D-\langle v,Av\rangle_m
+     =D-\frac{U_0(C_x+h^2 C_z)}{B_x+h^2B_z}=0 .
+}
+
+The first equality follows by differentiating inverse lengths with vanishing first derivatives. For the second, use $A p=-a$ and $\langle p,Ap\rangle_m=U_0$ together with reflection. The last equality is exactly the choice of $h$.
+
+To check $U'''=0$, hold the force matrix fixed and solve $Y''=-A Y$ with the same data. The squared distances agree with the true ones through the third derivative because $A'=0$ initially. For each mass-orthonormal eigenvector of $A$ the corresponding position and velocity in this linear equation are perpendicular at zero. The squared norm of that mode is therefore even. Thus the weighted sum $\langle Y,A Y\rangle_m$ is even. Its third derivative, multiplied by $-1/2$, equals $U'''(0)$ by the formula for the derivative of an inverse square root with zero first input derivative. Finally $I''=4E+2U$ with conserved energy $E$, so all inertia derivatives from one through five are zero.
+
+The certificate encloses the first deciding Taylor coefficients, including the factorials in their denominators:
+
+\block{affine-six-10}{}{
+-0.000736<[t^4]\,(R_1 q)_x<-0.000735,\qquad
+       8.283\cdot10^{-6}<[t^4]\,U<8.284\cdot10^{-6}.
+}
+
+Consequently $[t^6] I=[t^4]U/15>0$. The proof of exact vanishing used the equations above. An interval merely containing zero would not prove it.
+
+\subsection{Following the actual trajectory}
+
+The motion uses a fixed orthographic view in a barycentric inertial frame. The open ring is the affine prediction computed afresh from the other three positions. The plotted error and relative inertia change use three-dimensional values.
+
+The interval replay (\fileref{six.py}) encloses the motion through $t=6.5$ with steps of $1/10$ and integer interval endpoints on a $10^{-90}$ mesh. At a step starting from enclosed $(p,v)$ take $p+[0,1/10]v$ and widen each coordinate by $2(1/10)^2$. The acceleration enclosure has each component strictly below 4 in absolute value. Integrating twice excludes a first exit. The position box also certifies positive separation for every pair, and integrating the acceleration once bounds the velocity throughout the step.
+
+Use the Taylor recurrence (\fileref{check.py}) on the initial box for the polynomial part and on the full tube for the remainder. At degree 20 the position remainder uses the order-21 coefficient, and the velocity remainder uses 22 times the order-22 position coefficient. The same evaluation tests $U-U_0>0$ and the strict decrease of the $x$ coordinate of $q_4-q_4^*$ on the whole open time range. On the first step divide the Taylor polynomials with their remainders by $t^4$ and $t^3$ respectively, using the proven zeros. As $I''=2(U-U_0)$ and $I'(0)=0$, the inertia is strictly increasing.
+
+At the last frame the prediction misses by between $0.99921$ and $0.99922$ length units while the relative change in inertia is between $0.9018$ and $0.9019$ percent. The data contain 66 samples. Each displayed numerical input to the renderer is checked to absolute error below $10^{-11}$. No interpolation is used to solve the equations between samples.
+
+\section{Six or more bodies and finitely many metrics}\label{sec:many}
+
+A fixed affine relation is a list of numbers $a_i$ for which $\sum a_i=0$ and $\sum a_i q_i(t)=0$ throughout the motion. In space, any four affinely independent positions form a frame. Keeping every affine relation means each remaining label keeps the same barycentric coordinates in this frame. Both the lengths and the angles of the frame are free to change. This hypothesis concerns the \textbf{labels}. As a matter of kinematics, one can keep the scalar inertia fixed while changing these relations. Move a fifth point relative to four fixed frame points, then recenter and rescale to unit inertia at each time. This construction imposes no equations of motion.
+
+\textbf{Theorem A.} Fix $N\ge6$ and any positive masses. For a generic spatial template $b=(b_1,\ldots,b_N)$ there are only finitely many classes of positive definite metrics, up to scale, for which Newtonian acceleration is affine in the labels of the template. Consequently any collision-free Newtonian motion
+
+\block{affine-many-1}{}{
+q_i(t)=X(t)b_i+y(t)
+}
+
+on an interval, with $X$ invertible somewhere, is homothetic in the center-of-mass frame. In particular its scalar inertia $I=\sum_i m_i |q_i-\bar q|^2$ about the mass center $\bar q$ cannot be constant.
+
+\textbf{Theorem B.} For $N\ge8$ one can choose \textbf{the same generic set for every positive mass vector}. Finiteness is asserted for each choice of the masses separately.
+
+Here generic means outside a proper real algebraic subset of the space of templates. All tests used below are unchanged by an invertible affine change of template, or can be written in that form. In Theorem A the excluded set can depend on the masses. No genericity condition is imposed on velocities. The results concern an open set of \textbf{templates}. They do not say that an invariant motion exists for every template in that set.
+
+\subsection{The force equations}
+
+Use $G=1$. Write $M=\sum_i m_i$, $\bar b=M^{-1}\sum m_i b_i$, $p_i=b_i-\bar b$, $\Sigma=\sum m_i p_i p_i^{\mathsf T}$. Put $u_{ij}=b_i-b_j$. For $C=X^{\mathsf T}X$ each squared distance is a linear measurement
+
+\block{affine-many-2}{}{
+\ell_{ij}(C)=u_{ij}^{\mathsf T} C u_{ij}=r_{ij}^2 .
+}
+
+The six measurements of an affine frame determine $C$ by polarization. An edge is an unordered pair of labels. Index the edges by $e$ and orient them when writing their differences.
+
+Say an edge list $\lambda$ passes the \textbf{affine force test} if some real matrix $D$ satisfies
+
+\block{affine-many-3}{1}{
+m_i Dp_i=F_i,\qquad F_i=\sum_{j\ne i}\lambda_{ij}(b_i-b_j), \qquad \lambda_{ji}=\lambda_{ij}.
+}
+
+This is a linear subspace of edge lists. It also has a complexification. The sum of the $F_i$ vanishes identically, which explains the fixed center in (1). Multiplying by $p_i^{\mathsf T}$ and summing gives
+
+\block{affine-many-4}{2}{
+D\Sigma=\sum_e\lambda_e u_eu_e^{\mathsf T}.
+}
+
+For Newtonian forces take $\lambda_{ij}=m_i m_j/r_{ij}^3$. The accelerations of an affine motion are affine functions of the template. When $X$ is invertible, applying $-X^{-1}$ to the centered equations of motion gives (1). The test at a metric is purely algebraic and makes sense without a trajectory.
+
+\subsection{A necessary boundary graph}
+
+Suppose infinitely many positive definite metrics pass the test up to scale. Take signed projective length coordinates $[r_e]$. The conditions
+
+\block{affine-many-5}{}{
+(r_e^2)_e\in\operatorname{im}\ell,\qquad
+ (m_i m_j/r_{ij}^3)_{ij}\text{ passes (1)}
+}
+
+are homogeneous algebraic equations off the coordinate hyperplanes. There is a positive-dimensional irreducible projective component of the closure containing a point with real positive lengths and positive definite metric. Indeed the closure has finitely many components and infinitely many such points. Cut by hyperplanes through such a point to an irreducible projective curve through it, taking a component through the point at each cut. Each proper cut drops the dimension by one. Pass to the smooth projective normalization. The coordinates are sections of one line bundle of positive degree $d$, have no common zero, and each has $d$ zeros counted with multiplicity. These are the usual hyperplane section and divisor facts for projective curves. In particular one can choose a zero of any specified edge.
+
+At any such point let $Z$ be the set of coordinates that vanish. The limiting nonzero complex quadratic form $C_*$ kills all the directions of $Z$, meaning $u_e^{\mathsf T}C_*u_e=0$ for these edges. Among $Z$ let $J$ consist of the coordinates with largest order of vanishing $s$. In a local trivialization multiply the Newtonian lists by the local parameter to power $3s$ and take the value at zero. This gives a complex solution of (1) with support \textbf{exactly} $J$. A real linear combination of its real and imaginary parts avoids the finitely many zero-coefficient lines, so there is a real solution with exactly that support as well. Its signs are unrestricted. This is the only passage to a boundary force. The zeros are complex, and none need be a physical collision.
+
+\subsection{Which directions can a quadratic form kill?}
+
+For a generic template the following statement holds simultaneously for all simple graphs of edges on the labels.
+
+\noindent\hangindent=1.5em\hbox to1.5em{\hfil$\bullet$\enspace}A nonzero quadratic form kills at most five edge directions, unless it kills exactly the six edges of two edge-disjoint triangles. These triangles can share a vertex.
+
+\noindent\hangindent=1.5em\hbox to1.5em{\hfil$\bullet$\enspace}For two such triangles the common null forms constitute a line in the vector space of symmetric matrices. Its generator has rank two. The six measurements have rank five.
+
+Here and below, a generic polynomial rank assertion for each of finitely many graphs can be imposed simultaneously. It suffices to exhibit a nonvanishing minor for each graph, since nonzero real polynomials have nonzero product.
+
+To prove the statement consider six edges. Three edges of a triangle force the restriction of the form to the triangle's direction plane to vanish. Indeed two edges and their difference give polarization. The form is then the product of a normal linear form and another linear form. Each of the three remaining edge directions lies outside the plane generically. Hence the other factor vanishes on all three. Three edges span space generically unless they form a triangle, since directions on a forest can be prescribed independently. In the two-triangle case the two forced planes are distinct and the product of their normal forms gives exactly the stated kernel.
+
+If there is no triangle, put $r=N-c$ where $c$ is the number of components including isolates. This is the number of edges in a spanning forest. For $r=6$ choose six directions whose symmetric squares form a basis. For instance take the coordinate directions and the three pairwise sums. For $r=5$ there is one cycle, of length at least four. Choose six generic directions whose symmetric squares are a basis and any three of which are independent. The cycle directions have a linear relation with no coefficient zero. Each individual direction is in the span of the others on the cycle, so the relation space is contained in no coordinate hyperplane. Scale the directions by the relation coefficients and integrate around the cycle. The other edges are free.
+
+The remaining triangle-free possibility is $r=4$ and the graph on its active vertices is $K_{2,3}$. Indeed a triangle-free component on $v$ vertices has at most $\lfloor v^2/4\rfloor$ edges, by summing $\deg i+\deg j\le v$ over edges and applying Cauchy--Schwarz. With $r\le4$ six edges thus require one five-vertex component. A vertex of degree three has three independent neighbors and the last vertex must join all three. Degree four is impossible with six edges. Place the two hubs at $0,h$ and the other three vertices at $x,y,z$. Subtract the two null equations through each of the latter vertices. They make $Ch$ perpendicular to $x-h/2,y-h/2,z-h/2$, so $Ch=0$ generically. The projected directions of $x,y,z$ in the quotient by $h$ give three distinct lines there, forcing the remaining binary quadratic to vanish.
+
+Finally, every vertex in a union of two edge-disjoint triangles has even degree. Two different six-edge subsets of a seven-edge graph differ by exchanging one edge and cannot both have that property. This proves the bound.
+
+\subsection{Fixed masses}
+
+We show that \textbf{no} nonempty support $J$ among the above possibilities passes (1), for generic templates depending on the fixed masses. In any such support some active vertex has degree at most three. Its incident directions are independent. Hence $D=0$ is impossible. Write $c$ for the number of components of $J$ including isolates. Summing (1) on a component places its weighted center in the affine kernel $\bar b+\ker D$. Translating components independently makes their centers generic. The contribution of a bridge, an edge whose removal splits its component, lies in $\operatorname{im} D$ by summing (1) on one side.
+
+\textbf{At least four components.} Four centers are affinely independent, forcing $D=0$.
+
+\textbf{Three components.} Let $\Sigma_0$ denote the sum of the covariances internal to the components, with the same mass weights. It is positive definite generically. The within-component differences contain a forest of $N-3\ge3$ edges. The three centers span an affine plane with normal $n$, hence $D$ has rank one with kernel $n^\perp$. By (2) its image line is spanned by $\Sigma n=\Sigma_0 n$. A vertex of degree one or two exists, and its force is nonzero in the span of its incident directions. With the internal configurations fixed we may vary $n$ arbitrarily by translating components. Generically the image line misses this incident span except at zero.
+
+\textbf{Two components.} Write $h$ for the center difference, so $Dh=0$. By (2), $\operatorname{im} D$ is perpendicular to $n=\Sigma^{-1}h$. The matrix $\Sigma$ is $\Sigma_0$ plus a positive multiple of $hh^{\mathsf T}$, and $\Sigma_0$ is again positive definite generically. Thus $n$ has direction $\Sigma_0^{-1}h$ and is generic under relative translation. This excludes every bridge.
+
+A bridgeless support with at most five edges and two components for $N\ge6$ must be a five-cycle and an isolate. For the six-edge case there are two triangles, disjoint or sharing a vertex with an additional isolate. In the latter two cases take two private vertices of each triangle. Their centered vectors together with $h$ span space generically. To see this, first use the vectors relative to their component center. They are independent generically since another vertex has positive mass, and we can then choose $h$ freely. Their forces lie in that triangle's direction plane. Hence $\operatorname{im}D$ lies in the intersection of both planes, a fixed line excluded by generic $n$.
+
+For a five-cycle orient its edges cyclically. Since $n\cdot F_i=0$, all $\lambda_{ij}(n\cdot u_{ij})$ are the same nonzero scalar in the cyclic orientation. Choose a nonzero affine dependence $a$ of the five vertices. Equation (1) implies
+
+\block{affine-many-6}{}{
+0=\sum_{ij\text{ cyclic}}\left(\frac{a_i}{m_i}-\frac{a_j}{m_j}\right)
+             \frac{u_{ij}}{n\cdot u_{ij}} .
+}
+
+At least one coefficient is nonzero since $\sum a_i=0$ and all masses are positive. Distinct directions give distinct polar planes. Multiplying out the denominators and evaluating on that coefficient's plane away from the others shows the vector identity fails for generic $n$. The dependence can be chosen by signed minors, so the exception is algebraic.
+
+\textbf{One component.} Only a five-edge tree on six vertices remains. In the Euclidean label space perpendicular to $(\sqrt{m_i})_i$ use the five columns $d_e=e_i/\sqrt{m_i}-e_j/\sqrt{m_j}$ of a matrix $T$. They form a basis by leaf elimination. Put $M_0=T^{\mathsf T}T$. The matrix with columns $\sqrt{m_i}p_i$ has a generic three-dimensional row space $W$ in this label space, since those rows can be chosen arbitrarily there. In matrix form (1) says the symmetric operator $T\operatorname{diag}(\lambda)T^{\mathsf T}$ preserves $W$, hence also its orthogonal complement within the label space. Write the latter as the column space of $TH$ with $H$ a generic five-by-two matrix. We obtain
+
+\block{affine-many-7}{}{
+\operatorname{diag}(\lambda)M_0 H=HB
+}
+
+for some two-by-two matrix $B$. It is invertible since all five coefficients are nonzero. Thus the projective points of any four rows of $H$ and the corresponding four rows of $M_0 H$ have identical cross ratio.
+
+This is not a polynomial identity after clearing denominators. Choose an omitted row $j$ with some $(M_0)_{ij}\ne0$ for $i\ne j$, possible because adjacent edges have nonzero inner product. Vary just row $j$ of $H$ from zero in direction $v$. Initially the four other output rows $q_i$ can be chosen freely since the complementary principal submatrix is positive definite. They change at rates $(M_0)_{ij}v$. At four distinct projective points the cross ratio has nonzero derivative in each point separately, being fractional linear in that argument. Choose $v$ transverse to one row with nonzero rate. Rescaling that row independently rescales just its contribution to the derivative inversely. Thus the derivative is generically nonzero, while the input cross ratio stays fixed. All four input points can also be taken distinct since the principal submatrix is invertible. This contradiction settles the last graph. The test is independent of the basis of the two-plane, or equivalently can be written by minors on ordinary Grassmannian charts.
+
+This proves the metric finiteness in Theorem A.
+
+\subsection{Uniformity in the masses}
+
+For $N\ge8$ we can allow the component centers to depend arbitrarily on positive masses. We first reduce the possible boundary supports and then use the entire projective curve to exclude the ones left.
+
+\subsubsection{Graphs with at most five edges}
+
+Four isolated vertices force $D=0$, and three force rank at most one. These ranks use affine independence of every four labels. In a forest with at most two edges there are at least four isolates. A forest with at least three edges forces $D$ invertible since the bridge directions span space. All component centers would then coincide. This is generically impossible for at least three components with a total of at most five forest edges. Indeed the first three components have affine spans with sum of dimensions at most five. Three independently translated affine spaces in $\mathbb R^3$ of these dimensions have empty common intersection generically. The two relative translations range over a six-dimensional space, while a common point requires their pair to lie in the image of a linear map from the three direction spaces.
+
+For a graph containing a cycle with at least four edges, at most one further edge is available. With three or more isolates the rank is at most one. A cycle vertex of degree two forces the image line into its incident plane. Two adjacent such vertices have planes meeting just in the direction of their common edge. The force at the first of them cannot lie on this edge, since both coefficients are nonzero. This applies to the bare cycle and to a cycle with a pendant edge or a disjoint edge. A chord on a four-cycle leaves four isolates or more. With fewer than three isolates the only case is a four-cycle plus a separate edge and two isolates. Rank one is excluded as before. In rank two the affine kernel is the line through the isolates. It cannot contain the center on the separate edge, by affine independence of these four vertices.
+
+For a triangle with at most two additional edges the only new cases have bridges. If the rank is one, a bridge direction forces the image line out of the triangle plane whereas a private triangle vertex forces it in. Two bridges require rank at least two. To have fewer than three isolates requires at least six active vertices and therefore two bridges. There is at least one isolate. Rank is exactly two. If one bridge touches the triangle the other must be a separate edge and two isolates remain. Their line misses that edge. Otherwise the triangle is a component. Its direction plane is invariant under $D$, by subtracting the equations $Dp_i=F_i/m_i$ there. The image plane contains both bridge directions and differs from the triangle plane. So the kernel direction lies in the triangle plane. The affine kernel line passes through the triangle center and is contained in that plane, contradicting the presence of an isolate outside it.
+
+\subsubsection{Two triangles}
+
+Thus $J$ is the union of two edge-disjoint triangles. In particular $Z=J$, and \textbf{all six vanishing orders agree}. There are at least two isolates. If the triangles share a vertex there are at least three isolates, forcing rank one. For disjoint triangles both direction planes are invariant. In rank two the kernel direction would join two isolates and would lie outside both planes generically. The restriction to either plane would then be injective, forcing the image to contain both planes. This is impossible. Consequently $D$ has rank one in every remaining case. Its image is the intersection line $L_J$ of the two direction planes, by considering a private vertex on each triangle. Four isolates exclude this as well, so we need consider only $N=8,9$. For nine labels the triangles are disjoint.
+
+For each omitted label $i$, set
+
+\block{affine-many-8}{}{
+z_i=\Sigma^{-1}(b_i-\bar b).
+}
+
+Since $Dp_i=0$ and $D\Sigma$ is symmetric, the line $L_J$ is perpendicular to $z_i$. The vector $z_i$ depends on the entire template and the masses and is fixed across the curve.
+
+We use one finite incidence fact about the \textbf{remaining} labels when $i$ is omitted.
+
+\textbf{Incidence statement.} For seven generic points take all pairs of edge-disjoint triangles. For eight generic points take all pairs of vertex-disjoint triangles. The intersection lines of their direction planes are distinct. Any three of these lines contained in one plane come from three pairs with a common triangle. In fact every collection of at least three in one plane has a common triangle.
+
+Here is an exact certificate. The integer check (\fileref{check\_lines.py}) uses the first seven or all eight of
+
+\block{affine-many-9}{}{
+(14,-184,25),\ (53,-32,-179),\ (29,63,-149),\ (-52,179,123),
+}
+
+\block{affine-many-10}{}{
+(22,123,-50),\ (-32,-180,-91),\ (60,11,71),\ (-91,-56,89).
+}
+
+It takes cross products to form the triangle normals and then the intersection directions. Divide an integer triple by its greatest common divisor with the first nonzero entry made positive. Distinct normalized directions are distinct lines. Group every pair of lines by the normalized cross product giving its plane normal. The test finds 385 and 280 directions respectively. Exactly 35 planes contain more than two lines in the first case, with 22 each. Exactly 56 do in the second, with 10 each. In each group the intersection of the sets of triangles is nonempty. This proves genericity, since the forbidden coincidences and forbidden coplanarities require polynomial minors to vanish and the displayed sample avoids them. For larger collections one can use the same argument for each forbidden subset, or note that two distinct pairs have at most one common triangle. Relabeling gives the assertion simultaneously for every omitted label. This finite part uses no floating point calculation.
+
+\subsubsection{The divisor count}
+
+Group the curve points at which at least one length vanishes by the six-edge sets $J$ above. Call the number of distinct sets $K$. Give each such set weight $w_J$, the sum of its common vanishing orders divided by $d$. Every edge has total weight one, so
+
+\block{affine-many-11}{}{
+\sum_J w_J=\binom N2/6.
+}
+
+Each weight is at most one. In fact it is strictly less. If $w_J=1$, the six sections belonging to that set have identical zero divisors. Any ratio of two of them is then constant by compactness of the normalized curve. The corresponding six squared lengths are in fixed proportion. Their measurement map has rank five. Its inverse image of a fixed one-dimensional subspace has dimension at most two, so the projective metrics lie on a projective line. The metric map is nonconstant because each list of projective squares has only finitely many projective square roots. The line contains a positive definite metric. Its determinant has at most three distinct zeros. Each of our $K$ sets yields a singular metric, distinct because the zero sets differ. But $K\ge\binom N2/6>3$.
+
+It follows that every edge occurs in at least two different sets. Thus $K\ge10$ for eight labels and $K\ge12$ for nine. Each label is omitted with total weight at least
+
+\block{affine-many-12}{}{
+\binom N2/6-(N-1)/2=(N-1)(N-6)/12>1.
+}
+
+Indeed when present it has degree at least two. If $z_i\ne0$ then \textbf{at most two} sets can omit this label. Otherwise all their lines lie in $z_i^\perp$ and the incidence fact gives a common triangle, bounding the omitted weight by one.
+
+At most one $z_i$ vanishes. With nine labels every set omits at least three and hence at least two with $z_i\ne0$. This gives at least $2K\ge24$ omissions against an upper bound of 18. With eight labels and all $z_i$ nonzero we get at least $2K\ge20$ against 16. In the final case of eight labels let $a$ be the one label with $z_a=0$. If $t$ sets include $a$ and $b$ sets have a shared triangle vertex, the seven other labels account for exactly $K+t+b$ omissions. This is because each set omits two labels, plus one if its triangles meet. The sum of degrees at $a$ is at least $2\cdot7$ since its seven edges each occur twice or more. This sum is at most $2t+2b$. Thus there are at least $K+7\ge17$ omissions against an upper bound of 14. This finishes Theorem B's finiteness assertion.
+
+\subsection{From finite metrics to physical motion}
+
+On any connected open interval with $X$ invertible, continuity now fixes the metric up to scale. Use one physical configuration on this interval as a new template. Its metric is the identity. In the center frame the motion is $Y(t)=\rho(t)R(t)$ applied to these fixed positions, where $\rho>0$ and $R$ is orthogonal. The Newtonian equation reduces to
+
+\block{affine-many-13}{}{
+Y''=-\rho^{-3}YD
+}
+
+with the \textbf{constant} force matrix from (1) at that configuration. Now $D\Sigma$ is positive definite by (2), so $D$ is similar to a positive definite symmetric matrix. Write $\Omega=R^{\mathsf T}R'$ and $\Omega v=\omega\times v$. Direct differentiation gives
+
+\block{affine-many-14}{}{
+D=-\rho^2\rho''\mathrm{Id}-\rho^3\Omega^2
+    -\rho^3(\Omega'+2\rho'\Omega/\rho).
+}
+
+The traceless symmetric part fixes $\rho^3(\omega\omega^{\mathsf T}-|\omega|^2\mathrm{Id}/3)$. This is zero identically or it fixes the direction line and the positive number $\rho^3|\omega|^2$. By continuity in the second case $\Omega=\rho^{-3/2}\Omega_0$ for a fixed nonzero skew matrix. The skew part of $D$ would then be $-\rho^{1/2}\rho'\Omega_0/2$. On the plane perpendicular to the axis the symmetric part is scalar. Reality of the eigenvalues of $D$ forces this skew part to vanish. Thus $\rho$ would be constant, making $D=-\rho^3\Omega^2$ singular. This contradiction leaves $\Omega=0$. The motion is homothetic with strictly negative scale acceleration by positivity of $D$. It cannot have constant inertia. The identities extend through the connected collision-free interval by Newtonian analyticity, and the scale cannot vanish there.
+
+\subsection{Limits of the result}
+
+The fixed-affine-relations hypothesis is automatic at full rank for four bodies, where the normal force test is empty. For five bodies it gives only three linear scalar constraints on inverse cubes. The proof above requires six or more labels, with the indicated template genericity. A hypothetical nonrigid motion can also move its space of affine relations with time. No step of the proof rules this out. For the distinct case of two fixed real coefficient lists and a moving physical plane see \href{https://github.com/nazeeh111/open-physics/blob/main/problems/saari/notes/two-modes.md}{the two-pattern argument}.
+
+\section{Five bodies and one fixed relation}\label{sec:five}
+
+\textbf{Theorem.} Fix any five positive masses. In the space of real five-point templates spanning three dimensions there is a nonempty Zariski open set with the following property. No collision-free Newtonian motion through such a template, preserving its affine relation, can have constant scalar inertia about the center of mass. The open set can depend on the masses.
+
+A spatial frame consists of four affinely independent points. Preserving the relation means that the fifth keeps its three barycentric coordinates relative to that moving frame. This gives the missing five-body case of the constant-inertia conclusion in the fixed-template argument of Section 4. We make no finiteness assertion for the instantaneous force equations on five labels. The time dependence supplies a separate constraint here.
+
+\subsection{The one missing direction}
+
+Use $G=1$, total mass $M$ and the inner product $\langle x,y\rangle=\sum m_i x_i y_i$ on scalar lists. Work first over the reals and then by bilinear extension. Let $E$ be the four-dimensional space of centered lists. A template has, up to scale, one nonzero affine relation
+
+\block{affine-five-1}{}{
+\sum_i m_i h_i b_i=0,\qquad h\in E.
+}
+
+Here $b_i$ are the points of the template. Let $W=h^\perp$ in $E$. Choose orthonormal coordinates on $W$. For the directed edge $ij$ put
+
+\block{affine-five-2}{}{
+d_{ij}=e_i/m_i-e_j/m_j\in E,\qquad
+ u_{ij}=\operatorname{proj}_W d_{ij},\qquad
+ \Delta h_{ij}=h_i-h_j,\qquad w_{ij}=m_i m_j .
+}
+
+The list $e_i$ is the coordinate vector at label $i$. If the relation persists, all three centered rows of the motion belong to $W$. Their coordinates are the rows of a three-by-three matrix $X$ with $q_i-q_j=Xu_{ij}$. At the initial instant $X$ is invertible. Conversely every real direction $h$ in $E$ is obtainable from a spanning template by taking a basis of $W$ as its centered rows. Generic conditions on $h$ therefore give generic conditions on the template. One can recover the relation by signed minors.
+
+Write $Q=X^{\mathsf T}X$ and $r_{ij}=|q_i-q_j|$. With the positive potential convention the virial and energy identities give
+
+\block{affine-five-3}{}{
+\operatorname{tr} Q=I>0,\qquad \sum_{i<j} w_{ij}/r_{ij}=U>0
+}
+
+constant. The equation in the fixed space $W$ and its missing normal component are
+
+\block{affine-five-4}{1}{
+\begin{aligned}
+ r_{ij}^2 &=u_{ij}^{\mathsf T} Q u_{ij},\qquad
+ X''=-X A,\qquad A=\sum_{i<j} w_{ij} r_{ij}^{-3} u_{ij}u_{ij}^{\mathsf T},\\
+ 0&=\sum_{i<j} w_{ij} r_{ij}^{-3}\Delta h_{ij}\,u_{ij}.
+ \end{aligned}
+}
+
+Indeed differentiating the affine relation twice gives the last vector after multiplication by $X$. Invertibility near the initial instant suffices. The measurements of $Q$ are injective by polarization on an affine frame. A fixed array of lengths would imply a relative equilibrium by the mechanical theorem. Every such motion in space is planar, since projecting the acceleration onto the rotation axis and pairing with the axial coordinates gives a sum of positive multiples of squared axial differences equal to zero. Thus a putative motion has some varying length.
+
+We use generic $h$ throughout. All the exclusions will be finite in number and algebraic. In particular take every $h_i$ and every $\Delta h_{ij}$ nonzero. Any three edges forming a forest have independent projected directions. Indeed their unprojected directions are independent by leaf elimination, and generic $h$ lies outside their span.
+
+\subsection{A trace-free quadratic form has few null edges}
+
+Let $C$ be a nonzero complex symmetric form on $W$ with trace zero. Say an edge is null if $u_{ij}^{\mathsf T} C u_{ij}=0$.
+
+First take two disjoint \textbf{pairs of edges}, four distinct edges in all. The two direction planes of the pairs have nonperpendicular normals generically. To check this, let $D_1,D_2$ be the matrices with the two original columns of each pair in an orthonormal basis of $E$. The dot product of the cross products in $W$ is
+
+\block{affine-five-5}{}{
+\det \big(D_1^{\mathsf T}(1-hh^{\mathsf T}/|h|^2)D_2\big).
+}
+
+The unprojected two-by-two matrix $D_1^{\mathsf T}D_2$ is nonzero. The two pairs each use at least three of five vertices, so some two of their edges meet. If it is invertible, choose $h$ perpendicular to the first pair. If it has rank one, expand the rank-one correction. After multiplication by $|h|^2$ the determinant is a nonzero constant times a product of two nonzero linear forms in $h$, since both column pairs are independent.
+
+A triangle forces the restriction of $C$ to its direction plane to be zero by polarization. Its quadratic is the product of a normal form and another linear form. The trace condition makes their normals perpendicular. Two further null edges would force the second factor to vanish on their plane, contradicting the preceding paragraph. With just one additional null edge the projective form is unique. With just the triangle the forms lie on a projective line.
+
+Now take four edges without a triangle. The space of trace-free forms null on them is one-dimensional and its nonzero members are invertible. To see this, a singular \textbf{real} such form must have two opposite nonzero eigenvalues, so its null cone is the union of two perpendicular planes. Each plane can contain at most two of the directions by forest independence. This contradicts the normal test. The linear constraints admit a nonzero real solution by counting dimensions. Two independent real solutions would give a singular real member by the odd degree of the determinant on their pencil. Complexification proves the assertion.
+
+It remains to exclude five null edges with no triangle. The graph is a five-cycle or a four-cycle with a pendant edge. Let $S$ be the hollow symmetric matrix of the ten quadratic measurements. Put $g_i=m_i h_i$ and $x_{ij}=g_i g_j S_{ij}$. Then
+
+\block{affine-five-6}{2}{
+\sum_{j\ne i} x_{ij}=\alpha g_i,\qquad
+       \sum_{i<j} \frac{x_{ij}}{h_i h_j}=0 .
+}
+
+The first equation follows because $Sg$ is constant. Expand the squared distances of the projected label points, using $\sum g_i=0$ and their affine relation. The second follows from the trace formula. In detail the projected points are $\operatorname{proj}_W(e_i/m_i-\mathbf1/M)$, with weighted covariance the identity on $W$.
+
+The complementary five edges form either a five-cycle or a triangle with a path of length two attached. On either graph the row sums determine the edge entries uniquely, by removing leaves and then solving on an odd cycle. Hence $\alpha\ne0$, and we set $\alpha=1$. On the five-cycle $123451$ the solution has $x_{12}=g_1+g_2+g_4$. On the other graph label the path $135$ with 5 in the triangle, so $x_{35}=g_3-g_1$. In each case multiply the last equation in (2) by the two $h$ variables for the designated edge. On setting both to zero with the other three nonzero and $\sum g_i=0$, only the designated entry remains and is nonzero. This proves that (2) fails generically.
+
+\subsection{At infinity the distance record is a curve}
+
+Take the projective closure of the list of ten signed lengths on the real analytic arc, in coordinates $[r_{12}:\cdots:r_{45}:1]$. All polynomial identities of the arc persist there. The closure is irreducible because analytic germs have no zero divisors. At infinity the ten squared homogeneous lengths are the measurements of a nonzero trace-free $C$. Let $Z$ consist of the zero homogeneous lengths. It is nonempty since the positive constant $U$ would otherwise be zero there. Subsection 5.2 gives $|Z|\le4$.
+
+At a boundary point take an algebraic curve through it with generic point on the ordinary open set where all lengths are finite and nonzero. This standard curve selection follows, for instance, by general hyperplane cuts through the point avoiding the smaller-dimensional excluded components. On the normalization put $z=1/r_e$ for any nonzero homogeneous coordinate $e$. Write orders relative to $z$, with $\operatorname{ord} z=1$. Every $r_e$ outside $Z$ has order $-1$. Inside $Z$ all orders exceed $-1$, and the largest is at least zero by the potential. Taking the leading part of the normal equation in (1) shows the edges of largest order have dependent directions. Thus they include either a triangle or four edges with no triangle.
+
+If $Z$ contains a triangle, take a nonzero real normal $n$ to its plane in $W$. Every other edge has nonzero projection on $n$. A fourth edge of $Z$ is impossible. After projection on $n$ that edge would have inverse cube of order below three with every other surviving term of order three. For just the triangle, write $C=nv^{\mathsf T}+vn^{\mathsf T}$ with $v$ in its plane. The leading projected equation becomes
+
+\block{affine-five-7}{3}{
+\sum_{ij\notin Z}
+           \frac{w_{ij}\Delta h_{ij}(n\cdot u_{ij})}
+                {[\,2(n\cdot u_{ij})(v\cdot u_{ij})\,]^{3/2}}=0,
+}
+
+where any choices of signs are allowed. On the projective line of $v$ the seven linear factors in $v$ are nonzero with distinct roots by Subsection 5.2. Thus this algebraic equation has only finitely many solutions. Indeed near a root a single term diverges. Equivalently multiply the left sides for every choice of signs to get a nonzero rational function after choosing an affine chart.
+
+For four edges without a triangle the normalized $C$ is already fixed up to scale. There are finitely many graphs and finitely many projective square-root choices. Thus the hyperplane at infinity meets the closure in a finite set. Since the lengths vary and a hyperplane section has codimension one, the closure has dimension exactly one.
+
+\subsubsection{No force coefficient can diverge at a pole}
+
+The largest order is attained on \textbf{all} of $Z$. For a triangle this is clear by minimal dependence. For the other graph every three edges are independent. Write $\lambda_{ij}$ for the leading coefficient of $w_{ij}/r_{ij}^3$ on $Z$. Its list is unique up to scale. It satisfies
+
+\block{affine-five-8}{}{
+\sum_{ij\in Z}\lambda_{ij}\Delta h_{ij}d_{ij}\in\mathbb C h ,
+}
+
+since projection to $W$ gives zero.
+
+If $Z$ is a triangle or a four-cycle, the left side must be zero because at least one label is outside the cycle. Orient the edges cyclically. Up to scale $\lambda_{ij}=1/\Delta h_{ij}$ by the cycle flow equation. The other possibility is a spanning tree on five labels. In that case normalize the left side to $h$ and sum over the component $B$ containing $i$ after removing $ij$. This gives
+
+\block{affine-five-9}{4}{
+\lambda_{ij}=\frac{\sum_{a\in B}m_a h_a}{h_i-h_j}.
+}
+
+The numerator is not identically zero on $h_i=h_j$. For example, on the centered space proportionality to $h_i-h_j$ would make the coefficients of $h_i,h_j$ in the weighted cut functional, after subtracting a multiple of the centering equation, opposite, with every other coefficient zero. No proper cut separating them has this property for positive masses and five labels.
+
+If the largest order were positive, the leading pole in $U$ would require a choice of cube roots satisfying
+
+\block{affine-five-10}{}{
+\sum_{ij\in Z}(w_{ij}^2\lambda_{ij})^{1/3}=0 .
+}
+
+This fails generically. Approach $h_i=h_j$ on any one edge, keeping other differences nonzero and its numerator nonzero. One term diverges and all others stay bounded. Take the product over all root choices to express the exclusion by a nonzero rational function. Consequently all lengths on $Z$ have order \textbf{zero}, and the matrix $A$ in (1) is bounded at the pole. Its limit $A_0$ is a nonzero scalar multiple of the real symmetric matrix with the above edge weights. We use these real representatives when discussing its eigendirections.
+
+\subsection{The equation of the leading Gram matrix}
+
+The physical time derivative will be denoted by a prime. It acts on a finite extension of the field of the distance curve containing
+
+\block{affine-five-11}{}{
+P=X^{\mathsf T}X',\qquad K=P-P^{\mathsf T},
+                      \qquad T=(X')^{\mathsf T}X' .
+}
+
+Here is the finite-extension argument, following the velocity method of Mitra and Cao. At a real full-rank configuration choose an instantaneous orthogonal frame making the positions algebraic in their distances by triangular factorization. Apply the same frame to velocities, without differentiating the frame. The $j$th derivative of $U$ is a polynomial in the centered velocities with coefficients algebraic in the framed positions and lengths. Its degree-$j$ part is precisely that derivative for free linear motion. This follows by the chain rule, since differentiating a velocity lowers degree.
+
+Those top forms have no common nonzero complex velocity at this real configuration. Otherwise the free potential would be constant near zero. Continue the free-line square roots along a ray avoiding their finitely many zeros. Terms with nonconstant squared distance tend to zero at infinity. The terms they would remove all start positive. Thus every squared distance is constant on the free line. The velocity differences are then null and mutually orthogonal by polarization, hence belong to a single complex null line if any is nonzero. The position differences between distinct velocity classes are perpendicular to that line, and span all position differences by subtracting through another class. This contradicts full rank.
+
+By projective compactness a finite list of the top forms suffices at the given point. Properness of projective space gives the same property over the generic point on the finite position cover. Homogenize the corresponding full equations for the vanishing derivatives of $U$. Their velocity fiber misses infinity and so is finite. All scalar products above are therefore algebraic over the curve. These products and the lengths generate a differential field by (1) and $Q'=P+P^{\mathsf T}$. Neither positions nor a moving frame must be meromorphic in physical time.
+
+At a place above a pole, normalize $z$ as before and set $\eta=\operatorname{ord}(z'/z)$. It is finite since a nonconstant real analytic germ has nonzero derivative as a germ. In a finite Puiseux extension the derivative is $z'\,d/dz$ by uniqueness of extension of a derivation in characteristic zero. It raises the order of an element of nonzero order by exactly $\eta$. For a unit, first subtract its constant coefficient. In particular $\eta\ge0$. Otherwise differentiating an entry of lowest order of the phase Gram matrix, which has a pole because $Q$ does, would contradict its linear first-order system with bounded coefficients from (1).
+
+Put $C=(z^2 Q)_0$, where the subscript denotes the constant term of a bounded expansion. Let $\beta=-2(z'/z)_0$, possibly zero. Then $(z^2 Q^{(j)})_0=\beta^j C$. We will show
+
+\block{affine-five-12}{5}{
+\boxed{\ \beta^4 C+2\beta^2(A_0 C+C A_0)
+              +[A_0,[A_0,C]]=0\ }.
+}
+
+Here $[B,D]=BD-DB$ and $\{B,D\}=BD+DB$. Indeed
+
+\block{affine-five-13}{}{
+\begin{aligned}
+ Q''&=2T-\{A,Q\},\qquad K'=[A,Q],\\
+ 2T'&=-\{A,Q'\}-[A,K],\\
+ Q'''&=-2\{A,Q'\}-\{A',Q\}-[A,K],\\
+ Q^{(4)}&=-2\{A,Q''\}-3\{A',Q'\}-\{A'',Q\}-[A',K]-[A,[A,Q]].
+ \end{aligned}
+}
+
+By the equation for $K'$, $K$ has order at least $-2-\eta$. Since $A=A_0+O(z^\epsilon)$ for some $\epsilon>0$, the order of $A'$ is at least $\epsilon+\eta$ and that of $A''$ at least $\epsilon+2\eta$. Thus even the term $z^2[A',K]$ has positive order. Taking the leading part proves (5). This use of the skew products avoids guessing an angular velocity at the pole.
+
+\subsection{Excluding the four-edge graphs}
+
+For any such graph $A_0$ has simple spectrum generically. To see this choose two adjacent edges $ij,jk$ and let the three $h$ entries approach a common nonzero value with gaps $s^2,s$ respectively. The remaining two entries can be chosen distinct from each other and the common value, maintaining centering. In a tree the two cut numerators in (4) can be kept nonzero in the limit. In fact if both outside labels belong to the same side of a cut, the opposite side has just some of the three equal entries. If they are separated, varying one outside entry varies the numerator. In a cycle both numerators are one. The remaining weights stay bounded. The two selected directions tend to independent vectors since both limiting $d$'s are perpendicular to $h$.
+
+Thus, up to a common scalar, one eigenvalue has size comparable to $s^{-2}$, a second to $s^{-1}$ and the third stays bounded. For the two selected rank-one terms alone this follows from their trace and the product of their two nonzero eigenvalues, equal to the product of their weights times the squared area of their two directions. Adding a bounded real symmetric matrix changes ordered eigenvalues by bounded amounts. This proves generic simplicity by the discriminant.
+
+In the real orthonormal eigenbasis, let $\alpha_i$ be the three eigenvalues including the common complex factor, and set $t=\beta^2$. For every nonzero entry $C_{ij}$ equation (5) gives
+
+\block{affine-five-14}{6}{
+t^2+2(\alpha_i+\alpha_j)t+(\alpha_i-\alpha_j)^2=0.
+}
+
+Here $i,j$ index modes. Both $\operatorname{tr} C$ and $\operatorname{tr}(A_0 C)$ vanish. The latter follows from the null edges. If $t\ne0$, at most one diagonal entry can be nonzero by (6), hence none by trace. But $C$ is invertible by Subsection 5.2. All three off-diagonal entries must then be nonzero. Subtracting the two equations in (6) for pairs sharing index $i$ gives
+
+\block{affine-five-15}{}{
+2t+\alpha_j+\alpha_k-2\alpha_i=0
+}
+
+for each choice of $i$. This contradicts simplicity.
+
+If $t=0$, $C$ commutes with $A_0$ by (6). We now check that this is generically false, without a mass specialization. Approach a single equality $h_i=h_j$ on one chosen edge. After rescaling the real representative of $A_0$ by $h_i-h_j$, its limit is a nonzero multiple of $d_{ij}d_{ij}^{\mathsf T}$ on the limiting $W$. Keep the cut numerator nonzero if applicable. If commutation were an identity, unit-normalized real null forms from Subsection 5.2 would have a nonzero limiting form commuting with this rank-one matrix. The direction $d_{ij}$ would be its eigenvector with eigenvalue zero, by the null requirement.
+
+Project the other three directions perpendicular to $d_{ij}$ inside the limiting $W$. They give three distinct lines generically. Indeed each two of them together with $d_{ij}$ form a forest of three edges. Their three original directions span a three-space in $E$. The equality $h_i=h_j$ allows $h$ to vary in $d_{ij}^\perp$ in $E$, which is not that three-space since it does not contain $d_{ij}$. Avoid each of the three spans. The limiting form now descends to a binary quadratic vanishing on three lines, impossible for a nonzero form.
+
+Commutation is algebraic in these data. For example write the equations in $E$ using the projection $1-hh^{\mathsf T}/|h|^2$, with the form extended by zero on $h$. Existence of a nonzero solution of the linear system including commutation is a minors test. The limiting contradiction therefore excludes commutation generically.
+
+\subsection{Excluding the triangle}
+
+Let $Z$ be the triangle on $1,2,3$. Write $T_0$ for its plane of directions in $E$ before projection and $P_0$ for their plane in $W$. Up to the common scalar the three cyclic weights are $1/\Delta h_{ij}$. The operator on $E$ built from the three $d_{ij}d_{ij}^{\mathsf T}$ kills $h$ and $T_0^\perp$. Its rank is exactly one, since the projection of $h$ to $T_0$ is nonzero and the operator itself is nonzero by its individual off-diagonal entries in label coordinates. Thus $A_0$ has one nonzero eigenvalue on a line in $T_0\cap W$, and is zero on the perpendicular plane. The image line lies in $P_0$.
+
+Write $C=nv^{\mathsf T}+vn^{\mathsf T}$ as in (3). Since $n$ is killed by $A_0$, (6) applies to the two components of $v$ in $P_0$. The component along the image line requires $t$ equal to the negative of the nonzero eigenvalue. The perpendicular component requires $t=0$. They cannot both occur. If $v$ is along the image line, its fourth and fifth entries are zero, so edge 45 is null as well. This was excluded in Subsection 5.3.
+
+For the remaining component we can give $v$ explicitly. Put
+
+\block{affine-five-16}{}{
+\bar h_T=\frac{\sum_{i\le3} m_i h_i}{\sum_{i\le3}m_i},\qquad
+ f_i=\begin{cases} h_i-\bar h_T&i\le3,\\0&i=4,5,\end{cases}
+ \qquad \theta=\frac{\langle f,f\rangle}{\langle h,h\rangle}.
+}
+
+Then $v=f-\theta h$ is in $P_0$ and perpendicular to the image line, since $f$ is the orthogonal projection of $h$ onto $T_0$. It is nonzero generically. A normal $n$ is obtained by subtracting the weighted mean from the list $(0,0,0,m_5 h_5,-m_4 h_4)$. Since $n,v$ are centered and perpendicular to $h$, their products with $u_{ij}$ are simply their differences.
+
+Equation (3) now fails generically. Approach $\bar h_T=0$ with $h_4,h_5$ nonzero and opposite in sign, keeping the total weighted mean zero. Then $\Delta n_{45}\to0$ while $\Delta h_{45}$ and $\Delta v_{45}=-\theta\Delta h_{45}$ have nonzero limits. All six other terms can be kept bounded. Indeed on the limiting hyperplane choose fixed nonzero $h_4,h_5$ with $m_4 h_4+m_5 h_5=0$ and take the triple to be a small nonzero multiple of a centered triple with all entries nonzero. Then $\theta$ is quadratic in size to leading order, so every $\Delta v_{i\alpha}=(1-\theta)h_i+\theta h_\alpha$ is nonzero for $i\le3$ and $\alpha=4,5$. The corresponding $\Delta n$ are nonzero as well. The 45 term alone diverges as $|\Delta n_{45}|^{-1/2}$. The product over signs therefore gives a nonzero rational obstruction. This argument uses a specialization only to disprove an identity, without requiring an orbit at the specialization.
+
+All possible poles have been excluded. A nonconstant meromorphic length on the compact normalization would have a pole, which proves the theorem.
+
+\subsection{Scope}
+
+The masses were arbitrary and positive. The exclusions concern the \textbf{one direction of affine dependence} $h$. They allow equal masses and unrestricted angular momentum. The proof does not show that a five-body constant-inertia motion must keep its affine dependence fixed. It also does not treat a special fixed direction where the algebraic tests fail.
+
+\subsection{Explicit examples with no genericity left to check}
+
+The integer replay (\fileref{check\_five.py}) checks an individual relation
+
+\block{affine-five-17}{}{
+(m_i h_i)_{i=1}^5=(13,37,-71,53,-32)
+}
+
+for each of the three mass lists
+
+\block{affine-five-18}{}{
+(1,1,1,1,1),\qquad (2,3,5,7,11),\qquad (10000,100,7,3,1).
+}
+
+For each list, every spatial frame together with the fifth point specified by this relation is covered. The relation is realizable since its entries sum to zero and the last entry is nonzero.
+
+Here is what the finite calculation proves. Nonzero proper subsums of $g$ exclude loss of independence on every three-edge forest. The script also checks distinct entries of $h$. Use the five linear equations $Sg=\alpha\mathbf 1$ with $\alpha$ eliminated and $\sum w_{ij} S_{ij}=0$. These give four difference rows and one trace row on the ten squares. With the five coordinate rows for each of the 252 five-edge sets, the resulting matrix always has full rank. This gives the no-five assertion, uniqueness for four edges and the distinct projective roots required in (3). On each of the 140 four-edge sets with no triangle, lift the one-dimensional kernel back to a Gram operator on labels by double centering. The script checks its rank three, noncommutation, vanishing traces of $C$ and $A_0 C$, and the nonzero cubic discriminant of the force on $W$. In checking these conditions any common nonzero factor on $C$ or $A_0$ is immaterial. For all ten triangles it tests (3) on the only remaining direction. For both graph sizes it checks the cube-root obstruction in Subsection 5.3.
+
+All nonvanishing tests are performed modulo the prime $100000007$. Every denominator used is a unit there. The sums of radicals are tested for \textbf{every} sign or cube-root choice up to a common factor. Their product over all choices is rational and can be reduced modulo this prime. The roots used in the test are enumerated in the quadratic extension and verified by powering. No vanishing in characteristic zero could give a product nonzero in this reduction. The zero traces and the eigenvector identity are consequences of the exact equations and are also checked as consistency tests. The finite verification is separate from the generic proof.
+
+\section{Force across a cut in the complex plane}\label{sec:plane}
+
+\textbf{Question.} Can all the forces stay small when some mutual distances approach zero, if the positions have complex coordinates and the continued lengths can have either sign?
+
+We give a uniform obstruction for any number of planar bodies at generic masses. It also excludes a hidden singularity of a planar constant-inertia solution at a point where all its squared distances are holomorphic. See the companion manuscript for this application. An exceptional mass ratio already occurs with three bodies. The proof uses the two-coordinate valuation argument in Sections 2.4 and 3.1--3.3 of \href{https://arxiv.org/html/2612.21783v1}{Liu and Liu, December 2026}. Their application concerns finiteness of planar central configurations. We use cuts so that the positions can accelerate, with no central configuration equation.
+
+\subsection{The estimate}
+
+Let $N\ge2$, $m_i>0$, and write $z_i=x_i+\mathrm i y_i,\ w_i=x_i-\mathrm i y_i$. In the complexified plane these are two independent complex lists. Use $z_{ij}=z_i-z_j$, likewise for $w$. Suppose
+
+\block{affine-plane-1}{}{
+r_{ij}^2=z_{ij}w_{ij}\ne0,\qquad
+    r_{ji}=r_{ij},\qquad U_{ij}=m_i m_j/r_{ij}.
+}
+
+Either root may be taken independently for each unordered pair. Set $G=1$. For a nonempty proper set $D$ of labels, define
+
+\block{affine-plane-2}{}{
+\begin{aligned}
+  d_z(D)&=\min_{i\in D,\,j\notin D}|z_{ij}|,&
+  F_z(D)&=\sum_{i\in D,\,j\notin D} U_{ij}/z_{ij},\\
+  d_w(D)&=\min_{i\in D,\,j\notin D}|w_{ij}|,&
+  F_w(D)&=\sum_{i\in D,\,j\notin D} U_{ij}/w_{ij}.
+ \end{aligned}
+}
+
+The index on $F$ names the denominator. In an actual motion $F_z(D)=-\sum_{i\in D}m_i w_i''$ by internal force cancellation. The formula for $F_w$ exchanges the two lists.
+
+\textbf{Theorem.} Outside the zero set of a nonzero homogeneous polynomial in the masses, there is a constant $c(m)>0$ such that for \textbf{all} such data
+
+\block{affine-plane-3}{1}{
+\max_D \max\{d_z(D)|F_z(D)|,\ d_w(D)|F_w(D)|\}
+         \ \ge\ c(m)\sum_{i<j}|U_{ij}|.
+}
+
+The polynomial can be chosen nonzero on a relatively open dense subset of each linear hyperplane meeting the positive orthant. In particular one may first fix any two masses at arbitrary positive values and retain the assertion for generic choices of all the others. The constant can be chosen uniformly on compact sets of positive masses off an exceptional set with these same properties.
+
+This is a statement about ordinary absolute values in $\mathbb C$. The constant is independent of how different the length scales are, even if one of the two coordinates on an edge is very small and the other very large. No lower bound for the potential with signed or complex summands is assumed.
+
+\subsection{The graph of leading terms}
+
+First fix the masses. If (1) fails for every $c>0$, there is a sequence on which the quotient of the left side by the sum on the right tends to zero. Treat real and imaginary parts as real coordinates. The square-root equations, nonvanishing, absolute values, finite minima, maxima and this quotient are semialgebraic. Compactify each real coordinate $x$ by $x/\sqrt{1+x^2}$ and take a limit point with quotient zero. Real semialgebraic curve selection~\cite{bcr} and Puiseux parametrization give such a family in a positive parameter $t$ tending to zero. The original coordinates have convergent Laurent series after a finite power substitution. One can allow the masses to vary with the same parameter and tend to specified strictly positive limits. We write $m_i$ also for their limits when discussing the coefficients.
+
+We will rule out these families whenever, after relabeling, there is an additive valuation $\nu$ on the field of the limiting masses, trivial on $\mathbb Q$, such that
+
+\block{affine-plane-4}{2}{
+\nu(m_1)=\nu(m_2)=0,\qquad
+ \nu(m_j)=e_j\quad(3\le j\le N).
+}
+
+Here $e_3,\ldots,e_N$ are independent unit vectors ordered lexicographically, starting at index 3. The value group in the two-label case is trivial. Extend the valuation to the field of complex coefficients. For example give any transcendence basis over the mass field value zero by the Gauss valuation, then extend to the algebraic extension. The algebraic values lie in the divisible hull of the original value group. This uses the usual valuation extension theorem. Equivalently one may restrict throughout to the finitely generated extension containing the leading coefficients used below.
+
+For a nonzero series $f$ put
+
+\block{affine-plane-5}{}{
+v(f)=(\operatorname{ord}_t f,\ \nu(\operatorname{lc}_t f)),
+}
+
+with the time order compared first and $v(0)=+\infty$. This is a valuation. Write $d_i=v(m_i)$ with zero first coordinate, even if the masses vary along the arc. Select the nonempty set $E$ of pairs attaining
+
+\block{affine-plane-6}{}{
+\gamma=\max_{i<j}(-v(U_{ij})),\qquad
+             a_{ij}=v(z_{ij}),\quad b_{ij}=v(w_{ij}).
+}
+
+The letter $E$ denotes an edge set here. For a selected pair $ij$ we have
+
+\block{affine-plane-7}{3}{
+a_{ij}+b_{ij}=2\gamma+2d_i+2d_j.
+}
+
+For every pair the equality becomes an upper bound for the left side.
+
+Choose one selected weight and write $\rho$ for its reciprocal. In the residue field of $v$, put $u_{ij}=\operatorname{res}(\rho U_{ij})\ne0$ for the selected pairs. We claim that
+
+\block{affine-plane-8}{4}{
+\sum_{ij\in E,\ a_{ij}=\ell} u_{ij}=0,\qquad
+ \sum_{ij\in E,\ b_{ij}=\ell} u_{ij}=0
+}
+
+at each depth $\ell$, counting an unordered edge once. Here is where the estimate with cuts enters.
+
+In the $z$ list take a realized depth $\ell=v(\eta)$ with $\eta$ a difference. Group labels by $a_{ij}\ge\ell$ and subdivide by $a_{ij}>\ell$, using infinite self-depth. These are equivalence relations by the valuation inequality. For a subclass $D$ in a class $C$, every difference across $D$ has valuation at most $\ell$. Thus $|\eta|=O(d_z(D))$ in ordinary complex absolute value along the real parameter, because this comparison only uses the first coordinate. Also $|\rho|\sum |U_{ij}|=O(1)$. Our assumed failure gives
+
+\block{affine-plane-9}{}{
+\rho\,\eta\,F_z(D)\longrightarrow0 .
+}
+
+The time order of this expression is strictly positive, or the expression vanishes identically. Hence its residue vanishes even for the refined valuation. In the cut sum every summand after the multiplication has value at least zero. The summands of value zero are exactly the selected edges with $a_{ij}=\ell$ crossing from $D$ to $C\setminus D$. It follows that
+
+\block{affine-plane-10}{}{
+\sum_{\substack{ij\in E,\ i\in D\\ a_{ij}=\ell}}
+                    u_{ij}\operatorname{res}(\eta/z_{ij})=0.
+}
+
+Fix $i_0\in C$. Multiply this equation by the common value of $\operatorname{res}(z_{i i_0}/\eta)$ for $i\in D$, and sum over the subclasses of $C$. The two endpoint terms on each edge combine to $u_{ij}$. Sum over $C$ and repeat with $w$ to obtain (4). A whole-set subclass has no crossing terms and needs no test.
+
+\subsection{Why a cycle is impossible}
+
+Form a bipartite graph with one vertex for each realized $a$ on the left and one for each realized $b$ on the right. Each selected pair joins its two depths. Parallel edges are permitted. By (4) no vertex has degree one, so the graph contains a simple cycle, possibly of length two.
+
+Traverse it giving the steps alternating signs, positive from left to right. The alternating sum of (3) is zero on the left because each vertex occurs with both signs. The $\gamma$ terms also cancel. At least one label greater than two occurs on the cycle, since there is only one pair $12$. Choose the least such label $j$. In its mass coordinate the edges bearing $j$ must occur equally often with each sign. Choose a positive $jh$ followed in cyclic order by a negative $jk$ with no intervening occurrence of $j$. We have $h\ne k$.
+
+Project the values through the mass coordinate of $j$, retaining the time order. Denote this order-preserving projection by $\pi$. On the intervening path each edge has projected depth sum $2\pi(\gamma)$, since none bears $j$ and no smaller label other than 1 and 2 occurs. That path goes from a right vertex to a right vertex. Each two successive steps retain the projected right depth. Thus $\pi(b_{jh})=\pi(b_{jk})$, including the empty-path case. By (3) the two projected left depths also agree.
+
+Take the third edge $hk$, whether selected or not. The valuation inequality gives $\pi(a_{hk})\ge\pi(a_{jh})$ and likewise for $b$. But $\pi(d_h)=\pi(d_k)=0$, so
+
+\block{affine-plane-11}{}{
+2\pi(\gamma)\ \ge\ \pi(a_{hk}+b_{hk})
+            \ \ge\ 2\pi(\gamma)+2\pi(d_j)>2\pi(\gamma).
+}
+
+This contradiction proves the assertion at every mass vector admitting (2). For two labels the graph has only a single edge, which is already impossible.
+
+\subsection{The precise exceptional set}
+
+Let $\mathcal B$ consist of positive mass vectors approached by sequences of positive masses and configurations with the quotient tending to zero. It is relatively closed and semialgebraic by closure and projection, and invariant under common positive scaling. By Subsections 6.2 and 6.3 no vector in $\mathcal B$ admits (2). Its complement has a uniform positive constant on every compact subset, since otherwise one could take a convergent sequence in that subset.
+
+For algebraically independent masses, take $m_1,m_2$ as constants for the valuation and apply the monomial valuation to the others. This proves that $\mathcal B$ has no interior. More generally let $\sum a_i m_i=0$ be any real linear hyperplane meeting the open orthant. Relabel so that $a_1,a_2$ have opposite signs. Over the countable field generated by the coefficients and $\mathbb Q$, choose $m_1,m_3,\ldots,m_N$ algebraically independent in any relatively open patch, and determine $m_2$ from the relation. The same valuation with that coefficient field and $m_1$ held constant gives $\nu(m_2)=0$ because its constant term is $-a_1 m_1/a_2$. Thus $\mathcal B$ has no relative interior there either. For $N=2$ the conclusion follows directly.
+
+For completeness, the Zariski closure $Y$ of $\mathcal B$ is proper because a semialgebraic set with empty interior satisfies a nontrivial polynomial equation. It contains no hyperplane of the stated type. Otherwise such a hyperplane would be an irreducible component of $Y$ and the part of $\mathcal B$ on it would be Zariski dense there, hence have relative interior by semialgebraicity. The ideal of $Y$ is homogeneous by scaling. Take finitely many nonzero homogeneous real generators $p_j$, put $d=\max \deg p_j$, and use
+
+\block{affine-plane-12}{}{
+P(m)=\sum_j (\textstyle\sum_i m_i^2)^{d-\deg p_j}p_j(m)^2 .
+}
+
+For an empty exceptional set take $P=1$. The real zero set on the positive orthant is exactly $Y$ there. Restriction to a hyperplane $m_2=\alpha m_1$, $\alpha>0$, followed by scaling gives the assertion about fixing any two masses.
+
+\subsection{A real check of the need for an exception}
+
+The choices $z=w=(-1,0,1)$, $r_{12}=r_{23}=1,\ r_{13}=-2$, $m=(1,1/4,1)$ give zero force at every vertex. All cut forces vanish while the right-hand sum is one. The negative root is essential to this example. This is a failure of the complex inequality, not a real Newtonian orbit.
+
+For three positive masses one can be more precise. A failure even in the limiting sense implies that the reciprocal square roots of the masses, in some order, satisfy
+
+\block{affine-plane-13}{5}{
+1/\sqrt{m_3}=1/\sqrt{m_1}+1/\sqrt{m_2}.
+}
+
+Indeed use only time order in the argument for (4). There must be at least two leading edges. Their depth graph with at most three edges has all selected pairs at the same two depths, since the two depths have fixed sum and no vertex is a leaf. If only two edges occur, the third side has at least those depths by the valuation inequality, hence is also selected. Both triples of leading differences therefore come from three distinct sites. The subclass balances in each coordinate imply that the three leading differences in that coordinate are proportional to the three signed leading weights in cyclic order. Thus the two lists of differences are proportional to each other. Choose scales so that the leading $z$ differences in cyclic order are $u,v,-u-v$, the $w$ differences are the same up to a common factor, and the lengths are proportional to $\epsilon_1 u,\epsilon_2 v,-\epsilon_3(u+v)$ with signs $\epsilon_i=\pm1$.
+
+The $z$ balance gives
+
+\block{affine-plane-14}{}{
+u^2:v^2:(u+v)^2=\epsilon_1 m_1m_2:\epsilon_2 m_2m_3:\epsilon_3 m_3m_1 .
+}
+
+After a common complex scaling every leading difference is real or purely imaginary. Three nonzero such differences can sum to zero only when all three are on the same axis. Thus the three numbers $\sqrt{m_i m_j}$ have one equal to the sum of the other two, which is (5) up to relabeling. Conversely take signed differences of these three magnitudes summing to zero for $z=w$, and take the signed lengths equal to the differences in cyclic order. This gives exact zero forces. The three-body exceptional set is therefore exactly (5) and its permutations.
+
+\section{Force cancellation at a complex collision in space}\label{sec:space}
+
+\subsection{The estimate}
+
+Can all the forces remain small when some distances become small in complex three-space? A nonzero complex vector can have square zero. Square roots can also have different signs after continuation. Thus a small signed distance need not indicate a short displacement in the ordinary norm.
+
+The positions need not solve a differential equation. Write $m_i>0$, $w_{ij}=m_i m_j$, $p_i\in\mathbb C^3$, $r_{ij}=r_{ji}$ and use the \textbf{bilinear} dot product in
+
+\block{affine-space-1}{}{
+r_{ij}^2=(p_i-p_j)\cdot(p_i-p_j)\ne0,\qquad
+ I=\frac{\sum_{i<j} w_{ij}r_{ij}^2}{\sum_i m_i}.
+}
+
+Either square root may be taken on every edge. Use the ordinary Hermitian norm for bounds. Set
+
+\block{affine-space-2}{}{
+F_i=\sum_{j\ne i} w_{ij}\frac{p_i-p_j}{r_{ij}^3},\qquad
+ U_{ij}=\frac{w_{ij}}{r_{ij}},\qquad S_U=\sum_{i<j}|U_{ij}|.
+}
+
+The physical force when gravity is normalized to one is $-F_i$.
+
+\textbf{Theorem.} For $2\le N\le6$ there is a nonzero real polynomial in the masses such that the following holds off its zero set. For any $B<\infty$ and $\eta>0$ there are constants $c,\delta>0$ for which
+
+\block{affine-space-3}{1}{
+\max_i\|p_i\|\le B,\quad |I|\ge\eta,\quad \min_{i<j}|r_{ij}|<\delta
+ \quad\Longrightarrow\quad
+ \max_i\|F_i\|\ge c S_U.
+}
+
+The constants can be taken uniformly on compact sets of positive masses outside the exceptional algebraic set. For $N\le5$ the lower bound on $|I|$ is unnecessary.
+
+The low-rank reduction below has no bound on $N$. The case analysis that completes the proof uses $N\le6$. This estimate and its consequence for entire motions are independent of the four-body classification. The planar input is the force bound across cuts of Section 6, which uses the valuation argument of Liu and Liu. A factorization of squared lengths into two scalar differences is available in a plane. In space we recover it to high accuracy when a certain matrix of edge coefficients has enough independent rows.
+
+\subsection{A limiting force matrix}
+
+Suppose (1) fails along a sequence with bounded positions, a positive lower bound on $|I|$ when required, and masses tending to strictly positive limits. Thus the shortest absolute length and $\max_i\|F_i\|/S_U$ both tend to zero. For now assume the limiting masses are algebraically independent over $\mathbb Q$. All conditions here are semialgebraic in real and imaginary parts. Curve selection, with the two quantities tending to zero included as coordinates, gives an arc with the same limits. After a power substitution we can use convergent Laurent series in a positive real parameter $t$ near zero. The positions and lengths are bounded and have no negative powers. We write $m_i$ for the limiting masses and $m_i(t)$ when their variation matters.
+
+Let $k>0$ be the largest order of a vanishing length. Let $E$ be the graph of edges of order exactly $k$, and call the incident labels active. The following limits exist, with $u_{ij}\ne0$ exactly on $E$:
+
+\block{affine-space-4}{}{
+u_{ij}=\lim_{t\to0} t^k U_{ij},\qquad
+ \lambda_{ij}=\lim_{t\to0}t^{3k}w_{ij}/r_{ij}^3
+             =u_{ij}^3/(m_i^2m_j^2).
+}
+
+\textbf{Each row of $u$ sums to zero.} Indeed $F_i=o(t^{-k})$ and
+$\sum_{i<j} U_{ij}=\sum_i p_i\cdot F_i=o(t^{-k})$. On the field of coefficients choose a derivation that sends one limiting mass $m_a$ to 1 and the others to 0. This exists by extending the independent masses to a transcendence basis, assigning zero to the other basis elements and using separability. Apply it coefficientwise to formal series, fixing $t$. Orders cannot decrease and no analytic dependence of the arc on the masses is needed. Differentiate the potential:
+
+\block{affine-space-5}{}{
+D\sum_{i<j} U_{ij}=
+ \sum_{i<j}U_{ij}\left(\frac{Dm_i(t)}{m_i(t)}+\frac{Dm_j(t)}{m_j(t)}\right)
+                   -\sum_i F_i\cdot Dp_i .
+}
+
+The left side and last sum have order greater than $-k$. Taking the coefficient at $-k$ gives $\sum_{j\ne a}u_{aj}=0$. In particular each active component has at least four labels. A degree-one vertex is impossible, and on a triangle the three row sums force all entries to vanish. For $N\le6$ there is only one active component.
+
+Let $L(t)$ be the graph Laplacian with weights $t^{3k} w_{ij}/r_{ij}^3$, meaning minus the weights off the diagonal and zero row sums. Let $L$ be its limit. Let $P$ have rows $p_i^{\mathsf T}$ and $S$ be the hollow matrix with entries $r_{ij}^2$ off the diagonal. We have
+
+\block{affine-space-6}{2}{
+L(t)P=o(t^{2k}),\qquad L(t)S=o(t^{2k}).
+}
+
+The first assertion is the force bound assumed in the contradiction. For the second, entry $ij$ is
+
+\block{affine-space-7}{}{
+t^{3k}\left(2(p_i-p_j)\cdot F_i-\sum_{\ell\ne i}U_{i\ell}\right).
+}
+
+Use the row sums just proved. These two estimates are complementary. The first preserves spatial information even on null lines. The second records all squared distances without any choice of frame.
+
+\subsubsection{When the matrix has high rank}
+
+We claim
+
+\block{affine-space-8}{3}{
+\operatorname{rank} L\le N-4.
+}
+
+Otherwise, solve $N-3$ independent rows of $L(t)$ for that many pivot variables using a minor nonzero at the limit. For $N\ge3$ this puts each of the three coordinate columns of $P$ within $o(t^{2k})$ of a common three-dimensional subspace containing the constant list. The approximating positions $\tilde p_i$ thus lie in a complex affine plane, with a plane of larger dimension than their span allowed. For $N=2$ one can simply use the original positions in a plane.
+
+On its direction plane factor the bilinear square as $z(v)w(v)$ with two bounded linear functionals. To see the uniform bound, choose a Hermitian orthonormal basis of the plane. The resulting binary quadratic has bounded coefficients. It factors over $\mathbb C$, and the product of two coefficient-unit linear forms has coefficient norm bounded away from zero by compactness. Rescale the factors and extend them by Hermitian orthogonal projection. The restricted form cannot be identically zero on a two-plane in complex three-space. Write $z_{ij},w^*_{ij}$ for these scalar differences on the approximate positions, with the star distinguishing the second coordinate from the mass product. Then
+
+\block{affine-space-9}{}{
+\tilde r_{ij}^2=z_{ij} w^*_{ij}=r_{ij}^2+o(t^{2k}),\qquad
+ \tilde r_{ij}/r_{ij}\longrightarrow1
+}
+
+by choosing the closer root on each edge.
+
+For any cut $D$ of the labels put $d_z=\min_{i\in D,j\notin D}|z_{ij}|$. Summing the original forces on one side and projecting by the second functional gives
+
+\block{affine-space-10}{4}{
+d_z\left|\sum_{i\in D,j\notin D} w_{ij}\frac{w^*_{ij}}{\tilde r_{ij}^3}\right|
+                      =o(t^{-k}).
+}
+
+Indeed $d_z$ is bounded. Replacing positions in the numerator costs $o(t^{2k}) O(t^{-3k})$ per edge. For the denominator change, the relative error is $o(1)$ and the crucial estimate is $d_z|w^*_{ij}|\le|\tilde r_{ij}|^2$ on every crossing edge. It absorbs large forces from nearly null directions. The reversed test interchanges the two coordinates. But the planar force estimate makes the largest test at least a positive constant times $\sum w_{ij}/|\tilde r_{ij}|$, of order $t^{-k}$. It applies uniformly near the algebraically independent limiting masses by its proof for varying masses. This proves (3).
+
+\subsection{Low ranks and the mass parameters}
+
+$L$ has nonzero off-diagonal entries on $E$. If its rank is $r=1$ or $2$, write $L=-XX^{\mathsf T}$ over $\mathbb C$, with $X$ of full column rank. Use $X_i$ for the transpose of row $i$. All inactive rows vanish, and all active rows are nonzero. The row sums imply $\sum_i X_i=0$.
+
+Choose projective representatives $v_i$ for the active rows, so $X_i=s_i v_i$ with $s_i\ne0$. Choose $y_i$ with $y_i^3=m_i^2 s_i$. On active labels form the hollow symmetric matrix $T$ with entries $T_{ij}=u_{ij}/(y_i y_j)$ for $i\ne j$. Then
+
+\block{affine-space-11}{5}{
+T_{ij}^3=v_i\cdot v_j\quad (i\ne j),\qquad
+ Ty=0,\qquad \sum_i m_i^{-2}y_i^3 v_i=0 .
+}
+
+Thus the directions and the projective list $[y]$ together require \textbf{at least $r$ algebraically independent parameters}. More precisely, normalize one $y_i$ to one. Over the field generated by the representatives and the normalized $y$, the last equation solves for $r$ inverse squared masses in terms of the others. The coefficient rank is $r$. The inverse squared masses are algebraically independent. Adjoining cube roots does not change transcendence degree. These observations prove the lower bound, including when the directions depend on the masses.
+
+For rank one take every $v_i=1$. Then all off-diagonal entries of $T$ are cube roots of unity. Every principal triple is invertible. For four labels the nullity is at most one. For five or six labels the determinant is nonzero. Indeed reduction of the cube roots to 1 in characteristic three, by sending a primitive cube root to 1, gives the all-ones matrix minus the identity. Its determinant is $(-1)^{n-1}(n-1)$ on $n$ labels. Thus $[y]$, whenever it exists, is algebraic, contrary to (5). This excludes rank one. Together with (3) it proves the theorem for up to five labels, even without any use of $I$.
+
+The only case left is $N=6$, rank two. We record two exclusions about the directions of the active rows. Two active labels fail to be joined in $E$ exactly when their directions are perpendicular for the complex bilinear form on $\mathbb C^2$. A direction with zero square will be called isotropic. Its perpendicular line is itself.
+
+\noindent\hangindent=1.5em\hbox to1.5em{\hfil$\bullet$\enspace}A class of at least $n-2$ labels in one isotropic direction is impossible, where $n$ is the number of active labels. Each member needs at least two neighbors, so there must be exactly two labels outside that class. Its two nonzero $u$ entries are opposite. Its diagonal entry of $L$ vanishes, so the corresponding $\lambda$ entries must also be opposite. This forces equality of the squares of the two outside masses.
+
+\noindent\hangindent=1.5em\hbox to1.5em{\hfil$\bullet$\enspace}On five active labels two perpendicular nonisotropic directions cannot have multiplicities at least two and one. On six active labels they cannot both have multiplicity at least two. We prove this next.
+
+\subsubsection{Counting parameters for a perpendicular pair}
+
+Take representatives $e_1,e_2$ for the two directions after an orthogonal change of basis. Let $a,b$ be their full multiplicities in decreasing order. At least one label is outside both classes by connectedness. Every degree is at least two. Hence the cases for $(n,a,b)$ are
+
+\block{affine-space-12}{}{
+(5,2,1),\quad(5,2,2),\quad(6,2,2),\quad(6,3,2).
+}
+
+There are one or two other labels, with representatives $(1,t^3)$, and $(1,s^3)$ when present, for nonzero $t,s$. The block of $T$ on either axial class of size two or three is invertible. For size two this is immediate and for size three the determinant is twice the product of its off-diagonal entries. The block between the two classes is zero.
+
+With a single other label the invertible blocks determine $[y]$ from $t$ alone, violating (5). With two others and both axial classes of size two, eliminate the two invertible blocks. The Schur complement on the last two labels has the form
+
+\block{affine-space-13}{6}{
+\begin{pmatrix}
+ A+B t^2 & h+D+E_0ts\\
+ h+D+E_0ts & A'+B's^2
+ \end{pmatrix},\qquad h^3=1+t^3s^3 .
+}
+
+Here all capital letters are algebraic constants from choices of cube roots, and $A,B,A',B'$ are nonzero. Indeed the inverse of a two-label block is a nonzero multiple of the exchange matrix. Its quadratic form on a column with both entries nonzero is a nonzero multiple of their product. The entries from the first class are cube roots of unity and those from the second are such roots times $t$ or $s$.
+
+If $t,s$ are algebraically independent, $h$ has degree three over $\overline{\mathbb Q}(t,s)$ since $1+t^3s^3$ has a simple zero along $1+ts=0$ and cannot be a cube. The determinant of (6) cannot vanish since its quadratic coefficient in $h$ is $-1$. Thus $t,s$ have at most one independent parameter. When (6) has rank one the kernel determines $[y]$. When it has rank zero the diagonal fixes $t,s$ up to finite choices and $[y]$ has at most one parameter. Either contradicts (5).
+
+For $(5,2,1)$ eliminate just the first class. The remaining matrix is
+
+\block{affine-space-14}{}{
+\begin{pmatrix}
+  0 & \epsilon t & \epsilon' s\\
+  \epsilon t & A & h+D\\
+  \epsilon' s & h+D & A'
+ \end{pmatrix}
+}
+
+with nonzero cube roots $\epsilon,\epsilon'$ and the same rule for $h$. The determinant has a nonzero linear coefficient in $h$, excluding independent $t,s$. The first two rows have an invertible principal minor, so $[y]$ is determined whenever it exists. Again (5) is impossible.
+
+\subsection{Six active labels}
+
+Put $S_0=S(0)$. Its nonzero entries lie on missing edges of $E$. Since $I$ stays away from zero, $S_0$ is nonzero. By (2), $L S_0=0$, or $X^{\mathsf T} S_0=0$. Thus every label incident to a nonzero entry needs at least two such neighbors, since every $X_i$ is nonzero.
+
+If a nonzero entry links two perpendicular nonisotropic classes, both classes have size at least two. This is excluded by Subsection 7.3. If the entry is within an isotropic class, the corresponding block of $S_0$ annihilates a vector with every entry nonzero, namely the proportionality coefficients of the rows of $X$ in that class. On two or three vertices a hollow symmetric matrix with this property must vanish. To see it multiply each row and the corresponding column by the associated vector entry. The resulting row sums vanish, which is impossible on any nonempty graph on at most three labels. A class of size at least four is excluded by Subsection 7.3. This finishes the six-active case.
+
+\subsection{Five active labels and one outside}
+
+Use $A$ for the five active labels, $a$ for the remaining label. In this section $L,X$ denote their restrictions to $A$ after taking the limit. Set
+
+\block{affine-space-15}{}{
+R=\max_{i,j\in A}|r_{ij}|,\qquad
+ S_*=\lim S_{AA}/R^2 .
+}
+
+The limit exists by the series expansions and $S_*\ne0$. In taking limits below, $R$ is bounded below by a positive constant times $t^k$.
+
+\textbf{One external column.} From (2) we have
+
+\block{affine-space-16}{7}{
+L S_*=\lim b(t)h(t)^{\mathsf T},\quad
+ b_i(t)=t^{3k}w_{ia}/r_{ia}^3,\quad h_j(t)=r_{aj}^2/R^2.
+}
+
+Indeed this is the $A,A$ block of the product, divided by $R^2$, with the exterior column moved to the right. In particular $L S_*$ has rank at most one. If it is nonzero, $R$ must tend to zero since $b(t)\to0$. In that event some exterior squared distance has nonzero limit by inertia, and the row direction on the right is the nonzero vector $h_0=(r_{aj}(0)^2)_{j\in A}$. Applying (2) to column $a$ shows $L h_0=0$. In all cases we have
+
+\block{affine-space-17}{8}{
+L S_* L=0.
+}
+
+\textbf{A missing internal edge.} If $E$ is incomplete on $A$, $R/t^k\to\infty$, so $S_*$ is supported on missing edges. These edges form a matching. Otherwise two neighbors of a common label lie in one direction perpendicular to that label's direction. This gives either a forbidden pair of classes or an isotropic class of at least three. For any nonzero entry $ij$ of $S_*$ the corresponding two columns of $L S_*$ are therefore nonzero multiples of $L_{\cdot j}$ and $L_{\cdot i}$. Rank at most one forces these columns proportional. The corresponding two directions are both proportional and perpendicular, hence isotropic. No further pair can give nonzero entries, since it would belong to the same isotropic class. But then
+
+\block{affine-space-18}{}{
+L S_* L=(S_*)_{ij}\left(L_{\cdot i}L_{\cdot j}^{\mathsf T}
+                         +L_{\cdot j}L_{\cdot i}^{\mathsf T}\right)
+}
+
+is nonzero for proportional nonzero columns. This contradicts (8).
+
+\textbf{The complete graph on $A$.} We can now replace $R$ in (7) by $t^k$, changing $S_*$ by a nonzero constant factor. Then all off-diagonal entries are nonzero and
+
+\block{affine-space-19}{}{
+(S_*)_{ij}=(m_i m_j/u_{ij})^2 .
+}
+
+We first show that $L S_*=0$. Suppose it is nonzero. Write it as $b h_0^{\mathsf T}$, and put $H=\{i:(h_0)_i\ne0\}$. We know $X^{\mathsf T}h_0=0$, so $|H|\ge2$. The diagonal of $L S_*$ is zero since each row of $u$ sums to zero. Thus $b$ vanishes on $H$. Since $b$ is a nonzero vector in the column space of $X$, all $X_i$ with $i\in H$ have one projective direction. This direction is nonisotropic by completeness. Rotate that line to $e_1$ and write $J$ for the set of labels with $(X_i)_2\ne0$. Then $1\le |J|\le3$ by the rank and the size of $H$. In fact $|J|\ge2$ by $\sum X_i=0$.
+
+Every column $j\in J$ of $L S_*$ vanishes, so $(X^{\mathsf T} S_*)_{\cdot j}=0$. Take its second coordinate:
+
+\block{affine-space-20}{}{
+\sum_{i\in J}(X_i)_2(S_*)_{ij}=0,\qquad j\in J .
+}
+
+The principal matrix on $J$ is hollow with every off-diagonal entry nonzero and size two or three. It is invertible. This contradiction proves $L S_*=0$.
+
+It remains to interpret this vanishing. The kernel of $L$ has dimension three. Since $S_*$ has an invertible principal triple, its column space is exactly that kernel and contains the constant list. Write $P_c$ for ordinary centering on the five labels. The centered Gram matrix $-P_c S_* P_c/2$ has rank at most two. It realizes $S_*$ as the squared distances of a complex planar configuration. Indeed factor the symmetric matrix over $\mathbb C$ with as many independent columns as its rank, and recover each squared distance by evaluating on a coordinate difference. The constant row sums of $L$ are zero, so this factor's columns are also annihilated by $L$. Take the signed lengths $m_i m_j/u_{ij}$. All planar forces vanish, contrary to the planar estimate for these five algebraically independent masses. This completes Subsection 7.5.
+
+\subsection{Four active labels and two outside}
+
+On four active labels the row sums determine opposite entries:
+
+\block{affine-space-21}{9}{
+u_{12}=u_{34}=a,\quad u_{13}=u_{24}=b,\quad
+ u_{14}=u_{23}=c,\qquad a+b+c=0.
+}
+
+If one is zero the active graph is a four-cycle and the other two are nonzero and opposite. The restricted Laplacian would have rank three. In fact a kernel vector with nonconstant entries requires the sum of the four reciprocal weights on the cycle to vanish. This follows by following the common current $\lambda_{ij}(x_i-x_j)$ on its cyclic edges. Up to a fixed factor the sum is a signed sum of four distinct monomials $m_i^2m_j^2$, impossible by mass independence. Thus $abc\ne0$. Again use $L$ for the limiting restricted Laplacian of rank two and write $A$ for the four labels.
+
+\subsubsection{Two generic properties of the limiting tetrahedron}
+
+First, the column space of $L$ contains no nonzero vector supported on at most two labels. If it did, that vector would be proportional to a coordinate difference, since its sum is zero. Relabel to make the two indices 1 and 2. A nonconstant vector $x$ in the kernel of $L$ would satisfy $x_1=x_2$, which can be set to zero by translation. Rows 1 and 2 give an invertible system for $x_3,x_4$ unless $b^6=c^6$. In that exceptional case the ratios $a:b:c$ are fixed up to finitely many algebraic choices by (9). For any such choice the three-by-three principal minor of $L$ is a nonzero polynomial in $m_i^{-2}$. In the minor omitting label 4 the monomial with exponent three on $m_4^{-2}$ comes only from choosing all three edges to 4 on the diagonal. Its coefficient is nonzero. Thus rank two is again impossible.
+
+Second, set
+
+\block{affine-space-22}{}{
+D_{ij}=(m_i m_j/u_{ij})^2\quad (i\ne j),\qquad D_{ii}=0 .
+}
+
+The three-by-three Gram matrix of the tetrahedron of limiting squares $D$ based at any one vertex is invertible. So is the corresponding two-by-two Gram matrix of every face. Here the squares are complex. These are polynomial statements after clearing denominators.
+
+Here are full details of a small integer certificate (\fileref{check\_stress.py}) for the second assertion. Normalize $a=1,\ b=x,\ c=-1-x$. Multiply each weight of $L$ by $\prod_i m_i^2$ and take the principal three-row minor omitting 4. Call this polynomial $f(x)$ of degree at most nine. Multiply all limiting squares by $x^2(1+x)^2$. For the tetrahedron and each face form the determinant $g(x)$ of twice the Gram matrix from these new squares. Its entries based at $b_0$ are the scaled versions of $D_{i b_0}+D_{j b_0}-D_{ij}$. Use degree bounds $d=12$ and $8$, respectively. A different choice of base gives the same determinant by a change of basis of determinant $\pm1$.
+
+For each $g$, evaluate the $d+9$ polynomials
+
+\block{affine-space-23}{}{
+x^i f\ (0\le i<d),\qquad x^j g\ (0\le j<9)
+}
+
+on the integers $0,\ldots,d+8$ at masses $(2,3,5,7)$ modulo the prime 1009. The five ranks are $21,17,17,17,17$ by exact elimination. The same ranks result at $(1,2,3,5)$ modulo 1013. One choice suffices. Each determinant of evaluations is therefore a nonzero integer polynomial in the masses and stays nonzero for independent masses. If $f$ and $g$ had a common root the polynomials of degree below $9+d$ in the display would all vanish there, precluding this full rank. Rank two gives $f(x)=0$, so every required $g(x)$ is nonzero. The denominator clearing is harmless since $abc\ne0$.
+
+\subsubsection{Two exterior columns cannot supply rank two}
+
+The $A,A$ block of (2) divided by $t^{2k}$ now gives
+
+\block{affine-space-24}{10}{
+L D=\lim\sum_{\alpha=5,6} b_\alpha(t) h_\alpha(t)^{\mathsf T},\qquad
+ (b_\alpha)_i=t^{3k}w_{i\alpha}/r_{i\alpha}^3,\qquad
+ (h_\alpha)_j=r_{\alpha j}^2/t^{2k}.
+}
+
+The centered Gram test shows that $LD$ has rank two, because the centered $D$ maps the sum-zero subspace onto itself, and $L$ kills constants. For small $t$ the sum on the right of (10) thus has rank two. Its column space converges to that of $L$ by continuity of a nonzero two-row minor. In particular both normalized vectors $b_\alpha/\|b_\alpha\|$ have limits in that column space. This conclusion allows cancellation between terms that individually diverge. The limits exist by the series expansions.
+
+Each limiting direction is supported precisely on the indices with the largest order of $r_{i\alpha}$. The first generic property therefore gives at least three such indices. If all four orders agree, say they are $\ell<k$, this term in (10) is $O(t^{k-\ell})$ and tends to zero. The remaining term alone cannot have a rank-two limit. Thus for each exterior label there are three tied orders and a fourth, strictly smaller order.
+
+Choose one of the tied labels as origin. Divide position differences by $t^k$ and let $Y$ be the three-by-three matrix of the remaining active columns. Its bilinear Gram matrix $G=Y^{\mathsf T}Y$ tends to an invertible matrix $G_0$ by the second generic property. Write $Z$ for the exterior difference from the origin divided by $t^k$, and $j$ for the exceptional active column. Put $T_0=r_{\alpha j}^2/t^{2k}$, which tends to infinity in modulus. Then
+
+\block{affine-space-25}{}{
+Z^2=o(T_0),\qquad
+            Y^{\mathsf T}Z/T_0\longrightarrow -e_j/2
+}
+
+by polarization and the strict order gap. Since $Y$ is square and invertible,
+
+\block{affine-space-26}{}{
+Z^2/T_0^2=(Y^{\mathsf T}Z/T_0)^{\mathsf T}G^{-1}(Y^{\mathsf T}Z/T_0).
+}
+
+The limit forces $(G_0^{-1})_{jj}=0$, contradicting the nonzero Gram determinant of the opposite face. This excludes four active labels.
+
+\subsection{Exceptional masses and entire motion}
+
+Take the set of limiting positive mass vectors admitting the sequences used at the start, with finite position bound and a positive lower bound on $|I|$ for six labels. It is semialgebraic by closure and projection. To keep the bounds when taking closure one can include the limiting positions themselves as coordinates and require $I(0)\ne0$ in the six-label case. The proof excludes algebraically independent mass vectors. Thus the bad set has empty interior and is contained in the zero set of a nonzero real polynomial. Equivalently, write a finite semialgebraic description in sign conditions. Every nonempty sign cell it contains must have some nontrivial polynomial equality. A convergent subsequence gives uniformity on every indicated compact mass set at fixed $B,\eta$. This proves (1).
+
+\textbf{Corollary.} For these generic masses with $2\le N\le6$, suppose a real collision-free Newtonian solution in three dimensions has constant scalar inertia and all its centered Cartesian positions extend to entire functions of complex time. It is a relative equilibrium.
+
+Use units with $G=1$. In the center-of-mass frame let $T$ denote the kinetic energy, $U=\sum_{i<j}U_{ij}$ the positive potential and $E=T-U$ the conserved energy. The virial identity $0=I''=4E+2U$ makes $U$ constant. The signed lengths starting positive on the real interval are single-valued. A loop avoiding the discrete zeros of the squared lengths that reversed any signs would change the constant positive potential at the base point by a strictly negative number. Thus the square roots extend holomorphically across their zeros. If any length vanished, (1) would force unbounded accelerations there, since the positions are bounded locally and inertia remains the same positive constant. The force formula holds off the zeros by analytic continuation. This contradicts entireness.
+
+Finally all $r_{ij}^2$ are zero-free entire functions and their positively weighted sum is a nonzero constant. Borel's theorem for zero-free entire functions makes the terms proportional within groups whose weighted sums vanish, after bringing the constant to the left. No group omitting the constant can sum to zero, by positivity at a real instant. Thus the distances are constant. See the Cartan argument for a direct disk version and the \href{https://github.com/nazeeh111/open-physics/blob/main/problems/saari/lean/Saari/MechanicsRigid.lean}{mechanical conclusion} for rigid rotation in three-space.
+
+This argument supplies no entire extension from the real equations. It also leaves exceptional masses and the low-rank force graphs at larger body counts untreated.
+
+
+\section{What the checks certify}\label{sec:replay}
+
+\subsection*{The role of a linear test}
+In Section~\ref{sec:rank}, suppose an inverse cube is measured twice, with lengths $x_e$ and $y_e$ on edge $e$. Its difference is the product of the decrease in the squared length and a positive divided difference. The Lean proof treats diagonal entries separately as permanent zeros. It proves that injectivity of the weighted measurement persists near the tested record on a connected parameter space. Each original record is recovered exactly whenever the perturbed record is close enough. The Newtonian application then verifies the two required linear constraints from the actual accelerations and the pair expression for inertia. In the center frame, constancy of distances supplies a skew generator. The three-dimensional conclusion gives one angular velocity for all labels throughout the interval.
+
+In the ancillary directory \fileref{lean} use Lean~4 and Mathlib at the pinned versions. After the Mathlib cache is available, run
+\begin{verbatim}
+lake build Saari.AffineTest
+lake env lean -DwarningAsError=true Verify.lean
+\end{verbatim}
+The theorem \fileref{affine\_rank} takes a positive-mass solution, constant scalar inertia, the template relations, existence of the injective affine representations throughout the interval and injectivity of the linear test at one time. There is no numerical tolerance in the rank assumption. The statement is conditional on that rank, and gives no general assertion about the set of templates satisfying it. Neither the genericity arguments nor the analysis of poles has been formalized.
+
+\subsection*{Exact and interval computations}
+Run the following from the ancillary directory with Python 3.10 or newer and assertions enabled. Only the standard library is needed.
+\begin{verbatim}
+python3 -B notes/affine/check_lines.py
+python3 -B notes/affine/check_five.py
+python3 -B notes/affine/check_stress.py
+python3 -B visualization/six.py
+\end{verbatim}
+The first check certifies the line incidence statement in Section~\ref{sec:many}. The second tests three actual fixed relations in Section~\ref{sec:five}. The third certifies the five polynomial nonvanishings in Section~\ref{sec:space}. The fourth checks the numerical inputs and the entire interval of the six-body example, including the final frame. The optional renderer requires Pillow and Matplotlib.
+
+\subsection*{The question left by these tests}
+At a full-rank instant, form the row space of the centered positions in the space of labels, using square roots of the masses as column weights. Keeping that row space fixed is the same as keeping the affine relations. Theorem~\ref{thm:fixed} says that for a generic template with five or more labels, a constant-inertia motion would have to move this subspace. The force estimate in Theorem~\ref{thm:force} does allow this motion. Its extra assumption concerns the domain of complex time. Neither result covers unrestricted real-time changes of shape. The \href{https://github.com/nazeeh111/open-physics/tree/main/problems/saari}{project page} separates these tests from the proposed proof for four bodies.
+
+\begin{thebibliography}{9}
+\bibitem{mitra} A. Mitra and P. M. Cao, \emph{Saari's conjecture for four equal masses in the plane}, \href{https://arxiv.org/abs/2612.01111v2}{arXiv:2612.01111v2}, December 2026.
+\bibitem{liu} K. Liu and Y. Liu, \emph{Generic finiteness of planar central configurations in the Newtonian $N$-body problem}, \href{https://arxiv.org/abs/2612.21783}{arXiv:2612.21783}, December 2026.
+\bibitem{dziobek} K. Liu and Y. Liu, \emph{Finiteness of Newtonian Dziobek central configurations with two mass values}, \href{https://hexagonmath.org/2701.00186v1}{Hexagon 2701.00186v1}, January 2027.
+\bibitem{chenciner} A. Chenciner, \emph{The Lagrange reduction of the $N$-body problem, a survey}, \href{https://arxiv.org/abs/1111.1334}{arXiv:1111.1334}.
+\bibitem{bcr} J. Bochnak, M. Coste and M.-F. Roy, \emph{Real Algebraic Geometry}, Springer, 1998. \href{https://doi.org/10.1007/978-3-662-03718-8}{DOI}.
+\bibitem{shape} Open Physics, \emph{How slowly can a Newtonian system change shape?} \href{https://github.com/nazeeh111/open-physics/blob/main/problems/saari/paper/shape.pdf}{Companion manuscript}, January 2027.
+\end{thebibliography}
+\end{document}

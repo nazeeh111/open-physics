@@ -51,6 +51,13 @@ sets['residual']=('../investigations/offsets','../../investigations/offsets/resi
 sets['terminal']=('../investigations/interior','../../investigations/interior/terminal.pdf',['terminal'])
 sets['rearrangement']=('../investigations/invariants','../../investigations/invariants/rearrangement.pdf',['rearrangement'])
 sets['nets']=('../investigations/contactnets','../../investigations/contactnets/nets.pdf',['nets'])
+sets['transport']=('../investigations/transportclock','../../investigations/transportclock/transport.pdf',['transport'])
+sets['quantile']=('../investigations/multiscore','../../investigations/multiscore/quantile.pdf',['quantile'])
+sets['assignment']=('../investigations/assignment','../../investigations/assignment/assignment.pdf',['assignment'])
+sets['radialmap']=('../investigations/transportclock','../../investigations/transportclock/radialmap.pdf',['radialmap'])
+sets['rays']=('../investigations/rays','../../investigations/rays/rays.pdf',['rays'])
+sets['moving']=('../investigations/rays','../../investigations/rays/moving.pdf',['moving'])
+sets['integer']=('../investigations/rays','../../investigations/rays/integer.pdf',['integer'])
 def compile_in(directory,main):
     for run in range(3):
         log=directory/'build.txt'

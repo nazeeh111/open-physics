@@ -14,9 +14,23 @@ These use only the standard library. The first encloses two exact roots, the sec
 
 ## Lean 4
 
-Use the [pinned project and replay instructions](lean/README.md). The ordinary build checks module boundaries. The final command puts the sources into one file and checks it again against Mathlib without importing compiled Saari modules. Compare the [axiom report](lean/axioms.txt). The report covers 28 project files and 82 declarations. Its three axioms are `propext`, `Classical.choice` and `Quot.sound`.
+Use the [pinned project and replay instructions](lean/README.md). The ordinary build checks module boundaries. The final command puts the sources into one file and checks it again against Mathlib without importing compiled Saari modules. Compare the [axiom report](lean/axioms.txt). The report covers 30 project files and 91 declarations. Its three axioms are `propext`, `Classical.choice` and `Quot.sound`.
 
 The finite derivative theorem gives existence of a cutoff. The value computed by [bounds.py](checks/contact/bounds.py) comes from the separate [multiplicity argument](notes/contact.md). The algebraic exclusions in the spatial four-body proposal are outside the Lean library.
+
+## Fixed affine relations and complex forces
+
+~~~sh
+python3 -B notes/affine/check_lines.py
+python3 -B notes/affine/check_five.py
+python3 -B notes/affine/check_stress.py
+python3 -B visualization/six.py
+python3 -B paper/affine.py --check
+~~~
+
+The [first test](notes/affine/fixed-affine.md) checks 385 and 280 distinct intersection directions and all planes containing at least three of them. The [second](notes/affine/five.md) checks the algebraic obstructions for three specified five-body templates. The [third](notes/affine/spatial-forces.md) gives five ranks of 21, 17, 17, 17 and 17 at two mass choices over prime fields. These are exact algebraic calculations.
+
+The [six-body test](notes/affine/six.md) certifies a positive solution of four linear mass equations, six pivots in the rank test, two Taylor coefficients, separation, the signs of two observables and all 66 records. The exact initial zeros are proved in the note. [Render and compare](visualization/README.md#predicting-the-fourth-body) the GIF separately. The final command checks the [paper and source archive](paper/README.md#reproduce-the-affine-relations-paper). The ordinary Lean build includes the [individual rank criterion](lean/Saari/AffineTest.lean). The generic classifications remain mathematical arguments for review.
 
 ## Four derivatives of every distance
 

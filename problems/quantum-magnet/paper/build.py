@@ -10,6 +10,9 @@ SOURCES={'screening':['screening.tex'],'domains':['domains.tex','comparison.png'
          'equilibrium':['equilibrium.tex'],'hierarchy':['hierarchy.tex'],
          'patterns':['patterns.tex'],'persistence':['persistence.tex'],
          'sideinfo':['sideinfo.tex']}
+SOURCES.update({k:[k+'.tex'] for k in
+                ('grid','rectangles','gauge','witness','formation',
+                 'bursts','spins','sector','program','incidence')})
 
 TEX=os.environ.get('PDFLATEX') or shutil.which('pdflatex')
 DATE=(2026,12,31,0,0,0)

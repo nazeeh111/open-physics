@@ -13,11 +13,16 @@ from pathlib import Path
 import re
 import zipfile
 import xml.etree.ElementTree as ET
+import supplement
+import scores
 
 ROOT = Path(__file__).resolve().parents[1]
 MODELS = ("screening", "criterion", "equilibrium", "domains", "hierarchy", "cooling",
-          "patterns", "persistence", "sideinfo")
-EXPERIMENTS = ("entropy", "layers", "stability", "address", "sideinfo")
+          "patterns", "persistence", "sideinfo", "grid", "rectangles", "gauge",
+          "witness", "formation", "bursts", "spins", "sector", "program", "incidence")
+EXPERIMENTS = ("entropy", "layers", "stability", "address", "sideinfo",
+               "compass", "triples", "witness", "arrival", "packing", "rectangles",
+               "incidence", "contacts", "bends", "decoding", "bare", "switches", "sector")
 
 
 def record(name):
@@ -200,7 +205,9 @@ def check_experiments():
     """Check provenance and recompute selected quantities independently."""
     for name in EXPERIMENTS:
         result = record(name)
-        files = [name+".py"] + (["layers.cpp"] if name == "layers" else [])
+        files = [name+".py"] + {"layers": ["layers.cpp"], "incidence": ["rectangles.py"], "bends": ["contacts.py"],
+                              "decoding": ["decoding.cpp","contacts.py"],
+                              "bare": ["decoding.py","decoding.cpp","contacts.py"]}.get(name, [])
         measured = {k: sha(ROOT/"experiments"/k) for k in files}
         stated = result["sources"] if name != "address" else {"address.py": result["source_sha256"]}
         require(stated == measured, "source drift in "+name)
@@ -255,8 +262,75 @@ def check_experiments():
     print(f"{len(EXPERIMENTS)} experiment input sets checked. Independent finite majority calculation passed.")
 
 
+def check_extensions():
+    physical = record("incidence")
+    # Recount ordered orthogonal pairs via independent enumeration of X spaces.
+    total = sum(4**(4-len({0,a,b,a^b}).bit_length()+1)
+                for a in range(16) for b in range(16))
+    require(physical["paths"]["lists"] == total == 6496, "four-qubit check lists")
+    for test in physical["reductions"].values():
+        a,b = test["original"],test["reduced"]
+        require(a["k"] == b["k"] and b["total"] <= 6 and max(b["weight"]) <= 5,
+                "qubit count and compiler constraints")
+    for test in record("contacts")["runs"]:
+        a = test["after"]
+        rows = a["degree_histogram"]
+        require(sum(n for x,z,n in rows) == a["qubits"] and
+                sum((x+z)*n for x,z,n in rows) == sum(w*n for w,n in a["weights"]),
+                "row and column incidence totals")
+        require(a["k"] == 2 and a["max_weight"] <= 5 and a["max_degree"] <= 6,
+                "direct construction")
+        m = test["m"]
+        f = [test["base"] * 6**(m-1-j) for j in range(m)]
+        expected = 0 if test["uniform_sign"] is not None else 2**(m+1)*sum(f[::2])*sum(f[1::2])
+        require(a["junctions"] == expected == sum(n for x,z,n in rows if x==z==3),
+                "crossing count")
+    bends = record("bends")["devices"]
+    counts = [0,0]
+    for name, d in bends.items():
+        for q in ("X","Z"):
+            m = d[q]
+            size = 93 if name=="toric" else 57
+            require(m["votes"]==size and m["tracks"]==(93 if size==93 else 5),
+                    "number of independently checked lines")
+            require(sum(x for k,x in m["counts"]) == m["votes"]*m["tracks"], "local words")
+            for k,x in m["counts"]:
+                require(k in (2,3) and len(m["example"][str(k)]["violations"]) == k, "turn")
+                counts[k-2] += x
+    require(counts == [19298,280], "bend totals")
+    p = record("packing")["reduced"]
+    require(sum(k*n for k,n in p["occupancy_histogram"]) == 16*p["squares"] and
+            sum(n for _,n in p["occupancy_histogram"]) == p["occupied_sites"], "packing")
+    for grid in record("rectangles")["grids"]:
+        require(grid["qubits"]-grid["independent_z"]-grid["independent_x"]
+                == grid["logical_qubits"] == (82 if grid["broken"] else 2),
+                "nested-code control")
+    switch = record("switches")
+    require(switch["pairs"] == 31**2 and switch["triples"] == 31**3 and
+            switch["failures_of_direct_propagation"] == 5100 and
+            switch["verified_witness_pairs"] == 14880, "local switch control")
+    g = record("sector")["geometry"]
+    require(g["hidden_region_tests"] == 12*(2**16-1) and
+            [a["min_cut_by_area"][a["side"]**2//2] for a in g["rows"]] == [8,8,12],
+            "projected area tests")
+    require(len(record("triples")["cases"]) == 8 and len(record("compass")["calibration"]) == 2,
+            "four-spin comparisons")
+    w = record("witness")
+    require(w["gibbs_and_marginal_residual"] < w["tolerance"] and len(w["branches"]) == 16,
+            "witness decomposition")
+    require(all(a["min_slack"] >= -1.e-10 for a in record("arrival")["windows"]),
+            "timed arrivals")
+    transcript = record("supplement")
+    require(transcript["sources"] == supplement.digests() and
+            set(transcript["outputs"]) == set(supplement.CHECKS)
+            and all(transcript["outputs"].values()), "finite checks")
+    print(len(supplement.CHECKS),"finite check transcripts and supporting sources matched.")
+
+
 def check_records():
     check_experiments()
+    check_extensions()
+    scores.report()
     receipt = record("replay")
     replay = receipt["records"]
     sources = receipt["sources"]
@@ -307,14 +381,16 @@ def check_records():
     spec.loader.exec_module(assembler)
     html = (ROOT / "demo" / "index.html").read_text(encoding="utf8")
     require(html == assembler.assemble() and "__DATA__" not in html, "stale demo")
-    require(len(re.findall(r"<section ", html)) == 9, "figure count")
-    for figure in ("comparison","slabs","address"):
+    require(len(re.findall(r"<section ", html)) == 10, "figure count")
+    for figure in ("comparison","slabs","address","contact"):
         ET.parse(ROOT / "demo" / (figure+".svg"))
     counters = record("demo")
     require(counters["panels"] == 224 and counters["slicePixels"] == 700416 and
-            counters["addressTests"] == 1134, "interactive test counts")
-    for doc in [*(ROOT/name for name in ("README.md", "REPRODUCE.md", "SOURCES.md", "VERIFICATION.md")), ROOT/"formal"/"README.md",
-                ROOT/"notes"/"layers-protocol.md", ROOT/"notes"/"protocol.md", ROOT/"notes"/"reversal-protocol.md", ROOT/"demo"/"index.html"]:
+            counters["addressTests"] == 1134 and counters["contactTests"] == 240 and
+            counters["contactPairs"] == 27, "interactive test counts")
+    for doc in [*(ROOT/name for name in ("README.md", "REPRODUCE.md", "SOURCES.md", "VERIFICATION.md",
+                                       "READING.md", "FRONTIER.md")), ROOT/"formal"/"README.md",
+                ROOT/"notes"/"contacts-protocol.md", ROOT/"notes"/"layers-protocol.md", ROOT/"notes"/"protocol.md", ROOT/"notes"/"reversal-protocol.md", ROOT/"demo"/"index.html"]:
         text = doc.read_text(encoding="utf8")
         links = (re.findall(r'href="([^"]+)"', text) if doc.suffix == ".html"
                  else re.findall(r"\]\(([^)\s]+)\)", text))

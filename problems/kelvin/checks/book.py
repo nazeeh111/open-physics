@@ -41,6 +41,13 @@ papers={
 'terminal':('investigations/interior','investigations/interior/terminal.pdf',4),
 'rearrangement':('investigations/invariants','investigations/invariants/rearrangement.pdf',7),
 'nets':('investigations/contactnets','investigations/contactnets/nets.pdf',12),
+'transport':('investigations/transportclock','investigations/transportclock/transport.pdf',7),
+'quantile':('investigations/multiscore','investigations/multiscore/quantile.pdf',6),
+'assignment':('investigations/assignment','investigations/assignment/assignment.pdf',8),
+'radialmap':('investigations/transportclock','investigations/transportclock/radialmap.pdf',4),
+'rays':('investigations/rays','investigations/rays/rays.pdf',4),
+'moving':('investigations/rays','investigations/rays/moving.pdf',4),
+'integer':('investigations/rays','investigations/rays/integer.pdf',3),
 'profile':('investigations/profile','investigations/profile/profile.pdf',9),
 'alternatives':('investigations/profile','investigations/profile/alternatives.pdf',2)}
 def verify(name,folder,path,floor):

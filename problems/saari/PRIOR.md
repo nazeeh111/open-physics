@@ -4,7 +4,7 @@ This project studies the scalar moment of inertia of Newtonian point masses in a
 
 ## January 2027
 
-**Two mass values in affine dimension $N-2$.** Liu and Liu’s [January 1 Hexagon preprint](https://hexagonmath.org/2701.00186v1) addresses finiteness of Dziobek central configurations for positive masses taking at most two values. It uses the coefficients of the unique affine dependence, also called Gale coordinates, to study families of shapes. In physical dimension three the full-dimensional case of this result has five bodies. Its hypothesis of central force balance differs from constant scalar inertia on a trajectory. The date and summary refer to the posted preprint. We have not independently verified its proof.
+**Two mass values in affine dimension $N-2$.** Liu and Liu’s [January 1 Hexagon preprint](https://hexagonmath.org/2701.00186v1) addresses finiteness of Dziobek central configurations for positive masses taking at most two values. It uses the coefficients of the unique affine dependence, also called Gale coordinates, to study families of shapes. In physical dimension three the full-dimensional case of this result has five bodies. Its hypothesis of central force balance differs from constant scalar inertia on a trajectory. The date and summary refer to the posted preprint. We have not independently verified its proof. In the [five-body argument](notes/affine/five.md) we fix the affine dependence, allow arbitrary positive masses and impose the equations of motion. The [extension to more labels](notes/affine/fixed-affine.md) fixes the whole space of affine relations.
 
 ## December 2026
 

@@ -17,7 +17,7 @@ if(hosted)assert.equal(scripts[0][1],read("demo/index.html").split("<script>")[1
 else assert(!/https?:\/\//i.test(doc));
 const directory=path.join(root,'work/demo-checks');
 fs.mkdirSync(directory,{recursive:true});
-const tags=[...doc.matchAll(/<(input|svg|output|button|select|section|canvas|div|span|p|b|tbody)\b([^>]*)>/g)];
+const tags=[...doc.matchAll(/<(input|svg|output|button|select|section|canvas|div|span|p|b|figcaption|tbody)\b([^>]*)>/g)];
 const nodes={},pages=[],buttons=[];
 function field(t,name){return t.match(new RegExp('\\b'+name+'="([^"]*)"'))?.[1];}
 for(const [,tag,t] of tags){
@@ -39,7 +39,7 @@ const location={hash:"#view=address"},events={};
 const ctx=vm.createContext({document,location,window:{addEventListener(key,fn){events[key]=fn;}},setInterval(fn){handle=fn;return 9;},clearInterval(){handle=null;}});
 const run=source=>vm.runInContext(source,ctx,{timeout:120000});
 run(scripts[0][1]);
-assert.equal(pages.length,9);assert.equal(buttons.length,9);
+assert.equal(pages.length,10);assert.equal(buttons.length,10);
 assert.equal(pages.filter(x=>!x.hidden)[0].id,"address");
 for(const key of ["","#view=absent","#view=match","#view=slabs","#view=path"]){
  location.hash=key;events.hashchange();
@@ -53,8 +53,8 @@ function select(index){
 }
 function set(id,value){const o=nodes[id];o.value=String(value);(o.oninput||o.onchange)();}
 function snapshot(id,name=id){
- const o=nodes[id],box=field(o.original,'viewBox'),[, ,w,h]=box.split(' ');
- const source='<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="'+box+'"><style>text{font-family:Georgia,serif;font-size:16px;fill:#202020}text.tick{font:13px Arial,sans-serif}text.sub{font-size:14px;fill:#505050}</style><rect width="100%" height="100%" fill="white"/>'+o.innerHTML+'</svg>';
+ const o=nodes[id],box=o.viewBox||field(o.original,'viewBox'),[, ,w,h]=box.split(' ');
+ const source='<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="'+box+'"><style>text{font-family:Georgia,serif;font-size:16px;fill:#202020}text.tick{font:13px Arial,sans-serif}text.sub{font-size:14px;fill:#505050}</style><rect width="'+(id.startsWith("contact")||name.endsWith("Narrow")?w:"100%")+'" height="'+(id.startsWith("contact")||name.endsWith("Narrow")?h:"100%")+'" fill="white"/>'+o.innerHTML+'</svg>';
  assert(!/NaN|Infinity|undefined/.test(source));assert(source.length>500);
  fs.writeFileSync(path.join(directory,name+'.svg'),source);
 }
@@ -269,7 +269,65 @@ const preview=fs.readFileSync(path.join(directory,'twoTests.svg'),'utf8')
 const figure=path.join(root,'demo/comparison.svg');
 if(process.argv.includes('--write-figure'))fs.writeFileSync(figure,preview+'\n');
 else assert.equal(fs.readFileSync(figure,'utf8'),preview+'\n','Rebuild demo/comparison.svg with --write-figure');
+select(9);
+let contactTests=0,contactPairs=0;
+const thermal=json('decoding');
+const corner=run('data.contact');
+assert.equal(corner.sites.length,48);
+assert.deepEqual(Array.from(corner.sites[0]),[27,2]);
+const locations=new Set(corner.sites.map(a=>a.join(',')));
+for(const [x,u] of corner.bands[0])for(const [y,v] of corner.bands[1]){
+ for(const k of [0,2])for(const l of [0,2])assert.equal(locations.has([x+k,y+l].join(',')),u!==v);
+}
+for(let i=0;i<3;i++)for(let j=0;j<3;j++)for(const flip of [1,2,3]){
+ set('contactX',i);set('contactZ',j);set('contactFlip',flip);
+ const cell=corner.cells[i][j];
+ assert(nodes.contactMap.innerHTML.includes("share 834 and "+cell));
+ assert.equal((nodes.contactMap.innerHTML.match(/− [XZ]/g)||[]).length,flip===3?6:3);
+ assert.equal(nodes.contactPair.textContent.split(" "+cell).length,3);
+ contactPairs++;
+}
+set('contactX',0);set('contactZ',0);set('contactFlip',1);
+snapshot('contactMap');
+for(const s of [2,3,4])for(const budget of [0,1])for(const r of [0,1])for(let t=0;t<5;t++){
+ set('contactS',s);set('contactBudget',budget);set('contactRead',r);set('contactTime',t);
+ let rows="";
+ for(const d of thermal.devices){
+  const b=d.model==='toric'&&budget?1.5*s:s;
+  const arm=d.series.find(a=>a.beta_delta_log2===b);
+  const scores=[0,0,0,0];
+  for(const j of arm.points[t].outcomes)scores[(parseInt(j,16)>>(r?0:2))&3]++;
+  const name={folded:'Folded',reversed:'Reversed',all_plus:'All plus',toric:'Toric'}[d.model];
+  rows+='<tr><td>'+name+'</td><td>'+(scores[1]+scores[3])+'</td><td>'+(scores[2]+scores[3])+'</td></tr>';
+  assert(nodes.contactChart.innerHTML.includes((scores[0]/thermal.trials).toFixed(3)));
+  if(d.model==='folded')assert.equal(nodes.contactCount.textContent,scores[0]+' / '+thermal.trials);
+  const z=1.959963984540054;
+  for(const p of run("interval("+scores[0]+",512)")){
+   assert(Math.abs((p-scores[0]/512)**2-z*z*p*(1-p)/512)<1e-14);
+  }
+  contactTests++;
+ }
+ assert.equal(nodes.contactRows.innerHTML,rows);
+ assert(!/NaN|undefined|Infinity/.test(nodes.contactChart.innerHTML));
+}
+assert.equal(contactTests,240);
+set('contactS',2);set('contactBudget',0);set('contactRead',1);set('contactTime',1);
+snapshot("contactChart");
+run("window.matchMedia=()=>({matches:true})");events.resize();
+assert.equal(nodes.contactMap.viewBox,"0 0 396 770");
+assert.equal(nodes.twoTests.viewBox,"0 0 450 708");
+assert.equal(nodes.contactChart.viewBox,"0 0 362 302");
+snapshot("twoTests","comparisonNarrow");snapshot("contactMap","contactNarrow");
+snapshot("contactChart","scoresNarrow");
+run("window.matchMedia=()=>({matches:false})");events.resize();
+assert.equal(nodes.contactMap.viewBox,"0 0 840 382");
+assert.equal(nodes.twoTests.viewBox,"0 0 900 362");
+const diagram=fs.readFileSync(path.join(directory,'contactMap.svg'),'utf8')
+ .replace('<style>', '<title>Forty-eight junctions in a grid with 17,244 qubits</title><desc>Top view of the two-level construction. Every X row and Z column on the right includes qubit 834. Every intersecting pair shares two qubits. The minus signs show a physical X flip on 834.</desc><style>');
+const contactFile=path.join(root,'demo/contact.svg');
+if(process.argv.includes('--write-figure'))fs.writeFileSync(contactFile,diagram+'\n');
+else assert.equal(fs.readFileSync(contactFile,'utf8'),diagram+'\n','Rebuild demo/contact.svg with --write-figure');
 select(0);
-const results={scope:'Node script, simulated controls and vector output. No browser layout test.',strips,steps,frames,points,discrepancy,cutPaths:maskCount,comparisons,fieldSamples,panels,slicePixels,addressTests};
+const results={scope:'Node script, simulated controls and vector output. No browser layout test.',strips,steps,frames,points,discrepancy,cutPaths:maskCount,comparisons,fieldSamples,panels,slicePixels,addressTests,contactTests,contactPairs};
 console.log(results);
 fs.writeFileSync(path.join(root,'runs/demo.json'),JSON.stringify(results,null,2)+'\n');

@@ -1,6 +1,6 @@
 # Reproduce the quantum magnet study
 
-All paths are relative to this folder. Use the [single download](https://raw.githubusercontent.com/nazeeh111/open-physics/main/problems/quantum-magnet/quantum-magnet.zip) or the `problems/quantum-magnet` directory of Open Physics. Extract the archive before running anything. The PDF manuscripts and the nine [offline figures](demo/index.html) need no installation.
+All paths are relative to this folder. Use the [single download](https://raw.githubusercontent.com/nazeeh111/open-physics/main/problems/quantum-magnet/quantum-magnet.zip) or the `problems/quantum-magnet` directory of Open Physics. Extract the archive before running anything. The PDF manuscripts and the ten [offline figures](demo/index.html) need no installation.
 
 ## One independent calculation
 
@@ -85,6 +85,55 @@ python3 -B experiments/address.py
 
 The standard-library checker also recomputes the majority probabilities by conditioning on the number of plus signs, up through 103 controls. The experiment program instead uses a Fourier recurrence. These checks distinguish finite identities from the separate limiting argument.
 
+## Direct checks and thermal paths
+
+To reproduce the six-check argument and the controller calculations, start in the project root. Each command below recomputes results and checks them against the saved output. The first group has no Monte Carlo lifetime experiment. The second calls the C++17 kernel and the last command is the long run.
+
+```sh
+./run experiments/switches.py
+./run experiments/packing.py
+./run experiments/rectangles.py
+./run experiments/incidence.py
+./run experiments/contacts.py
+./run experiments/bends.py
+
+./run experiments/bare.py
+./run experiments/decoding.py
+```
+
+The [same-machine replay transcript](runs/decoding-replay.txt) was recorded on 1 January 2027 UTC. It lists model, active qubits, temperature setting, pairs of direct and corrected identity counts, and total accepted jumps. The final line is printed only after comparing all records, including each paired endpoint decision, with the saved JSON. To repeat the check, run `./run -W error experiments/decoding.py`. After a deliberate change to the reference data, capture a successful new replay as `runs/decoding-replay.txt`.
+
+The [thermal protocol](notes/contacts-protocol.md) specifies the models, resource matching, endpoint times and two readouts. The [control](runs/bare.json) records 20,000 paths for a single spin. [The device file](runs/decoding.json) contains 512 trajectories for each of 14 device and temperature settings. Each point uses the same path order. For one hexadecimal digit of value $v$, the quotient and remainder upon division by four are the direct and descent outcomes, respectively. Outcome codes 0, 1, 2 and 3 represent identity, X, Z and Y. The raw data preserve endpoint decisions, cumulative jump totals and the summed number of violated checks. They do not store every intermediate jump.
+
+Read [the table](runs/thermal.tsv) directly or run `python3 -B tests/scores.py` to recompute it with the standard library. Each row reports the four disjoint outcomes, two marginal failure counts, Bell overlap and a pointwise 95% Wilson interval. The variable $s=\beta\Delta/\log 2$ uses a common penalty $\Delta$ within each device. The column `degree_s` is the largest incident penalty sum times $\beta/\log 2$. For the toric control compare at either the same $s$ or the same `degree_s`. The same trajectory contributes to several rows. Treating those rows as independent would understate uncertainty in some comparisons.
+
+[The kernel](experiments/decoding.cpp) has one unit-rate attempt clock per qubit per Pauli axis. It groups accepted jumps by signed change in the number of violated checks. The trajectory is never updated by a readout. Floating-point math and compilation can affect exact agreement. Both the device and bare-spin scripts use `--record` only for intentional replacement of the raw JSON. To regenerate the summary table after a change, run `python3 -B tests/scores.py --write`.
+
+| Calculation | Evidence | Check |
+| --- | --- | --- |
+| [Classical switches](experiments/switches.py) | [Counts](runs/switches.json) | Exhaust all two-qubit lists up to span and all ordered triples of these spans |
+| [Sheet placement](experiments/packing.py) | [Counts](runs/packing.json) | Residues, multiplicities, inverse counts and broken placements |
+| [Nested codes](experiments/rectangles.py) | [Ranks](runs/rectangles.json) | Binary ranks, local patches, a broken construction and algebraic transfers |
+| [Participation](experiments/incidence.py) | [Counts](runs/incidence.json) | Clifford maps, degree and weight accounting, complete commuting basis and path order |
+| [Direct example](experiments/contacts.py) | [Check lists summarized](runs/contacts.json) | Reconstruct the checks, test cross parity, rank, placement and parallel representatives |
+| [Trapped votes](experiments/bends.py) | [Words and counts](runs/bends.json) | Turn single errors into isolated violations, verify the vote change and rule out every single-qubit descent move |
+| [Calibration](experiments/compass.py) | [Data](runs/compass.json) | Pair models and parameter uncertainty |
+| [Three-body checks](experiments/triples.py) | [Data](runs/triples.json) | Four-spin interaction families and a frequency-resolved generator |
+| [Thermal witnesses](experiments/witness.py) | [Data](runs/witness.json) | Positive expansion, thermal filters and transported witnesses |
+| [Timed faults](experiments/arrival.py) | [Data](runs/arrival.json) | Noncommuting jumps and short time windows |
+| [Four-dimensional control](experiments/sector.py) | [Data](runs/sector.json) | Exact membrane geometry, hidden regions and jump rates |
+
+```sh
+./run experiments/compass.py
+./run experiments/triples.py
+./run experiments/witness.py
+./run experiments/arrival.py
+./run experiments/sector.py
+./run tests/supplement.py
+```
+
+The [supplementary checker](tests/supplement.py) runs 14 sets of assertions, including the reader arithmetic, gauge tests and pressure counterexamples. The [transcript](runs/supplement.json) records each script's output. Add `--exact` for identical text on the original toolchain. Floating-point output can vary across systems. The checker reports transcript differences separately from assertion failures. Only `--record` replaces that transcript.
+
 ## Figures
 
 The HTML file includes its data and code. Open the saved `demo/index.html` from the extracted directory. The paper links require the neighbouring `paper/` directory. To rebuild or test, use Python and Node.js. The recorded run used Node 24.
@@ -94,7 +143,7 @@ python3 -B demo/build.py
 node tests/demo.mjs
 ```
 
-The [Node test](tests/demo.mjs) runs the actual inline script with simulated controls, saves SVGs under `work/demo-checks/`, verifies three figures and writes [a result file](runs/demo.json). Use `node tests/demo.mjs --write-figure` to regenerate the [comparison](demo/comparison.svg), [slabs](demo/slabs.svg) and [address](demo/address.svg) plots after a deliberate change. The test does not emulate a browser’s page layout.
+The [Node test](tests/demo.mjs) runs the actual inline script with simulated controls, saves SVGs under `work/demo-checks/`, verifies four figures and writes [a result file](runs/demo.json). Use `node tests/demo.mjs --write-figure` to regenerate the [contact](demo/contact.svg), [comparison](demo/comparison.svg), [slabs](demo/slabs.svg) and [address](demo/address.svg) plots after a deliberate change. The test does not emulate a browser’s page layout.
 
 For the [online version](https://nazeeh111.github.io/open-physics/quantum-magnet/), `python3 -B tests/site.py` creates `work/site/quantum-magnet/index.html`. It updates the links while preserving the embedded data and computation byte for byte. Use `node tests/demo.mjs --site` to test that copy. Both commands stay local.
 

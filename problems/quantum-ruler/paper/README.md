@@ -2,9 +2,11 @@
 
 **Nazeeh Abdul-Hadi** · [Open Physics](https://github.com/nazeeh111/open-physics) · [Reproduction guide](../docs/reproduce.md)
 
-## Entanglement across a spin ladder from one magnetization bound or two spectral shapes
+## Spatial entanglement in spin ladders from magnetization and neutron spectra
 
 [Read the paper](../docs/plateau.pdf) · [Inspect the source](plateau.tex) · [Download the arXiv source archive](arxiv/plateau.tar.gz)
+
+**Revised paper.** A plateau reaching 48.1% of saturation in field forces entangled rungs in a uniform antiferromagnetic ladder at zero temperature. The ratio removes both exchange scales. Two finite readings can bound the entanglement lost across the legs. Rewiring the ladder into two independent chains explains why uniform thermodynamics alone cannot identify the cut. [Reproduce Section 5](../docs/plateau.md#two-fields).
 
 A variational comparison preserves the energy of an unknown rung interaction. One magnetization cap can then locate entanglement on rungs. A second test lets two neutron channels have unrelated intensity scales. The BPCB result is conditional. The DIMPY test needs a new low-energy bound. [Inspect the field assumptions](../docs/plateau.md) · [Try the spectral test](https://nazeeh111.github.io/quantum-ruler/#shapes)
 

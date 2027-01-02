@@ -5,6 +5,7 @@ from pathlib import Path
 import stat
 import zipfile
 import verify
+import supplement
 
 ROOT = Path(__file__).resolve().parents[1]
 STAGES = """thermal design trajectories proof_checks haah tapes compact quantum
@@ -12,11 +13,13 @@ tetra exchange imperfections exact relocation four_signs unresolved bulk
 reference selector windows criterion powers basis reversal pins polymer transfer""".split()
 FORMAL = {"Screening": "lean", "Extensions": "lean-extensions",
           "Selector": "lean-selector", "Memory": "lean-memory", "Dephasing": "lean-dephasing",
-          "Patterns": "lean-patterns", "Address": "lean-address"}
+          "Patterns": "lean-patterns", "Address": "lean-address",
+          "Activation": "lean-activation", "Participation": "lean-participation", "Traps": "lean-traps"}
 BASE = """.gitignore README.md REPRODUCE.md SOURCES.md VERIFICATION.md
-requirements.txt run demo/address.svg demo/slabs.svg demo/build.py demo/comparison.svg demo/index.html demo/source.html
+FRONTIER.md READING.md requirements.txt run demo/contact.svg demo/address.svg demo/slabs.svg demo/build.py demo/comparison.svg demo/index.html demo/source.html
 formal/README.md formal/check formal/lakefile.toml formal/lean-toolchain
-notes/layers-protocol.md experiments/layers.cpp tests/site.py
+notes/layers-protocol.md experiments/layers.cpp tests/site.py tests/supplement.py tests/scores.py runs/thermal.tsv runs/decoding-replay.txt
+experiments/decoding.cpp notes/contacts-protocol.md runs/supplement.json
 notes/protocol.md notes/reversal-protocol.md paper/build.py paper/comparison.png
 runs/demo.json runs/pdf-audit.json runs/preprints.json runs/replay.json
 src/reversal.cpp src/trajectories.cpp tests/archive.py tests/demo.mjs
@@ -31,6 +34,7 @@ def inventory():
         names.extend([f"src/{stage}.py", f"runs/{result}.json"])
     for module in verify.EXPERIMENTS:
         names.extend([f"experiments/{module}.py", f"runs/{module}.json"])
+    names.extend(f"experiments/{k}.py" for k in supplement.CHECKS)
     for module, report in FORMAL.items():
         names.extend([f"formal/{module}.lean", f"runs/{report}.txt"])
     for paper in verify.MODELS:
