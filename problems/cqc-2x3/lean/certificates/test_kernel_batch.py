@@ -17,8 +17,9 @@ import disk_frontier
 from record_replay import require
 
 
-def proof_graph(i,row):
-    sources=k.modules(i,row)
+def proof_graph(i,row,sources=None):
+    if sources is None:
+        sources=k.modules(i,row)
     names=[n for n,s in sources]
     require(len(names)==len(set(names)),("duplicate module",i))
     known={"RowIntervals","RowParts","SplitBlocks","ActiveMatrix","ParsedDisk","ReadChunks",

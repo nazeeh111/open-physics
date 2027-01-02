@@ -388,7 +388,7 @@ def ready_groups(stream, row_pairs):
         yield [pending]
 
 
-def run_one(root, dest, i, entry, trace, timeout, subset="MD", previous=None, row_pairs=False, width=1):
+def run_one(root, dest, i, entry, trace, timeout, subset="MD", previous=None, row_pairs=False, width=1, prepared=None):
     env = dict(os.environ, LEAN_NUM_THREADS="1", LEAN_PATH=os.pathsep.join([str(dest), str(root)]))
     def prove(n, body):
         file = dest/"CQC"/(n+".lean")
@@ -436,9 +436,10 @@ def run_one(root, dest, i, entry, trace, timeout, subset="MD", previous=None, ro
         import disk_schedule
         require(subset=="D" and not row_pairs and not previous and i in mixed_disk.COALESCED,
                 "only fresh compact disks can use parallel imports")
-        # Consume the same public generator. No decision is replaced or dropped.
-        source=((n,s) for j,n,s in stages(i,entry,single_step=True) if j==1)
-        return disk_schedule.run(i,source,prove,width,limits,END)
+        # Consume exactly the modules whose dependency graph was checked.
+        # Large orders can otherwise require a second full generation.
+        require(prepared and prepared[-1][0]==f"ProofDisk{i:04d}","disk preflight")
+        return disk_schedule.run(i,prepared,prove,width,limits,END)
 
     failed=set()
     for group in ready_groups(stages(i, entry, single_step=True),row_pairs):
@@ -541,12 +542,19 @@ def main():
     require(all(int(i) in config["addresses"] and v in ("M", "D") for i, v in only.items()),
             "side selection")
     print("ASSIGNED", json.dumps(group), flush=True)
+    prepared={}
     if config.get("visits"):
         # Check the complete source graph before starting a long mixed
         # disk calculation. This is a structural preflight only.
         from test_kernel_batch import proof_graph
         for i in group:
-            print("SOURCES",i,proof_graph(i,rows[i]),flush=True)
+            all_sources=modules(i,rows[i])
+            print("SOURCES",i,proof_graph(i,rows[i],all_sources),flush=True)
+            if width>1:
+                chosen=[s for s in all_sources if s[0].startswith(f"ProofDisk{i:04d}")]
+                require(only[str(i)]=="D" and len(chosen)>0,"disk preflight")
+                prepared[i]=chosen
+            del all_sources
     previous = None
     if config.get("reuse") == "contact":
         from horizontal_split import resume
@@ -596,7 +604,7 @@ def main():
             work = {executor.submit(run_one, lib, out, i, rows[i], trace, 4200,
                                     only.get(str(i), "MD"), previous,
                                     config.get("assembly",False) and not config.get("triangle")
-                                    and config["parallel"]==1,width):i for i in group}
+                                    and config["parallel"]==1,width,prepared.get(i)):i for i in group}
             for f in as_completed(work):
                 if not f.result():
                     failed.append(work[f])
