@@ -1,0 +1,79 @@
+name: CQC resume partial disk proofs with exact parsed subtrees (fixouter)
+on:
+  push:
+    branches: [codex/cqc-row-kernel]
+    paths:
+      - .github/workflows/cqc-fixouter.yml
+permissions:
+  contents: read
+
+jobs:
+  prove:
+    if: github.repository == 'nazeeh111/open-physics'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 326
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        part: [0]
+    env:
+      LEAN_NUM_THREADS: "1"
+      BID: ${{ matrix.part }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/cqc-2x3/lean
+            problems/cqc-2x3/checks/cover
+      - name: Install the pinned Lean toolchain
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o elan.tar.gz
+          echo '797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  elan.tar.gz' | sha256sum -c -
+          tar -xzf elan.tar.gz elan-init
+          ./elan-init -y --default-toolchain none --no-modify-path
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Restore the checked import library
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ${{ runner.temp }}/library
+          key: cqc-lean-4.19.0-bb1821930bd4bce9d8e05009f8454e54f750e665
+          fail-on-cache-miss: true
+
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ${{ runner.temp }}/export
+          key: cqc-results-53165913375-13-1
+          fail-on-cache-miss: true
+      - name: Isolate cqc-results-53165913375-13-1
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/cached"
+          mv "$RUNNER_TEMP/export" "$RUNNER_TEMP/cached/cqc-results-53165913375-13-1"
+      - name: Check exactly the assigned decision proofs
+        run: |
+          set -euo pipefail
+          cd problems/cqc-2x3/lean
+          lean --version
+          test "$(python3 -c 'import json;print(json.load(open("certificates/batches/fixouter.json"))["digest"])')" = "fce5f0c41160966e34de6d46df2f4cb4395a7188bf459c68b963840b3cf17929"
+          python3 -IBu certificates/kernel_batch.py certificates/batches/fixouter.json \
+            "$RUNNER_TEMP/library" "$RUNNER_TEMP/verified" "$BID"
+      - name: Preserve completed proof modules from this job
+        id: pack
+        if: always() && !cancelled()
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          if test -s verified/accepted.jsonl; then
+            python3 -IBu "$GITHUB_WORKSPACE/problems/cqc-2x3/lean/certificates/collect_batch.py" verified export
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Save checked modules and their reports
+        if: always() && !cancelled() && steps.pack.outputs.ready == 'true'
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ${{ runner.temp }}/export
+          key: cqc-results-${{ github.run_id }}-${{ matrix.part }}-${{ github.run_attempt }}
