@@ -1,6 +1,6 @@
 # What the available results establish
 
-The convention throughout is total nonidentity Pauli probability `q`, with Bloch multiplier `t = 1 − 4q/3`. Some papers instead use the probability `1 − t` of replacing the input by the maximally mixed qubit. The interval in question is `0 ≤ q ≤ 3/4`. The source review below covers materials checked through 31 December 2026, with the C11 and C16 entries rechecked on 1 January 2027. Repository issue numbers identify technical submissions, which have different review histories from journal articles.
+The convention throughout is total nonidentity Pauli probability `q`, with Bloch multiplier `t = 1 − 4q/3`. Some papers instead use the probability `1 − t` of replacing the input by the maximally mixed qubit. The interval in question is `0 ≤ q ≤ 3/4`. The source review below covers materials checked through 31 December 2026, with the C11 and C16 entries rechecked on 2 January 2027. Repository issue numbers identify technical submissions, which have different review histories from journal articles.
 
 ## The two questions
 
@@ -100,6 +100,12 @@ The [receiver-subspace paper](occupancy/main.pdf) uses the range of a channel is
 [Aharodni's submission](https://github.com/jpbruneton/open_quantum_problems/issues/237) concerns the channel on symmetric subspaces. The [one-codeword bound](letters/main.pdf) permits the orthogonal partner to leave these subspaces entirely. Its sharp transition constant under the separate eight-site condition uses the supplied graph enumeration and rational tests.
 
 The [random stabilizer paper](random/main.pdf) gives an exact-success transition and finite symmetric-extension guarantees separately from the optimal coding expansions. Those expansions depend on [Yan and Gan, Theorem 1](https://hexagonmath.org/pdf/2612.10259v1) on the complementary output and [Lyu and He, Theorems III.2 and VI.1](https://arxiv.org/pdf/2612.20408v1) on the receiver. The hypothesis in the latter case is an encoder onto a stabilizer space. [Tomamichel, Theorem 6.5](https://arxiv.org/pdf/2607.23450) treats exponential decay for these codes at rates separated from the coherent information by a positive constant per use. [Ostrev, Theorem 9](https://arxiv.org/pdf/2408.15202) concerns identifying the physical error, a stronger demand than recovery in a degenerate code. [Mao and Fang, Theorem 1.2](https://arxiv.org/pdf/2612.20522v2#page=3) give a low-noise expansion for general codes over a smaller interval. See also their separate [Remark 6.2](https://arxiv.org/pdf/2612.20522v2#page=28).
+
+## Asymmetric channels and arbitrary subsets of a stabilizer basis
+
+The [asymmetric-channel paper](biased/main.pdf) treats every distribution on one stabilizer basis, including entangled bases. It uses complementary observations on the binary Pauli label space as in [Yan and Gan, Section 14](https://hexagonmath.org/pdf/2612.06437v1) and phase ensembles related to [Renes's channel duality](https://arxiv.org/abs/1701.05583). The proof derives the two information identities and the observation comparison in the paper. The one-site comparison allows a quantum message. A quantum system kept by the observer changes the claim, as the four-dimensional example in Section 5 shows.
+
+[Hamada, Section VI.B](https://arxiv.org/pdf/quant-ph/0207113#page=13) connects stabilizer coding rates with optimized coherent information on full joint eigenspaces. [Cross et al.](https://arxiv.org/abs/0708.1021) allow an arbitrary subset of one stabilizer basis, including choices whose span has dimension other than a power of two. The [strong converse in this project](graph/main.pdf) gives the same capacity for both classes under independent Pauli noise and bounds the contribution of a projection inside any encoder. The proof uses the polynomial Balog–Szemerédi–Gowers estimate in [Ben-Sasson, Lovett and Zewi, Theorem 2.2](https://arxiv.org/pdf/1111.5884#page=7) and the coset cover in [Gowers, Green, Manners and Tao, Theorem 1.2](https://arxiv.org/pdf/2311.05762#page=2). The proof gives the needed approximate duality explicitly. It does not assume that an affine coset is a linear subspace.
 
 ## Remaining decision
 
