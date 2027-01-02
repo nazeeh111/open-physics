@@ -8,6 +8,10 @@ The [companion study](../README.md) treats the direct problem, its complexity an
 
 For a shorter entry point, [Two quadratic amplitudes in parallel quantum signal processing](quadratic/two.pdf) determines the unrestricted maxima at degrees six and eight. In particular $W(2,2)=6.639239662064\ldots$. It also identifies the worst inputs when a small uniform change is allowed. The [worked example and checker](quadratic/README.md) and [standalone source bundle](quadratic/arxiv/two.tar.gz) are separate from the longer paper.
 
+[Read the main results and try a split](RESULTS.md). Under a limit on the initial loss, [sharp bounds from endpoint data](alignment/alignment.pdf) determine the first interval on which a single exceptional root is extremal. At larger allowances, counting exceptions and discounting distant roots sharpen the guarantees. The [selector and verifier](alignment/algorithm/README.md) compare allocations on the whole interval.
+
+For the unrestricted question, [finitely many root locations](finite/finite.pdf) give a strict leading improvement over $1/3$. A [separate endpoint test](terminal/terminal.pdf) gives necessary conditions for reaching that upper coefficient. The [ordered repeated-site problem](weighted/weighted.pdf) has exact solutions under its stated hypotheses. If packets can be recombined before normalization, see [optimal regrouping](orders/orders.pdf), [effective counts](reuse/reuse.pdf) and [exact regrouping certificates](regroup/README.md).
+
 ## What the best split can cost
 
 For $k$ slots of degree $q$, put $h_k=\lfloor k^2/4\rfloor/k$. With absolute constants $a>0$ and $C$,

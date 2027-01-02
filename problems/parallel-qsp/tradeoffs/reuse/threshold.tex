@@ -1,0 +1,104 @@
+\subsection{Why an endpoint root can cost one third of a logarithm}
+
+At fixed $p,u$ the integer part of $4u$ is visible in
+the leading coefficient when $d$ grows. Put
+\[
+       H=\log n,\qquad Q=\log(d/p),\qquad
+                     Y=\min(Q,H/2).
+\]
+The next corollary concerns the original norm problem.
+
+\begin{corollary}\label{threshold}
+Fix $p,u>0$ with $p$ an integer. As $d\to\infty$,
+uniformly in $q$, the following expressions equal
+$\Lr(u)$ up to $O_{p,u}(1)$. Write
+$k=\min(p,\lfloor4u\rfloor)$.
+\begin{enumerate}
+\item If $4u\notin\{1,\ldots,p\}$, the expression is $kY$.
+\item If $4u=k\in\{1,\ldots,p\}$, the expression is
+\[
+       \max_{0\le x\le Y}\left[(k-1)x+\min(x,H-2x)\right].
+\]
+For $1\le k\le3$ this equals $k\min(Q,H/3)$.
+For $k>3$ the maximum is taken at $x=Y$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+For fixed $u>p$ the formula follows from
+\eqref{medium}. Otherwise, the slope term in
+\eqref{program} is bounded. Write $x=\log M$ with
+$M=1+L/u$, so $x\le Y+O_u(1)$. The purchased
+gaps can be taken in $[1/M,1]$. If more than $k$
+are bought, the $(k+1)$st smallest gap is bounded
+below by a positive constant depending on $u$,
+since $(k+1)/4>u$ in that case. Thus these extra
+purchases contribute $O_{p,u}(1)$. When $4u>k$,
+one can afford $k$ gaps of size $1/M$ even for
+$M=c\exp Y$ by choosing $c>0$ small enough. This
+proves the first assertion.
+
+When $4u=k$, write $g$ for the $k$th smallest gap,
+if present. Since
+\[
+     c_1 t\le\tfrac14-(2+t)^{-2}\le C_1t
+                            \qquad(0\le t\le1),
+\]
+the budget constraint forces $C_1 k g\ge L^2/n$.
+Hence this gap earns at most $\min(x,H-2x)+O_{p,u}(1)$.
+If fewer than $k$ gaps occur the same upper bound
+holds, allowing the fixed additive constant.
+Conversely, for any maximizing $x\le Y$, use
+$M=c\exp x$ with $c>0$ sufficiently small and put
+$L=u(M-1)$. For large $d$ this gives $M\ge1$.
+Take $k-1$ gaps of size $1/M$ and one of size
+$1/M+L^2/(c_1 n)$. The latter is at most one by
+choice of $c$ and respects the budget. This gives
+the claimed value up to a bounded error.
+\end{proof}
+
+\subsection{An exact check at the first threshold}
+The singleton regrouping problem already sees a nonintegral
+exponent. Take $p=q=1$, $d=n=2^{3j}$, $j\ge1$, and use
+\[
+   g=2^{-j},\qquad R=4/g^2-1,\qquad
+        P(x)=(1+g-x)(R+x)^{n-1}.
+\]
+Here $Z(P)=(2+g)^{-2}+(g-g^4)/16<1/4$.
+With $t=(1-x)/2$, the full maximum occurs at
+$t_*=(3g+g^4)/2$ by differentiation. Selecting the
+single marker gives a ratio
+\[
+    K=\frac{2+g}{g+2t_*}
+                     \left(1-\frac{2t_*}{R+1}\right)^{1-n}.
+\]
+This is the worst singleton choice. A distant singleton
+is maximized at $x=1$ and the product of the rest has
+log normalized by $(n-2)\log(R+1)$ at most $\log(2+g)$.
+Thus the displayed value computes the exact regrouping
+cost. The formula also gives
+$\log K=(\log n)/3+3/4-\log 2+o(1)$.
+
+\begin{center}
+\begin{tabular}{rcc}
+\toprule
+$\log_2 n$ & Lower bound for $\log K/\log n$ &
+                        Upper bound for $\log K/\log n$ \\
+\midrule
+18  & 0.3385136642 & 0.3385136643 \\
+36  & 0.3356165938 & 0.3356165939 \\
+72  & 0.3344725183 & 0.3344725184 \\
+144 & 0.3339029255 & 0.3339029256 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The program \texttt{threshold.py} checks the critical
+point and the budget with rational arithmetic. It writes
+each positive logarithm after inversion and removal of
+powers of two as $\log y$ with $1\le y\le2$ plus an
+integer multiple of $\log 2$. For $v=(y-1)/(y+1)$
+use $2\sum_{a=0}^{23}v^{2a+1}/(2a+1)$ with remainder
+in $[0,2v^{49}/(49(1-v^2))]$. All subsequent operations
+are rational interval operations. Multiplicities are
+stored as integers. No list of $2^{144}$ entries is
+formed.

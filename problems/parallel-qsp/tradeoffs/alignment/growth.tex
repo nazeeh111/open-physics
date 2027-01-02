@@ -1,0 +1,447 @@
+\section{Independent budgets and growing loss}\label{sec:growth}
+
+The sorting bound becomes weaker when $L/k$ greatly
+exceeds $\log(2+Y/k)$. Here we balance the roots
+at small spatial scales as well. This replaces the error by
+a logarithm of the excess and handles two independent budgets
+even if the actual $Z$ is far smaller than the allowed $u$.
+
+\begin{theorem}\label{ad:main}
+Put $T=\log(2+Z/k)$. A single allocation, requiring no
+knowledge of $L$, satisfies
+\begin{equation}\label{ad:claim}
+      \log C_{\rm alg}\le F_k(L,T)
+             +C k\log\left(2+\frac{L}{kT}\right)
+\end{equation}
+with an absolute constant $C$. It retains
+\eqref{eq:pointwise-sparse} for the full range of
+Theorem~\ref{th:sparse}.
+It takes polynomial bit time on an expanded list with
+rational real parts and rational squared imaginary parts.
+\end{theorem}
+
+\begin{proof}[Deduction of Theorem~\ref{th:loss}]
+Let $T_u=\log(2+u/k)$ and $x=\Lambda/k$.
+In the right hand side of \eqref{ad:claim} use
+$\Lambda$ in place of $L$. If $T\ge T_u/4$ or $x\le T$,
+monotonicity in the first term and direct comparison in
+the second give the result with $T_u$ in the first term.
+Otherwise
+\[
+ F_k(\Lambda,T_u)-F_k(\Lambda,T)
+ \ \ge\ k\left(\tfrac12\min(x,T_u/3)-T/4\right)
+ \ \ge\ c k\min(x,T_u).
+\]
+Here we used $d/k\ge1/3$ and $h_k\le k/4$. Since $T\ge\log2$,
+\[
+ \log(2+x/T)
+ \le \log(2+x/T_u)+\log(1+\min(x,T_u)/T).
+\]
+The last logarithm is at most $\eta\min(x,T_u)+C_\eta$
+for every $\eta>0$. Choose $\eta$ small enough that the
+difference just proved pays for its linear term. This proves
+the upper estimate with $T_u$. Changing it to $\log(1+u/k)$
+in the first term costs at most $k\log2$. The lower estimate
+is in Section~\ref{sec:lower}.
+\end{proof}
+
+\subsection{The three cases}
+For this proof only, write $D=Y/k$ and take $\tau=\log D$
+when $D>64$. The cutoff is now fixed by the list.
+For $D\le64$ use the sorting rule. For $D>64$ use that
+rule whenever $V\le k\tau$. This branch includes every
+case with $b(P)\le k$. Lemma~\ref{end-decay} then yields
+$L\le k\tau+O(k)$ for $D>64$, using $b=1/D$.
+Thus Theorem~\ref{th:pointwise} proves both bounds on this
+branch. In what follows any fixed bounded range of $D$
+can be handled by an arbitrary balanced assignment since
+$L\lesssim Y$. All large-$D$ comparisons are absolute.
+
+Suppose henceforth $V>k\tau$ and set
+\[
+                      A=\lceil V/(k\tau)\rceil\ge2.
+\]
+For sufficiently large $D$ we have
+\begin{equation}\label{ad:loss}
+      F_k(L,T)=h_k T,\qquad
+      \log A\lesssim \log\left(2+\frac{L}{kT}\right).
+\end{equation}
+Indeed if $L/k<D^{1/10}$, a minimizer of the full loss
+has nearer-end distance $r$ satisfying $Dr\le4D^{1/10}$ by
+Lemma~\ref{end-decay}. The positive
+coefficient there is at least $2/3$ for large $D$,
+giving $L\ge 2V/3$. Since $T\le\log(2+D)$,
+both claims follow. Otherwise use
+$V\le2\tau Y$, by $v_z\le2\tau\beta_z$,
+so $A\le1+2D$ and the same conclusions follow.
+
+If $A>D^{1/20}$, \eqref{ad:loss} allows a cost $O(k\tau)$.
+We use a coarse spatial assignment in this case.
+The remaining proof treats $2\le A\le D^{1/20}$ and
+gives the sharper $h_k T+O(k\log A)$ there.
+
+\subsection{Spatial rounding and local tests}
+
+\paragraph{A moment rule.}
+We recall the following consequence of the dyadic
+rounding argument of \cite[Section~5]{Circles}.
+For any pool and desired integer packet counts of sum its
+size and within $O(1)$ of equal, assign the pool so that
+the packet discrepancy relative to $1/k$ is $O(1)$ on
+every smooth test supported in a disk of radius $s$ whose
+values and first three derivatives in the disk's own units
+are bounded by one. Here discrepancy means the packet sum minus $1/k$
+of the full sum over the pool. We use a bounded coordinate
+chart, or
+the reciprocal chart for $|z|>100$. Each chart is a separate
+pool when needed. The same assertion holds for a bounded
+smooth test on the entire chart.
+
+Here are the details. With bounded mean count, any assignment
+suffices. Otherwise the nonempty counts lie between half
+and twice their mean. Recursively halve the number of labels
+as evenly as possible and use the desired count fraction
+on each child. All fractions are at most $8/9$. Round
+each binary split bottom-up on dyadic squares, preserving
+the six moments of degree at most two until at most six
+fractional entries remain in a square. Start all entries
+at the child fraction. While seven are fractional, their seven
+columns of six moments are linearly dependent. Move the coefficients
+along a nonzero dependence until one reaches zero or one. Preserve the integer
+total at the top. Each normalized moment on a square has
+error at most six since only six rows can change later.
+Inherited errors are contracted by the child fractions
+and sum geometrically. Changing the final reference
+proportion to $1/k$ costs $O(1)$ by the prescribed count.
+Telescope quadratic Taylor polynomials over squares
+of side $a\le s$ in a bounded cover of the support.
+The scaled coefficients of each change are $O((a/s)^3)$
+and $O((s/a)^2)$ squares occur at this scale. Summing
+geometrically yields the test bound. If several subpools
+must fill a given set of slots, take them successively in
+proportion to the remaining slots, rounding each prefix
+of the slot list to within one in the subpool count.
+There are only constantly many subpools, so each resulting
+packet count in each subpool differs from an equal share
+by $O(1)$.
+
+\paragraph{Smoothed logs.}
+For the full list define
+\[
+ U(v)=\frac1k\left(L+\sum_z
+   \frac12\log\frac{|(v-z)(v-\bar z)|}{M_z^2}\right).
+\]
+Thus $U$ is subharmonic and nonpositive on the real interval.
+Let $f_{s,x}(z)$ be the average of $\log g_z(x+sw)$ against
+the smooth radial probability of \cite{Circles} supported in
+$1/2\le|w|\le1$. Circular averaging gives
+$f_{s,x}(z)\ge\log g_z(x)$, with equality when $|x-z|\ge s$.
+If $\sup_{|v-x|\le s}U(v)\le C$, then
+$\sum_z f_{s,x}(z)\le-L+Ck$ by symmetry.
+Consequently at actual maximizing points $x_j$ for the packets,
+using such a radius $s$,
+\begin{equation}\label{ad:compare}
+ \log C_{\rm alg}\le Ck+\sum_j\left(\sum_{z\in j} f_{s,x_j}(z)
+                         -\frac1k\sum_z f_{s,x_j}(z)\right).
+\end{equation}
+Inside each discrepancy, any function of $z$ independent of
+the packet test may be subtracted from the kernel, since
+the resulting constants cancel in the sum over $j$.
+
+\paragraph{The coarse branch.}
+On a fixed complex neighborhood of $[0,1]$ the full
+$U$ is at most $C D$. Indeed expand the symmetric
+quadratic about zero. Its constant term in modulus is
+at most $M_z^2$, and
+$2|\Re z|+1\le C\beta_z M_z^2$. Thus each normalized
+symmetric log is at most $C\beta_z$, and
+$L\lesssim Y$. The local slit estimate
+\cite[Section~2]{Circles} gives $U\le C$ in disks
+of radius $s=D^{-2}$ about all real tests. Apply the
+moment rule to the whole list in the two charts.
+In \eqref{ad:compare} on the bounded chart remove the
+term $-\log M_z$ and on the reciprocal chart use
+$\log|1-x/z|$ after removal of its fixed normalization.
+At radius one the tests have bounded discrepancy.
+Telescope down to $s$ in dyadic steps, each change
+supported in its outer disk and smooth in those units.
+Thus each column costs $O(1+\tau)$ as required.
+
+\subsection{The intermediate branch}
+
+Take $2\le A\le D^{1/20}$, and put
+\[
+              \Delta=A^4/D,\quad \tau_0=\log(1/\Delta)
+                    \ge4\tau/5,\quad s=1/(D A^4).
+\]
+We group the nonregular occurrences by their unfavorable
+endpoint. Such roots have $t_z<1/2$, $3/4\le\beta_z\le4$
+and $1/2\le M_z\le2$. Call an end group large if it has
+more than $k\sqrt D$ nonregular occurrences. Since $D\ge2^{20}$,
+\[
+          \sqrt D\log2>2D^{1/20}\log D,\qquad
+          D/4-2\sqrt D\ge3.
+\]
+The first inequality holds at the lower limit and the
+ratio increases. At most one group is large since
+$V\le k A\tau$ and each nonregular weight is at least $\log2$.
+
+\paragraph{Choosing the allocation.}
+If neither group is large, start a separate cyclic list
+of labels $1,\ldots,k$ at each end. There are at least
+$3k$ regular entries since
+$n/k\ge D/4$. The two cycles together then leave space
+for the regular entries. If a large group exists, use a
+single continuing cyclic list for both groups to prescribe
+the counts. Continue this cycle through the regular
+places to prescribe the final sizes. In this case the
+ordering between groups is irrelevant. In either case the remaining regular counts
+are within three of the mean.
+
+Use the spatial moment rule on the entire large group,
+if present, with its prescribed counts. In each other
+group sort by increasing $t_z$ and assign cyclically,
+with just one modification. Treat the prefix $t_z\le\Delta$
+as a separate pool and reassign it by the spatial rule,
+preserving its packet counts exactly. Each such prefix
+lies in a disk of radius $2\Delta$ about its end.
+Fill the remaining slots with regular occurrences by
+the moment rule, using separate bounded and reciprocal
+charts and splitting them by which end is preferred.
+This permits smooth tests involving $M_z$ and $\beta_z$
+up to a fixed cutoff. Indeed $M_z$ is a fixed endpoint
+distance within each class and both real endpoint
+distances are at least $1/4$ there. In the remote
+chart use the corresponding normalized ratios so the
+apparent singularity at infinity is removed.
+
+For a group which is not large, use the lower clipped
+vote $v'_z=\min(v_z,\tau_0)$ and write $p_{j,e}$
+for the sum of these votes over its nonregular entries in
+packet $j$. Write $\bar p_e$ for the mean over packets.
+The $p_{j,e}$ have span at most $\tau_0$. Indeed they
+are cyclic totals of a nonincreasing sequence in
+$[0,\tau_0]$, since all members of the reassigned prefix
+have exactly the same lower clipped vote. The span
+follows by telescoping the differences in a sorted
+list, padding the last row with zeros. When neither
+group is large these two lists of totals are nonincreasing
+in the same order. Also $v'_z\le v_z\le5v'_z/4$.
+The regular votes and $\beta$ sums differ from equal
+shares by $O(1)$ by the moment rule. Consequently
+\begin{align}
+       Y_j&\asymp D,\qquad V_j\lesssim A\tau,
+                 \label{ad:pack}\\
+       V_{j,e}&\le 5 V_e/(4k)+C\tau,\qquad
+       V_e/k\le 5 V_{j,e}/4+C\tau
+                        \quad\text{if group $e$ is not large}.
+                  \label{ad:votes}
+\end{align}
+For the estimate on $V_j$ use the end attaining $V$,
+which cannot have a large group. The two-sided estimate
+on $Y_j$ uses regular moment balance and the bounded
+nonregular $\beta_z$ above and below, with count errors
+of at most one on each nonregular group.
+
+\paragraph{Where the tests occur.}
+Let $x_j$ maximize packet $j$, at distance $r$ from
+its nearer end $e$. Comparing the first bound of Lemma~\ref{end-decay} and
+the second bound of Lemma~\ref{end-decay} on the packet using $V_j$ gives
+\[
+              Dr\lesssim A(1+\log(1+Dr)).
+\]
+In particular $r\le R=C_0 A^2/D$ for an absolute $C_0$.
+Using the first bound of Lemma~\ref{end-decay} again with $V_{j,e}$,
+the coefficient of this term is at least $1/2$
+since $\log(1+C_0 A^2)\le\tau/10+O(1)$.
+Hence $V_{j,e}\lesssim A\tau$. A large end group
+would contribute at least $(\sqrt D-1)\log2$ in
+this packet, so the group at $e$ is not large.
+For each end actually used as a test we have
+$V_e/k\lesssim A\tau$ by \eqref{ad:votes}.
+
+\paragraph{A local upper bound.}
+On $|v-e|\le10 R$ the normalized symmetric log of
+a regular root, or a nonregular root preferring $e$,
+is at most its value at $e$ plus $C\beta_z R$.
+Use the quadratic expansion about $e$ and the lower
+bound $g_z(e)\ge1/2$. For a nonregular root unfavorable
+at $e$, the same log is at most
+\[
+        \log(\exp(-v_z)+20R)
+          \le -v_z+C R+\frac{v_z}{\tau}\log(1+20DR).
+\]
+The last inequality follows by the chord of
+$\log(1+20R\exp t)$ on $0\le t\le\tau$.
+There are at most $CkD$ nonregular entries.
+Since $L\le V+Ck A$ by the second bound of Lemma~\ref{end-decay},
+summing at an end used for testing gives
+\[
+    U(v)\le (L-V_e)/k+C D R+
+           \frac{V_e}{k\tau}\log(1+20DR)\le C A^2.
+\]
+The local slit estimate now bounds $U$ on radius $s$
+about $x_j$ by $C A^2\sqrt{s/R}=O(1)$.
+Thus \eqref{ad:compare} applies.
+
+\paragraph{Approximating the packet discrepancies.}
+For a test $x_j$ at end $e$, we claim
+\begin{equation}\label{ad:score}
+    \sum_{z\in j} f_{s,x_j}(z)-\frac1k\sum_z f_{s,x_j}(z)
+                       =\bar p_e-p_{j,e}+O(1+\log A).
+\end{equation}
+The regular and large-group terms are $O(1)$ by the
+moment rule. For a large group the test is at its preferred
+end and stays uniformly away from these roots, so the
+same smooth comparison applies. A nonlarge group at the
+other end has at most $\sqrt D+1$ entries per packet and
+its full count divided by $k$ is at most $\sqrt D$.
+Each term is $O(R)$ because the root prefers $e$.
+Thus its discrepancy costs $O(1)$.
+
+For nonregular entries unfavorable at $e$ it remains
+to bound the error for $f_{s,x_j}+v'_z$.
+On $t_z\le\Delta$ the extra term is $\tau_0$.
+At radius $\Delta$ the resulting kernel has bounded
+size and scaled derivatives through order three on
+this pool, since $|x_j-e|\le C_0\Delta$ and
+$1/2\le M_z\le2$. Use a smooth cutoff equal to one
+on the pool at this scale. Telescope from $\Delta$
+to $s$ as in the coarse branch. The number of steps
+is $O(1+\log A)$, each costing $O(1)$ in discrepancy.
+The prescribed counts differ from equal shares by
+at most one, as required for the moment rule.
+
+Finally for $t_z>\Delta$ one has
+\[
+                  |f_{s,x_j}(z)+v'_z|\le C R/t_z .
+\]
+For $t_z>4(R+s)$ this is the mean value bound for the
+log, since $M_z\ge1/2$. Otherwise $\Delta\le4(R+s)$
+forces $A$ bounded by an absolute constant. The ratio
+$t_z/s$ is then bounded, $R/t_z$ is bounded below and
+the smoothed log differs from $\log t_z$ by $O(1)$.
+On $[\Delta,1/2]$ we have
+$t\log(1/t)\gtrsim\Delta\tau$ by concavity.
+Consequently the sum of absolute errors, either in
+the packet or averaged over the full list, is
+\[
+     O\left(\frac{R}{\Delta\tau}
+                    (V_{j,e}+V_e/k)\right)=O(RA/\Delta)=O(1).
+\]
+This proves \eqref{ad:score}.
+
+\paragraph{Finishing the comparison.}
+When only one end is used the main terms in
+\eqref{ad:score} sum to zero. Otherwise neither group
+is large, so their vote lists are aligned.
+Their difference has span at most $\tau_0$, as does
+its centered version. The sum of the coordinatewise
+maxima of the two centered score lists is therefore
+at most $h_k\tau_0$, by the zero-sum span estimate.
+In this case $V_0+V_1\lesssim kA\tau$, giving
+$D\le8Z/k+C A\tau$ and hence $\tau\le T+C$.
+Summing \eqref{ad:score}, applying \eqref{ad:compare}
+and using \eqref{ad:loss} proves \eqref{ad:claim}.
+
+\paragraph{Arithmetic.}
+All votes needed for ordering and for $A$ can be
+compared by products of rational squared ratios.
+The bound $v_z\le2\tau\beta_z$ gives $A\le 1+2D$,
+so binary search suffices. For example $V/(k\tau)\le m$
+is a comparison of a product of clipped squared distances
+with $D^{-2km}$. Branch comparisons use integer powers. The moment rule with rational coordinates
+uses rational linear algebra on at most seven fractional
+entries per move. Choosing an integer null vector by fixed
+size minors increases a common denominator by at most one
+blocking coefficient per move. Each split starts with a
+fresh rational share. For rational squared heights compute
+the chart coordinates to absolute error $O(n^{-8})$ by
+rational bisection for the moment steps, retaining exact
+classification and ordering. All tested spatial scales
+are at least a constant times $n^{-2}$, so the total change
+in each smooth test estimate is bounded even on summing
+over all entries. A cutoff near the chart boundary permits
+the same argument for the normalized smooth functions.
+A dyadic depth $O(\log(2n))$ suffices at these test scales
+after rounding the coordinates to the corresponding fine
+mesh, with coincident positions treated together. These
+operations have polynomial bit cost. This completes the
+proof of Theorem~\ref{ad:main}.
+
+\subsection{Binary multiplicities}\label{a234:compressed}
+
+Neither bound requires repeatedly processing an occurrence just
+because its multiplicity is large. Suppose the input consists of
+$h$ sites with binary multiplicities, rational real parts and rational
+squared imaginary parts. Return a $k$ by $h$ matrix of multiplicities.
+The sorting rule, and a version of the spatial refinement with the
+same guarantees, take bit time polynomial in $k$, $h$ and the input
+bit length. In particular no running-time factor proportional to
+$n$ is necessary when $k$ and $h$ are small.
+
+\paragraph{Sorting.}
+Keep equal sites consecutive when breaking ties in each initial
+order. A cyclic run is dealt by quotient and remainder. In the
+regular rows, any complete row consisting of a single site gives
+every packet the same entry. Process an entire run of these rows in
+one step and omit its common contribution from all later comparisons
+of loads. Every other complete row contains a boundary between
+distinct sites, so there are at most $h-1$ such rows.
+The final vacancies number at most $13k$. Thus
+$O(kh\log(2kh))$ arithmetic operations and comparisons suffice.
+The products for sorting only need the nonconstant rows. They have
+polynomial bit length even for binary multiplicities.
+
+\paragraph{Choosing a branch.}
+The exact test involving $D^{-2km}$ can have exponential bit
+length in the compressed input. The proof only needs constant-factor
+estimates for the branch and the scale. For $D=Y/k>64$ write
+$\tau=\log D$ as before. Use
+\[
+ T_0=\lceil\log_2 D\rceil,\qquad
+ w_z=\begin{cases}
+  1-t_z^2,&t_z\ge1/2,\\
+  \lceil\log_2(1/\max(t_z,1/D))\rceil,&t_z<1/2 .
+ \end{cases}
+\]
+All these numbers are computed by rational operations and binary
+shifts using $t_z^2$. We have
+\[
+       \tau\le T_0\le2\tau,\qquad
+       v_z\le w_z\le3v_z,\qquad w_z\le T_0 .
+\]
+For the regular case use $-\log t\le1-t^2\le-2\log t$
+on $[1/2,1]$, and otherwise $v_z\ge\log2$.
+Let $W$ be the smaller of the two sums using $w_z$, counting
+multiplicities, and set $A'=\lceil W/(kT_0)\rceil$.
+Use sorting if $A'\le3$ or $D\le64$. This includes $b(P)\le k$.
+In the branch with $D>64$ and $A'\le3$ we have $V\le6k\tau$,
+which still gives $L=O(k\tau)$ and the original sorting conclusion.
+Otherwise
+\[
+            k\tau<V\le2k A'\tau,\qquad
+            A'\le1+3V/(k\tau)\le1+6D.
+\]
+Use $A'$ in place of $A$ everywhere in the spatial assignment.
+The displayed inequalities are all the comparisons with $V$ used
+in the proof. They preserve \eqref{ad:loss}, the powers defining
+the two spatial scales and all subsequent estimates, with only
+absolute constants changing. In particular the factor two was allowed in the
+large-group inequality. All threshold comparisons have
+polynomial bit length.
+
+\paragraph{Rounding a pool.}
+At a binary split of target proportion $\gamma$, a site of
+multiplicity $b$ first gives $\lfloor\gamma b\rfloor$ copies to
+the selected child. Only one fractional entry of weight
+$\gamma b-\lfloor\gamma b\rfloor$ needs to enter moment rounding.
+The complement receives the balance. This fixes the integral part
+without changing any moment discrepancy or the integer total to be
+rounded. There are at most $h$ fractional entries per split and
+$O(k)$ splits per pool. The grid depth is $O(\log(2n))$, still
+polynomial in the binary input. The same denominator argument for
+the integer null directions applies. If only the squared imaginary
+part is given, use the nonnegative square root for the numerical
+chart coordinates. Individual conjugations leave the factor norms
+and the symmetric potential unchanged.

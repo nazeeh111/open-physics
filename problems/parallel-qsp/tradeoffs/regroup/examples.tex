@@ -1,0 +1,133 @@
+\section{Exact checks and a windowed purity filter}\label{sec:bench}
+
+\subsection{Comparison with exhaustive search}
+
+The eight roots of Figure~\ref{fig:packing} have $105$ labeled
+pairings up to packet order. Checking every pairing and every
+choice of one or two packets gives $1050$ tests. The respective
+optima in squared cost are
+\[
+           \frac{68719476736}{7119140625},
+             \qquad \frac{16777216}{9765625}.
+\]
+Spreading the roots at zero attains both. Figure~\ref{fig:covers}
+shows the continuous certificates, computed independently of the
+two-site formula. A further enumeration for $2\le d\le5$ and
+$1\le q\le3$ checks every site count and shape up to group order
+for three pairs of real locations. It agrees with the two-site
+solver on all $1089$ cases and checks the worst groupings returned
+by the solver.
+
+The two prescribed tests on $[0,1]$ permit a different comparison.
+Over 99 small inputs with real and complex roots, including endpoint
+zeros, we enumerate 15\,345 partitions up to packet order. Across
+the resulting 132 input and size combinations, the construction of
+Section~\ref{sec:two-algorithm} attains the optimum in 112 cases.
+Allowing up to eight exchanges of two roots raises this to 126.
+An exchange is accepted only if it strictly improves at least one
+worst endpoint score and worsens none. These counts measure the
+given examples only.
+
+The continuous tests in Table~\ref{tab:tests} use one
+shared numerator cover for all sizes. For instance, on $[0,1]$
+take 16 packets $x(x-3/5)$ and 16 packets $(x-3/5)^2$.
+Four rectangles prove $K_p^2=(3/2)^{4p}$ for $1\le p\le16$.
+There are $\binom{32}{16}=601\,080\,390$ choices for the middle
+split alone.
+
+\begin{table}[ht]
+\centering
+\caption{Leaf counts for the six continuous certificates.
+The final column gives the prescribed relative width for every
+squared cost. A star denotes a one-dimensional numerator cover.}
+\label{tab:tests}
+\begin{tabular}{@{}lrr rr r@{}}
+\toprule
+Assignment & $d$ & $q$ & Denominator & Numerators & $\delta$\\
+\midrule
+Clustered & 4& 2&46&151&$10^{-4}$\\
+Spread    & 4& 2&31&513&$10^{-4}$\\
+Mixed sites & 5&2&35&28&$10^{-3}$\\
+Two sites &32&2&2&4&$10^{-6}$\\
+Reflected pairs &32&8&4&16&$10^{-6}$\\
+Cyclic &32&8&82&$168^*$&$10^{-3}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{One filter, sixteen choices of group size}
+
+For a density operator $\rho$, consider
+\[
+        \operatorname{Tr}\!\left(\rho^2
+           \exp[-\tau(\rho-c\,\mathrm{Id})^2]\right),
+                  \qquad c=1/4,\quad\tau=8.6371 .
+\]
+The window emphasizes eigenvalues near $c$. We reuse the 256
+roots and the uniform estimate of \cite{Filter}. The comparison
+here fixes these roots and tests all binary group sizes.
+For $0\le j<128$ put $r_j=4+j/128$. Use the two roots
+$c\pm r_j+\mathrm i b_j$, where $b_j=0$ for even $j$ and
+$b_j=3r_j/5$ otherwise. With $y=(x-c)^2$, the squared modulus
+of this pair divided by its value at $c$ is
+\[
+ 1-\gamma_j y+\sigma_j y^2,\quad
+ \sigma_j=(r_j^2+b_j^2)^{-2},\quad
+ \gamma_j=2(r_j^2-b_j^2)\sigma_j .
+\]
+For $x\in[-1,1]$ we have $y\le D=25/16$,
+$0\le\sigma_j D\le\gamma_j$ and $\gamma_j D<1$.
+Each pair peaks at $c$, so the product of these quadratics
+is the normalized response $R$.
+
+For completeness, write
+\[
+ \Gamma=\sum_j\gamma_j,\quad
+ H=\sum_j\max\left(\sigma_j,\frac{\gamma_j^2}{2(1-\gamma_j D)}\right),
+ \quad\lambda=\Gamma-HD>0.
+\]
+The estimate $0\le-\log(1-u)-u\le u^2/(2(1-u))$ for $0\le u<1$
+gives $|\log R+\Gamma y|\le H y^2$ by taking
+$u=\gamma_j y-\sigma_j y^2$. Both log values are at most
+$-\lambda y$. Thus the mean value theorem and
+$4e^{-2}<9/16$ give
+\[
+ \left|R(x)-e^{-\tau y}\right|
+     \le\frac{9H}{16\lambda^2}+D|\Gamma-\tau|
+     \le\frac{2193}{500000}.
+\]
+The final inequality and all its rational hypotheses are checked
+in \texttt{study.py}. This bounds the bias after weighting by
+squared eigenvalues because $\operatorname{Tr}(\rho^2)\le1$.
+
+\input{filter}
+
+List the roots in increasing $j$, using $-$ then $+$.
+Dealing cyclically to 32 packets of size eight gives
+$80.0468\le K_1^2\le80.0858$ and
+\[
+          3.40443\times10^{39}\le K_{16}^2
+                                 \le3.40529\times10^{39}.
+\]
+Keeping each reflected pair together gives cost one at every cut.
+The amplitude degrees after regrouping are $8p$ and $8(32-p)$.
+This changes the maximum degree from $248$ at $p=1$ to
+$128$ at $p=16$.
+
+Suppose independent ideal trials have mean
+$\operatorname{Tr}(\rho^2 R(\rho))$ after rescaling and range
+$[-A,A]$, with $A$ an upper bound on the squared ratio of the
+chosen split. For error $1/40$ and failure probability $1/20$,
+Hoeffding's inequality \cite{Hoeffding} gives the sufficient count
+\[
+ \left\lceil\frac{2(3.689)A^2}{(1/40-2193/500000)^2}\right\rceil,
+ \qquad \log 40<3.689 .
+\]
+Using the largest certified upper endpoint over all sizes gives
+17\,363 trials for whole pairs and about $2.01\times10^{83}$
+for the cyclic assignment. These are budgets for any one split
+under this range assumption. The larger budget reflects the effect of a poor
+assignment on this sufficient bound. Neither
+budget is a lower bound on measurement complexity. The tests
+leave the polynomial degree, the readout and the cost of circuit
+synthesis open to further optimization.

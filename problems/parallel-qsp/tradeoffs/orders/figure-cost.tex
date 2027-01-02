@@ -1,0 +1,42 @@
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[pFigure]
+\node[pHeader,anchor=west] at (-.25,3.95) {The same six packets};
+\node[pHeader,anchor=west] at (7.65,3.95) {Two contributions to the bound};
+\foreach \k/\p/\pow/\col in {0/1/{5/6}/pTeal,1/2/{4/3}/pTeal,2/3/{3/2}/pTeal}{
+ \pgfmathsetmacro{\y}{2.95-1.07*\k}
+ \node[anchor=west] at (-.2,\y) {$p=\p$};
+ \foreach\l in {1,...,6}{
+   \pgfmathsetmacro{\x}{.78+.64*\l}
+   \ifnum\l>\p
+    \draw[pRule,fill=pGrid!30,rounded corners=.8pt] (\x-.255,\y-.27) rectangle ++(.51,.54);
+   \else
+    \draw[pTeal,fill=pTeal!17,rounded corners=.8pt] (\x-.255,\y-.27) rectangle ++(.51,.54);
+   \fi
+   \node at (\x,\y) {$\l$};
+ }
+ \node[anchor=west] at (5.25,\y) {$q^{\pow}$};
+}
+\node[align=left,anchor=west] at (-.2,.02) {Powers of $q$ at fixed $d=6$};
+\begin{scope}[shift={(7.95,.45)},x=1.15cm,y=.38cm]
+ \foreach \v in {0,2,4,6,8}{
+   \draw[pGuide] (0,\v)--(4.6,\v);
+   \node[anchor=east] at (0,\v) {$\v$};
+ }
+ \draw[pAxis] (0,8)--(0,0)--(4.6,0);
+ \foreach \v/\lab in {0/2,1/4,2/8,3/16,4/32}{
+  \node[below] at (\v,-.05) {$\lab$};
+ }
+ \draw[pCurve,domain=0:4.5,samples=40] plot (\x,{(1-2^(-1-\x))*ln(64)});
+ \draw[pDash,domain=0:4.5,samples=10] plot (\x,{2*(1+\x)*ln(2)});
+ \node[anchor=north east] at (4.55,3.85) {\textcolor{pTeal}{$(1-p/d)\log q$}};
+ \node[anchor=south east] at (3.4,6.27) {\textcolor{pRust}{$2\log(d/p)$}};
+ \node[anchor=west] at (4.5,-.55) {$d/p$};
+\end{scope}
+\end{tikzpicture}
+\caption{The observer may select any packets of the indicated size.
+On the left we show just one choice per size.
+The graph illustrates how the two terms in $H/p$ depend on
+$d/p$ at $q=64$. The horizontal axis is logarithmic.}
+\label{fig:cost}
+\end{figure}

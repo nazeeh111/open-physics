@@ -1,0 +1,193 @@
+\section{Certifying the optimizing count and the roots}
+\label{wm:cert}
+
+The allocation in Theorem~\ref{thm:main} is explicit.
+Finding the extremizer still requires maximizing over counts.
+For the applications in this section the search runs through
+$1\le r\le\lfloor d/2\rfloor$. It gives $M(d,q)$ and, by
+restricting the final maximum, any smaller cap. The programs
+do not search the additional counts above $d/2$ in the second
+range of Theorem~\ref{thm:main}.
+We describe how to certify the optimal scalar,
+all roots and a near-extremal polynomial with rational roots.
+The largest degree in the examples is $2^{40}$. Figure~\ref{wm:windows}
+shows a smaller example at two different endpoint scales.
+
+Fix $r$ and set $N=n-r$, $t=Nx/b$ and $w(t)=(1-t/N)^N$.
+Let $C$ be a trial monic polynomial with $r$ distinct positive
+rational roots $a_i<N$. On $[0,N]$ certify a ceiling $H$ for
+$w|C|$ and an alternating floor $h>0$ at $r+1$ ordered points
+$t_0,\ldots,t_r$, starting at zero, so
+\[
+          h\le (-1)^{r-j}w(t_j)C(t_j)\le H.
+\]
+Between consecutive roots and after the last there is exactly one
+maximum of the weighted modulus, since
+\[
+       \sum_i\frac1{t-a_i}-\frac N{N-t}
+\]
+decreases from positive infinity to negative infinity.
+Before the first root the modulus decreases. Bracket each
+interior maximum by a sign test on the displayed function.
+On a bracket $[l,u]$, use $w(l)$ times the product of
+$\max(|l-a_i|,|u-a_i|)$ as an upper bound and evaluate at $l$
+for the lower witness.
+
+
+
+\subsection{Two tests for the threshold}
+At $A=N(1+1/B)$, the normalized trial polynomial is $C(t)/C(A)$.
+A competitor normalized to one at $A$, with weighted modulus
+strictly below $h/C(A)$ at every witness, would give a difference
+with $r$ sign changes and a further zero at $A$. Taking real parts
+if necessary therefore gives
+\[
+ \frac{B^n h}{\prod_i[N+(N-a_i)B]}
+    \le V_r(B)\le
+ \frac{B^n H}{\prod_i[N+(N-a_i)B]} .
+\]
+Test the right side below one at $B_-$ and the left side above one
+at $B_+$. This encloses $B_r$. The trial product at $B_-$ already
+has norm one after normalization at one. All its exceptional
+roots lie in $(0,b)$ and hence the right interval contributes
+exactly one.
+
+\subsection{The true roots}
+Let $C_*$ be the monic weighted minimizer, and set
+\[
+ \lambda_j=\frac1{w(t_j)\prod_{k\ne j}|t_j-t_k|},
+ \qquad
+       A_j(F)=(-1)^{r-j}w(t_j)F(t_j).
+\]
+The leading coefficient in Lagrange interpolation gives
+$\sum_j\lambda_j A_j(F)=1$ for every monic $F$ of degree $r$.
+Thus $\sum_j\lambda_j\le1/h$. Both $C$ and $C_*$ have
+$A_j(F)\le H$. Adding the two nonnegative deficits from $H$ gives
+\[
+ \sum_j\lambda_j|A_j(C)-A_j(C_*)|\le 2(H/h-1).
+\]
+Interpolating again, this time at a proposed root bracket end $v$,
+gives the computable bound
+\begin{equation}\label{wm:rootbound}
+ |C(v)-C_*(v)|\le
+            2(H/h-1)\max_j\prod_{k\ne j}|v-t_k|.
+\end{equation}
+When $|C(v)|$ exceeds the right side at both ends of every
+disjoint sign bracket, all true roots are enclosed. The contacts
+of $C_*$ are also enclosed by enlarging each stationary bracket
+by the largest root error on both sides. Indeed moving every
+root by at most $\eta$ and moving the left test point left by
+$\eta$ only increases the logarithmic derivative, provided
+no pole is crossed. The right test is symmetric. The checker
+verifies the required gaps. Normalizing $C_*$ by its value at
+$A$ solves the extrapolation problem by the same alternation
+argument as before.
+
+\subsection{Certified factors}
+For a true or trial exceptional root $v$ in the original coordinate
+give it a packet with $q-1$ common copies. The product on $[0,b]$
+after normalization at one has modulus at most
+\[
+        \frac{B^{q-1}}{1-v}\max(v,b/q),
+\]
+using $\max_{0\le u\le1}u(1-u)^{q-1}\le1/q$.
+The program checks that this is below one even at the upper
+endpoints of the enclosures. The packet norm is exactly one since
+the right interval contributes one. Pure packets have norm $B^q$.
+Consequently the rational witness has exact optimal factorization
+cost $B_-^{q(d-r)}$. Each count also comes with its independently
+bounded two-site cost.
+
+\subsection{Finding candidates}
+For proposed nodes $t_0=0<t_1<\cdots<t_r<N$, interpolate
+alternating values proportional to $(-1)^{r-j}/w(t_j)$.
+The monic interpolant has the form
+\[
+  C(t)=\frac{\sum_j\lambda_j\prod_{k\ne j}(t-t_k)}
+                   {\sum_j\lambda_j}.
+\]
+One Newton step in $t$ for the logarithmic derivative of
+$w|C|$, starting at each positive node, proposes new nodes.
+Limit each step to a third of the smaller neighboring gap, using
+the left gap at the last node. Recompute $C$ and repeat.
+Its roots can be found one per adjacent pair of nodes by
+solving $\sum_j\lambda_j/(t-t_j)=0$ with safeguarded Newton
+steps. No convergence guarantee is needed. Only the checked
+output enters the numerical conclusions.
+
+\paragraph{The two-site comparison.}
+At count $r$ put $s=n-r$, $Z=1/z$, using the notation
+of \eqref{eq:sites}. The increasing residual
+\[
+   \frac1{z^{rs}}
+     \left(\frac{r(1-z^n)}{n(1+z^r)}\right)^r
+     \left(\frac{s(1-z^n)}{n(1+z^s)}\right)^s
+\]
+is one at the solution. Each positive factor increases with
+$Z$ on $Z>1$. Enclosing this solution and raising it to
+$q r(d-r)$ brackets the optimized two-site score for that
+row. Equation~\eqref{eq:twosite} then accounts for all possible
+two-site multiplicities.
+
+\begin{table}[htb]
+\centering
+\small
+\begin{tabular}{rrrrr}
+\toprule
+$d$ & $q$ & Weighted $r$ & Two-site $r$ & $M(d,q)/T(d,q)$\\
+\midrule
+9  & 1024             & 4  & 4  & $>1.885$\\
+20 & 910              & 9  & 9  & $>5.727$\\
+20 & 911              & 10 & 9  & $>5.727$\\
+20 & 2335             & 10 & 9  & $>5.998$\\
+20 & 2336             & 10 & 10 & $>5.998$\\
+24 & 512              & 11 & 11 & $>8.705$\\
+32 & $2^{35}$         & 16 & 16 & $>20.613$\\
+64 & 512              & 30 & 30 & $>539.706$\\
+\bottomrule
+\end{tabular}
+\caption{Certified maximizing counts. Each ratio bound already
+holds for the rational witness against the full two-site optimum.
+The entries are amplitude costs before squaring.}
+\label{wm:table}
+\end{table}
+
+\subsection{Reproducing the numbers}
+The accompanying programs in \texttt{software} use the Python
+standard library. The search moves contacts of the weighted
+interpolant by Newton steps. The verifier only reads rational
+grid data and checks integer inequalities, rounding each power
+outward by repeated squaring. It verifies 104 count rows
+containing 972 exceptional roots. Both costs in every row
+are enclosed to relative width at most $2^{-60}$.
+Table~\ref{wm:table} shows two changes between consecutive
+degrees at width 20. No monotonicity of the maximizing
+count is assumed or inferred. The explicit derivative construction
+uses only a scalar bisection and a polynomial with integer
+coefficients. On the same eight inputs its best certified lower
+bound comes within a factor $1.463$ of the weighted maximum.
+The certificate for $d=64$ and $q=512$ gives a weighted maximizer
+with 30 exceptional roots and 32,738 copies of the common root.
+The rational example has amplitude cost exceeding
+$6.72166\times10^{64}$. Figure~\ref{fig:counts} compares all
+$32$ possible counts in this example.
+
+\input{figure-counts}
+
+The records store roots and contacts on the $t$ scale as
+integer multiples of $2^{-128}$. The root enclosures use radius
+$2^{-80}$. Each scalar is given on a $2^{-112}$ grid. The
+independent checker uses integer products with a $2^{-384}$
+grid for directed power bounds. A row is accepted only if
+the upper and lower limits certify the stated tests, including
+all interlacing inequalities. A winning index needs a lower score
+strictly above every competing upper score. This also supplies
+a way to detect an inconclusive computation.
+
+For example, running \texttt{check.py} on the record
+\texttt{d64q512.json} with \texttt{--roots 30} prints rational
+witness data and root enclosures. The source archive also gives
+the complete search and the explicit Jacobi comparison. The
+bundled search accepts $2\le d\le128$, $q\ge512$, $dq\le2^{42}$.
+These are implementation limits. Failure to resolve a comparison
+or to find an accurate trial is reported as an error.

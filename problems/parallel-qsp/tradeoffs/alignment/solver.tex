@@ -1,0 +1,193 @@
+\section{Selecting an allocation in practice}\label{sec:select}
+
+The tests above suggest a practical rule. Use the sorter as a
+starting point. Look for exact reductions first. If only intervals
+are available, change the assignment only on proof of improvement.
+The command \texttt{algorithm/solve.py} follows this rule. A
+second program \texttt{algorithm/confirm.py} reads the root list
+and the claimed solution. It has no dependency on the search
+procedure. Here are the mathematical checks it performs.
+
+\subsection{A common maximum}
+If every entry prefers the same end, the cost is one. Another
+test applies at an interior point $c$. Suppose the roots can
+be paired as $c\pm a+\ii\sqrt h$ up to conjugation and
+\[
+                2(a^2-h)\ge(1+|c|)^2
+\]
+for each pair. The squared pair modulus is
+$y^2-2(a^2-h)y+(a^2+h)^2$ in $y=(x-c)^2$. On the allowed
+range of $y$ this is largest at zero. Whole pairs therefore
+give the exact optimum one whenever all packet sizes are even.
+For instance, the 256-root Gaussian example passes this test.
+The program finds $c$ as the midpoint of the extreme real parts,
+checks reflections and places equal pairs in batches.
+
+\subsection{An endpoint reduction}
+For a single root in the original coordinates put
+\[
+ a=|\Re z|,\quad h=(\Im z)^2,\qquad
+ U=(1+a)^2+h,\qquad V=(1-a)^2+h.
+\]
+Assume $V>0$. The log squared distance is below or on its
+endpoint chord on the whole interval if and only if
+\begin{equation}\label{eq:chord}
+                 \log(U/V)\le4(1+a)/U.
+\end{equation}
+To see this, reflect so the real part is $a$. Subtract the
+chord. At $-1$ nonpositivity of the right derivative is
+necessary, giving \eqref{eq:chord}. Conversely, the derivative
+of the difference has the sign of
+\[
+              2(x-a)+\tfrac12\log(U/V)((x-a)^2+h).
+\]
+This convex quadratic or affine function starts nonpositive,
+so its negative set is an initial interval, possibly empty.
+The difference decreases then increases, and is zero at both
+ends. For an interior real zero take the one-sided limits of
+the log there, which are both $-\infty$.
+
+The test is sufficient for every subproduct to peak at an
+endpoint. It is exact for the individual chord condition only.
+The vertical strip theorem in \cite{Strip} uses a different
+interpolation. For example our test admits $z=2+\ii\sqrt7$
+since $\log2<3/4$, and fails for $z=2/3$, which lies in
+that strip. The program checks first whether \emph{all}
+entries have $2a^2\le1$, in which case the strip theorem
+applies. Otherwise every entry must satisfy \eqref{eq:chord}.
+The shortcut
+\[
+                  (1+2a)h\ge(2a-1)(1+a)^2
+\]
+suffices by $\log(U/V)\le(U-V)/\sqrt{UV}$, using
+$2\sinh(s/2)\ge s$ at $s=\log(U/V)$. If the shortcut
+fails we use a directed upper bound on the log.
+An inconclusive comparison is never used to claim dominance.
+The two interpolation tests cannot in general be combined
+entry by entry.
+
+\begin{prop}\label{thm:maxchord}
+The set of roots satisfying \eqref{eq:chord} is maximal under
+inclusion among sets for which every product with roots in
+the set peaks at an endpoint. For $n=kq$, the worst cost in
+this set is exactly
+\[
+  \exp\left(w_0\max_{1\le i<n}
+             \frac{q\,r_i(k-r_i)}{\max(i,n-i)}\right),
+ \qquad r_i=i\bmod k,\quad w_0=1+\ee^{-w_0}>0 .
+\]
+Here $w_0$ denotes the unique positive solution of the equation.
+\end{prop}
+
+\begin{proof}
+Every linear slope $b$ is a uniform limit of sums of normalized
+log squared distances in this set. For $b\ne0$, take $M$
+copies of $z_M=-(1+2\ii)2M/(5b)$ and subtract the values
+of the logs at zero. Each is convex on the interval for
+large $M$, since the imaginary part in magnitude exceeds
+every horizontal distance. Taylor expansion gives
+$M\log|1-x/z_M|^2=bx+O_b(1/M)$.
+The zero slope requires no roots. For an excluded root with
+nonzero endpoint distances, use the negative slope of its log
+chord as $b$. The sum with the linear function then exceeds
+both endpoint values at an interior point. The strict inequality
+persists under this approximation. For a root at an endpoint
+use the slope of the appropriate sign and large enough magnitude
+that the value at zero exceeds that at the opposite end.
+This proves maximality under adjoining a root, allowing
+arbitrary repetitions of members of the set.
+
+Write $w=\tfrac12\log(U/V)\ge0$. For $a>0$, since
+$\sqrt{V/U}\ge|1-a|/(1+a)$ we have $a\ge\tanh(w/2)$. Hence
+\[
+       2w\le(1+1/a)(1-\ee^{-2w})\le2(1+\ee^{-w}).
+\]
+Thus $w\le w_0$, also for $a=0$. Conversely every such $w$
+is realized by the real root $\tanh(w/2)$, with the opposite
+sign of the log ratio supplied by reflection. Every subproduct
+has an endpoint maximum. The class therefore has exactly the
+signed scalar lists in $[-w_0,w_0]$. The sharp scalar
+partition theorem \cite[Theorem~2.1]{Strip} gives the formula.
+\end{proof}
+
+\subsection{Exact prices and a lower certificate}
+When every entry passes, let $w_i$ be the squared distance
+at one divided by that at minus one. For a set $A$ of
+occurrences use
+\[
+                 p(A)=\max\{1,\prod_{i\in A}w_i\}.
+\]
+The squared price of packets $A_1,\ldots,A_k$ is exactly
+$\prod_j p(A_j)/p(\bigcup_j A_j)$. Thus a leading scalar and
+all common normalization terms cancel. Compare the original
+layout with the reverse-load rule from \cite{Strip}, which
+matches large log ratios to small accumulated ones.
+With packets of size two, matching opposite ends of the sorted
+list is optimal. For four entries the opposite pairing
+minimizes the difference of the two sums of log ratios.
+At fixed total this minimizes the sum of positive parts.
+Apply the exchange to pair the largest with the smallest
+and proceed by induction. Equal entries may be permuted freely.
+
+For small inputs one can certify the minimum at arbitrary
+balanced sizes. The recurrence is a version of the subset
+search of \cite{Strip} with a separate lower certificate.
+Order the sizes from largest to smallest. The cardinality
+of a remaining set $A$ determines the next size $q'$.
+For a claimed lower bound $D(A)$ on the remaining product
+check
+\begin{equation}\label{eq:Bellman}
+          D(A)\le p(B)D(A\setminus B)
+                       \qquad(B\subseteq A,\ |B|=q').
+\end{equation}
+When all remaining sizes
+agree it suffices to consider $B$ containing the first
+remaining entry. For every set omitted from the record take
+$D(A)=p(A)$, a valid bound by submultiplicativity, including
+$D(\varnothing)=1$. Check all stored inequalities in increasing
+mask order, so every required proper subset comes first.
+Induction proves the bound for every feasible continuation.
+Equality with the displayed assignment's numerator at the full
+set proves optimality. This proof does not depend on which
+states the optimization visited.
+
+Singleton packets have only one cost. The implementation
+tries this recursion at up to sixteen
+occurrences with a default limit of 50,000 attempted transitions.
+The proof reader checks all choices required by each saved
+state independently. If the search limit is reached, no bound
+from an incomplete search is used. At degrees above 4,096 the
+solver omits the expanded rational endpoint calculation.
+Such implementation limits do not enter the theorems.
+
+\subsection{Comparing interval certificates}
+In the remaining cases the solver certifies the sorting layout
+on the entire interval. It tries the reflected alternative when
+applicable and offers two clipped variants. It adopts a challenger
+only if its upper log cost is strictly below the current lower
+log cost. The reader recomputes every supplied interval and
+this comparison. It does not certify completeness of the
+candidate list. Each change proves an improvement over the preceding
+incumbent. This comparison alone gives no global optimum.
+For overlapping intervals it keeps the incumbent, so no
+strict ordering is inferred. The saved record is tied to the
+exact input and can be checked again before reuse.
+
+\paragraph{Replaying the selection.}
+On the sixty small cases of Section~\ref{endpoint:small}
+the selector certifies all sixty minima. The division is
+44 instances with unit price, 12 with an opposite pairing
+and four with nontrivial residual bounds. The cases with
+multiple optimal assignments count once, as in the earlier
+table. A further sixty tests with balanced sizes, including
+unequal sizes, matched direct enumeration. For the fourteen
+filters the smaller comparison cost is strictly above the
+reference optimum. With ideal independent observations,
+sampling tolerance $0.01$ and failure probability $0.05$,
+the range prescription of \cite[Section~5]{Probes}
+is $\lceil 73780 K^4\rceil$. On each input the optimum
+and the improved assignment both give 128,459 sufficient
+trials. The unmodified sorting rule gives 234,523,602,727
+on each of the two largest inputs. These are conditional
+budgets without approximation bias. The comparison
+does not predict physical sampling times.

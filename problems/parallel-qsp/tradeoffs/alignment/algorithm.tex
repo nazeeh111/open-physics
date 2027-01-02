@@ -1,0 +1,118 @@
+\section{The sorting algorithm}\label{sec:sort}
+
+Call an entry regular if $t_z\ge1/2$. These entries undergo a
+bounded loss even at their unfavorable endpoints. They can be
+used to correct the packet sizes. Our allocation never has to
+select $\tau$. Its estimates hold simultaneously for every
+$\tau\ge4$.
+
+\subsection{Two cyclic lists}
+Separate the nonregular entries by their unfavorable end.
+Within each list sort by \emph{increasing} $t_z$, with ties
+arbitrary. In each list deal the entries in cyclic order to
+packets $1,\dots,k$.
+\begin{itemize}
+\item With at least $3k$ regular entries start both lists
+at packet one. No packet gets more than $(n-3k)/k+2$
+nonregular entries. Choose any balanced final sizes.
+\item With fewer regular entries continue the cycle from
+one list to the next, then prescribe the remaining positions
+by continuing the cycle through the regular entries. Fill
+these positions in any order.
+\end{itemize}
+The latter case needs no further sorting. In the former,
+let $R_i$ be the number of regular places in packet $i$.
+These numbers differ from their mean by at most three,
+since each list count is within one of its mean.
+
+For either nonregular list its packet weights are decreasing
+in the chosen cyclic order and have span at most $\tau$.
+Indeed the weights in each row of $k$ successive entries
+are nonincreasing, even after clipping. Pad the last row
+at the right with zeros for the comparison. The sum of the
+row spans is at most $\tau$, by telescoping down the list.
+In particular, whenever the cycles restart together the two
+profile lists are aligned as in Lemma~\ref{sharp:aligned}.
+\input{dealing}
+
+\subsection{Filling the regular places}
+For the restarted cycles divide the regular entries, too,
+by unfavorable end, assigning ties arbitrarily. A group of
+size $s$ supplies
+\[
+                 \max(0,\lfloor s/k\rfloor-4)
+\]
+complete rows of size $k$. Both groups together supply at
+most $\min_i R_i$ rows. Indeed, if any row is used, the
+total is at most the mean of the $R_i$ minus four.
+The remaining vacancies per packet are bounded by thirteen.
+Fill those arbitrarily after placing the rows.
+
+In each group sort by decreasing $\beta_z$ and take the
+complete rows from the start of that order. In each complete
+row permute the entries by increasing weight $-\log t_z$
+and match to the \emph{decreasing} accumulated weights for
+this group, starting at zero. The $\beta_z$ totals again
+have bounded span by telescoping the original row spans.
+On adding a row the weight span cannot exceed the larger
+of its previous value and the row span. This follows by
+subtracting any two updated totals, since the two differences
+have opposite signs. The final span is thus at most $\log2$
+before filling the last vacancies. The regular contributions
+to both endpoint totals and to $Y$ are now all within $O(1)$
+of their respective means. This holds also in the continuing
+cycle case where the regular counts are at most three.
+
+\paragraph{Arithmetic.}
+The sorting rule uses $O(n\log(2n))$ comparisons and elementary
+arithmetic operations. For rational real parts and rational
+squared imaginary parts, the values of $t_z^2$ and $\beta_z$
+are rational. Compare regular weights by $t_z^2$ and their
+accumulated sums by products of these rationals, reversing the
+order. The bit lengths of the products are at most linear in
+the sum of the bit lengths of the input fractions plus $O(n)$.
+No logarithm or floating-point comparison is needed.
+
+There is even a version using only order information on
+regular entries. Within the selected complete rows of either
+group, sort the same entries a second time by weight and break
+that order into rows of $k$. Join each entry's first row to
+its second row. This is a $k$-regular bipartite multigraph.
+Hall's condition follows by counting incident edges.
+Successively remove perfect matchings, assigning a packet to
+each matching. Now each order gives one entry per packet in
+each row, so both spans are controlled by telescoping.
+
+\subsection{What the allocation guarantees}
+Let $V_{i,e},V_i,Y_i$ denote the quantities for packet $i$,
+using the same $\tau$ throughout. For nonregular entries
+$3/4\le\beta_z\le4$. We have proved
+\begin{equation}\label{alg:guarantees}
+ Y_i\ge cY/k-C,\qquad |V_{i,e}-V_e/k|\le\tau+C,
+ \qquad V_i\le V/k+\tau+C.
+\end{equation}
+Here and below $c,C>0$ denote absolute constants, possibly
+different at each occurrence. Let $w_i=V_{i,0}-V_{i,1}$.
+We say both signs occur if some $w_i$ is strictly positive
+and some is strictly negative. The span of these differences
+is at most $2\tau+C$.
+
+Write $s=V/\tau$. If both signs occur and the cycles restart
+together, then
+\begin{equation}\label{alg:minima}
+             V-\sum_i V_i\le\tau E_k(s)+O(k).
+\end{equation}
+Indeed, replace the regular weights in each packet at each
+end by the corresponding exact mean. The two new lists have
+the same totals as before and remain aligned, each of span
+at most $\tau$. Use Lemma~\ref{sharp:aligned} after division
+by $\tau$. Changing the regular contributions costs $O(1)$
+per packet. When both signs do not occur, the left hand
+side is zero, since the same end minimizes every packet.
+
+If $b(P)\le m$, the error in \eqref{alg:minima} is only
+$O(m)$. At the end with at most $m$ unfavorable entries
+the original weights vanish except in at most $m$ packets.
+Those packets pay $O(1)$ each as before. The other packets
+had minimum zero, and their new minima sum to at most the
+total regular weight on that side, at most $m\log2$.

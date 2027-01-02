@@ -1,0 +1,100 @@
+\subsection{The cost of filling the last places}\label{endpoint:small}
+
+The
+\href{https://github.com/nazeeh111/open-physics/blob/b53ab2c03c421d3f387a01065983f393c4e80ebb/problems/parallel-qsp/tradeoffs/factor/polish_tests.py}
+{sixty small inputs} of \cite{Polish} isolate one implementation
+choice. In the original coordinates each root $z=a+\ii\sqrt h$
+satisfies $|a|\le1/3$.
+Thus its endpoint ratio is at least $1/2$ and both sorted lists of nonregular roots
+are empty. Since $n=kq$ and $q\le4$, neither sign supplies
+a complete regular row either. The default assigns every
+entry by decreasing $\beta_z$, choosing the least loaded
+packet with room. This tests the final fill alone.
+
+Exact comparison is easy here. For $Q(x)=(x-a)^2+h$ and
+$w=(1-x)/2$,
+\[
+ Q(-1)Q(1)-Q(x)\{wQ(1)+(1-w)Q(-1)\}
+ =(1-x^2)(1+h-3a^2+2ax)\ge0.
+\]
+Hence $Q(x)$ is at most the weighted harmonic mean of its
+endpoint values, and thus at most their weighted geometric
+mean. Multiplying shows that every subproduct peaks at an
+endpoint. All squared costs are rational.
+
+The programs \texttt{small/compare.py} and
+\texttt{algorithm/guarantee\_test.py} each visit all 8400 partitions
+up to packet permutations. The columns below count exact
+minimizers found among twenty inputs of each size. The last
+column bounds the largest amplitude ratio to the optimum,
+rounded upwards. Coordinate order and the polished search
+come from \cite{Polish}. The
+\href{https://github.com/nazeeh111/open-physics/blob/b53ab2c03c421d3f387a01065983f393c4e80ebb/problems/parallel-qsp/tradeoffs/strip/software/strip_solve.py}
+{reverse-load rule} sorts by signed endpoint ratio, then
+opposes each successive block to the accumulated packet ratios.
+\begin{center}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+ & $(k,q)=(2,4)$ & $(3,3)$ & $(4,2)$ & Total & Max. ratio\\
+\midrule
+Default & 11 & 8 & 1 & 20 & 3.439778\\
+Input order & 11 & 7 & 2 & 20 & 3.376705\\
+Coordinate order & 11 & 10 & 1 & 22 & 1.846304\\
+Deficit rule & 18 & 15 & 19 & 52 & 1.247113\\
+Reverse load & 18 & 17 & 20 & 55 & 1.247113\\
+Polished search & 20 & 18 & 20 & 58 & 1.064165\\
+Selector & 20 & 20 & 20 & 60 & 1.000000\\
+\bottomrule
+\end{tabular}
+\end{center}
+The deficit rule is Theorem~\ref{th:finite}. The selector of
+Section~\ref{sec:select} uses a separate check of each claimed
+minimum in \texttt{algorithm/test\_plans.py}.
+Only eight inputs have a unique optimal partition. The default
+beats coordinate order six times, ties it 22 times and loses 32
+times. The polished search ties the default 20 times and beats
+it 40 times. Changing the input order within equal $\beta_z$
+classes changes the default cost on six inputs. On input 39,
+numbered from zero, exchanging the roots $\pm19/60$ reduces
+the largest observed default ratio to one.
+
+\begin{prop}
+Let $k\le n<5k$, let $q_1\ge\cdots\ge q_k$ be the balanced
+packet sizes and put $d=\lfloor k/2\rfloor$. Over roots with
+$|\Re z|\le r$, $0<r\le1/3$, the supremum of the default
+cost divided by $K_k(P)$ is
+\[
+ B^{\min(M,T)},\qquad
+ B=\frac{1+r}{1-r},\quad M=\sum_{j\le d}q_j,\quad
+ T=\sum_j\lfloor q_j/2\rfloor.
+\]
+Distinct real roots with distinct $\beta_z$ suffice for the
+supremum. At $r=1/3$, $n=kq$, this gives
+$2^{\min(qd,k\lfloor q/2\rfloor)}$.
+\end{prop}
+\begin{proof}
+Put $v_z=\log_B(|1-z|/|1+z|)\in[-1,1]$.
+After dividing by $|P(-1)|$, the log to base $B$ of the product
+of packet norms equals the sum of positive parts of the packet
+totals of $v_z$. Let $A$ be the union of the default packets
+with positive totals. In a competing packet of size $q_j$
+meeting $A$ in $c$ entries, the sum over those entries minus
+the positive part of the whole packet total is at most
+$\min(c,q_j-c)$. Summing gives at most $T$, and also at most
+$\min(|A|,n-|A|)\le M$.
+
+Choose distinct positive roots tending to $r$ from below.
+Choose $d$ default packets of combined size
+$u=\min(M,\lfloor n/2\rfloor)$. This is possible since the
+$d$ smallest together have size at most $n/2$ and consecutive
+packet sizes differ by at most one.
+Negate all roots in these packets. Since $n<5k$, all entries
+go to the final fill. Neither $\beta_z$ nor the allocation changes.
+The chosen votes tend to one, the others to minus one.
+Distribute the $u$ positive votes among competing packets up
+to $\lfloor q_j/2\rfloor$ each, then place any excess one per
+odd packet. Fill the rest with negative votes. The sum of
+$\min(c,q_j-c)$ is $\min(u,T)=\min(M,T)$, and the comparison
+tends to equality.
+\end{proof}

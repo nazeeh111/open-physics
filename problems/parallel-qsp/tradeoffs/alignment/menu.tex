@@ -1,0 +1,110 @@
+\subsection{Finding the guaranteed saving}\label{sec:menu}
+
+\begin{corollary}\label{cor:menu}
+For rational real parts and squared heights, with $n$ charged
+in unary, a deterministic algorithm of polynomial bit complexity
+attains the upper estimates in Theorem~\ref{th:uniform},
+including the extensions in Theorem~\ref{th:finiteboundary}
+and Corollary~\ref{cor:strictmargin}. It need not be given the loss,
+the effective count or the numerical thresholds.
+\end{corollary}
+
+\begin{proof}
+Construct the following candidates. In each, retain only one
+or two specified packets, completing the others arbitrarily.
+Discard infeasible sizes. Keep the same occurrences and reservation sets when trying
+both orientations of the interval.
+
+\begin{enumerate}
+\item For every $1\le B\le 12\lceil\log_2(q+2)\rceil+4$,
+use the first-packet method in Section~\ref{sec:vanish} and
+the enlarged guard in Section~\ref{sec:failure}, keeping both
+versions. On the enlarged version also try the second packet
+of large deficits at both ends. For every $z\in A$ try every
+starting point of its centered cycle on the other $n-1$
+entries in Section~\ref{sec:large}. Also try every
+prefix split of $A$ with the two fractional fills there.
+\item For every $1\le d\le\lceil\log_2(q+2)\rceil$ try the
+two truncated-loss packets of \eqref{eq:trunc}. This range
+eventually includes any fixed $d$.
+\item Try all pairs of packets of the cyclic assignment in
+Section~\ref{sec:through}. Try a marker maximizing $v_z$ with the
+$Q-1$ largest remaining $p_z$, and each of the $k$ curvature groups
+with this marker, omitting the $n-1-k(Q-1)$ smallest
+nonmarker $p_z$ before dealing, also for equal sizes.
+\end{enumerate}
+
+All comparisons for these assignments are rational or of
+bounded algebraic degree, including order comparisons of $d_z$
+by squaring. Use any fixed tie order. A zero endpoint distance
+has infinite loss for sorting. In particular no sum of
+unrelated square roots is needed. All moments use rational
+coefficients of polynomial bit length. The same null-direction
+argument as in Section~\ref{sec:vanish} applies.
+
+Select the largest certified saving among the specified packets.
+The proof above applies to this list. Indeed each contradiction
+uses only candidates listed here, including the choices of $B$
+with $\tau\le\log(q+2)/k$. All integer parameters in the
+bounded-$Y/L$ argument eventually become available along the
+hypothetical failing subsequence. For \eqref{eq:hierarchy} use
+the least $d$ prescribed there, independently of the list in
+item~2. For any remaining bounded $q$, increasing the universal
+error constant suffices. The maximum guaranteed saving in the
+exact regions is a worst-case statement. A particular input can
+admit larger savings involving more packets.
+
+\paragraph{Why comparison takes polynomial time.}
+Minimize the product of at most two maxima of normalized
+squared packet moduli. Each maximum is that of an integer
+polynomial divided by an integer on $[0,1]$, with degree
+and coefficient lengths polynomial in the expanded input.
+For $P/D$ it is a root of
+\[
+   (P(0)-Dt)(P(1)-Dt)\operatorname{Res}_x(P'(x),P(x)-Dt).
+\]
+For a missing packet use $t-1$. From two such polynomials
+$A,B$ form
+$\operatorname{Res}_t(A(t),t^{\deg B}B(s/t))$.
+This nonzero polynomial vanishes at the product. The determinant
+formulas show that degrees and coefficient lengths are still
+polynomial, including after multiplication over the candidate
+list. Evaluate the determinants on a polynomial-size integer
+grid and interpolate to compute the coefficients.
+
+Distinct roots of this last integer polynomial have separation
+at least $H^{-1}(4H)^{1-m^2}$ for degree $m$ and maximum
+absolute coefficient $H\ge1$. Indeed multiplying the roots by
+the leading coefficient gives algebraic integers of modulus
+at most $2H$ by the elementary root bound. A nonzero difference
+has degree at most $m^2$ and nonzero integer norm. Bound all
+its other conjugates by $4H$.
+
+Bisect each maximum in $[0,1]$ until the resulting product
+intervals have widths below one third of this separation.
+Overlapping intervals then identify ties. A rational level
+test first checks the endpoints. If both values are below the
+level, it suffices to count interior roots of the difference
+polynomial. Here is one rational implementation. For degree
+$r$ and roots $\xi$ counted with multiplicity, form
+\[
+    \left(\sum_\xi h(\xi)\xi^{i+j}\right)_{0\le i,j<r},
+              \qquad h=1,\ x(1-x).
+\]
+Newton sums give entries of polynomial bit length. Each
+signature counts the signs of $h$ over the distinct real roots.
+Indeed evaluation on distinct roots is surjective by interpolation
+with conjugate data. Positive multiplicities preserve signs,
+and each nonreal pair gives a real form of signature zero.
+With endpoint roots excluded, half the sum of the signatures
+is the number of distinct interior roots. Rational symmetric
+elimination uses one- or two-dimensional pivots, with entries
+in the remaining Schur complement given by ratios of minors.
+Thus all operations, including sufficiently many bisections,
+have polynomial bit cost. This comparison uses the bounded
+number of specified packets, even when $k$ grows.
+\end{proof}
+
+The polynomial-time list is a theoretical construction.
+The implementation in Section~\ref{sec:select} uses fewer
+alternatives and verifies each proposed allocation directly.

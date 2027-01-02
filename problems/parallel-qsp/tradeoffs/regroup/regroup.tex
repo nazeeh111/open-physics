@@ -1,0 +1,149 @@
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[letterpaper,textwidth=6.10in,textheight=8.88in,centering]{geometry}
+\providecommand{\DoNotLoadEpstopdf}{}
+\usepackage{tikz}
+\definecolor{pInk}{RGB}{20,42,63}
+\definecolor{pTeal}{RGB}{0,98,105}
+\definecolor{pRust}{RGB}{164,61,21}
+\definecolor{pRule}{RGB}{137,146,150}
+\definecolor{pGrid}{RGB}{214,220,222}
+\tikzset{
+  pFigure/.style={x=1cm,y=1cm,font=\footnotesize,
+    every node/.style={inner sep=1.4pt,text=pInk}},
+  pHeader/.style={font=\small\bfseries},
+  pGuide/.style={draw=pGrid,line width=.38pt},
+  pAxis/.style={draw=pRule,line width=.48pt},
+  pCurve/.style={draw=pTeal,line width=1.08pt,line join=round,line cap=round},
+  pDash/.style={draw=pRust,line width=1.0pt,dash pattern=on 3pt off 1.6pt,
+    line join=round,line cap=round}
+}
+\usepackage[hidelinks,pdfauthor={Nazeeh Abdul-Hadi},pdftitle={Exact regrouping of polynomial factors}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{rem}[theorem]{Remark}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\fl}[1]{\lfloor#1\rfloor}
+\newcommand{\ceil}[1]{\lceil#1\rceil}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\DeclareMathOperator{\osc}{osc}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\allowdisplaybreaks[2]
+\title{Exact regrouping of polynomial factors}
+\author{Nazeeh Abdul-Hadi}
+\date{January 2027}
+\keywords{Polynomial factorization, uniform norms, balanced partition,
+Bernstein polynomials, parallel quantum signal processing}
+
+\begin{document}
+
+\begin{abstract}
+Group $dq$ roots into $d$ packets before choosing which packets to
+combine and normalize together on a real interval. At two sites we
+find an optimal assignment for every grouping rule and identify
+the worst multiplicities. In a critical vertical strip one greedy
+rule attains every sharp worst-case bound. For unrestricted roots
+we prove sharp logarithmic estimates at two prescribed points.
+Our software gives exact prices at two rational real sites and
+certified intervals for all binary splits of a fixed assignment
+with rational real parts and squared imaginary heights. On a
+256-root filter, changing packets cuts the squared cost of a
+balanced split from over $10^{39}$ to one.
+\end{abstract}
+\maketitle
+
+\section{Choose the packets once}
+
+An implementation may organize a polynomial into small factors
+before knowing how many of them will run together. Multiplying
+factors within a group and then normalizing the product saves the
+cost of separate normalizations. The saving depends on which roots
+were placed together at the beginning.
+
+Let $P$ be monic of degree $n=dq$, with $d\ge2$ and $q\ge1$.
+The ratio is invariant under nonzero constant scaling.
+Use the supremum norm on a nondegenerate compact real interval $I$.
+A packet assignment $\mathcal P$ puts the root occurrences into
+$d$ sets of size $q$, giving factors $P_1,\ldots,P_d$.
+Write $P_A=\prod_{i\in A}P_i$ for $A\subseteq[d]=\{1,\ldots,d\}$.
+For a split of the packets into two groups, the worst ratio is
+\[
+ K_p(\mathcal P)=\max_{|S|=p}\frac{\|P_S\|\|P_{S^c}\|}{\|P\|},
+                  \qquad 1\le p\le\lfloor d/2\rfloor .
+\]
+A common maximizing point gives ratio one, the smallest possible
+value. Figure~\ref{fig:packing} shows a case where moving a single
+root in exchange for another changes $K_2^2$ by a factor above 2700.
+
+\input{packing}
+
+More generally a \emph{shape} $g=(g_1,\ldots,g_k)$ specifies
+positive group sizes summing to $d$, with $k\ge2$. For a nonempty
+family $\mathcal G$ of shapes define
+\[
+ K_{\mathcal G}(\mathcal P)=
+ \max_{g\in\mathcal G}\ \max_{|A_i|=g_i}
+        \frac{\prod_{i=1}^k\|P_{A_i}\|}{\|P\|},
+ \qquad J_{\mathcal G}(P)=\min_{\mathcal P}K_{\mathcal G}(\mathcal P),
+\]
+where $(A_1,\ldots,A_k)$ partitions $[d]$. Define $\mathcal D$ to be
+all subset sums of all shapes in $\mathcal G$, including $0,d$.
+Write $\mathcal T=\mathcal D\cap[1,d/2]$ for the smaller nontrivial sizes.
+For instance $(2,2,3)$ allows $\mathcal T=\{2,3\}$.
+All extrema at fixed input exist by compactness and finiteness.
+
+\subsection{Which guarantee applies?}
+Sections~\ref{pkt:finite} and~\ref{sec:strip-regroup} find the
+sharp worst value $\sup_P J_{\mathcal G}(P)$ in two different
+classes. With at most two sites the same assignment is also
+optimal on \emph{each input}. In the strip the greedy assignment
+meets every worst-case bound and is optimal on each input when
+$q\le2$. Section~\ref{sec:two-tests} allows arbitrary sites and
+fixes two test points before assignment. The full norm problem
+allows the points to move with the groups. For this problem
+Section~\ref{pkt:software} certifies $K_p$ for every $p$ on one
+given assignment. Section~\ref{sec:bench} reports exact comparisons
+and a parallel signal processing application.
+
+In the direct model of \cite{Martyn}, a globally nonnegative real
+polynomial $R$ of degree $2n$, normalized on $I$, has the form
+$R=|P|^2/\|P\|^2$ on the real line. Take half the multiplicity
+of each real zero and one representative of each conjugate pair.
+Conjugation leaves all real-line magnitudes unchanged. Regrouping
+therefore preserves the target exactly. Normalizing each group
+reduces the response by the squared ratio, the quantity returned
+by the software. In the usual saturated factorization problem
+every group is a single packet, so $d$ plays the role of the
+parallelism. See \cite{Direct,Radius,Two,Strip} for earlier
+separate normalization results and \cite{Regroup} for unrestricted
+regrouping bounds. We use natural logarithms and $u_+=\max(u,0)$.
+
+\input{sites}
+\input{strip}
+\input{tests}
+\input{certificate}
+\input{examples}
+\input{references}
+\end{document}

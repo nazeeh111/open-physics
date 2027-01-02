@@ -1,0 +1,198 @@
+\section{When roots repeat}\label{pkt:finite}
+
+\subsection{Integer averaging}
+
+A site represents roots with a common distance function on the
+real interval. With $s$ sites write $H_{ia}$ for the count at
+site $a$ in packet $i$. The log of the ratio for the worst later
+grouping is a convex function of the table $H$, invariant under
+permutations of its rows. Indeed the log numerator is the supremum
+of the linear functions
+\[
+       \sum_j\sum_{i\in A_j}\sum_a H_{ia}\log|x_j-z_a|,
+\]
+where $z_a$ represents site $a$. Omitting the finitely many roots
+from the tests $x_j$ preserves the supremum by continuity. The
+denominator is fixed when column totals are fixed. This extends
+the count argument for separate slot maxima in
+\cite[Section~3]{Radius}.
+
+\begin{lemma}\label{pkt:compress}
+Any assignment can be replaced, without increasing the worst cost
+for any shape, by one with at most $2^{s-1}$ distinct rows.
+For two sites a single assignment minimizes the cost for every
+shape and every choice of the two locations. Give each packet
+a floor or ceiling of the mean count at the first site.
+\end{lemma}
+
+\begin{proof}
+Use the parity argument of
+\cite{ES}, as adapted in \cite[Lemma~7]{GR}.
+If two different rows agree modulo two, replace both by their
+midpoint. This operation averages the table and its row transposition,
+so no cost above increases. The sum of squares of entries strictly
+decreases. On termination the first $s-1$ parities distinguish
+the rows because their sums are all $q$.
+
+More generally, if the greatest common divisor $a$ of the entries
+in the difference of two rows is greater than one, give the transposed table weight
+$\lfloor a/2\rfloor/a$. The resulting table is integral and the
+same strict decrease holds. With two sites the greatest common divisor
+is just the difference in first-site counts in absolute value.
+The final multiset of rows is unique, proving the claim.
+\end{proof}
+
+The support bound cannot be reduced using only convex combinations
+of row permutations. Take the $2^{s-1}$ binary rows of length
+$s-1$, adding a last entry to reach sum $q\ge s-1$. Any integral
+row in their convex hull is one of its vertices. Thus an integral
+table obtained by mixing the rows must use the original multiset.
+
+For fixed $s$ this gives a finite search polynomial in $n$ in
+the number of candidates. With $B=\binom{q+s-1}{s-1}$ possible
+rows, try at most
+\[
+            \sum_{r=1}^{\min(B,d,2^{s-1})}
+                       \binom Br\binom{d-1}{r-1}
+\]
+supports with positive multiplicities, rejecting incorrect column
+totals. For a binary split and multiplicities $c_i$ on $r$ rows
+the log objective is convex in the numbers $u_i$ of copies selected.
+On $0\le u_i\le c_i$, $\sum u_i=p$ a maximizing vertex can have
+at most one coordinate strictly inside its bounds, since two
+could be varied oppositely. Every vertex is integral. Thus at
+most $r2^{r-1}$ pairs of norms need evaluation per candidate and
+split size. This count treats norm evaluation separately and
+uses the expanded degree.
+
+\subsection{A worst grouping for any given two sites}
+
+Let $m=ad+j$ be the count at the first site, $0\le j<d$.
+Lemma~\ref{pkt:compress} leaves two packet types $A,B$, with
+$a,a+1$ copies of this site respectively. There are $j$ packets
+of type $B$. If $j=0$ the packets coincide and the cost is one.
+
+\begin{prop}\label{prop:vertex}
+For a fixed shape one worst grouping has at most one group
+containing both packet types. If $j$ is a subset sum of the shape,
+one can attain the upper bound $\|A\|^{d-j}\|B\|^j/\|P\|$.
+Otherwise at most $kd$ choices of mixed group and composition
+need evaluation. For a binary split at $p$, only the two
+possibilities $\max(0,j-d+p)$ and $\min(j,p)$ for the number
+of $B$ packets in the smaller group are needed.
+\end{prop}
+
+\begin{proof}
+Let $h_i$ count type $B$ in group $i$. The log numerator
+$\sum_i\log\|A^{g_i-h_i}B^{h_i}\|$ is convex in $h$, by taking
+the supremum over tests away from zeros. Its maximum over
+$0\le h_i\le g_i$, $\sum_i h_i=j$ occurs at a vertex. As above,
+all vertices are integral with at most one interior coordinate.
+Entirely pure groups attain the stated bound by multiplicativity
+of the norm of identical powers and submultiplicativity in general.
+
+To test group $i$ as the mixed one, enumerate subset sums $u$
+of the other sizes, keeping one representation for each. Put
+$h=j-u$ and retain $0<h<g_i$. Put type $B$ in the groups of
+the representation and type $A$ in the remaining pure groups.
+The numerator is
+\[
+ \|A\|^{d-j-g_i+h}\|B\|^{j-h}\|A^{g_i-h}B^h\|.
+\]
+The binary assertion follows by taking the endpoints of the
+one-dimensional feasible interval.
+\end{proof}
+
+A subset sum table starts at zero and, for each new size, adds
+that size to each previously reachable total. One predecessor per
+new total suffices to recover a grouping. The tables for all $k$
+omitted groups take $O(k^2d)$ additions and lookups.
+
+For sites $z_1,z_2$ let $Q_i(x)=|x-z_i|^2$ on the real line.
+A positive interior maximum of $Q_1^r Q_2^s$ satisfies
+\[
+ r(x-\Re z_1)Q_2(x)+s(x-\Re z_2)Q_1(x)=0 .
+\]
+Here $r,s$ are nonnegative with $r+s>0$. Test the at most
+three roots in $I$ and the endpoints. For rational coefficients
+this gives exact real algebraic comparisons. With real sites
+the only extra candidate needed is $(r z_2+s z_1)/(r+s)$
+when it lies in $I$. The program \texttt{twosite.py} handles
+rational real sites, returning an optimal assignment, its exact
+squared price and a worst grouping.
+
+\subsection{The exact two-site envelope}
+
+For $0<x\le1/2$, $y=1-x$, let $L(x)$ solve
+\[
+ e^{-xyL}=\frac{x^x y^y(1-e^{-L})}
+               {(1+e^{-xL})^x(1+e^{-yL})^y}.
+\]
+The left side decreases from one to zero and the right side
+increases from zero to $x^x y^y$.
+
+\begin{theorem}\label{pkt:envelope}
+Over all inputs with at most two sites,
+\[
+                 \max_P\log J_{\mathcal G}(P)=
+                       \max_{p\in\mathcal T}p(1-p/d)L(p/n).
+\]
+For the shape $(p,d-p)$, $p\le d/2$, the unique worst minority
+count is $p$. Two real sites in $I$ attain the value.
+\end{theorem}
+
+\begin{proof}
+We use the fixed-count calculation of \cite[Theorem~4.1]{Direct}
+in the form \cite[Section~2]{Two}. For $m\le n/2$ copies of
+one site, $m\ge1$, write $s=n-m$ and $\zeta=\exp(-L(m/n)/n)$.
+If $U,V$ are the linear moduli divided by their individual norms,
+then $H=\|U^m V^s\|\ge\zeta^{ms}$. After mapping $I$ to $[0,1]$,
+the real sites
+\[
+                \frac{\zeta^s}{1+\zeta^s},\qquad
+                \frac1{1+\zeta^m}
+\]
+attain equality with contact at both endpoints.
+To see why there is no load restriction, let group $i$ have
+counts $u_i,v_i=qg_i-u_i$. Then $\|U^{u_i}V^{v_i}\|\le
+H^{\min(u_i/m,v_i/s)}$ by factoring out this power of the full
+product. For the real pair the remaining power is one at one
+of the two contacts. Summing the extracted exponents shows that
+the worst log ratio at these counts is exactly
+\[
+           \frac{L(m/n)}n\sum_i(nu_i-mqg_i)_+.
+\]
+The same pair works for every grouping.
+
+In the optimal assignment $m=ad+j$, there are $j$ packets with
+one extra copy. The sum of positive parts is the largest signed
+sum over a union of groups. A union of $p$ packets can receive
+$\min(j,p)$ extra copies, so its largest sum is
+$q\min(j(d-p),p(d-j))$. Including complementary unions reduces
+the search to $p\in\mathcal T$ and $v=\min(j,d-j)$ in place of $j$,
+since $\min(v(d-p),p(d-v))\ge pv$ for $p,v\le d/2$.
+
+When $v=0$ the cost is one. Otherwise $m\ge v$ and strict decrease
+of $L$ reduces the search to $m=v$. For each $p\in\mathcal T$ the expression
+\[
+        d^{-1}\min(v(d-p),p(d-v))\,L(v/n)
+\]
+strictly increases up to $v=p$ and strictly decreases afterwards.
+Here we use strict increase of $xL(x)$ and strict decrease of $L(x)$
+from \cite[Theorem~4.1]{Two}.
+\end{proof}
+
+Strict concavity in the same reference permits testing the
+attainable neighbors of the continuous maximizer. A direct
+certificate can also test all of $\mathcal T$. At each $p\in\mathcal T$ set
+$m=p$, $s=n-m$ and bisect the unique root $\zeta\in(0,1)$ of
+\[
+ n^n\zeta^{ms}(1+\zeta^m)^m(1+\zeta^s)^s
+          = m^m s^s (1-\zeta^n)^n .
+\]
+This is the equation for $L$ raised to the $n$th power. The two
+sides move in opposite directions. Raising the bracket endpoints
+to $-2q p(d-p)$ in reverse order bounds the squared price.
+The code compares integers after clearing denominators, refines
+to a prescribed relative width and returns the counts still
+consistent with the maximum. No separation assumption is needed.

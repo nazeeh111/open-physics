@@ -1,0 +1,108 @@
+\section{Independent checks}\label{sec:checks}
+\subsection{Machine-checked statements}
+The Lean~4 companion proves the exact maximum in
+Lemma~\ref{sharp:aligned} with attainment, as a greatest element
+over all ordered lists within the specified budget. It also
+proves the signed row estimate, the marker count, and the
+pointwise inequality of Lemma~\ref{end-decay} for arbitrary
+finite lists of complex roots. The extension verifies the simultaneous
+rounding estimate in \eqref{eq:hierarchy} and the existence
+of a packet of exactly $q$ entries with the pointwise upper
+bound giving \eqref{eq:vanish}, including the constant 177.
+It covers a zero at any test point. The audit checks all
+208 theorems and 56 definitions and requires rejection of
+an incorrect envelope value. Passing to sup norms, the
+averaging step, the sharp minimax laws and the executable
+code remain outside the formal proof.
+
+\subsection{A compressed rounding certificate}
+The programs in \texttt{moment/} implement the one-packet rule
+of Section~\ref{sec:vanish}. The solver operates on coefficients.
+The reader checks each retained order $j$ at $2j+1$ distinct
+rational points. Those evaluations prove equality of the
+corresponding polynomials of degree at most $2j$. It also
+checks the guards, the cell conditions, the cardinality and
+a sufficient upper bound on $L$ at a supplied rational witness.
+For the last test it uses $-\log(1-y)\le y/(1-y)$.
+A failed witness test leaves the hypothesis undecided.
+
+For example, one input has $k=7$ and
+$n=123\,145\,302\,310\,933$. It uses 114 reserved entries
+and starts at order 107. Its complete allocation and rounding
+trace occupy 3,572 bytes. The certified log cost is at most
+$0.348215$. For this particular family an additional check
+locates the log cost between $0.348214285714$ and
+$0.348214285715$. A single marker at zero and the known
+background geometry reduce the actual norm calculation to
+the two ends. The continuous check for this example is
+separate from the general one-packet bound.
+The same programs handle a 773-entry example with unequal
+packet sizes. These examples exercise compressed counts.
+They make no claim about finding the roots of an expanded
+polynomial of such high degree.
+
+\subsection{A finite check by duality}
+For a subset $A\subseteq\{1,\ldots,k\}$ put
+$f_A(j)=k|A\cap[1,j]|-j|A|$, $0\le j<k$.
+Every admissible list of sum $S$ can be written
+\[
+         p_i=S/k+\mathbb E(\mathbf1_{\{i\le X\}}-X/k),
+\]
+where $X\in\{0,\ldots,k-1\}$ and $\mathbb E X\le S$.
+Its positive-index probabilities are the successive
+drops. Thus the largest $kD$ equals the maximum over $A$
+of the sum of the two support values for $f_A,-f_A$,
+each maximizing expectation subject to $\mathbb E X\le S$.
+Each value follows the increasing part of the upper
+hull of $(j,\pm f_A(j))$, then stays constant.
+For each fixed subset their sum is affine between consecutive integers.
+The target $kE_k(S)$ has additional knots only at
+$r(k-r)/(k-r-1)$ for integers $1\le r<\lfloor k/2\rfloor$.
+Above $k$ both sides are constant. The program
+\texttt{software/audit.py} checks every subset up to complement
+and every required knot by integer arithmetic, thereby
+verifying every real sum at each tested width.
+The run covers widths one through eighteen with $6{,}640{,}984$
+exact knot checks. The argument in Lemma~\ref{sharp:aligned}
+is independent of this finite verification.
+
+\subsection{Checks with repeated roots}
+
+There are simple cases of the new intermediate branch
+with arbitrarily many roots. In the unit coordinate take
+integers $t\ge2$, $N=t^{24}$ and $m=kt-1$. Consider
+\[
+      x^m(1-x)^m(2x-1)^{kN},\qquad
+                       x^{kN}(1-x)^m .
+\]
+For the first polynomial the $kN$ copies of $1/2$ are
+regular ties. The two smaller groups have equal votes.
+Restarting the two lists together gives $t$ copies of
+each end in each packet except the last, which gets
+$t-1$. Filling to balanced degrees, longer first, gives
+$N$ copies at the midpoint in each of the first $k-2$
+packets, $N-1$ in the penultimate and $N+1$ in the last.
+For the second polynomial the $kN$ copies at zero
+form one large group, giving $N$ per packet. The other
+end uses the same $t,\ldots,t,t-1$ counts.
+
+In the first case $D=4N+4m/k$, and in the second
+$D=2N+2m/k$. In both $V=m\tau$ and $A=t\le D^{1/20}$.
+Every pool subject to spatial rounding has just one
+location, so the listed counts specify the allocation
+without any choices of representatives.
+The two true maximum moduli follow by differentiation.
+For the first substitute $y=(2x-1)^2$, giving
+$((1-y)/4)^m y^{kN/2}$ with maximum at
+$y=kN/(kN+2m)$. In the second the maximum is at
+$x=kN/(kN+m)$. The same formulas hold for each
+packet with the indicated counts.
+
+The program \texttt{software/growthcheck.py} verifies 40 such
+allocations and encloses the logarithms by an integer
+series computation. At $k=3,t=16$ in the first family,
+$L/(kT)$ lies between $15.41747995$ and $15.41747996$,
+and the actual log ratio of the packets is between
+$0.02143241$ and $0.02143242$. These checks measure the
+specified candidates only. They test both choices of
+end groups and do not test general spatial rounding.

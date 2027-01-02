@@ -1,0 +1,272 @@
+\section{Proof of the sorting bounds}\label{bounds}
+
+Write $C_{\rm sort}$ for the ratio attained by the algorithm.
+We first prove a pointwise result valid with no restriction
+on the initial loss.
+\begin{theorem}\label{th:pointwise}
+For all lists the sorting rule gives
+\begin{equation}\label{eq:pointwise}
+  \log C_{\rm sort}\le F_k(L,\log(1+Z/k))+
+        C\left(k+\frac{L}{\log(2+Y/(k+L))}\right).
+\end{equation}
+If $b(P)\le m$ and $m\le u\le n$ with $Z\le u$,
+the same rule gives
+\begin{equation}\label{eq:pointwise-sparse}
+  \log C_{\rm sort}\le F_{k,r}(L,T_m(u))+C m
+\end{equation}
+with $m,r$ as in Theorem~\ref{th:sparse}.
+\end{theorem}
+
+In particular the error in \eqref{eq:pointwise} is $O_H(k)$
+if $L\le Hk\log(2+Y/k)$, hence also if
+$L\le Hk\log(2+Z/k)$. Indeed in that range, for $Y/k$
+large enough in terms of $H$, the denominator is at least
+half of $\log(2+Y/k)$. For bounded $Y/k$ use $L=O(Y)$.
+The second assertion gives the upper bound in Theorem~\ref{th:sparse}.
+We track the numerical errors at the end of the section.
+
+\subsection{Choosing a scale only in the proof}
+Fix a sufficiently large absolute $\tau_*$.
+We seek $\tau\ge\tau_*$ with
+\begin{equation}\label{tau}
+              Y\delta=k+s,\qquad
+              \delta=e^{-\tau},\quad s=V(\tau)/\tau .
+\end{equation}
+At the left end of this range the left hand side may
+already be smaller than the right. Otherwise a solution
+exists by continuity, since the right hand side is at least
+$k$. The allocation just proved works at any such solution.
+
+First dispose of a failure at $\tau_*$. If $Y\le 2e^{\tau_*}k$
+then $L=O(k)$. Otherwise $V(\tau_*)\ge cY$ for an absolute $c$.
+The first part of Lemma~\ref{end-decay} gives $L\gtrsim Y$.
+Indeed for points near enough to an endpoint the coefficient
+of $V$ is at least $1/2$, and away from both ends the first
+term alone suffices. Thus \eqref{eq:pointwise} follows from
+$\log C_{\rm sort}\le L$ in either case.
+
+In the sparse case $s\le m$ for every cutoff, since
+one endpoint has at most $m$ unfavorable entries. Failure
+at $\tau_*$ thus forces $Y\lesssim k$. Put
+$X=\log(1+\min(k,\sqrt{nu})/m)\le T_m(u)$. By
+\eqref{small:Y} and $Y\le8\sqrt{nu}$ we have $L\le mX+Cm$.
+If $m\le d$ the term $j=m$ in \eqref{F} gives
+$F_{k,r}(L,T_m(u))\ge(1-m/k)\min(L,mX)$.
+The discarded amount is $O(m)$ since
+$(m/k)\log(1+k/m)\le1$. For $m>d$, $X=O(1)$
+already. This proves \eqref{eq:pointwise-sparse} as well
+when the equation is unavailable.
+
+\subsection{Packet minima on the common scale}
+Assume now \eqref{tau}. The first part of
+Lemma~\ref{end-decay} bounds $V-L$ by
+\[
+ \sup_{y\ge0}\left(2s\log(1+y)-\tfrac14Y\delta y\right)\le C s ,
+\]
+on substituting $y=r_x/\delta$. For the reverse estimate
+use the second part with $b=\delta$. Thus
+\begin{equation}\label{compareL}
+             V-C s\le L\le V+C(k+s).
+\end{equation}
+By taking $\tau_*$ large we have $s\le 2L/\tau$.
+From \eqref{tau}, $\tau\ge\log(Y/(k+L))$, so
+\[
+                s\lesssim L/\log(2+Y/(k+L)).
+\]
+For each packet \eqref{alg:guarantees} implies
+$V_i/\tau\lesssim 1+s/k$ and $Y_i\delta\gtrsim1+s/k$.
+The same supremum bound shows that its logarithmic loss
+after separating its entries is at least $V_i-C(1+s/k)$.
+The error can be set to zero if $V_i=0$. The logarithmic cost
+is exactly $L$ less the sum of these packet losses. Hence
+\begin{equation}\label{basic}
+       \log C_{\rm sort}\le (L-V)+
+                    \left(V-\sum_i V_i\right)+O(k+s).
+\end{equation}
+In the sparse case only $m$ packets can have $V_i>0$,
+so this last error is $O(m)$.
+
+\subsection{When the packets prefer different ends}
+Suppose both signs of $w_i$ occur. Their span bound gives
+$|V_0-V_1|\le k(2\tau+C)$. In particular
+\begin{equation}\label{smallvotes}
+    V_0+V_1\lesssim (k+s)\tau=Y\tau e^{-\tau}.
+\end{equation}
+If fewer than $3k$ entries were regular, we would have
+$V_0+V_1\ge(n-3k)\log2$. Since $n\ge Y/4$ and
+$Y\ge k e^\tau$, this is impossible for sufficiently large
+$\tau_*$. Thus the restarted cycles apply. Also
+\[
+ Y\le8Z+2(V_0+V_1)\le8Z+O(Y\tau e^{-\tau}),
+\]
+because $1-t_z^2\le2v_z$. It follows that
+$Y\le16Z$ and $\tau\le\log(1+Z/k)+O(1)$.
+By \eqref{alg:minima} the middle term in \eqref{basic} is
+at most $F_k(V,\tau)+O(k)$. Use \eqref{compareL} to replace
+$V$ by $L$, and the Lipschitz bound to replace $\tau$
+by $\log(1+Z/k)$ in this upper bound. This proves
+\eqref{eq:pointwise}. With only one sign, including the
+case where all differences vanish, the middle term in
+\eqref{basic} is zero and \eqref{compareL} suffices.
+
+\subsection{Paying only for the exceptions}
+For $b(P)\le m$ put $z_*=\log(k/m)$. Averaging over the
+shorter length $b=\delta m/k$ in Lemma~\ref{end-decay} gives
+\begin{equation}\label{sparse:L}
+          L\le V+s z_*+C m=s(\tau+z_*)+C m ,
+\end{equation}
+as $Yb=(k+s)m/k\le2m$. This term cannot simply be
+discarded when $k/m$ is large.
+
+If there is only one sign, \eqref{basic} now gives
+$\log C_{\rm sort}\le\min(L,m z_*)+O(m)$. We have
+$\sqrt{nu}\ge Y/8\ge k$ and hence $T_m(u)\ge z_*$.
+Use $j=m$ as in the bounded case, with
+$(m/k)z_*\le1$, or just $m z_*=O(m)$ when $m>d$.
+
+When both signs occur we have $Y\le16Z\le16u$, and
+$T_m(u)\ge\tau+z_*-O(1)$ by \eqref{tau} and $Y\le8\sqrt{nu}$.
+Since $s\le m$ with $m$ integral, the maximum defining
+$E_k(s)$ may be restricted to $j\le r$. Write $t=\tau+z_*$.
+Then $F_{k,r}(s t,t)=t E_k(s)$. The function
+$x\mapsto x-F_{k,r}(x,t)$ is nondecreasing and $1$-Lipschitz.
+Using \eqref{basic}, \eqref{alg:minima} with its smaller
+error, and \eqref{sparse:L} gives
+\begin{align*}
+ \log C_{\rm sort}-F_{k,r}(L,t)
+ &\le L-F_{k,r}(L,t)-s\tau+\tau E_k(s)+O(m)\\
+ &\le z_*\,\big(s-E_k(s)\big)+O(m)=O(m).
+\end{align*}
+For the last step, if $m\le d$ take $j=m$ to get
+$s-E_k(s)\le sm/k$. Otherwise $z_*\le\log2$.
+Changing $t$ to $T_m(u)$ costs at most $O(m)$ in the
+upper bound. This proves Theorem~\ref{th:pointwise}
+and completes the qualitative estimate of Theorem~\ref{th:sparse}.
+\qed
+
+\subsection{Numerical error bounds}\label{a234:explicit}
+
+The absolute errors in the sorting estimates can be made
+numerical, without estimating constants in the spatial rounding
+argument. One choice of bounds is
+\begin{align}
+ \log C_{\rm sort}
+ &\le F_k(L,\log(1+Z/k))
+     +14k+\frac{24L}{\log(2+Y/(k+L))},\label{a234:general}\\
+ F_{k,r}(\Lambda,T_m(u))-(\log4)h_{k,r}
+ &\le\sup_{\substack{\deg P=n,\ Z\le u,\ L\le\Lambda\\b(P)\le m}}
+       \log K_k(P)
+ \le F_{k,r}(\Lambda,T_m(u))+33m .
+ \label{a234:sparse}
+\end{align}
+The lower estimates were established in Section~\ref{sec:lower}.
+We include details to indicate which estimates govern the errors.
+
+\paragraph{Averaging.}
+For $\tau\ge16$ and $0<b\le\delta$, the second inequality in
+Lemma~\ref{end-decay} can be made explicit, giving
+\[
+            L\le V+3Yb+\frac{V}{\tau}
+                                  \big(\log(\delta/b)+5\big).
+\]
+Indeed, for a regular root or one at its preferred end the normalized
+squared distance stays above $1/4-4e^{-4}>1/6$. The mean increase
+of the loss is at most $3\beta_z b$. At an unfavorable end for
+$t=t_z<1/2$, the bound when $t<4b$ is
+$-\log\max(t,b)+1+4\log2<-\log\max(t,b)+4$.
+If also $t>\delta$, then $v_z/\tau\ge1-(\log4)/\tau>4/5$,
+so the constant four is absorbed by $5v_z/\tau$.
+For $t\ge4b$ use $-\log t+4b/t$ and, when $t>\delta$,
+$b/t\le v_z/\tau$. For $t\le\delta$ the asserted estimate
+follows directly in either case.
+The average from the end with at most $m$ unfavorable entries
+over length $\min(e^{-4},m/Y)$ also gives
+\[
+                   L\le m\log(1+Y/m)+10m.
+\]
+Every such nonregular entry costs at most minus the log length
+plus $1+2\log2$, every unfavorable regular endpoint loss is at
+most $\log 2$, and the total smooth error is at most $3m$.
+
+\paragraph{Rounding.}
+Use $\tau_*=16$ in \eqref{tau}. The regular weights for each end
+have span at most $14\log2$ by the complete rows and the thirteen
+remaining places. The regular $\beta_z$ sums have span at most
+$2\cdot4+13\cdot4=60$. These bounds also cover the continuing
+cycles. Nonregular counts differ from equal shares by at most two
+in total, and each nonregular $\beta_z$ lies in $[3/4,4]$.
+Consequently
+\[
+       Y_i\ge(3/16)Y/k-62,\qquad
+       V_i\le V/k+\tau+14\log2.
+\]
+Write $s=V/\tau$ at a solution of \eqref{tau}.
+Then $Y_i\delta\ge(9/50)(1+s/k)$ and
+$V_i/\tau\le(13/8)(1+s/k)$.
+
+There is a useful aggregate version of the packet estimate.
+Write $L_i$ for the initial loss of the $i$th packet.
+If $V_i>0$ let $t=V_i/\tau$ and $a=8t/(Y_i\delta)\le73$.
+Then
+\[
+ V_i-L_i\le \sup_{y\ge0}
+       \big(2t\log(1+y)-Y_i\delta y/4\big)
+ \le 2t(\log73-1+1/73)\le7t.
+\]
+For $a\le1$ the supremum is zero, and otherwise the maximizing
+point is $y=a-1$. Thus
+\[
+             \sum_i(V_i-L_i)\le7s,
+ \qquad V-L\le3s .
+\]
+The first bound uses $\sum_i V_i\le V$. The second uses the
+same estimate on the full list with $a\le8$.
+These bounds include zero weights by nonnegativity of the losses.
+
+\paragraph{At the chosen scale.}
+If both signs occur, $V_0+V_1\le4(k+s)\tau$.
+This forces the restarted cycles since $n\ge(k+s)e^\tau/4$
+and $4\tau<(e^\tau/4-3)\log2$.
+Also $Y\le16Z$ since $8\tau e^{-\tau}<1/2$.
+The error in \eqref{alg:minima} is at most $14k\log2<10k$.
+Combining the preceding estimates gives
+\begin{align*}
+ \log C_{\rm sort}
+ &\le (L-V)+V-\sum_iV_i+7s\\
+ &\le 3k+15s+F_k(V,\tau)+10k\\
+ &\le 14k+18s+F_k(L,\log(1+Z/k)).
+\end{align*}
+In the last step use $V-L\le3s$, $\tau\le\log(1+Z/k)+\log16$
+and $h_k\log16\le k$. With only one sign omit the middle
+discrepancy. Since $L\ge s(\tau-3)$ and
+$\log(2+Y/(k+L))\le \tau+1$, this proves \eqref{a234:general}.
+
+For the sparse bound use $z_*=\log(k/m)$ and $b=\delta m/k$.
+Then $s\le m$ and $L\le s(\tau+z_*)+11m$.
+With only one sign this gives
+$\log C_{\rm sort}\le\min(L,mz_*)+18m$.
+As $T_m(u)\ge z_*$, the loss on passing to $F_{k,r}$ is at
+most $m$ by the term $j=m$ for $m\le d$, and by
+$z_*\le\log2$ for $m>d$.
+With two signs the error in \eqref{alg:minima} is at most
+$15m\log2<11m$. With $t=\tau+z_*$ the comparison in
+Section~\ref{bounds} now gives
+\[
+  \log C_{\rm sort}-F_{k,r}(L,t)
+       \le z_*(s-E_k(s))+29m \le30m .
+\]
+Changing $t$ to $T_m(u)$ costs at most $m\log16<3m$
+since $\sqrt{nu}\ge Y/8$ and $u\ge Y/16$.
+
+\paragraph{Failure at the initial scale.}
+If $Y<2k e^{16}$ then $\log(2+Y/(k+L))<18$.
+Otherwise failure at $16$ implies $V(16)>8Y e^{-16}$.
+For a point at distance at most $e^{-16}$ from an endpoint
+the coefficient in Lemma~\ref{end-decay} exceeds $1/2$, and
+elsewhere its first term alone gives $L\ge Y e^{-16}/4$
+at the minimizing point. Again $\log(2+Y/(k+L))<18$,
+so $\log C_{\rm sort}\le L$ suffices.
+In the sparse case failure implies $Y\le 2k e^{16}$ and hence
+$L\le m X+27m$ with $X=\log(1+\min(k,\sqrt{nu})/m)$.
+For $m\le d$ the term $j=m$ loses at most another $m$,
+as $(m/k)X\le1$. For $m>d$ use $X\le\log3$ directly.

@@ -1,0 +1,205 @@
+\section{Below the selected count}\label{sec:thin}
+
+Suppose $0<u\le p$. A distant root can contribute a small
+slope. A root just beyond an endpoint can instead contribute
+a large log ratio. We keep track of how much of the budget
+is spent on each effect.
+
+\subsection{The two-variable estimate}
+For $M\ge1$ put $b_M=(2+1/M)^{-2}$. The function
+$A_M(B)$ is the maximum total reward for buying roots
+of cost $b$ at total cost at most $B$. A root of cost
+$b=(2+g)^{-2}$, $0\le g\le1$, earns
+$\log\min(M,1/g)$, with $1/0=\infty$. The number bought
+is unrestricted, possibly zero. In fact, with
+$j=\lfloor B/b_M\rfloor$, $\rho=B-jb_M$,
+\begin{equation}\label{pack}
+ A_M(B)=j\log M+
+ \begin{cases}
+    0,&0\le\rho\le1/9,\\
+    -\log(\rho^{-1/2}-2),&1/9<\rho<b_M .
+ \end{cases}
+\end{equation}
+A cost above $b_M$ can be reduced to $b_M$. On
+$[0,b_M]$ the reward, extended by zero up to $1/9$,
+is increasing and convex, since the derivative on
+$(1/9,b_M)$ is $1/[2b(1-2\sqrt b)]$ and is
+nondecreasing. Transferring budget from a smaller
+unsaturated cost to a larger one proves \eqref{pack}.
+We may omit a remainder of zero reward.
+
+At most $p$ markers can occur on the selected side
+if markers are placed in distinct packets. Impose the cap
+\[
+            A_{M,p}(B)=\min(A_M(B),p\log M),
+\]
+which by \eqref{pack} is exactly the best value with at most
+$p$ purchases. Our two-variable program is
+\begin{equation}\label{program}
+ \Phi(u)=\max_{\substack{0\le L\le u(d/p-1),\, B\ge0\\
+                       L^2/n+B\le u}}
+     \left\{c_p\sqrt{u-L^2/n-B}+ A_{1+L/u,p}(B)\right\}.
+\end{equation}
+This maximum exists since the formula for $A$ joins
+continuously across each threshold. One may just as well
+allow all $L\ge0$ and cap $M$ at $d/p$, since excess drift
+only decreases the first term. A zero drift and no purchases
+give $\Phi(u)\ge c_p\sqrt u\ge\sqrt{pu}$.
+
+\subsection{Evaluating the program}
+For rational input, the small-budget formula admits a certified
+grid calculation. Choose rational $1<r\le2$ and write
+$m_*=\min(p,\lfloor9u\rfloor)$. Try $M=r^j$ for $j\ge0$ up
+to the constraints $M\le d/p$ and $L^2/n\le u$, with
+$L=u(M-1)$. For each such $M$ try at most $m_*$ gaps,
+all equal to $1/M$ except possibly a final one equal to
+$r^{-i}$ with $1\le i<j$. Include the empty list. In each
+case take $B$ to be the cost actually used, discard infeasible
+choices, and evaluate the reward plus the square root.
+
+The best grid score is between $\Phi(u)-m_*\log r$ and
+$\Phi(u)$. To see this, take an optimum with the form
+\eqref{pack}. Round $\log_r M$ and each $\log_r(1/g)$
+down to integers. This can only free budget for the square
+root. The full rewards remain full, and the partial reward
+can remain partial, become full or disappear. Each loss is
+at most $\log r$. This proves the claim. The program
+\texttt{program.py} encloses the scores using integer
+square roots and a rational interval for $\log r$.
+Its certificate concerns $\Phi$, leaving the analytic
+$O(u)$ error in $\Lr$ unchanged.
+
+\subsection{Upper bound}
+
+Use Proposition~\ref{repair} when $H\le d/16$. If this fails,
+$u\ge Z(P)\ge H/9>d/144$. In that case the partition of
+Lemma~\ref{bounded} below at budget $d$ costs $O(d)=O(u)$
+in logarithmic units. This proves the upper bound since
+$\Phi(u)\ge0$.
+
+Now suppose $H\le d/16$. There are $m\le9u$ markers. For each take
+$g_z=(|z|-1)_+$ and put $B=\sum_{\text{markers}}(2+g_z)^{-2}$.
+We have $B+\sum w_z^2\le u$ by the root weights. Linearizing
+the distant logs using \eqref{expansion} changes every log
+ratio by $O(u)$, including the denominator. At a marker
+zero the comparison is understood on the moduli.
+
+Let $L=|\sum w_z|$, reflecting the interval for the estimates
+if necessary so the total is nonnegative. Replace the two
+sides' slopes by $\alpha L$ and $(1-\alpha)L$.
+By \eqref{repairbound}, the total change in the two maxima
+is at most $c_p\sqrt{u-B-L^2/n}+O(u)$. The full linearized
+log is unchanged.
+
+It remains to bound the cost of the markers with these
+common slopes. The case $m=0$ is immediate. Otherwise
+take $\ell=\min(1,m/L)$, with $\ell=1$ at zero slope.
+Use the average of the full log on $[1-\ell,1]$ as
+a lower bound for its maximum. At $x=1-\ell v$,
+$0\le v\le 2/\ell$, a marker's excess over its own
+average is at most
+\[
+            C+\min\big(\log(1+v),\log(1/g_z)\big).
+\]
+For the first bound scale the averaging interval to
+$[0,1]$ and use log integrability for roots in a fixed
+disk, and the triangle inequality farther away. The
+second bound follows from $g_z\le |x-z|\le3$ when
+$g_z>0$. The common slope contributes in all a constant
+$L\ell/2\le m/2$ and a negative term on each side.
+When $\ell<1$, divide that side's negative term among
+its markers. Each receives at least $\alpha v$ in
+penalty since $L\ell=m$. Thus each costs at most
+\[
+       C+\log\min\big(1/\alpha,1+L/m,1/g_z\big)
+\]
+by maximizing $\log(1+v)-\alpha v$. The same bound holds
+when $\ell=1$, since $v\le2$. Replacing $m$ by $u$
+inside the minimum costs at most $m\lp(u/m)\le u/\ee$
+in all, where $\log^+ t=\max(0,\log t)$.
+
+For an unselected marker the same argument uses penalty
+$(1-\alpha)v$ when $\ell<1$. Its cost is therefore $O(1)$
+since $1-\alpha\ge1/2$. At most $p$ markers are selected.
+Taking $M=\min(d/p,1+L/u)$, the selected rewards are at most
+$A_{M,p}(B)$. If $L$ exceeds the upper limit in
+\eqref{program}, decreasing $L$ to that limit leaves $M$
+unchanged and increases the allowed square root.
+This proves $\Lr(u)\le\Phi(u)+O(u)$.
+
+\subsection{Matching lower bound}
+
+Suppose first $u\le p/169$. Fix a feasible pair $L,B$
+in \eqref{program}. Buy the markers of \eqref{pack}, always within the cap here.
+Put $M=1+L/u$. Place each marker at $z=1+g_z$ with
+$1/M\le g_z\le1$. Their total cost is at most $B$.
+Write
+\[
+ m=\#\{\text{markers}\}\le9u,\qquad N=n-m,\quad a=p-m,\quad
+              L'=L\sqrt{N/n},\qquad W=u-B-L^2/n .
+\]
+For the $N$ other roots prescribe slopes
+\[
+ y_j=\frac{L'}N-D\left(\mathbf1_{\{j\le a\}}-\frac aN\right),
+       \qquad D=\sqrt{\frac{W}{a(1-a/N)}} .
+\]
+They have total $L'$ and squared sum $u-B$. Also
+$a\ge(1-9/169)p$, $a/N\le p/n\le1/2$. Thus
+$|y_j|\le\sqrt{u/N}+\sqrt{2u/a}<1/3$.
+Realize each nonzero $y_j$ by
+$z=-\operatorname{sgn}(y_j)(1/|y_j|-1)$. Its cost is
+$y_j^2$ and its normalized log is $xy_j+O(y_j^2)$.
+Zero slopes can be treated by limits, reducing the
+nonzero slopes slightly first to respect the budget.
+For a maximizing pair there is always positive slope
+budget. If $u=B$ then $L=0$ and the objective vanishes.
+Continuity for fixed degree follows by taking a minimum
+and maximum of finitely many continuous norm ratios of
+normalized factors, allowing nonzero constants at infinity.
+
+Whatever the assignment, choose $p$ packets containing
+all markers and all $a$ designated indices. This is
+possible since $m+a=p$. Their number of distant
+occurrences is $k=pq-m$, with $\gamma=k/N\le\alpha$.
+At $-1$ for the selected packets and $1$ for the rest
+the linear contribution, less its full value at $1$, is
+\begin{align*}
+  -2\sum_{\text{selected}}y_j
+   &=2(1-\gamma)\sqrt{\frac{a W}{1-a/N}}-2\gamma L'\\
+   &\ge c_p\sqrt W-O(u).
+\end{align*}
+Indeed $\alpha L\le u$, and
+$(1-p/n)/(1-a/N)\ge1-2m/n$, while $a/p=1-m/p$.
+The resulting loss is $O((m/p)\sqrt{pu})=O(u)$.
+
+To bound the full model log use $v=1-x$ and
+\[
+ \max_{0\le v\le2}\left[-L'v+\sum_z\log(g_z+v)\right]
+                \le \sum_z\log(g_z+C/M)+O(m),
+\]
+where sums are over the markers. For $L\le u$ use
+$v\le2$. Otherwise the maximum is attained for
+$v\le m/L'\le C/M$ by differentiation. Subtract
+this bound from the selected marker log
+$\sum_z\log(g_z+2)$. Since $g_z\ge1/M$, the gain
+is at least $A_M(B)-O(m)$. This proves the lower
+estimate with the stated additive error.
+
+For $p/169<u\le\min(p,d/169)$ use at most $p$ markers
+realizing $A_{M,p}(B)$. Set all remaining slopes equal
+to $L'/N$, omitting the designated indices. The magnitude
+is at most $\sqrt{u/N}\le\sqrt{2/169}$ because
+$m\le p\le d/2$ and $u\le d/169$. Any $p$ packets containing
+all the markers have linear loss at most $2\alpha L\le2u$
+against the full value at $1$. The marker gain is unchanged,
+and the omitted square root is $O(\sqrt{pu})=O(u)$.
+If every slope is zero the marker reward is zero as well,
+so the lower bound is automatic for that choice.
+
+For $d/169<u\le p$ we have
+$\Phi(u)\le c_p\sqrt u+9u\log(d/p)=O(u)$, since $p\le d/2$
+and $d/p\le169$. Nonnegativity now gives the lower estimate.
+This completes the first assertion of Theorem~\ref{main}.
+The relative statement follows from $\Phi(u)\ge\sqrt{pu}$.
+When $u\le1/9$ all marker rewards vanish, so the maximum
+in \eqref{program} occurs at $L=B=0$.

@@ -1,0 +1,166 @@
+\section{One partition by sorting and exchanges}\label{sec:sorting}
+
+The construction uses only the original coordinate on $[-1,1]$.
+In this section and the next two, call a root a \emph{marker}
+if $|z|\le2$ and a \emph{distant root} otherwise. This cutoff
+is independent of membership in $\Ecls$. Assign a slope $w_z$
+and a nonnegative load $h_z$ by
+\[
+ (w_z,h_z)=
+ \begin{cases}
+       (0,1), & |z|\le2,\\
+       \big(-\Re z/(|z|^2+|\Re z|),\, |z|^{-2}\big),& |z|>2 .
+ \end{cases}
+\]
+Then $H=\sum_z h_z\le9 Z(P)$. For each distant root,
+$|w_z|\le(1+|z|)^{-1}$ and
+\begin{equation}\label{expansion}
+    \log|1-x/z|=x w_z+O((1+|z|)^{-2})\quad(-1\le x\le1).
+\end{equation}
+Indeed changing the linear term of the reciprocal series to
+$xw_z$ costs at most $1/|z|^2$. This choice of rational
+slope is from \cite{Compression}.
+
+\subsection{The best coefficient for a subset of sums}
+Put
+\[
+       c_p=2(1-\alpha)\sqrt{\frac{p}{1-p/n}} .
+\]
+The elementary step below applies the LD assignment
+\cite{LD,RT} to real numbers, with negative entries permitted.
+Ties can be resolved arbitrarily.
+
+\begin{lemma}\label{sorting}
+Sort $n$ real numbers $x_j$ of sum zero into $q$ consecutive
+rows of $d$ in decreasing order. In each row add one number
+to each packet in increasing order of current packet sums.
+Write $S_i$ for the final sums. Simultaneously for all
+$A\subset [d]$ of size $p\le d/2$,
+\[
+                 2\left|\sum_{i\in A}S_i\right|
+                            \le c_p\sqrt{\sum_j x_j^2}.
+\]
+For any fixed $p$ the coefficient is best possible even
+if one uses a different assignment.
+\end{lemma}
+\begin{proof}
+Let $x_{ir}$ be the entry of row $r$ assigned to packet
+$i$, and $V_i=\sum_r x_{ir}^2$. The difference between two
+running sums receives an increment of opposite sign or zero
+when nonzero. Its final magnitude is therefore at most
+the largest difference $D$ between their entries in any
+one row. In a row attaining $D$ the two entries are both
+above or both below every entry of each other row, with
+ties allowed. Thus, writing $i,j$ for the two packets, the
+sum of squares of the two within-packet changes from this
+row to any other is at least $D^2$. By the variance identity,
+\[
+ V_i+V_j-\frac{S_i^2+S_j^2}{q}\ge
+       \frac{q-1}q D^2\ge\frac{q-1}q(S_i-S_j)^2.
+\]
+Put $a=p$, $b=d-p$, $T=\sum_{i\in A}S_i$.
+Summing over the $ab$ cross pairs and using Cauchy's
+inequality gives
+\[
+ b V_A+a V_{A^c}\ge
+       (b/a+a/b+2-2/q)T^2,\qquad
+                         V_{A^c}\ge T^2/(bq).
+\]
+Add $(b-a)V_{A^c}$ and divide by $b$. The result is
+$V_A+V_{A^c}\ge (1-p/n)T^2/[p(1-\alpha)^2]$.
+This step requires no condition on the signs on either side.
+For sharpness take $p$ ones and $n-p$ zeros and subtract
+$p/n$ from each entry. Any $p$ packets covering the ones
+have total $p(1-\alpha)$, with total squared input
+$p(1-p/n)$.
+\end{proof}
+
+\input{figure-rows}
+
+\subsection{Separating markers without losing the coefficient}
+The sorted rows alone can leave several markers together because
+they all have slope zero. Figure~\ref{fig:rows} shows the issue
+in a three-site example. We keep every row intact and change
+only its allocation among the packets. The notation $z\in S$
+will abbreviate membership of the occurrence $z$ in the packets
+indexed by $S$.
+
+\begin{prop}\label{repair}
+If $H\le d/16$, there is a partition with load at most $5/4$
+in each packet and range at most $2/3$ among packet sums of
+$w_z$. In particular each packet has at most one marker. For
+$\bar w=n^{-1}\sum_z w_z$, all subsets $S$ of size $p$ obey
+\begin{equation}\label{repairbound}
+  2\left|\sum_{z\in S}w_z-\alpha\sum_z w_z\right|
+     \le c_p\sqrt{\sum_z(w_z-\bar w)^2}+\frac{48}5 Z(P).
+\end{equation}
+The rule uses $O(n\log n)$ arithmetic operations and comparisons,
+with $O(n)$ storage. It requires neither $p$ nor $u$.
+\end{prop}
+\begin{proof}
+Use Lemma~\ref{sorting} on $w_z-\bar w$. Equivalently sort
+the $w_z$ directly. Centering has no effect since all packet
+sizes agree after a complete row.
+Let $J$ be the fixed set of packets whose final $h$-sum exceeds
+$5/4$. Thus $|J|\le4H/5\le d/20$.
+
+Make one further pass over the rows. In each row with mean $h$
+equal to $\bar h$, exchange every entry in a packet in $J$ with
+$h_z>2\bar h$ for an entry from a distinct packet outside $J$
+of current total at most $1/4$ and with $h_z\le2\bar h$.
+There are enough recipients even before any swaps in that row.
+At most $4H$ packets exceed the total limit and at most $d/2$
+entries exceed the row limit. After excluding $J$ this leaves at
+least $d-4H-d/2-|J|\ge d/5$ choices. Update the totals before
+the next row. Every recipient ends the step with total at most
+$5/4$, and every initially heavy packet finishes with total at
+most $2H/d$. Thus each packet has at most one marker and distant
+inverse-square sum at most $5/4$.
+
+Let $\Delta_r$ be the range of the slopes in row $r$.
+Since the rows are ordered and the slopes lie between $-1/3$
+and $1/3$, we have $\sum_r\Delta_r\le2/3$.
+Each exchange changes the sum over an arbitrary subset of
+packets by at most $\Delta_r$, and there are at most $|J|$
+exchanges per row. Thus the doubled discrepancy increases by at
+most $4|J|/3\le16H/15\le48 Z(P)/5$. This proves
+\eqref{repairbound}. The range bound follows from the same
+sum of row ranges, since every packet still receives one
+entry from each row. After the initial sort and the $q$ sorts
+of $d$ current totals, each exchange round uses only a linear
+scan of its row and the current totals.
+\end{proof}
+
+The load test succeeds whenever $Z(P)\le d/169$. The code checks
+$H$ directly in rational arithmetic for rational real and imaginary
+coordinates. The operation count above does not bound the bit
+length of the running sums.
+
+\subsection{A numerical certificate when all roots are distant}
+Suppose $|z|>2$ for every occurrence. For any supplied partition
+write $s_i$ for its packet slopes, $L=\sum_i s_i$, and let
+$s_-,s_+$ be the sum of the $p$ smallest and the $p$ largest
+packet slopes, respectively. Then
+\begin{equation}\label{affinecert}
+ \left|\max_{|S|=p}\log K(S)-
+   \max_{s\in\{s_-,s_+\}}\left(|s|+|L-s|-|L|\right)\right|\le4H .
+\end{equation}
+In fact each error in \eqref{expansion} costs at most $2h_z$.
+The discarded series has absolute sum at most
+$1/(2|z|^2(1-1/|z|))\le h_z$, and the first-term adjustment
+costs at most another $h_z$. Each occurrence enters one numerator
+log and the common denominator log. The two extremes suffice for
+the linear model by convexity in $s$.
+For the initial LD allocation the model cost is at most
+$c_p\sqrt{Z(P)}$ by Lemma~\ref{sorting}, since it is at most
+$2|s-\alpha L|$. In particular when $u\le1/9$ every root must be
+distant, and $4H\le9u$ gives an explicit upper estimate.
+
+For example, take $d=8$, $q=16$ and
+$P=(255-x)(32511+x)^{127}$. At $p=1$ the certified log cost
+is between $0.00682776$ and $0.00695176$. The function
+$(255-x)(32511+x)^t$ has its maximum at
+$(255t-32511)/(t+1)$ clipped to the interval.
+Thus the same example permits a direct check, giving a log
+cost between $0.00688997$ and $0.00688998$. The script
+\texttt{distant.py} checks all four selection sizes.

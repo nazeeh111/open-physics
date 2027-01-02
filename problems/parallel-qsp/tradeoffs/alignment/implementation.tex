@@ -1,0 +1,158 @@
+\section{Computing and certifying an allocation}
+\label{endpoint:implementation}
+
+For a new input we recommend the selector described in
+Section~\ref{sec:select}. The default in the benchmark tables
+is its starting point, the sorting rule of Section~\ref{sec:sort}. The spatial refinement
+of Section~\ref{sec:growth} is an algorithmic existence result.
+The examples there use specified counts, and the general spatial
+refinement is outside the software's scope.
+
+The accompanying program \texttt{algorithm/endpoint.py} accepts
+rational real and imaginary parts or rational real parts and
+squared heights. It allows multiplicities. It returns a matrix
+whose columns sum to the original multiplicities and whose row
+sums are the balanced degrees. Thus checking these integers
+verifies the product identity, with a conjugate choice immaterial
+to the squared response.
+
+\paragraph{\emph{No logarithms in the allocation.}}
+For nonregular occurrences the default orders each sign by
+increasing $t_z^2$ and deals cyclically. Every prefix fills
+the packets to within one occurrence, so summation by parts
+controls every clipped profile simultaneously.
+The verifier checks these prefixes by counting residue classes
+on each sorted run. The software also offers a diagnostic cutoff and a separate
+adaptive comparison. Neither is needed by the sorting rule.
+At a candidate scale $\tau=t\log2$, put $\delta=2^{-t}$,
+$c_z=\max(t_z^2,\delta^2)$ and $R=\lfloor Y\delta-k\rfloor$.
+The test fails for $R<0$. Otherwise it succeeds exactly when
+\[
+           \prod_{z\ {\rm unfavorable\ at}\ e} c_z
+                               \ \ge\ 2^{-2tR}
+\]
+at either endpoint $e$. Try the integers in decreasing order
+from $\lfloor\log_2(Y/k)\rfloor$ through six.
+If there is no success the adaptive comparison uses the rule
+$\delta=k/Y$ for $Y>64k$ and cycles through the input for
+$Y\le64k$. The fixed comparison in Table~\ref{endpoint:comparisons}
+directly uses this last pair of rules. For both comparisons
+a clipped list is placed in rows matched against the accumulated
+totals and the two profiles are aligned when space allows.
+
+Full rows of identical occurrences can be added to every
+packet in one step. Multiplying every comparison score by the
+same positive number does not change the next order. The
+regular rows reserve four entries per packet per sign if
+available. Fewer than $5k$ entries per sign are left to
+place, and no packet needs more than 13 of them. To resolve
+this freedom the program places these entries in decreasing
+order of $\beta_z$, choosing the least current regular
+$\beta$ sum among packets with room. A heap maintains the
+order with ties broken by packet number. The dense table takes
+$O(kh)$ cells for $h$ input sites.
+
+For the optional adaptive comparisons, repeated squaring
+with outward binary rounding resolves most
+comparisons with large multiplicities. For an undecided tie,
+remove all factors of two and cancel opposite odd bases by
+their greatest common divisor, preserving signed multiplicities.
+Each cancellation decreases the product of the distinct bases.
+This tests equality without expanding powers. Otherwise double
+the precision until the signs separate. For an expanded input
+the exact product bit length is already a polynomial stopping
+bound. The optional four-coordinate variant is used for comparison.
+
+\paragraph{\emph{An independent continuous bound.}}
+The checker \texttt{certify.py} verifies the column and row
+totals and encloses the actual norms. It also checks the
+applicable profile conditions, including every sorted prefix
+in the default rule. When a comparison method simply cycles
+through the input on the small-$Y$ branch, only feasibility
+and the norm enclosures are required. An enclosure alone does
+not establish which algorithm produced the table. For one factor
+let $Q_i(x)$ be the squared distance to site $i$, with
+multiplicity $m_i$ and $s=\sum_i m_i$. On a cell $[l,r]$
+take $H_i$ equal to the larger of $Q_i((l+r)/2)$ and
+$(r-l)^2/4$. Weighted arithmetic and geometric means give
+\[
+  \max_{l\le x\le r}\prod_i Q_i(x)^{m_i}
+  \le \prod_i H_i^{m_i}
+           \left(\max_{y\in\{l,r\}}
+                     \frac1s\sum_i\frac{m_iQ_i(y)}{H_i}\right)^s .
+\]
+Indeed the sum inside is convex on the cell. This is a rational
+counterpart of the
+\href{https://github.com/nazeeh111/open-physics/blob/b53ab2c03c421d3f387a01065983f393c4e80ebb/problems/parallel-qsp/tradeoffs/factor/chord.py}
+{existing logarithmic chord check}.
+The verifier bisects until every bound fits the tolerance
+above a supplied lower witness. It carries arbitrary powers of two
+and outward-rounded integer mantissas. For log bounds it reduces
+to $2\operatorname{atanh} v$, $0\le v\le1/3$, and uses a
+geometric remainder. A budget failure gives no certificate.
+The polynomial complexity assertion for the allocation does
+not include this adaptive check.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Input & $n$ & $k$ & Default & Fixed & By coordinate\\
+\midrule
+Reflected sites & 644 & 9 & $1$ & $1$ & $8.280$\\
+Two markers & 290 & 8 & $15.568$ & $15.568$ & $271\,474$\\
+14 per side & 1000 & 8 & $43.125$ & $39.850$ & $2.6653\cdot10^7$\\
+18 per side & 1008 & 8 & $73.354$ & $408.203$ & $2.7055\cdot10^8$\\
+Gaussian filter & 256 & 2 & $1+\varepsilon$ & $1+\varepsilon$ & $37.294$\\
+\bottomrule
+\end{tabular}
+\caption{Amplitude costs rounded for display. The coordinate rule
+deals roots in increasing coordinate order. On the Gaussian
+filter $0<\varepsilon<1.3\cdot10^{-17}$.
+Complete enclosures and all eleven cases are supplied.}
+\label{endpoint:comparisons}
+\end{table}
+
+For a second check on the method, the previously optimized
+allocations in \cite{Polish} beat the default on both a
+131,072-root example (cost about 9.895 against 89.842)
+and a 1,024-root example (one against 20.483).
+The reflected example in the table has 308 real pairs $\pm a$ with
+$2a^2\le1$ and 28 zeros. The aligned packets keep pairs
+together, so every packet peaks at both ends. The one-list
+signed rule costs more than $30.044$ on the same input.
+The two-marker test deliberately places the least influential
+background sites in the cyclic positions of the markers.
+These designed examples illustrate possible gains.
+Neither ordering is uniformly preferable. The optional comparison
+retains the default unless the alternative has a certified upper
+bound below its lower bound.
+
+In the largest test $n=24\,000\,000\,000\,071$, $k=24$ and
+five roots prefer the minority endpoint. Fourteen inventory
+entries suffice. The optional scale has $t=41$ and the measured
+loss satisfies the hypothesis with $H=0.12$ in $L\le Hk\log(2+Z/k)$.
+Thus $E_{24}(24H)=2.52$, compared with the
+saturated coefficient $h_{24}=6$ in the endpoint estimate.
+The actual cost still exceeds $4.35\cdot10^{26}$.
+
+For the
+\href{https://github.com/nazeeh111/open-physics/blob/b53ab2c03c421d3f387a01065983f393c4e80ebb/problems/parallel-qsp/tradeoffs/factor/POLISH.md}
+{published windowed purity test} the code checks
+$928\le2^{66}\log C_{\rm alg}\le930$.
+Keeping whole reflected pairs gives the known optimum one.
+Both choices give 17,363 sufficient ideal trials with the
+same uncorrected range estimate, additive tolerance $1/40$,
+failure probability $1/20$ and bias reserve $0.004386$.
+In detail, the target is $\exp(-8.6371(x-1/4)^2)$ and
+the script checks the bias bound for the specified product
+and the integer ceiling of
+\[
+       \frac{2\cdot3.689\, K_{\rm up}^4}
+            {(1/40-0.004386)^2},
+\]
+using $3.689>\log40$ and a certified upper endpoint
+$K_{\rm up}$. This is a sufficient range bound on the
+specified estimator. Refining the approximation or changing
+the estimator changes the comparison.

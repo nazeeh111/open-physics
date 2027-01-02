@@ -14,6 +14,10 @@ This guide is for choosing a design and reading its certificate. The [short proo
 
 For a visual reading path use [the seven-page guide](guide/guide.pdf). Page 1 shows how two different arrangements change the peaks. Page 2 gives the example below. Pages 5–7 connect filter design to a shot budget.
 
+The [short results page](RESULTS.md) separates exact products, relaxed models and measurement bounds. For a new root list, [try the selector](alignment/algorithm/README.md). It checks whether an exact method applies before comparing continuous cost intervals.
+
+For example, take eleven roots at $1/88$ and one at $-1$. Every division into four cubic factors has an amplitude cost of $(89/87)^9$, about 1.227. The three packets without the exceptional root peak at $-1$. The packet with the exceptional root and the full polynomial peak at $+1$. The [worked certificate](alignment/README.md) checks both the identity and the interval maxima.
+
 ## A calculation you can check by hand
 
 Take $B=6^{1/5}$, $a=(B-1)/(B+1)$ and $P(x)=(1+x)^2(x-a)^{10}$. The response is $R(x)=P(x)^2/P(1)^2$. Its maximum on $[-1,1]$ is one. There are two copies of the root $-1$ and ten of $a$ to allocate among the amplitudes.

@@ -1,0 +1,153 @@
+\section{A certified example and its measurement scale}
+\label{sec:measurement}
+
+Take $d=128$, $q=3$, $B=32$ and $C=512$ in
+Theorem~\ref{exact}. The degree is $384$ and
+\[
+ Z(P)=\frac12+\frac{128}{33^2}+\frac{254}{513^2}
+       =\frac{39390613}{63686898}<\frac{128}{169}.
+\]
+We compare the initial sorted rows, the exchanges of
+Proposition~\ref{repair} and the exact partition.
+In each case the value in Table~\ref{tab:prices} is the worst
+ratio over \emph{all} selections of the indicated size.
+
+\begin{table}[ht]
+\centering
+\caption{Worst selection costs for three packet assignments.
+The first three numeric columns give $K$, truncated downward
+at six decimal places. The final column gives the sufficient
+trial count \eqref{shots} for the exact rule.}
+\label{tab:prices}
+\small
+\begin{tabular}{rrrrr}
+\toprule
+$p$ & Raw LD & With exchanges & Exact rule & Sufficient trials \\
+\midrule
+ 1 &106.105759&  5.050393&  4.781802& $38\,573\,680$\\
+ 2 & 99.675107& 99.675107& 87.959392& $4\,416\,246\,886\,243$\\
+ 3 & 93.634192& 93.634192& 87.959392& $4\,416\,246\,886\,243$\\
+ 4 & 87.959392& 87.959392& 87.959392& $4\,416\,246\,886\,243$\\
+32 & 15.290770& 15.290770& 15.290770& $4\,033\,127\,263$\\
+64 &  3.939429&  3.939429&  3.939429& $17\,768\,783$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\input{figure-price}
+
+\paragraph{Which assignments are compared.}
+The first row consists of the $128$ real background roots.
+The remaining $256$ entries all have zero slope. We deliberately
+put the two markers exactly $128$ places apart, using stable
+sorting and breaking ties in the current packet sums by label.
+The initial rule puts both markers into one packet, as shown in
+Figure~\ref{fig:rows}. The exchanges separate them, leaving one
+real background in every packet. For $p=1$ this reduces the worst
+ratio from above $106$ to below $5.06$. With a uniform random
+order of the tied entries the collision probability would be
+$1/255$, since only one of the other $255$ slots has the first
+marker's label. If the markers start separately, no exchanges
+are needed. This is a test of dependence on tie order.
+
+For $p=2$ a selection can again collect both markers. The
+exchanges alone then give no improvement. The exact rule
+additionally puts two real backgrounds into each marked packet.
+At $p=2$ or $3$ the least real count in a selection containing
+both markers becomes four. From $p=4$ on this least count is
+$p$ under all three rules. For the raw and exchanged assignments
+there are $p$ real backgrounds in every selection. The squared
+comparison in Theorem~\ref{exact} with $T=p$ shows that splitting
+the markers cannot increase that value. These observations
+explain the change of behavior in Figure~\ref{fig:price}.
+
+\paragraph{Why the norm checks cover a continuum.}
+In the examples the extra condition $C^2>4dq$ holds.
+For a subproduct of type $(r,j,t)$ in the notation of
+Section~\ref{sec:exact}, put $s=rq-j-t$. If $j=0$ the maximum
+is at one. If $j>0$ the log derivative is
+\[
+               -\frac{j}{1-x}+\frac{t}{B+x}
+                                 +\frac{s x}{C^2+x^2}.
+\]
+Its derivative is at most $-j/4+s/C^2<0$. A nonpositive
+initial value locates the maximum at $-1$. Otherwise there is
+one zero in $(-1,1)$. The program \texttt{benchmark.py}
+uses rational sign bisection to enclose that zero. On the
+enclosing interval it bounds the decreasing first factor at
+the left end, the increasing second factor at the right end,
+and the third at the end of larger absolute value. Evaluating
+the whole product at one end supplies a lower bound. Squaring
+removes the square roots. All arithmetic through the final
+outward rounding is rational.
+
+For a fixed allocation the program counts selections by the
+three numbers $p,j,t$, starting with the empty set. Adding
+a packet offers two choices, inclusion and exclusion. The
+counts at each $p$ must sum to $\binom dp$. The resulting
+maxima agree with the exact formula at all $64$ selection sizes.
+Separately, for
+\[
+ (d,q)=(5,3),(6,3),(7,4),(8,5),(9,4),\quad B=2q-1,\quad C=64,
+\]
+the program enumerates all $1\,011$ feasible packet multisets
+over these cases. They represent $170\,625$ labeled selections
+counted within these representatives. The enclosures for the
+exhaustive optima and formula intersect in every case, with
+combined width below $10^{-18}$ for the squared ratios.
+The proof of optimality is Theorem~\ref{exact}.
+
+\subsection{What these numbers mean for parallel quantum signal processing}
+
+For a complex amplitude $P$ let $R(x)=|P(x)|^2/\norm P^2$
+on the real line. This polynomial is globally nonnegative
+with norm one. After the choice of $S$ one can normalize
+the two subproducts separately, at degrees $pq$ and $(d-p)q$.
+Their squared moduli multiply to $R/K(S)^2$.
+Assume access to the density matrix $\rho$ and its block
+encoding, and suppose each normalized subproduct has a QSP
+block encoding in the model of Martyn et al.\
+\cite[Theorem~3.1]{Martyn}. Their two-thread circuit
+estimates $\operatorname{tr}(\rho^2 R(\rho))/K(S)^2$
+at query depth $2(d-p)q$. Here the two degrees
+may differ. The balanced specialization
+$p=d/2$ falls directly under \cite[Theorem~3.2]{Martyn}.
+The choice of factors and the measurement proxy are also the
+subject of the numerical study announced in \cite{MSK}.
+
+If the unscaled outcomes are independent and in $[-1,1]$,
+the bounded-variable tail estimate gives, for error $1/100$
+and failure probability at most $1/20$, the sufficient count
+\begin{equation}\label{shots}
+              \left\lceil 20\,000\log(40)\,K(S)^4\right\rceil .
+\end{equation}
+Indeed the log moment generating function of a centered
+outcome has second derivative equal to a tilted variance,
+at most one on this range. Integration and the exponential
+Markov inequality give two-sided error probability at most
+$2\exp(-N/(20\,000K(S)^4))$ after $N$ trials.
+For $\rho=I_2/2$ the synthetic observable in the example
+has value $R(1/2)/2$ between $0.499768236890$ and
+$0.499768236891$. This state provides a check with a known
+answer. The trial counts in the table are uniform in the
+state and assume exact implementation.
+
+Here reuse means retaining the classical root partition.
+The normalized products can require new phase sequences.
+The model does not retain the individual packet normalizations
+or require all $d$ packets to be implemented as separate threads.
+A bound on $K$ alone supplies no lower bound on quantum query
+complexity or on the number of trials required by other estimators.
+
+\paragraph{Reproducibility and limitations.}
+The accompanying Python programs use the standard library.
+\texttt{packets.py} takes rational root occurrences, checks packet
+sizes and verifies that every input index is used exactly once.
+It implements the exact three-site construction and the sorting
+rule with its load test. Outside these cases it can return the
+raw LD heuristic on explicit request. It does not implement the
+compactness proof, certify numerically fitted input roots or
+synthesize quantum phases. The two analytic questions left open
+by these results are a sharp second term for unrestricted high
+budgets and an effective general construction attaining the
+leading coefficient there.

@@ -2,6 +2,18 @@
 
 This is a research preprint with analytic arguments, Lean statements and executable certificates. Each form of evidence has a different scope. The author set the questions and verification priorities. OpenAI Codex assisted with derivations, writing, programming, formalization and independent checks in fresh contexts. The readers in those checks were AI reviewers working from fixed selections of sources and evidence. These were internal checks, with no claim of human peer review, external replication, hardware validation or publication priority.
 
+## Verification of the endpoint bounds and regrouping results
+
+The [endpoint paper](alignment/README.md) has separate evidence for the analytic arguments, exact arithmetic and software. The first threshold is proved asymptotically with a matching strict obstruction. The explicit failure example starts at floor degree five in the stated range. This does not give a threshold beyond which the upper argument holds. The versions of the proofs using a fixed allowance and one that varies with the effective count have different lower errors.
+
+- The [Lean project](alignment/lean/README.md) checks 208 theorems and 56 definitions across 23 modules, using only the three standard principles named there. This includes pointwise loss estimates and the simultaneous rounding step. The reader checks every dependency and rejects a false envelope value. The threshold, analytic minimax theorems and Python code remain outside Lean.
+- The [small tests](alignment/small/README.md) price 8,400 partitions exactly. The selector proves 60 minima. Its subset lower certificate is distinct from a cost interval. The [two-probe comparison](alignment/comparison/README.md) preserves the earlier inputs, computes continuous intervals and cross-checks them by rational two-point bounds. The better allocation misses all fourteen exact minima by less than $2\cdot 10^{-7}$ in relative amplitude.
+- The [deficit rule](alignment/algorithm/guide.md) handles binary multiplicities. The [rounding examples](alignment/moment/README.md) include one degree above $10^{14}$. The latter example has special geometry allowing an additional direct check of its norms. A small certificate on these examples does not imply a small one on every input.
+- The [finite-site](finite/README.md) algorithm can miss a particular optimum. Its guarantee is a worst-case one. The [endpoint conditions](terminal/README.md) are necessary for saturation. The [ordered common-root study](weighted/README.md) includes counterexamples to extending its formula without the ordering or at degree two.
+- The [regrouping study](orders/README.md) proves finite inequalities in Lean and uses an analytic compactness argument for general root lists. [Distant roots](reuse/README.md) vary the effective budget. The [exact regrouping software](regroup/README.md) uses squared units and states which grouping objectives it certifies.
+
+Each of these seven papers includes a PDF, deterministic source archive and replay instructions. Separate AI review passes challenged the arguments and finite computations. The manuscripts have not been peer reviewed.
+
 ## Mathematical scope
 
 Read [the statement comparison](PRIOR.md) before interpreting the [paper](paper/tradeoffs.pdf). The unpublished note gave the two-site lower example and a moment-rounding argument. The companion paper has the same exact benchmark, an exchange bound, fixed-type results and complexity results. Two further companion preprints study endpoint corrections, including the polylogarithmic factor at fixed width. A fourth paper studies angular counts and exact Chebyshev filters. A fifth addresses stability, perturbations and concentration. These papers are part of the same project.

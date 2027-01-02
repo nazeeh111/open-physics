@@ -1,0 +1,139 @@
+\section{A change of one copy and the finite checks}
+\label{sec:checks}
+
+We give two individual examples at width three. The
+existing three-site algorithm of \cite{Triangles} finds and
+certifies optimal equal-degree allocations using a search
+and at most six norm evaluations for its final certificate.
+Here a single site has multiplicity one. This permits a
+direct check by two neighboring counts and lets us display
+the change in cost when one copy moves.
+
+The inputs use rational approximations to the three-site
+calibration with $m=3\sqrt q$, $c=1$ and $N=3q-m-1$.
+The multiplier in $m$ differs from the one in
+Section~\ref{sec:three-lower}. The following numbers
+specify the sites exactly. All verification uses these
+rational inputs, independently of the calibration equations.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+ & $q=10^4$ & $q=10^8$\\
+\midrule
+$10^{20}r_0$ & $143303070385123751$ & $1392964274143418$\\
+$10^{20}z_0$ & $658455567539989978$ & $6395620723531364$\\
+$10^{20}A$   & $51656835610881230292$ & $50027957291398389458$\\
+$m$ & $300$ & $30\,000$\\
+$N$ & $29\,699$ & $299\,969\,999$\\
+\midrule
+Optimal $u$ & $100$ & $9\,999$\\
+$\log K_3(P)$ & $5.28118835$ & $9.68125650$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here $P(x)=(x-r_0)^m(x-z_0)(x-A)^N$ on $[0,1]$,
+$u$ is the number of copies at $r_0$ in the factor with
+the unique marker $z_0$, and the last row is rounded.
+The optimal values of $u$ differ from $m/3$ by zero and
+minus one, respectively. Figure~\ref{fig:integer} gives the
+costs of nearby allocations.
+
+\input{figure-peaks}
+
+\subsection{Why just two neighbors certify the optimum}
+For $b=0,1$ put
+\[
+          L_b(v)=\log\norm{(x-r_0)^v(x-z_0)^b(x-A)^{q-v-b}} .
+\]
+This is convex in the count $v$, as a supremum of affine
+functions obtained by testing off the three sites. Omitting
+finitely many test points does not change the supremum.
+For fixed $u$ the other two counts can therefore be taken
+to be the floor and ceiling of $(m-u)/2$. As a function
+of the remaining total $m-u$, their minimum sum of logs
+has successive differences equal to those of $L_0$,
+each repeated twice. It is convex on the integer grid.
+Adding $L_1(u)$ preserves convexity, so a strict comparison
+of an interior $u$ with its two neighbors suffices to prove
+its optimality, even at degree $300$ million.
+
+For each column the log derivative is a sum of terms
+$v_j/(x-z_j)$ with real $z_j$ and positive counts $v_j$.
+It decreases strictly in every gap. The two endpoints and
+the unique stationary point in each internal gap suffice.
+The program \texttt{certificate.py} uses 128 rational
+bisections for each such stationary point. The least and
+greatest distances to each site on the resulting interval
+give lower and upper log values. To evaluate logs it first
+uses powers of two to reduce the distance to $1\le x\le2$,
+then sums 48 terms of
+\[
+     \log x=2\sum_{j\ge0}\frac{y^{2j+1}}{2j+1},
+                    \qquad y=\frac{x-1}{x+1}.
+\]
+The omitted tail is at most $3y^{97}$ since $0\le y\le1/3$.
+The program rounds each retained term down on a fixed
+integer grid and includes one grid unit per term in the
+upper bound. The recorded intervals for the two log costs
+have width $10^{-10}$. Each example uses twelve column
+norms for the full set of comparisons and plotted values.
+
+\subsection{A case where the three rules miss the optimum}
+The short list in Section~\ref{sec:three-upper} guarantees
+an upper bound. Its best cost can exceed the input's
+individual optimum even at clearance one.
+For $k=2$, take loads $(16,16)$ and multiplicities
+$(13,10,9)$ on $[-1,1]$. Specify the three sites by
+$(\Re z,(\Im z)^2)$ in this order,
+\[
+          (1,144/13),\qquad (1,24),\qquad (-1,5184/1105).
+\]
+Every squared height exceeds four. Each log distance has
+positive second derivative on the interval, since the
+squared horizontal distance is at most four. Thus every
+subproduct attains its norm at an endpoint.
+The squared moduli at $1$ divided by those at $-1$ for
+the individual linear factors are powers of $7/6$ with
+respective exponents $-2,-1,4$.
+
+The full exponent is zero. For first-column counts $u$
+the cost of the split is therefore
+$(7/6)^{|-2u_1-u_2+4u_3|/2}$, by taking the better
+endpoint of each factor. Counts $(4,8,4)$ and $(9,2,5)$
+give cost one, necessarily optimal. The three rules give
+only two distinct first columns, $(6,5,5)$ and $(7,4,5)$.
+Their best cost is $7/6$. This calculation also shows why
+the list is distinct from an exact optimization certificate.
+
+\subsection{Other checks}
+The ancillary program \texttt{clearance.py} checks the
+closed form \eqref{eq:grid} against all residue subsets
+through width fourteen and tests the finite assignment
+and lower-count inequalities on rational grids.
+The program \texttt{checks.py} enumerates every count matrix
+for each of four prescribed ordered load vectors. Copies at
+one site are interchangeable. The sites are $0,1,2\mathrm i$
+on $[0,1]$. For example, at multiplicities $(4,7,3)$ and
+loads $(5,5,4)$ there are 125 matrices. We do not repeat
+the tests for permutations of the loads, since relabeling
+preserves every norm product. The four totals are
+364, 1,165, 125 and 25, giving 1,679 tests.
+For one factor with multiplicities $a,b,c$ the squared
+modulus is
+\[
+                 x^{2a}(1-x)^{2b}(4+x^2)^c.
+\]
+In these examples $c\le3$. When $a+b>0$, the derivative
+of the log derivative of the modulus is at most
+$-a-b+c/4<0$ in the open interval, so the same bisection
+method applies. The other case is monotone. Thus these
+examples test continuous norms also for a nonreal site.
+The program \texttt{assign.py} lists the assignments of
+Section~\ref{sec:three-upper} and verifies that the two
+certified optima of Figure~\ref{fig:integer} occur on the
+respective lists. It also checks the clearance-one example.
+The checks illustrate individual calculations. The upper
+bounds for arbitrary inputs follow from the proofs above
+and the two appendices.

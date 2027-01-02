@@ -1,0 +1,137 @@
+\section{Certifying every binary cut}\label{pkt:software}
+
+Return to the continuous norms on $I$. Given \emph{one}
+assignment, let $W_i=|P_i|^2$ and
+\[
+    B_p=\max_{x,y\in I}\ \max_{|S|=p}
+              \prod_{i\in S}W_i(x)\prod_{i\notin S}W_i(y).
+\]
+Then $K_p^2=B_p/B_0$. Here $B_0=\|P\|^2$.
+The two maxima commute, so we may choose the subset after the
+test points. This removes the cost of enumerating subsets.
+
+\begin{theorem}\label{thm:cover}
+Let the interval endpoints and the coefficients of every
+quadratic $|x-z|^2$ be rational. Given $0<\delta\le1$ rational,
+there is a rational certificate of simultaneous enclosures
+$1\le l_p\le K_p^2\le u_p\le(1+\delta)l_p$,
+$1\le p\le\lfloor d/2\rfloor$. For a fixed assignment the
+construction needs $O_{\mathcal P,I}(\delta^{-1})$ rectangles
+as $\delta$ decreases to zero. This counts cells, with a constant
+depending on the input, and treats integer arithmetic separately.
+\end{theorem}
+
+\subsection{Sorting versus dynamic programming}
+
+For nonnegative values $a_i,b_i$ at two points, sort the ratios
+$a_i/b_i$ in decreasing order by cross multiplication. Positive
+numerators with zero denominator come first. A simultaneous zero
+annihilates every product. Otherwise taking the first $p$
+numerators and the remaining denominators is optimal by exchange,
+as in Section~\ref{sec:two-algorithm}. Prefix and suffix products
+give all cardinalities with one sort. A separate checker uses
+an integer recursion after clearing common denominators.
+If $V_j$ is the best product with $j$ first-point choices,
+incorporate packet $i$ by updating $V_j$ to
+$\max(b_iV_j,a_iV_{j-1})$ in decreasing $j$, taking
+$V_{-1}=0$. Start with $V_0=1$ and zeros elsewhere.
+The two terms cover the two possible choices for packet $i$.
+
+\subsection{A geometric bound on a cell}
+
+On a subinterval put $t\in[0,1]$ and orient each packet separately
+so that $W_i(0)\ge W_i(1)$ in this local coordinate. Write
+$W_i(t)=\sum_{j=0}^m b_j\binom mj t^j(1-t)^{m-j}$, $m=2q$, and set
+\[
+      M=\max_j b_j,\qquad
+      \Delta=\min_{1\le j\le m}\frac{m(M-b_j)}j,\qquad
+      E=\frac{M^2}{M+\Delta}.
+\]
+We have $M>0$ since $W_i$ is nonzero, and
+$0\le\Delta\le M-W_i(1)\le M$ by the term $j=m$.
+The Bernstein basis is nonnegative and reproduces affine functions,
+so
+\[
+ W_i(t)\le M-\Delta t
+             \le \frac{M^2}{M+\Delta t}
+             \le M^{1-t}E^t .
+\]
+The middle step uses $(M-u)(M+u)\le M^2$. The last compares
+weighted harmonic and geometric means. Restore the physical left
+and right endpoints for each packet, using $M,E$ as upper values.
+The log of the resulting product bound is affine in each test
+coordinate. Its maximum occurs at a corner of the rectangle.
+All packets using the same variable share the same physical
+endpoint at each corner, even if their local orientations differ.
+Thus at most four sorts per rectangle bound all $p$.
+
+For fixed inputs the excess of either endpoint bound is $O(\ell^2)$
+on cells of length $\ell$, including cells near zeros. Indeed set
+$u=W_i(0)-W_i(1)$. Taylor expansion in the local coordinate gives
+$b_j=W_i(0)-(j/m)u+O(\ell^2)$ uniformly in $j$, because the degree
+is fixed and basis conversion is linear. Hence
+$a=M-W_i(0)=O(\ell^2)$ and $\Delta=u+O(\ell^2)$.
+Using $\|P_i'\|$ in the original coordinate,
+$u\le2\|P_i'\|\ell\sqrt M$. Since $a\le M$ and $\Delta\le a+u$,
+\[
+ 0\le E-(M-\Delta)=\frac{\Delta^2}{M+\Delta}
+                \le 2a+8\|P_i'\|^2\ell^2 .
+\]
+This proves the uniform absolute estimate without dividing
+by a lower bound for the packet modulus.
+
+\subsection{Subdivision and independent verification}
+
+Round $E/M\ge1/2$ upward on a grid of step $1/L$ with $L$
+a power of two greater than $1024d/\delta$. This increases
+a corner product by at most $(1+2/L)^d<1+\delta/128$.
+Evaluate the true corners as well. Bisect a longest side when
+any cardinality bound exceeds $1+\delta/4$ times its best true
+sample so far. First treat $B_0$ in one dimension.
+A positive sample exists among $n+1$ distinct points, and taking
+$x=y$ there gives a positive sample for every numerator.
+
+For fixed data each unrounded corner product has absolute excess
+$O(\ell^2)$ by the preceding estimate and boundedness of all
+other factors, where $\ell$ is the longest side. Thus for a
+sufficiently small input-dependent $c>0$ every cell of side
+at most $c\sqrt\delta$ passes, including after grid rounding.
+Longest-side bisection of a square gives $O(\delta^{-1})$
+cells to this resolution. The one-dimensional cover requires
+$O(\delta^{-1/2})$ cells. Dividing lower bounds by upper bounds
+and conversely costs at most $(1+\delta/4)^2$ in relative width.
+Intersect with $[1,\infty)$ and round the endpoints outwards
+by at most $\delta/100$, retaining the lower floor of one. The
+width factor is at most
+\[
+     \frac{(1+\delta/4)^2+\delta/100}{1-\delta/100}\le1+\delta .
+\]
+This proves Theorem~\ref{thm:cover}. The implementation returns
+no certificate if its cell or depth budget is exhausted.
+
+A certificate stores the two bisection trees, true sample points
+and choices, and the claimed intervals. The checker verifies both
+covers and recomputes Bernstein data from ordinary powers. Given
+a denominator sample $D_-$ and cover bound $D_+$, and a numerator
+sample $N_p$, it checks
+\[
+  1\le l_p\le\max(1,N_p/D_+)\le u_p\le(1+\delta)l_p .
+\]
+It also checks every numerator corner bound against $u_p D_-$
+using the recursion. When supplied with the original root list it
+checks equality of the multisets of quadratic factors, so a changed
+assignment must represent exactly the same squared response.
+
+\input{covers}
+
+\paragraph{\emph{Monotone packets.}}
+If every $W_i$ is monotone and at least $\lfloor d/2\rfloor$
+packets are available in each direction, one can restrict the
+test of the \emph{smaller} side to endpoints. For $x\ge y$,
+exchange a selected decreasing packet for an unselected increasing
+one. The product cannot decrease, even at zeros. Continue until
+the selected product is increasing, then move $x$ to the right
+endpoint. Reflect for $x\le y$. The implementation recognizes
+this case when every packet has all root projections weakly to
+one side of $I$, with the requisite counts. A single
+one-dimensional cover then serves both orientations.
