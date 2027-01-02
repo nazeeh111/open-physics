@@ -256,7 +256,10 @@ def stages(i, entry, *, original=False, previous_plan=False, single_step=False, 
         if 0 < i < 992 and stage == 0 and not original:
             from block_join import FRESH
             from triangle_rows import SELECTED
-            if i in SELECTED:
+            from packed_rows import ASSIGNED
+            if i in ASSIGNED:
+                from packed_rows import steps
+            elif i in SELECTED:
                 from triangle_rows import steps
             elif i in FRESH:
                 from block_join import steps
@@ -510,6 +513,13 @@ def main():
             if config.get("triangle"):
                 for n in ("JetReflection","JetTriangle"):
                     sector_replay.build(n,(HERE/"CQC"/(n+".lean")).read_text(),out,lib)
+    if config.get("word"):
+        import packed_rows
+        require(config.get("assembly") and config.get("triangle") and
+                not config.get("series") and set(config["addresses"])<=packed_rows.ASSIGNED,
+                "unexpected packed matrix job")
+        for m in packed_rows.LANES+packed_rows.EXTRA:
+            sector_replay.build(m,(HERE/"CQC"/(m+".lean")).read_text(),out,lib)
     if config.get("series"):
         from tail_checkpoints import install
         install(out,lib)

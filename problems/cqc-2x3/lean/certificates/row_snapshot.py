@@ -64,7 +64,7 @@ def inspect(archive=None):
         for imp in re.findall(r"^import CQC\.(\w+)$", body, re.M):
             check(imp in {"RowIntervals", "RowParts", "ActiveMatrix", "SplitBlocks", "ParsedDisk", "ReadChunks",
                           "SeriesCheckpoint", "SingleTail", "ContactCheckpoint", "ProbeSplit", "MovingKeys", "TailPlan",
-                          "FastTrials","GainCheckpoint","ContactPath","Visit","BlockAssembly","LaneMotion","JetTriangle","LaneCost"} or imp in entries, imp)
+                          "FastTrials","GainCheckpoint","ContactPath","Visit","BlockAssembly","LaneMotion","JetTriangle","LaneCost","LaneEntry","SchurPass"} or imp in entries, imp)
         if m[3] or m[1] == "RowDone":
             continue
         side = m[1][5:]
@@ -142,6 +142,11 @@ def readers(data,names):
     """Optional reading lemmas required by the selected numerical proofs."""
     docs=[data["proofs"][n]["source"] for n in names]
     direct={n for text in docs for n in re.findall(r"^import CQC\.(\w+)$",text,re.M)}
+    if "SchurPass" in direct:
+        direct.update(["BlockAssembly","SignedPairs","PairBox","PairPivots"])
+    if "LaneEntry" in direct:
+        direct.update(["JetTriangle","MovingKeys","LaneDigits","LaneProduct","LaneSigns","LaneSizes",
+                       "LaneArithmetic","LaneJet","SparseWeight","ScaledAtom","LaneShortcut","LaneSum"])
     if "LaneCost" in direct:
         direct.update(["GainCheckpoint","ContactCheckpoint","LaneDigits","LaneProduct","LaneSigns",
                        "LaneArithmetic","LaneSizes","LaneJet"])
@@ -172,7 +177,9 @@ def readers(data,names):
     return [m for m in ("ParsedDisk","ReadChunks","SeriesCheckpoint","SingleTail","ContactCheckpoint","ProbeSplit",
                          "MovingCheckpoint","MovingKeys","GainCheckpoint","ContactPath","TailPlan","HorizontalDyadic",
                          "HorizontalSigns","HorizontalRoll","HorizontalProbe","FastTrials","Visit","BlockAttachment","BlockAssembly",
-                         "LaneDigits","LaneProduct","LaneSigns","LaneSizes","LaneArithmetic","LaneJet","LaneMotion","LaneCost","JetReflection","JetTriangle")
+                         "LaneDigits","LaneProduct","LaneSigns","LaneSizes","LaneArithmetic","LaneJet","LaneMotion","LaneCost","JetReflection","JetTriangle",
+                         "SparseWeight","ScaledAtom","LaneShortcut","LaneSum","LaneEntry",
+                         "SignedPairs","PairBox","PairPivots","SchurPass")
             if m in direct]
 
 
