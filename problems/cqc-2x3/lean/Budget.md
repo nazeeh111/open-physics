@@ -10,6 +10,8 @@ $$
 
 for all compatible qubit–qutrit states and locally mutually unbiased rank-one projective bases. The entangled example on [page 7](../paper/selection.pdf#page=7) has rank three, three zero eigenvalues and a gap strictly between 0.136826424467 and 0.136826424468 bits.
 
+The [later thirteen tests](Lower.md) use the 734-row proof. They illustrate how to count each shared rectangle just once. The same argument determines the 48 maximal pairs for the complete catalogue.
+
 ## The eleven maximal pairs
 
 Let $x$ be the smaller absolute mean and $z$ the larger. A row applies if **both** limits in that row hold. Equality at a limit is allowed. The last column gives the minimum number of rectangles from the original 1,753 needed in addition to the analytic triangle $z\le 1/5$.

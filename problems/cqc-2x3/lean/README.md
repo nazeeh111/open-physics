@@ -6,6 +6,8 @@ The [fixed-data proof](Preparation.md) starts from two complete measurement tabl
 
 The [matrix reflection proof](Triangle.md) reduces 98 expensive entries to 29 at each leaf of a bounded comparison. The [full matrix decision at 560](https://github.com/nazeeh111/open-physics/actions/runs/53217064412/job/164798825141) uses this method. A row needs a separate disk proof before it can join a selection.
 
+The [least joint cost](Lower.md) of the thirteen simultaneous tests in the 734-row proof is exactly 585 rectangles. The full 1,753-rectangle region has 48 maximal ordered pairs. All eight geometry modules were checked again by kernel replay.
+
 The [optimal selection proofs](Budget.md) give the exact number of rectangles required for any purity disk in the original cover with its central triangle. They also identify the eleven maximal pairs of bias cutoffs for the fixed 599-row region and a [shorter sufficient hypothesis](certificates/CQC/ReducedTable.lean) for the full physical inequality.
 
 The [purity theorem](Reach.md) proves the inequality with an extra term $10^{-10}I_Q I_R$ bits for every choice of complementary bases when $\operatorname{Tr}(\rho_A^2)\le38401/64000$. The [Lean statement](certificates/extended/CQC/ExpandedRelease.lean) requires no numerical premise. The [six-page paper](../paper/reach.pdf) explains the 734 rectangles and works out an entangled rank-two state with qubit purity $3/5$. Earlier proofs cover [599](Selection.md) and [327](CheckedRows.md) rectangles.

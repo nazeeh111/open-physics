@@ -10,6 +10,8 @@ $$
 
 Entropies are in bits. It applies to positive semidefinite states of trace one under the purity and basis conditions. There is no inverse of the state or full-rank assumption. Even when the purity test fails, the two absolute biases of Alice's outcomes may lie in the larger verified region. The exact endpoint concerns coverage by this particular list and the small triangle. It gives no violation at higher purity.
 
+The [thirteen sharp tests](Lower.md) use the two measured qubit probabilities directly. One shared set of 585 rectangles is both necessary and sufficient for all thirteen, when using this list and the central triangle.
+
 ## What Lean checks
 
 The [selection](certificates/extended/radial.json) fixes 734 out of 1,753 addresses. Each included address has **both** numerical decisions, one for the matrix and one for the disk. The 734 include all of the [previous 599](Radial.md).
