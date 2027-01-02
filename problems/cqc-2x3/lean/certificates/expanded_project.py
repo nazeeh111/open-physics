@@ -24,6 +24,17 @@ MAXIMUM=8512016523546276
 HELPERS=["RadialOptimal","RadialLimit","RadialClosure"]
 PAIR="ExpandedRows"
 FINAL="ExpandedRelease"
+PRODUCT="extended_product"
+
+
+def use_current():
+    """Select the advancing proof table without modifying the frozen 734 release."""
+    global FOLDER,NS,PAIR,FINAL,PRODUCT
+    FOLDER=HERE/"current"
+    PAIR="CurrentRows"
+    NS=base.ledger.NS+"."+PAIR
+    FINAL="CurrentRelease"
+    PRODUCT="current_product"
 
 
 def parameters(rows,ids):
@@ -87,7 +98,7 @@ theorem exposed : PrivateCorner {i} := by
     rw [limit.1]
     simpa only [Nat.cast_ofNat] using hr"""
     reports+=["sharp","classification","all_bases"]
-    return f"""import CQC.ExpandedRows
+    return f"""import CQC.{PAIR}
 import CQC.RadialClosure
 
 /-!
@@ -143,7 +154,7 @@ open scoped Matrix ComplexOrder
 set_option maxRecDepth 131072
 set_option maxHeartbeats 12000000
 
-theorem extended_product
+theorem {PRODUCT}
     {{QA RA : Matrix.unitaryGroup (Fin 2) ℂ}}
     {{QB RB : Matrix.unitaryGroup (Fin 3) ℂ}}
     {{M : Matrix (Fin 2 × Fin 3) (Fin 2 × Fin 3) ℂ}}
@@ -155,12 +166,12 @@ theorem extended_product
       1/10000000000 * (measured (bornTable ⟨QA,QB⟩ M)*measured (bornTable ⟨RA,RB⟩ M)) ≤
       spectral (redA_psd hm) + spectral (redB_psd hm) - spectral hm := by
   have hp := paired_frames ha hb
-  exact measured_product hm (Concrete.Radial.product Concrete.ExpandedRows.checked hp ⟨hm,ht⟩
-    (Concrete.ExpandedRows.all_bases hp ⟨hm,ht⟩ hq))
+  exact measured_product hm (Concrete.Radial.product Concrete.{PAIR}.checked hp ⟨hm,ht⟩
+    (Concrete.{PAIR}.all_bases hp ⟨hm,ht⟩ hq))
 
 end CQC.Cover.Support
 """+ "".join(f"#print axioms {NS}.{name}\n" for name in reports)+ \
-        "#print axioms CQC.Cover.Support.extended_product\n"
+        f"#print axioms CQC.Cover.Support.{PRODUCT}\n"
 
 
 def make(rows,ids,dest):
@@ -177,7 +188,8 @@ def make(rows,ids,dest):
 def selected():
     packet,data,add,files,caches=base.selected(FOLDER)
     require(set(packet["ids"])==set(data["earlier"])|set(data["pairs"]),"all completed addresses")
-    prior=json.loads((HERE/"radial.json").read_bytes())
+    previous=HERE if FOLDER==HERE/"extended" else HERE/"extended"
+    prior=json.loads((previous/"radial.json").read_bytes())
     require(set(prior["ids"])<=set(packet["ids"]),"previous coverage lost")
     for name,body in [(PAIR,aggregate(packet["ids"])),(FINAL,endpoint(packet))]:
         f=FOLDER/"CQC"/(name+".lean")
@@ -211,7 +223,7 @@ def prepare(dest):
     require(set(files)<=set(record) and set(helpers(data,files))<=set(record),"dependency closure")
     base.ledger.write(dest/"expanded-source.sha256","".join(
         h+"  CQC/"+n+".lean\n" for n,h in sorted(record.items())))
-    print("Prepared",len(record),"modules. Build CQC.ExpandedRelease with Lake.")
+    print("Prepared",len(record),f"modules. Build CQC.{FINAL} with Lake.")
 
 
 def join(temp,pin):
@@ -231,7 +243,12 @@ def join(temp,pin):
     first=[m for m in heads if m=="SingleTail"]
     rest=[m for m in heads if m!="SingleTail"]
     require(len(set(first+rest))==len(heads) and set(first+rest)==set(heads),"helper coverage")
-    for group in [first,rest]:
+    # For the growing selection, isolate every reader. This lets us
+    # replay definitions that two unrelated readers generate independently
+    # without treating a repeated declaration as an implicit success.
+    groups=[[m] for m in heads] if PAIR=="CurrentRows" else [first,rest]
+    require(sorted(n for group in groups for n in group)==sorted(heads),"missing replay")
+    for group in groups:
         if group:
             base.imports.audit(work,lib,group)
     for n in HELPERS:
@@ -247,11 +264,14 @@ def join(temp,pin):
 
 if __name__=="__main__":
     ap=argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--current",action="store_true",help="Use current/ and the distinct CurrentRelease target")
     q=ap.add_mutually_exclusive_group(required=True)
     q.add_argument("--prepare",type=Path)
     q.add_argument("--check",action="store_true")
     q.add_argument("--join",nargs=2,metavar=("TEMP","RADIAL_LIBRARY"))
     args=ap.parse_args()
+    if args.current:
+        use_current()
     if args.prepare:
         prepare(args.prepare.resolve())
     elif args.join:
