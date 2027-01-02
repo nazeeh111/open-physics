@@ -126,6 +126,7 @@ A useful test must say which inputs or measurements it covers. These companion p
 
 | Question | Answer | Paper |
 |---|---|---|
+| Does entanglement across many outputs imply transmission? | No. At one quarter total error the capacity is zero, yet a noisy W state remains a fixed distance from mixtures of products on groups of sublinear size. The proof locates the sharp noise threshold for this input. | [Collective spins](fluctuations/README.md) · [PDF](fluctuations/main.pdf) |
 | Can most random stabilizer codes transmit at the proposed noise? | At 60,000 sites encoding 9,000 qubits, all but at most a $2^{-10}$ fraction of check spaces allow 8,192 equal receiver marginals. The paper also gives finite-length expansions for stabilizer transmission to either output in specified noise ranges. | [Random codes](random/README.md) · [PDF](random/main.pdf) |
 | Can a single symmetric codeword prevent reliable transmission? | Yes. At the proposed noise it limits Bell fidelity to below $0.915332$ at every length from two onward. The second vector and recovery may be arbitrary. | [One codeword](letters/README.md) · [PDF](letters/main.pdf) |
 | Which observables approximate a reliable decoder? | With exponentially small Bell error, every sublinear Pauli degree captures exponentially little of a decoded traceless unitary in the norm weighted by the receiver state. | [Pauli degree](modular/README.md) · [PDF](modular/main.pdf) |
