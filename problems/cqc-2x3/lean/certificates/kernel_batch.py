@@ -385,7 +385,7 @@ def ready_groups(stream, row_pairs):
         yield [pending]
 
 
-def run_one(root, dest, i, entry, trace, timeout, subset="MD", previous=None, row_pairs=False):
+def run_one(root, dest, i, entry, trace, timeout, subset="MD", previous=None, row_pairs=False, width=1):
     env = dict(os.environ, LEAN_NUM_THREADS="1", LEAN_PATH=os.pathsep.join([str(dest), str(root)]))
     def prove(n, body):
         file = dest/"CQC"/(n+".lean")
@@ -427,6 +427,15 @@ def run_one(root, dest, i, entry, trace, timeout, subset="MD", previous=None, ro
             trace.write(line+"\n")
             trace.flush()
         return True
+
+    if width!=1:
+        import mixed_disk
+        import disk_schedule
+        require(subset=="D" and not row_pairs and not previous and i in mixed_disk.COALESCED,
+                "only fresh compact disks can use parallel imports")
+        # Consume the same public generator. No decision is replaced or dropped.
+        source=((n,s) for j,n,s in stages(i,entry,single_step=True) if j==1)
+        return disk_schedule.run(i,source,prove,width,limits,END)
 
     failed=set()
     for group in ready_groups(stages(i, entry, single_step=True),row_pairs):
@@ -515,6 +524,9 @@ def main():
     require(0 <= args.index < len(schedule), "job number")
     group = schedule[args.index]
     require(1 <= config["parallel"] <= 3, "concurrency")
+    width=config.get("width",1)
+    require(type(width) is int and (width==1 or
+            (width in (2,3) and config["parallel"]==1 and config.get("prices"))),"disk workers")
     only = config.get("only", {})
     require(all(int(i) in config["addresses"] and v in ("M", "D") for i, v in only.items()),
             "side selection")
@@ -574,7 +586,7 @@ def main():
             work = {executor.submit(run_one, lib, out, i, rows[i], trace, 4200,
                                     only.get(str(i), "MD"), previous,
                                     config.get("assembly",False) and not config.get("triangle")
-                                    and config["parallel"]==1):i for i in group}
+                                    and config["parallel"]==1,width):i for i in group}
             for f in as_completed(work):
                 if not f.result():
                     failed.append(work[f])
