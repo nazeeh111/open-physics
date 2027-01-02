@@ -20,7 +20,7 @@ EXTRA=["SparseWeight","ScaledAtom","LaneShortcut","LaneSum","LaneEntry",
        "SignedPairs","PairBox","PairPivots","SchurPass"]
 LANES=["MovingCheckpoint","MovingKeys","LaneDigits","LaneProduct","LaneSigns",
        "LaneSizes","LaneArithmetic","LaneJet"]
-BATCHES=("wordpilot","matrixfast")
+BATCHES=("wordpilot","matrixfast","wordc")
 ASSIGNED=frozenset(i for tag in BATCHES
     for i in json.loads((HERE/"batches"/(tag+".json")).read_bytes())["addresses"])
 
