@@ -33,7 +33,7 @@ def addresses(tag):
 # These blocks run two independent addresses per host. Shorter reductions
 # bound peak memory and retain all original terms and path arguments.
 COMPACT=addresses("medorder")|addresses("higher")
-COALESCED=addresses("prices")|addresses("quarter")|addresses("taillower")|addresses("siblings")|addresses("tailmiddle")|addresses("quarterb")|addresses("taillarge")
+COALESCED=addresses("prices")|addresses("quarter")|addresses("taillower")|addresses("siblings")|addresses("tailmiddle")|addresses("quarterb")|addresses("taillarge")|addresses("quarterc")
 PACKED=addresses("packed")|COALESCED
 MIXED=frozenset([997,1191])|addresses("loworder")|COMPACT|PACKED
 
