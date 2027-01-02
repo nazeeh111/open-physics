@@ -14,7 +14,11 @@ import mixed_disk as m
 
 def test(i,entry):
     original=list(m.individual(i,entry))
-    groups=list(compact(i,original))
+    groups=list(compact(i,original,limit=42 if i in m.CLUSTERS else 14))
+    if i in m.CLUSTERS:
+        from disk_schedule import plan
+        plan(i,groups)
+        require(groups==list(m.generate(i,entry)),"production schedule")
     require(1<len(groups)<len(original),"ineffective grouping")
     def bodies(items):
         return "".join(decompose(s)[1] for n,s in items)
@@ -45,6 +49,9 @@ if __name__=="__main__":
     pairs=tf.decoded()
     ids=json.load(open(HERE/"batches/prices.json"))["addresses"]
     require(ids==[560,587],"fixed data")
+    if sys.argv[1:]==["--cluster"]:
+        ids=json.loads((HERE/"batches/cluster.json").read_bytes())["addresses"]
+        require(ids==[611,856],"fixed disk examples")
     for i in ids:
         tag,ds=pairs[i]
         label="r"+tag

@@ -544,7 +544,7 @@ def main():
     require(1 <= config["parallel"] <= 3, "concurrency")
     width=config.get("width",1)
     require(type(width) is int and (width==1 or
-            (width in (2,3) and config["parallel"]==1 and config.get("prices"))),"disk workers")
+            (width in (2,3,4) and config["parallel"]==1 and config.get("prices"))),"disk workers")
     only = config.get("only", {})
     require(all(int(i) in config["addresses"] and v in ("M", "D") for i, v in only.items()),
             "side selection")

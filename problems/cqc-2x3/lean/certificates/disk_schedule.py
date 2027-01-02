@@ -45,7 +45,7 @@ def plan(i,items):
 
 def run(i,items,prove,width,limits,end):
     """Give imports time to finish. Stop after a rejection or the time limit."""
-    require(type(width) is int and 1<=width<=3,"workers")
+    require(type(width) is int and 1<=width<=4,"workers")
     nodes,edges,children,priority=plan(i,items)
     def exclusive(n):
         return "Part" not in n or re.fullmatch(r"ProofDisk\d{4}Part4\d{4}",n) is not None
@@ -53,6 +53,7 @@ def run(i,items,prove,width,limits,end):
     todo=[(priority[n],n) for n in nodes if not edges[n]]
     heapq.heapify(todo)
     width=min(width,os.cpu_count() or 1)
+    print("WORKERS",width,"available MiB",limits(),flush=True)
     completed=set()
     active={}
     errors=[]
@@ -66,7 +67,7 @@ def run(i,items,prove,width,limits,end):
                 n=todo[0][1]
                 if active:
                     available=limits()
-                    if not available or available[1]<6500 or exclusive(n) or any(
+                    if not available or available[1]<(7600 if len(active)>=3 else 6500) or exclusive(n) or any(
                             exclusive(m) for m in active.values()):
                         break
                 heapq.heappop(todo)

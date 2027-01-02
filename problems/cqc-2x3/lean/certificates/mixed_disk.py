@@ -33,7 +33,8 @@ def addresses(tag):
 # These blocks run two independent addresses per host. Shorter reductions
 # bound peak memory and retain all original terms and path arguments.
 COMPACT=addresses("medorder")|addresses("higher")
-COALESCED=addresses("prices")|addresses("quarter")|addresses("taillower")|addresses("siblings")|addresses("tailmiddle")|addresses("quarterb")|addresses("taillarge")|addresses("quarterc")
+CLUSTERS=addresses("cluster")
+COALESCED=addresses("prices")|addresses("quarter")|addresses("taillower")|addresses("siblings")|addresses("tailmiddle")|addresses("quarterb")|addresses("taillarge")|addresses("quarterc")|CLUSTERS
 PACKED=addresses("packed")|COALESCED
 MIXED=frozenset([997,1191])|addresses("loworder")|COMPACT|PACKED
 
@@ -202,7 +203,7 @@ theorem also (ok : Probe.check {rule} frame interval = true) :
 def generate(i,entry):
     if i in COALESCED:
         from compact_disk import compact
-        yield from compact(i,individual(i,entry))
+        yield from compact(i,individual(i,entry),limit=42 if i in CLUSTERS else 14)
     else:
         yield from individual(i,entry)
 

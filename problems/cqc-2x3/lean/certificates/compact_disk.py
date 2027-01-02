@@ -37,7 +37,7 @@ def allowance(s):
 
 
 def compact(i,files,limit=14):
-    require(type(limit) is int and 7<=limit<=24,"limit")
+    require(type(limit) is int and 7<=limit<=42,"limit")
     root=f"ProofDisk{i:04d}"
     original=list(files)
     require(original and original[-1][0]==root,"missing endpoint")
