@@ -40,7 +40,23 @@ The first two check the [original score](investigations/gaussian/README.md) at n
 
 For the separate [cubic flux estimate](investigations/cubic/README.md) use the three scripts in that folder. The [exterior estimate](investigations/gaussian/outside.pdf) uses the heavy-label score with the cost of a single exterior included.
 
+## Independent placement in each observation ball
+
+The [local comparison](investigations/patchfields/README.md) uses the graded reference with the exact volume correction. Compare both reconstructions of the list of vectors and the radial calculation with their own transcripts. The radial calculation uses NumPy with bounded signed integer arithmetic.
+
+~~~sh
+python3 -B investigations/patchfields/verify.py 12 investigations/patchfields/fields12.xz
+python3 -I -B investigations/patchfields/independent.py 12 investigations/patchfields/fields12.xz
+./run investigations/roundwindow/radial.py
+~~~
+
+The [linear estimate for defects](investigations/orientation/README.md) is a separate mathematical argument. Its application to a smooth Weaire–Phelan reference requires the inputs listed there.
+
 ## Geometry and alternative arrangements
+
+For the [new reference charts](investigations/interior/construction.md) the long computation is `python3 -B investigations/interior/fourth.py`. Use `--control` for a shorter signed derivative test and run `python3 -B investigations/interior/center.py` for the scalar branches and joins. These checks construct a reference under the specified rules. The stationary solution remains a separate input.
+
+The [insertion comparison](investigations/partialsearch/README.md) covers four integer checks, a numerical search on 338,253 parameter choices, and a second calculation at seven selected parameter values. The [upper limit on the Gaussian ball score](investigations/adaptive/README.md) is checked by `python3 -B investigations/adaptive/ceiling.py`. This limit concerns the sampling argument.
 
 See the [boundary comparison](investigations/interior/boundary.md) for the required coefficient files, compiler and sequence of replays. Run `python3 -B investigations/interior/terminal.py` to check the 399 panels at the ends of the edges against [terminal.txt](investigations/interior/terminal.txt). Run `python3 -B investigations/interior/gauge.py` to compare the regular-edge calculation against [gauge.txt](investigations/interior/gauge.txt). These still require the analytic assumptions of their papers.
 
@@ -67,7 +83,7 @@ The first command verifies the [manifest](MANIFEST.sha256) for the individual fi
 
 ## Newer comparisons
 
-The original joint run above uses the earlier partition. The following checks cover later results. Start with the [global tensor bound](investigations/stronger/tensor.pdf). Its short rational calculation needs only Python’s standard library. Then follow the [joint estimate](investigations/stronger/joint.pdf) and [wall-jump comparison](investigations/stronger/prices.pdf). The last one gives the strongest global lower endpoint. Their checks verify numerical inequalities. The three analytic arguments are also needed. Compare the outputs with the [tensor](investigations/stronger/tensor.txt), [joint](investigations/stronger/joint.txt) and [wall-jump](investigations/stronger/prices.txt) transcripts.
+The original joint run above uses the earlier partition. The following checks cover later results. Start with the [global tensor bound](investigations/stronger/tensor.pdf). Its short rational calculation needs only Python’s standard library. Then follow the [joint estimate](investigations/stronger/joint.pdf) and [wall-jump comparison](investigations/stronger/prices.pdf). The last gives the strongest lower bound of these three. The sampling tables above go further. Their checks verify numerical inequalities. The three analytic arguments are also needed. Compare the outputs with the [tensor](investigations/stronger/tensor.txt), [joint](investigations/stronger/joint.txt) and [wall-jump](investigations/stronger/prices.txt) transcripts.
 
 ```sh
 python3 -B investigations/stronger/tensor.py

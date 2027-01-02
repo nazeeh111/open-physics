@@ -58,6 +58,13 @@ sets['radialmap']=('../investigations/transportclock','../../investigations/tran
 sets['rays']=('../investigations/rays','../../investigations/rays/rays.pdf',['rays'])
 sets['moving']=('../investigations/rays','../../investigations/rays/moving.pdf',['moving'])
 sets['integer']=('../investigations/rays','../../investigations/rays/integer.pdf',['integer'])
+sets['orientation']=('../investigations/orientation','../../investigations/orientation/orientation.pdf',['orientation'])
+sets['ceiling']=('../investigations/adaptive','../../investigations/adaptive/ceiling.pdf',['ceiling'])
+sets['fourth']=('../investigations/interior','../../investigations/interior/fourth.pdf',['fourth'])
+sets['center']=('../investigations/interior','../../investigations/interior/center.pdf',['center'])
+sets['linear']=('../investigations/orientation','../../investigations/orientation/linear.pdf',['linear'])
+sets['partial']=('../investigations/partialsearch','../../investigations/partialsearch/partial.pdf',['partial'])
+sets['fields']=('../investigations/patchfields','../../investigations/patchfields/fields.pdf',['fields'])
 def compile_in(directory,main):
     for run in range(3):
         log=directory/'build.txt'

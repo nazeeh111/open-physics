@@ -1,0 +1,684 @@
+% Three passes of pdfLaTeX. Verify with python3 -B ceiling.py.
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs}
+\usepackage[letterpaper,textwidth=6.22in,textheight=8.95in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A limit of Gaussian ball comparisons for Kelvin's problem},pdfauthor={Open Physics}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\phibar}{\overline\Phi}
+\newcommand{\score}{\mathcal S}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\allowdisplaybreaks[2]
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\title[Limits of Gaussian ball comparisons]{A limit of Gaussian ball comparisons\\ for Kelvin's problem}
+\author{Open Physics}
+\date{1 January 2027}
+\thanks{AI-assisted research draft. This is a limitation on a method
+of proving lower bounds. The calculation is separate from the search
+for a minimizing partition.}
+\subjclass[2020]{49Q20, 52C22, 60G15, 90C46}
+\keywords{Kelvin problem, Gaussian multi-bubble theorem, duality, rearrangement}
+\begin{document}
+\begin{abstract}
+How far can the Gaussian clock method improve a lower bound in
+Kelvin's problem by changing the sampling schedule?
+We remove the time-monotonicity restriction on cumulative clocks
+and give an exact variational formula for the Gaussian winner
+score. For the subsequent comparison to a unit-volume ball,
+we retain only two marginal identities. Even this larger problem,
+which allows arbitrary nonnegative allocations with those marginals,
+has score below $5.19681$ in three dimensions at every Gaussian
+scale. A family of explicit radial potentials certifies this
+statement. Reaching $5.20$ in this framework requires information
+beyond the two marginals and the single-ball comparison.
+\end{abstract}
+\maketitle
+
+\section{A question about a lower bound}\label{sec:setup}
+
+Let $K_3^-$ denote the infimum of lower limiting full perimeter per
+volume in growing centered cubes over countable measurable
+partitions of $\R^3$ into sets of volume one. Walls contribute
+twice. The chambers need not be bounded or connected.
+
+The Gaussian comparison of Novaga and Song \cite{NS} chooses
+among independent normal coordinates with prescribed winning
+probabilities. In the spatial version of this method \cite{quantile,layers},
+the rates in a race of clocks depend on the locations of the cells.
+The bound on $K_3^-$ comes from replacing a single chamber by a ball
+after the clock comparison. An explicit allocation gives a lower
+bound greater than $5.17870$ by this method \cite{layers}. The
+question here is whether optimizing this part of the proof could
+reach $5.20$. We answer it even after enlarging the class of
+allocations.
+
+Write $\phi,\Phi$ for the standard normal density and distribution
+function and $\phibar=1-\Phi$. Put
+\[
+ a(z)=-\log\Phi(z),\qquad f(u)=\Phi^{-1}(e^{-u}),\qquad
+                  L(x)=\int_0^x f(u)\dd u,\qquad x\ge0 .
+\]
+Thus $f$ is the inverse of $a$ and $L$ is concave. For an
+exponential $T$ of mean one, $f(T)$ is standard normal. In
+particular $\E L(T)=0$ by integrating in the other order.
+The same integral with $|f|$ is finite.
+
+Measure distances in units of $R=(3/(4\pi))^{1/3}$, the radius of a
+ball of volume one. Use the measure $\dd m(y)=\dd y/(4\pi/3)$
+so $m(B)=1$ for the unit-radius ball $B$. Let $s>0$ denote the
+Gaussian coordinate standard deviation in these units. With $Z$
+a standard Gaussian vector in $\R^3$ set
+\[
+              p_s(y)=\Pr\{y+sZ\in B\}.
+\]
+The measure $p_s\,\dd m$ has mass one. Call a measurable function
+$h(t,y)\ge0$ admissible at scale $s$ if
+\begin{equation}\label{eq:constraints}
+        \int h(t,y)\dd m(y)=t,\qquad
+        \int_0^\infty h(t,y)e^{-t}\dd t=p_s(y)
+\end{equation}
+almost everywhere in the remaining variable. Set
+\begin{equation}\label{eq:goal}
+    \score_s(h)=
+      \frac{\kappa}{s}\int_{\R^3}\int_0^\infty
+                     L(h(t,y))e^{-t}\dd t\dd m(y),
+      \qquad \kappa=\sqrt2/R<2.28 .
+\end{equation}
+The positive part is integrable. Indeed $L(x)_+\le 2\sqrt x$
+by Cauchy--Schwarz on $[0,\log 2]$ and
+$\int_0^{\log 2} f(u)^2\dd u\le2\E f(T)^2=2$.
+Use Jensen and the Gaussian tail of $p_s$. The score may
+be $-\infty$.
+
+\begin{theorem}\label{thm:main}
+For every $s>0$ and every $h$ satisfying \eqref{eq:constraints},
+\[
+                           \score_s(h)<5.19681 .
+\]
+\end{theorem}
+
+There is no restriction on the direction dependence, monotonicity
+in $t$, or number of distinct clock profiles in this result.
+We even omit the natural upper bound $h(t,y)\le t$.
+Theorem~\ref{thm:main} bounds the score computed on the ball.
+It does not bound the perimeter of a minimizing foam from above.
+A correction for incompatible cells, a different sampling law
+with its own comparison cost, or a proof avoiding individual
+rearrangement may go beyond it. In particular the theorem does
+not cover the change of measure in \cite{radial}.
+
+\section{Removing monotonicity from the clocks}\label{sec:clock}
+
+For positive masses $p_1,\ldots,p_q$ of sum one, let $S(p)$ be
+the largest possible expectation of $\xi_I$ for independent standard
+normals $\xi_i$ and any selection $I$ with $\Pr(I=i)=p_i$.
+
+\begin{proposition}\label{prop:var}
+One has the exact formula
+\begin{equation}\label{eq:var}
+ S(p)=\max\left\{
+       \E\sum_i L(h_i(T)):
+       h_i\ge0,\quad\sum_i h_i(t)=t,\quad \E h_i(T)=p_i
+             \right\}
+\end{equation}
+over measurable functions. The Gaussian full perimeter of a
+partition of masses $p$ in any dimension is at least
+$\sqrt2 S(p)$.
+\end{proposition}
+\begin{proof}
+By \cite[Lemma~2 and (4)--(6)]{NS}, using the Gaussian
+multi-bubble theorem \cite{MN}, there are constants $b_i$
+such that the maximizing selection picks the largest $\xi_i+b_i$.
+Its expectation before adding the offsets is the full Gaussian
+perimeter of the corresponding simplicial partition divided by
+$\sqrt2$. If necessary take a product with extra Gaussian
+coordinates to accommodate all labels.
+
+Parametrize a descending level $z$ by the time
+$t=\sum_i a(z-b_i)$. Put $h_i^*(t)=a(z-b_i)$, increasing from
+zero to infinity. The first clock for which $h_i^*(t)$ reaches
+$-\log\Phi(\xi_i)$ wins exactly this selection. Since the
+thresholds are independent exponentials, the joint law of the
+winner $i$ and time $t$ is $e^{-t}(h_i^*)'(t)\dd t$.
+Integration by parts gives $\E h_i^*(T)=p_i$ and
+\[
+       \sum_i\int_0^\infty
+            f(h_i^*(t))(h_i^*)'(t)e^{-t}\dd t
+                           =\E\sum_i L(h_i^*(T)).
+\]
+The left side equals $S(p)$. These integrations also follow by
+Fubini, using $\E\int_0^T |f(u)|\dd u<\infty$.
+
+For any competitor the tangent inequality gives
+\[
+ \sum_i [L(h_i)-L(h_i^*)]
+       \le \sum_i (z-b_i)(h_i-h_i^*)
+       =-\sum_i b_i(h_i-h_i^*) .
+\]
+The common level cancels pointwise and the remaining terms have
+mean zero. This proves \eqref{eq:var}, including for allocations
+that are never the cumulative hazards of a race.
+\end{proof}
+
+For example, choose nonnegative radial nonincreasing densities
+$H_t$ of mass $t$ for which
+\[
+                  \int_0^\infty e^{-t}H_t\dd t=\gamma_s ,
+\]
+where $\gamma_s$ is the centered Gaussian density with covariance
+$s^2 I_3$. Densities and convolutions here use ordinary Lebesgue
+measure. There is no condition relating $H_t$ at different times.
+For any finite cluster, include the exterior as an extra label
+and put $h_i(t,y)=(\one_{E_i}*H_t)(y)$. At each center these
+are competitors in \eqref{eq:var} for the Gaussian masses there.
+The usual spatial argument gives
+\begin{equation}\label{eq:kelvin}
+                  K_3^-\ge \score_s(\one_B*H_t).
+\end{equation}
+To recall the details, the score can be shifted to the
+nonnegative concave integrand $L(h_i)-(h_i/t)L(t)$ since the
+sum of the shifts is $L(t)$ of mean zero. Apply the Gaussian
+perimeter comparison at each center, discard the exterior
+contribution and integrate in the center. The left side for
+the finite cluster is its summed perimeter including the
+exterior, multiplied by the physical standard deviation $Rs$.
+Riesz rearrangement applied to superlevel sets of
+$\one_{E_i}*H_t$ bounds the integral of the shifted score below
+by the corresponding integral for a centered ball of equal
+volume. Per unit volume this ball comparison decreases as ball
+volume grows. Indeed, for the probability density $H_t/t$ take
+independent samples $Z_1,Z_2$ and an independent uniform point
+$X$ of $B$. At a random point $v^{1/3}X+Z_1$ the mass of
+$v^{1/3}B$ is
+\[
+         \Pr\{Z_1-Z_2\in v^{1/3}(B-X)\mid X,Z_1\},
+\]
+increasing in $v$, and the shifted concave score divided by its
+mass decreases. Thus a unit-volume ball suffices for all
+pieces of volume at most one. Restrict a global partition to
+a cube and batch pieces up to the unit cap as in
+\cite[Proposition~2.1]{quantile}, paying at most twice the cube's
+surface area on closure. Dividing by volume and taking the
+lower limit proves \eqref{eq:kelvin}.
+
+At the ball, the two conditions \eqref{eq:constraints} hold by
+Fubini. The shift integrates to zero by the first marginal.
+Theorem~\ref{thm:main} therefore covers this larger class, as
+well as the original schedules. A convex combination of the
+bounds at different scales obeys the same upper limit.
+The theorem does not assert \eqref{eq:kelvin} for arbitrary
+functions satisfying just the two marginals.
+
+\section{A dual price for each radius}\label{sec:dual}
+
+Let $V(y)\ge0$ and write
+\begin{align*}
+ A(z)&=\int a(z+V(y))\dd m(y),\\
+ M(V)&=\int_{\R}
+         \big[1-\exp(-A(z))-\one_{\{z<0\}}\big]\dd z .
+\end{align*}
+We will use radial step functions $V$ growing linearly at
+infinity, bounded on compact sets. In this case $A(z)$ is finite
+and $M(V)$ is absolutely convergent by Gaussian tails.
+For example the negative half-line only requires a ball of
+positive volume on which $V$ is bounded above.
+
+\begin{lemma}\label{lem:dual}
+For every admissible $h$,
+\begin{equation}\label{eq:dual}
+         \frac s\kappa\score_s(h)\le M(V)+\E V(X+sZ),
+\end{equation}
+where $X$ is uniform on $B$ and independent of $Z$.
+\end{lemma}
+\begin{proof}
+For $x\ge0$ and $v\ge0$ one has the layer formula
+\[
+   L(x)-vx=\int_\R
+           [\min\{x,a(z+v)\}-x\one_{\{z<0\}}]\dd z.
+\]
+Indeed the integrand is the integral over $0<u<x$ of
+$\one_{\{f(u)>z+v\}}-\one_{\{z<0\}}$. Integrate first in $y$
+with $x=h(t,y)$, $v=V(y)$. By \eqref{eq:constraints} the
+integral of the minimum is at most $\min(t,A(z))$.
+Its exponential expectation is at most $1-e^{-A(z)}$.
+Integrate the two half-lines separately, where the signed
+integrands have fixed sign. The term $Vh$ integrates to
+$\int Vp_s\dd m=\E V(X+sZ)$. This proves \eqref{eq:dual}.
+\end{proof}
+
+The potential penalizes placing a large allocation far from
+the ball. Its contribution to $M$ is governed by the volume
+of its sublevel sets, which we choose to be concentric balls.
+
+\subsection{Potentials used in the certificate}
+
+Set $N=64$ and choose increasing knots
+$-10<y_1<\cdots<y_n=9$, all multiples of $1/128$ with $n<1200$.
+At scale $s$ put $r_j=(1+s y_j)_+$, $r_0=0$. On
+$r_{j-1}\le|y|<r_j$ take $V(y)=v_j=(j-1)/N$.
+For $k=0,1,\ldots$, on the shell between radii
+$1+s(9+k)$ and $1+s(10+k)$ take $V(y)=1000+k$.
+Repeated zero radii simply give empty shells.
+Write $g(x)=1-e^{-x}$ and set
+\[
+ \begin{split}
+ A_s^0(z)&=\sum_{j=1}^n r_j^3 D_j(z),\\
+ D_j(z)&=a(z+v_j)-a(z+v_{j+1})\quad(j<n),\qquad
+ D_n(z)=a(z+v_n).
+ \end{split}
+\]
+This is the integral defining $A$ over $|y|<r_n$.
+Each $D_j$ is nonnegative and decreasing. Indeed
+$-a'(z)=\phi(z)/\Phi(z)$ decreases, as follows from
+$z+\phi(z)/\Phi(z)>0$ by the conditional mean of a normal
+truncated from above.
+For $T(s,y)=\Pr\{|X+sZ|>1+s y\}$, put
+\begin{equation}\label{eq:cost}
+                     C(s)=\frac1N\sum_{j<n}T(s,y_j).
+\end{equation}
+This counts all jumps in the potential except those at and beyond
+$y_n=9$.
+
+\begin{lemma}\label{lem:tails}
+For $0<s\le1.51$,
+\begin{align}
+ \E V(X+sZ)&\le C(s)+10^{-10}s,\label{eq:tailp}\\
+ M(V)&\le \int_{-8}^8 g(A_s^0(z))\dd z-8+2\cdot10^{-10}.
+                                                        \label{eq:tailm}
+\end{align}
+For $0<s\le.01$ one also has
+\begin{equation}\label{eq:smallm}
+ \frac{M(V)}s\le\int_{-8}^8\Phi(z)
+                  \sum_{j=1}^n \frac{r_j^3-1}{s}D_j(z)\dd z
+                         +10^{-8}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $y>0$, the event in $T$ requires
+$|X|>1-s(|Z|-y)$ and $|Z|>y$. Its probability is at most
+$3s\E[|Z|\one_{\{|Z|>y\}}]=6s(y^2+2)\phi(y)$.
+The jump at $9$ is at most $1000$, the others are one, and the
+successive tail estimates decrease by at least a factor of two.
+Use $\phi(9)<10^{-16}$ to get \eqref{eq:tailp}.
+
+The part of $M$ below $-8$ is nonpositive.
+For $z\ge8$, $g(A_s^0)\le A_s^0\le15^3 a(z)$, and
+$\int_8^\infty a(z)\dd z\le 2\phi(8)<12\cdot10^{-15}$.
+For the remote shells, $g$ is 1-Lipschitz and the shell indexed
+by $k$ has $m$-volume at most $5s(17+2k)^2$.
+Even on the whole line one has, for $v\ge1000$,
+\begin{equation}\label{eq:remote}
+                 \int_\R\Phi(z)a(z+v)\dd z\le e^{-v^2/16}.
+\end{equation}
+To verify this, on $z<-v/2$ use
+$a(z+v)\le a(z)\le (|z|+2)^2$, from
+$\Phi(z)\ge\phi(|z|+1)$, and $\Phi(z)\le e^{-z^2/2}$.
+For $z\ge -v/2$ use $a(z+v)\le 2\phibar(z+v)$.
+Integration gives less than $e^{-v^2/16}$, for example by
+bounding $(|z|+2)^2$ by $e^{z^2/8}$ on the first range.
+Since $\Phi(z)\ge\Phi(-8)\ge\phi(9)>10^{-20}$ on the retained
+half-line, the sum of remote-shell contributions there is less
+than $10^{-20}s$. This proves \eqref{eq:tailm}.
+
+For the small-scale bound use the tangent to $g$ at $a(z)$,
+for which $g'(a(z))=\Phi(z)$ and $g(a(z))=\phibar(z)$.
+The integral of $\phibar(z)-\one_{\{z<0\}}$ vanishes.
+The remote terms are negligible by \eqref{eq:remote}.
+Since $\sum D_j=a$, the retained terms have the form in
+\eqref{eq:smallm}. The coefficients have absolute value below
+$35$. For the positive tail use the same integral of $a$ as
+above. For the negative tail,
+$\int_{-\infty}^{-8}\Phi(z)a(z)\dd z
+ \le\int_8^\infty (x+2)^2\phi(x)\dd x
+ \le 14\phi(8)$, by the normal tail bound and integration by parts.
+The stated error more than suffices.
+\end{proof}
+
+\section{Enclosing a continuum of scales}\label{sec:scales}
+
+\subsection{The middle range}
+
+For $.01\le s\le1.51$ split the integral in \eqref{eq:tailm}
+into $16N$ panels of length $1/N$. On each panel $[z_0,z_1]$ let
+\[
+     U_s=\tfrac12(A_s^0(z_0)+A_s^0(z_1)).
+\]
+The integral average of $g(A_s^0)$ is at most $g(U_s)$,
+by concavity and monotonicity of $g$ and convexity of $A_s^0$
+in $z$. The latter follows from the original expression
+$\sum_j(r_j^3-r_{j-1}^3)a(z+v_j)$, since $a$ is convex.
+Choose a nonnegative tangent point $b$ for each panel, held fixed
+within a band of scales. Then
+\begin{equation}\label{eq:middle}
+ g(U_s)\le1-(1+b)e^{-b}
+                +e^{-b}\sum_j r_j^3
+                          \frac{D_j(z_0)+D_j(z_1)}{2}.
+\end{equation}
+All coefficients of the $r_j^3$ are nonnegative. Thus the sum
+of the bounds divided by $N$, minus eight, has the form
+\[
+                        J(s)=c_0+\sum_j c_j(1+s y_j)_+^3
+\]
+with $c_j\ge0$. It is convex in $s$ and therefore admits chord
+upper bounds. Rounding the coefficients upwards preserves both
+properties.
+
+\subsection{The cost of the potential}
+
+For $r=1+s y>0$ the probability in \eqref{eq:cost} is
+\begin{align}
+ T(s,y)={}&(1-r^3)\phibar(y)+s(r^2+r+1-s^2)\phi(y)\notag\\
+   &+(1+r^3)\phibar(w)-s(r^2-r+1-s^2)\phi(w),
+                                  \qquad w=y+2/s .\label{eq:T}
+\end{align}
+For $r\le0$ it is one. Equation~\eqref{eq:T} follows by
+integrating the three-dimensional ball mass over the region
+$|x|>r$ as in \cite[Section~4]{quantile}.
+Equivalently differentiate in $r$ at fixed $s$, using
+$y=(r-1)/s$, $w=(r+1)/s$. The derivative is
+$-3r^2 p_s(r)$ and the value at zero is one.
+
+\begin{lemma}\label{lem:T}
+$T(s,y)+D(y)s^2/2$ is convex in $s\ge0$, using the continuous
+right limit at zero, where
+\[
+ D(y)=
+ \begin{cases}
+ 6(3+y^2),&y<0,\\
+ 9/4,&y\ge0 .
+ \end{cases}
+\]
+\end{lemma}
+\begin{proof}
+Condition on $v=|Z|$. We need the fraction of the unit ball
+outside a ball of radius $(1+s y)_+$ with center distance $sv$.
+If $0<v\le y$ this vanishes. If $v\le -y$, the fraction is
+$1-(1+s y)_+^3$, of second derivative at least $-6y^2$.
+If $v>|y|$, the fraction until $s(v-y)=2$ is
+\[
+ \frac{3(v-y)^2}{4v}s
+       \left(1+sy-\frac{s^2(v-y)(v+3y)}{12}\right).
+\]
+This follows by summing the two caps of the intersection or
+multiplying out the overlap formula \cite[Section~4]{quantile}.
+Thereafter the fraction is one, with matching first derivative.
+The second derivative before contact is lost is
+\[
+     \frac{3(v-y)^2}{4v}
+                \left[2y-\frac{s(v-y)(v+3y)}2\right].
+\]
+For $y\ge0$ it is at least $-3v^2/4$, using
+$(v-y)^2(v+y)\le v^3$. For $y<0$ the bracket is at least
+$\min(2y,-v-y)\ge-2v$ and the prefactor at most $3v$.
+Average the resulting convex comparisons and use $\E v^2=3$.
+\end{proof}
+
+Choose $D\ge N^{-1}\sum_{j<n} D(y_j)$.
+The function $U(s)=J(s)+C(s)+10^{-9}$ bounds the right side
+of \eqref{eq:dual} from above by Lemma~\ref{lem:tails}.
+Also $U(s)+Ds^2/2$ is convex. If $[a,b]$ is a subinterval
+of the current band and $\epsilon=D(b-a)^2/8$, chord interpolation
+therefore gives
+\begin{equation}\label{eq:band}
+  \score_s(h)\le 2.28\max\left\{0,\,
+                \frac{U(a)+\epsilon}a,\frac{U(b)+\epsilon}b\right\}.
+\end{equation}
+Indeed interpolate $U(a),U(b)$ and add $\epsilon$, then divide
+by $s$. The quotient is a convex combination of the two endpoint
+quotients with weights proportional to the endpoints times the
+original weights.
+
+\subsection{Small scales}
+
+Let $b=.01$ and $0<s\le b$. The coefficients in
+\eqref{eq:smallm} are $3y_j+3s y_j^2+s^2 y_j^3$, increasing in
+$s$ for our knots. Take them at $b$ with their signs retained.
+For each integral $\int_{-8}^8\Phi(z)D_j(z)\dd z$ split the
+interval into panels of length $1/128$. For a positive coefficient
+use $\Phi$ at the right end and $D_j$ at the left. For a negative
+coefficient use the other two endpoints.
+
+In \eqref{eq:T}, the first two terms divided by $s$ equal
+\[
+ 3(\phi(y)-y\phibar(y))(1+sy)
+       +s^2\big[(y^2-1)\phi(y)-y^3\phibar(y)\big].
+\]
+Use $b$ in place of $s$ in terms with positive coefficients and
+drop the terms with negative coefficients, keeping the constant.
+For the last two terms in \eqref{eq:T}, use
+$\phibar(w)\le\phi(w)/w$ and $1+r^3=(1+r)(1-r+r^2)$.
+After division by $s$ their sum is at most $s^2\phi(w)$, with
+$w\ge190$ here. This error, \eqref{eq:tailp} divided by $s$,
+and the tail in \eqref{eq:smallm} are covered together by $10^{-7}$
+before multiplication by $2.28$.
+
+\subsection{Large scales}
+
+For $s\ge1.5$ Jensen's inequality gives
+\[
+    \frac{s}{\kappa}\score_s(h)
+       \le \int L(p_s)\dd m
+       \le \sqrt{2(1+H_s)},\qquad
+    H_s=-\int p_s\log p_s\dd m .
+\]
+Indeed $f(t)\le\sqrt{2\log(1/t)}$ on $0<t\le1$ by
+$1-e^{-t}\ge t/2$ and $\phibar(x)\le e^{-x^2/2}/2$ for
+$x\ge0$. The latter follows by integrating
+$\phi(x+v)\le e^{-x^2/2}\phi(v)$ over $v\ge0$.
+Average the bound for $f$ over $0<t<p_s(y)$, then average
+in $y$ with density $p_s$. The bound follows by concavity
+of the square root. The distribution of $X+sZ$ has covariance
+$(s^2+1/5)I_3$. Nonnegativity of relative entropy against the
+centered Gaussian with this covariance gives
+\[
+ H_s\le\tfrac32\log(2\pi e(s^2+1/5))-\log(4\pi/3)
+                  <4.4+3\log(s/1.5).
+\]
+With this upper bound, $2.28\sqrt{2(1+H_s)}/s$ is bounded
+by a decreasing function whose value at $1.5$ is below five.
+
+\section{The finite certificate}\label{sec:certificate}
+
+The verifier is \file{ceiling.py}. Run it with Python 3.11
+or newer and assertions enabled. It uses only the standard
+library. Table~\ref{tab:bounds} gives all 21 middle bands.
+The left and right scales in each row are $256/k_{\rm left}$
+and $256/k_{\rm right}$, respectively. Thus the rows cover
+$[.01,256/170]$. Together with the two analytic end ranges
+there is no untested scale.
+
+\begin{table}[t]
+\centering
+\caption{Bounds on the relaxed ball score in the middle range.
+The first column gives the reference scale multiplied by 1000.
+The last column is rounded up.}\label{tab:bounds}
+\begin{tabular}{rrrrrrr}
+\toprule
+Reference & $k_{\rm left}$ & $k_{\rm right}$ & Knots & $D$ & Panels & Upper bound\\
+\midrule
+20 & 25600 & 7314 & 754 & 43 & 13 & 5.017017789 \\
+50 & 7314 & 3200 & 751 & 43 & 23 & 5.079545286 \\
+100 & 3200 & 2048 & 745 & 44 & 23 & 5.121558915 \\
+144 & 2048 & 1600 & 740 & 45 & 18 & 5.147738854 \\
+178 & 1600 & 1347 & 737 & 46 & 16 & 5.166681329 \\
+203 & 1347 & 1196 & 734 & 46 & 13 & 5.178861318 \\
+225 & 1196 & 1089 & 731 & 47 & 12 & 5.187039302 \\
+245 & 1089 & 1011 & 729 & 47 & 10 & 5.191943631 \\
+261 & 1011 & 955 & 727 & 48 & 8 & 5.194856715 \\
+275 & 955 & 907 & 726 & 48 & 8 & 5.196367049 \\
+289 & 907 & 864 & 724 & 49 & 8 & 5.196791387 \\
+303 & 864 & 825 & 723 & 49 & 8 & 5.196804450 \\
+317 & 825 & 790 & 721 & 49 & 8 & 5.196186983 \\
+331 & 790 & 752 & 719 & 50 & 10 & 5.194461936 \\
+350 & 752 & 709 & 716 & 49 & 12 & 5.191613047 \\
+375 & 709 & 654 & 709 & 49 & 19 & 5.185192544 \\
+416 & 654 & 579 & 698 & 48 & 32 & 5.172793678 \\
+480 & 579 & 492 & 680 & 47 & 36 & 5.141851385 \\
+580 & 492 & 393 & 647 & 42 & 14 & 5.076630924 \\
+780 & 393 & 284 & 582 & 35 & 29 & 4.939447979 \\
+1100 & 284 & 170 & 489 & 27 & 84 & 4.541571878 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Producing test functions}
+
+For reference scale $s_0$ we round the increasing sequence
+\[
+       y_j=b^{-1}\log\big(\exp((j-1/2)b/(aN))-1\big)-c
+\]
+to the nearest multiple of $1/128$. Stop just before the first
+rounded knot reaching nine, and append nine. The letters here
+are auxiliary parameters, with no connection to the Gaussian
+hazard. For $s_0\le .34$ take
+\[
+       (a,b,c)=(1.277-.29s_0,\ 1.666-.91s_0,\ .24+.81s_0).
+\]
+For $s_0>.34$ take
+\[
+ (a,b,c)=(\max(.78,1.32-.43s_0),\ 1.41,\
+                         (.55-(s_0-.46)_+)_+).
+\]
+For the small range use $s_0=0$.
+Decimal arithmetic only proposes these knots. Their ordering,
+range and actual score bounds are checked independently with
+integer arithmetic. No claim about the optimality of the
+potential is used. The tangent point in \eqref{eq:middle} is a
+rational upper estimate for $U_{s_0}$ on the panel, obtained from
+the nonnegative shell weights $r_j^3-r_{j-1}^3$.
+
+For \eqref{eq:band}, starting from $s=256/k$, aim for a step
+$h=1/500$ if $s<1/2$, otherwise $h=1/100$. Take the next
+index to be the ceiling of $256/(s+h)$, reduced if necessary
+to $k-1$ and bounded below by $k_{\rm right}$. The error in
+\eqref{eq:band} uses the actual step. In \eqref{eq:T} the normal
+arguments lie on the grid of spacing $1/128$ since $2/s=k/128$.
+
+\subsection{Outward arithmetic}
+
+The elementary enclosures use the same positive Gaussian
+series as \cite{quantile}. For $0\le x\le12$ compute
+\[
+ A_*=\sum_{j\ge0}\frac{x^{2j}}{(2j+1)!!},\qquad
+ B_*=\sum_{j\ge0}\frac{x^{2j}}{2^j j!},\qquad
+ \phi(x)=\frac1{\sqrt{2\pi}B_*},\qquad
+ \Phi(x)=\frac12+x\phi(x)A_* .
+\]
+These identities follow by differentiation. Once $j\ge x^2$,
+at most twice the next term bounds each remaining tail.
+All operations on the series use directed integer rounding
+at scale $2^{170}$. Bounds at negative arguments follow by
+symmetry. Above 12 use the enclosure at 12 and the limits by
+monotonicity. The bound for $1/\sqrt{2\pi}$ uses an integer
+square test, with Machin's formula and 42 alternating terms
+and the next term for each arctangent.
+
+Normal function values are enclosed at scale $S=2^{120}$.
+Reduce a logarithm to multiples of $\log2$ and minus the log
+of a number in $[1/2,1]$. For each use
+$2\operatorname{arctanh}x$ with $0\le x\le1/3$ and the
+positive series through degree 89. The omitted terms sum to
+at most $3/(91\cdot3^{91})<1/S$.
+For $e^{-u}$ with $0\le u<50$ divide the exponent by $4096$,
+use the Taylor brackets through degrees nine and ten, and square
+twelve times. For $u\ge50$ use $[0,10^{-19}]$.
+
+The tangent calculation and cost bounds use integer endpoints
+divided by $10^{19}$. The code applies the lower bound on
+$e^{-b}$ in the intercept $1-(1+b)e^{-b}$ and its upper bound
+in the coefficients of \eqref{eq:middle}. Upper and lower
+endpoints for $a$ are used in that order when forming an
+upper endpoint for each difference $D_j$. Normal values
+in \eqref{eq:T} are chosen by the signs of their coefficients.
+For efficiency, a whole list of sliding inner products of
+nonnegative integer vectors is evaluated at once. Treat each
+vector as the digits of an integer in base $2^{256}$,
+reversing the first vector. The verifier checks that the shorter
+length times both maximal entries is below that base.
+Thus no carry occurs and the digits of the product are
+exact convolution sums. Both extreme inner products are also
+recomputed directly.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:main}]
+The small-scale bound rounds up to $5.073738092$.
+The middle calculation checks 404 subintervals, with largest
+upper endpoint rounded up to $5.196804450$ in the band
+$[256/864,256/825]$. The large-scale bound is below five.
+Together these imply the claim.
+\end{proof}
+
+\section{Interpretation}
+
+The interval between the project lower bound from Gaussian
+layers and the upper test above is a range for a method.
+The theorem shows that a lower certificate of $5.20$ from
+an admissible Gaussian ball score plus a separately verified
+gain would require a gain greater than $.00319$, even after
+optimizing over all the relaxed schedules. This does not
+exclude a better lower certificate for the actual partition
+problem. In particular, the second marginal in
+\eqref{eq:constraints} is specific to Gaussian sampling, and
+the first need not survive a nonlinear change depending on
+several labels jointly.
+
+One can price such departures exactly. At each of the finite
+test potentials used above, $A$ is continuous, strictly decreasing
+from infinity to zero by the Gaussian tails and local boundedness
+of $V$. Write $z_t=A^{-1}(t)$ and $h_*(t,y)=a(z_t+V(y))$.
+This function has the correct first marginal. For $x\ge0,u>0$
+define the nonnegative tangent error
+\[
+             D_L(x,u)=L(u)+f(u)(x-u)-L(x).
+\]
+Let $\widetilde h$ be any nonnegative trial function with
+marginal errors $\delta_0(t)=\int\widetilde h(t,y)\dd m(y)-t$
+and $\delta_1(y)=\E\widetilde h(T,y)-p_s(y)$.
+Whenever the terms are absolutely integrable,
+\begin{align*}
+ \frac{s}{\kappa}\score_s(\widetilde h)
+   & = M(V)+\E V(X+sZ)
+      +\E[z_T\delta_0(T)]+\int V\delta_1\dd m\\
+   &\qquad-\E\int D_L(\widetilde h(T,y),h_*(T,y))\dd m(y).
+\end{align*}
+Indeed for $h_*$ every minimum in the layer proof achieves
+equality, since $h_*(t,y)$ and $a(z+V(y))$ are ordered in
+the same way at every $y$ for a fixed pair $(t,z)$. Thus the
+integral of $L(h_*)-Vh_*$ is exactly $M(V)$. Apply the tangent
+identity with $f(h_*)=z_t+V(y)$ and collect the two errors.
+In particular even a nonlinear allocation that alters the
+marginals can gain against the upper test only through these
+two signed integrals. Geometric correction terms added outside
+the score remain unrestricted.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{MN} E.~Milman and J.~Neeman,
+\emph{The Gaussian double-bubble and multi-bubble conjectures},
+Ann. of Math. (2) \textbf{195} (2022), 89--206.
+\href{https://doi.org/10.4007/annals.2022.195.1.2}{doi:10.4007/annals.2022.195.1.2}.
+\bibitem{NS} M.~Novaga and L.~Song,
+\emph{Asymptotic isoperimetry for parallelohedra},
+\href{https://arxiv.org/abs/2611.34898v2}{arXiv:2611.34898v2}.
+\bibitem{quantile} Open Physics,
+\emph{Coupling Gaussian clocks to distance in Kelvin's problem},
+companion manuscript, \file{quantile.tex}.
+\bibitem{layers} Open Physics,
+\emph{Coupling Gaussian layers to exponential clocks in Kelvin's problem},
+companion manuscript, \file{transport.tex}.
+\bibitem{radial} Open Physics, \emph{Radial changes of measure for
+Kelvin partitions}, companion manuscript, \file{radialmap.tex}.
+\end{thebibliography}
+\end{document}

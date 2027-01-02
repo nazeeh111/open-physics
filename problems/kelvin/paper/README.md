@@ -38,6 +38,13 @@ These are conventional AMS LaTeX research drafts. Each source ZIP contains one t
 | The surface measure of a random lattice Voronoi cell | [Paper](../investigations/rays/rays.pdf) | [LaTeX](arxiv/rays.zip) | [rays.tex](../investigations/rays/rays.tex) |
 | Moving the triple junctions of a random lattice foam | [Paper](../investigations/rays/moving.pdf) | [LaTeX](arxiv/moving.zip) | [moving.tex](../investigations/rays/moving.tex) |
 | The cost of moving a random Voronoi tiling to the integer lattice | [Paper](../investigations/rays/integer.pdf) | [LaTeX](arxiv/integer.zip) | [integer.tex](../investigations/rays/integer.tex) |
+| From local pictures to collective stability of periodic foams | [Paper](../investigations/orientation/orientation.pdf) | [LaTeX](arxiv/orientation.zip) | [orientation.tex](../investigations/orientation/orientation.tex) |
+| A limit of Gaussian ball comparisons for Kelvin’s problem | [Paper](../investigations/adaptive/ceiling.pdf) | [LaTeX](arxiv/ceiling.zip) | [ceiling.tex](../investigations/adaptive/ceiling.tex) |
+| A fourth-order calculation on the regular edges of the Weaire–Phelan comparison | [Paper](../investigations/interior/fourth.pdf) | [LaTeX](arxiv/fourth.zip) | [fourth.tex](../investigations/interior/fourth.tex) |
+| Constructing the joined comparison charts from polar data | [Paper](../investigations/interior/center.pdf) | [LaTeX](arxiv/center.zip) | [center.tex](../investigations/interior/center.tex) |
+| A linear bound on the benefit of defects in a periodic foam | [Paper](../investigations/orientation/linear.pdf) | [LaTeX](arxiv/linear.zip) | [linear.tex](../investigations/orientation/linear.tex) |
+| The cost of inserting small chambers in a graded partition | [Paper](../investigations/partialsearch/partial.pdf) | [LaTeX](arxiv/partial.zip) | [partial.tex](../investigations/partialsearch/partial.tex) |
+| Local comparisons with independent orientations in Kelvin’s problem | [Paper](../investigations/patchfields/fields.pdf) | [LaTeX](arxiv/fields.zip) | [fields.tex](../investigations/patchfields/fields.tex) |
 | Paired wall estimates for Kelvin’s problem | [Paper](../investigations/stronger/paired.pdf) | [LaTeX](arxiv/paired.zip) | [paired.tex](../investigations/stronger/paired.tex) |
 | A graded Kelvin partition and bounds from its triple curves | [Paper](../investigations/refinement/refinement.pdf) | [LaTeX](arxiv/refinement.zip) | [refinement.tex](../investigations/refinement/refinement.tex) |
 | Signed edge terms in the Weaire–Phelan comparison | [Paper](../investigations/robin/robin.pdf) | [LaTeX](arxiv/robin.zip) | [robin.tex](../investigations/robin/robin.tex) |
@@ -51,6 +58,8 @@ These are conventional AMS LaTeX research drafts. Each source ZIP contains one t
 | A positive finite-range kernel for Kelvin’s problem | [Paper](../investigations/correlations/optimized/minimizers.pdf) | [LaTeX](arxiv/minimizers.zip) | [minimizers.tex](../investigations/correlations/optimized/minimizers.tex) |
 | The linear rate for a positive Kelvin kernel | [Paper](../investigations/correlations/optimized/endpoint.pdf) | [LaTeX](arxiv/endpoint.zip) | [endpoint.tex](../investigations/correlations/optimized/endpoint.tex) |
 | Two distances and an error certificate for Kelvin’s problem | [Paper](../investigations/sampling/sampling.pdf) | [LaTeX](arxiv/sampling.zip) | [sampling.tex](../investigations/sampling/sampling.tex) |
+
+For rearrangements on many scales, [independent local placements](../investigations/patchfields/fields.pdf) gives numerical tolerances for the explicit reference. [A linear bound on the benefit of defects](../investigations/orientation/linear.pdf) gives an analytic comparison under smooth marked-cover and recovery assumptions. The [insertion paper](../investigations/partialsearch/partial.pdf) studies partial chambers at every common scale.
 
 For the tightest bounds here, read [Radial changes of measure](../investigations/transportclock/radialmap.pdf) and the [graded construction](../investigations/refinement/refinement.pdf). The construction paper also gives lower bounds with extra constraints on junctions.
 
