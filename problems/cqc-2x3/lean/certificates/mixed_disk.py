@@ -24,9 +24,18 @@ import probe_blocks as blocks
 import motion
 
 NS=prices.NS
-TAGS=("loworder",)
-MIXED=frozenset([997,1191]+[i for tag in TAGS
-    for i in json.loads((HERE/"batches"/(tag+".json")).read_bytes())["addresses"]])
+def addresses(tag):
+    cfg=json.loads((HERE/"batches"/(tag+".json")).read_bytes())
+    require(all(cfg["only"][str(i)]=="D" for i in cfg["addresses"]),tag)
+    return frozenset(cfg["addresses"])
+
+
+# These blocks run two independent addresses per host. Shorter reductions
+# bound peak memory and retain all original terms and path arguments.
+COMPACT=addresses("medorder")|addresses("higher")
+COALESCED=addresses("prices")|addresses("quarter")|addresses("taillower")|addresses("siblings")|addresses("tailmiddle")|addresses("quarterb")
+PACKED=addresses("packed")|COALESCED
+MIXED=frozenset([997,1191])|addresses("loworder")|COMPACT|PACKED
 
 
 def intervals(text,prefix):
@@ -67,14 +76,14 @@ def lift(a):
     return motion.Jet((c,x,y,0,xx,xy,yy,0,0,0),l,h)
 
 
-def evaluate(box,key):
+def evaluate(box,key,span=170):
     rev,tight,xx,zz,n=key
     a,u=interval(xx)
     b,v=interval(zz)
     x=j.linear(*box[:2],j.coordinate(u,True))
     z=j.linear(*box[2:],j.coordinate(v,False))
     X,Y=(z,x) if rev else (x,z)
-    cuts=[*range(0,n,170),n]
+    cuts=[*range(0,n,span),n]
     S,T,states,proposed=prices.sequence_at(X,Y,n,cuts,tight)
     require(lift(S).same(lift(X)*lift(X)) and lift(T).same(lift(Y)*lift(Y)),key)
     return a,b,lift(X),lift(S),lift(T),cuts,states,proposed
@@ -108,11 +117,13 @@ theorem ready : source.ready = true := by decide +kernel
 
 theorem state0 : Contact.state S T 0 = {prices.state(states[0])} := by rfl
 """
-    yield part(0),text(ns,[parsed,"Visit"],header,["link","ready","state0"])
+    proof="CQC.Cover.Grid.Lanes.Cost.verify (by decide +kernel)" if i in COALESCED else "by decide +kernel"
+    inputs=[parsed,"Visit"]+(["LaneCost"] if i in COALESCED else [])
+    yield part(0),text(ns,inputs,header,["link","ready","state0"])
     previous=part(0)
     for k0,(lo,hi) in enumerate(zip(cuts,cuts[1:]),1):
         conclusion=f"""theorem {price(hi)} : Contact.state S T {hi} = {prices.state(states[hi])} :=
-  Contact.extend (i := {lo}) (n := {hi-lo}) {price(lo)} (by decide +kernel)
+  Contact.extend (i := {lo}) (n := {hi-lo}) {price(lo)} ({proof})
 """
         names=[price(hi)]
         if hi==n:
@@ -148,7 +159,8 @@ theorem found : ∀ q, (Visit.tree {label} value{i} q).atPath {k.path(bits)} =
   fun _ => rfl
 """
     require(int(tokens[1])==order,idx)
-    big=tokens[2] in {"M","N","G"} and max(int(tokens[4]),int(tokens[5]) if tokens[2]=="M" else 0)>155
+    limit=28 if i in COALESCED else 41 if i in PACKED else 96 if i in COMPACT else 155
+    big=tokens[2] in {"M","N","G"} and max(int(tokens[4]),int(tokens[5]) if tokens[2]=="M" else 0)>limit
     if not big:
         body=path+f"""
 theorem computed : CQC.Cover.Vertical.Horizontal.Fast.check {rule} frame interval = true :=
@@ -178,18 +190,31 @@ theorem also (ok : Probe.check {rule} frame interval = true) :
     {goal} :=
   Visit.use_original found ready cost ok
 """
-    yield part(0),text(ns,[price,"GainCheckpoint"],body,["found","inputs","also"])
-    yield from blocks.units(ns,part,part(0),ticket,(s,t,w,r),goal)
+    if i in PACKED:
+        yield part(0),text(ns,[price,"LaneMotion"],body,["found","inputs","also"])
+        yield from blocks.units(ns,part,part(0),ticket,(s,t,w,r),goal,
+                                size=240,group=1,packed=True)
+    else:
+        yield part(0),text(ns,[price,"GainCheckpoint"],body,["found","inputs","also"])
+        yield from blocks.units(ns,part,part(0),ticket,(s,t,w,r),goal)
 
 
 def generate(i,entry):
+    if i in COALESCED:
+        from compact_disk import compact
+        yield from compact(i,individual(i,entry))
+    else:
+        yield from individual(i,entry)
+
+
+def individual(i,entry):
     label,record,back,front=entry
     tag,ds=typed.decoded()[i]
     require(label=="r"+tag and ds[1][1]==back and (ds[0][1] if 0 in ds else None)==front,i)
     require(0<=i<1272 and (i<992)==(front is not None),"row kind")
     name=f"ProofDisk{i:04d}"
     parsed=name+"Part40000"
-    if max(map(k.cells,(back,front)))>160:
+    if max(map(k.cells,(back,front)))>(56 if i in COMPACT or i in PACKED else 160):
         from chunk_reader import units
         yield from units(i,ds)
     else:
@@ -206,7 +231,7 @@ def generate(i,entry):
     checked={}
     deps=[]
     for seq,(key,items) in enumerate(groups.items()):
-        data=evaluate(record["box"],key)
+        data=evaluate(record["box"],key,336 if i in COALESCED else 170)
         for price,src in group(i,label,seq,key,data,parsed):
             yield price,src
         for path,uu,row in items:

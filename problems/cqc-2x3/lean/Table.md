@@ -6,7 +6,7 @@ The input is a fixed collection of integers and subdivision trees. The test take
 
 **Bounded comparisons.** The [two matrix identities](Triangle.md) recover all 98 entries from 29 direct evaluations, symmetry and exact zeros. This changes the calculation while preserving the proof statement and the original rounding.
 
-**Kernel coverage.** The [larger assembly](Reach.md) verifies both tests at 734 distinct addresses. The [physical application](certificates/extended/CQC/ExpandedRelease.lean) proves the inequality, equality cases and a test on the qubit marginal. The [equivalence `ExpandedRows.remaining`](certificates/extended/CQC/ExpandedRows.lean) leaves exactly 1,019. The [327-row theorem](CheckedRows.md) and the [26-row subcover](Filled.md) remain available for independent replay.
+**Kernel coverage.** The [larger assembly](Current.md) verifies both tests at 1,049 distinct addresses. The [physical application](certificates/current/CQC/CurrentRelease.lean) proves the inequality, equality cases and a test on the qubit marginal. The [equivalence `CurrentRows.remaining`](certificates/current/CQC/CurrentRows.lean) leaves exactly 704. The [734-row theorem](Reach.md), [327-row theorem](CheckedRows.md) and the [26-row subcover](Filled.md) remain available for independent replay.
 
 ## What one row means
 

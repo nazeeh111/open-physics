@@ -2,6 +2,8 @@
 
 **Every state with qubit purity at most $38401/64000$ passes for all allowed bases.** The [six-page paper](../paper/reach.pdf) explains the local test and gives the exact cutoff for this verification. Its [LaTeX](../paper/reach.tex), [figure source](../paper/map.tex) and [complete arXiv source bundle](../paper/arxiv/reach.tar.gz) include a rank-two example.
 
+[The 1,049-row theorem](Current.md) extends this result to purity $0.6721$. The proof and data below refer to the 734-row selection.
+
 For rank-one projective measurements that are mutually unbiased within each party, write $I_Q,I_R$ for the two classical mutual informations. The [Lean theorem](certificates/extended/CQC/ExpandedRelease.lean) proves
 
 $$

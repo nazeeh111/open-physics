@@ -255,7 +255,10 @@ def stages(i, entry, *, original=False, previous_plan=False, single_step=False, 
                 continue
         if 0 < i < 992 and stage == 0 and not original:
             from block_join import FRESH
-            if i in FRESH:
+            from triangle_rows import SELECTED
+            if i in SELECTED:
+                from triangle_rows import steps
+            elif i in FRESH:
                 from block_join import steps
             else:
                 from cut_jets import steps
@@ -382,7 +385,7 @@ def ready_groups(stream, row_pairs):
         yield [pending]
 
 
-def run_one(root, dest, i, entry, trace, timeout, subset="MD", previous=None, row_pairs=False):
+def run_one(root, dest, i, entry, trace, timeout, subset="MD", previous=None, row_pairs=False, width=1):
     env = dict(os.environ, LEAN_NUM_THREADS="1", LEAN_PATH=os.pathsep.join([str(dest), str(root)]))
     def prove(n, body):
         file = dest/"CQC"/(n+".lean")
@@ -424,6 +427,15 @@ def run_one(root, dest, i, entry, trace, timeout, subset="MD", previous=None, ro
             trace.write(line+"\n")
             trace.flush()
         return True
+
+    if width!=1:
+        import mixed_disk
+        import disk_schedule
+        require(subset=="D" and not row_pairs and not previous and i in mixed_disk.COALESCED,
+                "only fresh compact disks can use parallel imports")
+        # Consume the same public generator. No decision is replaced or dropped.
+        source=((n,s) for j,n,s in stages(i,entry,single_step=True) if j==1)
+        return disk_schedule.run(i,source,prove,width,limits,END)
 
     failed=set()
     for group in ready_groups(stages(i, entry, single_step=True),row_pairs):
@@ -495,6 +507,9 @@ def main():
             import sector_replay
             for n in ("BlockAttachment","BlockAssembly"):
                 sector_replay.build(n,(HERE/"CQC"/(n+".lean")).read_text(),out,lib)
+            if config.get("triangle"):
+                for n in ("JetReflection","JetTriangle"):
+                    sector_replay.build(n,(HERE/"CQC"/(n+".lean")).read_text(),out,lib)
     if config.get("series"):
         from tail_checkpoints import install
         install(out,lib)
@@ -509,10 +524,19 @@ def main():
     require(0 <= args.index < len(schedule), "job number")
     group = schedule[args.index]
     require(1 <= config["parallel"] <= 3, "concurrency")
+    width=config.get("width",1)
+    require(type(width) is int and (width==1 or
+            (width in (2,3) and config["parallel"]==1 and config.get("prices"))),"disk workers")
     only = config.get("only", {})
     require(all(int(i) in config["addresses"] and v in ("M", "D") for i, v in only.items()),
             "side selection")
     print("ASSIGNED", json.dumps(group), flush=True)
+    if config.get("visits"):
+        # Check the complete source graph before starting a long mixed
+        # disk calculation. This is a structural preflight only.
+        from test_kernel_batch import proof_graph
+        for i in group:
+            print("SOURCES",i,proof_graph(i,rows[i]),flush=True)
     previous = None
     if config.get("reuse") == "contact":
         from horizontal_split import resume
@@ -529,7 +553,17 @@ def main():
             for m in ("GainCheckpoint","ContactPath"):
                 sector_replay.build(m,(HERE/"CQC"/(m+".lean")).read_text(),out,lib)
         if config.get("visits"):
-            sector_replay.build("Visit",(HERE/"CQC/Visit.lean").read_text(),out,lib)
+            for m in ("ReadChunks","Visit"):
+                sector_replay.build(m,(HERE/"CQC"/(m+".lean")).read_text(),out,lib)
+        if config.get("packed"):
+            from test_lanes import MODS
+            if not (out/"CQC/SplitBlocks.olean").is_file():
+                load_blocks(out,lib)
+            for m in MODS:
+                if m.startswith("Lane"):
+                    sector_replay.build(m,(HERE/"CQC"/(m+".lean")).read_text(),out,lib)
+        if config.get("prices"):
+            sector_replay.build("LaneCost",(HERE/"CQC/LaneCost.lean").read_text(),out,lib)
         previous=resume(out,group)
     if config.get("reuse") == "typed":
         from typed_frontier import install
@@ -551,7 +585,8 @@ def main():
         with ThreadPoolExecutor(max_workers=config["parallel"]) as executor:
             work = {executor.submit(run_one, lib, out, i, rows[i], trace, 4200,
                                     only.get(str(i), "MD"), previous,
-                                    config.get("assembly",False) and config["parallel"]==1):i for i in group}
+                                    config.get("assembly",False) and not config.get("triangle")
+                                    and config["parallel"]==1,width):i for i in group}
             for f in as_completed(work):
                 if not f.result():
                     failed.append(work[f])

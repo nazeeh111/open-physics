@@ -2,6 +2,8 @@
 
 **For all thirteen pairs of upper bounds, 585 distinct rectangles suffice.** This is the minimum for these tests together, using only the original rectangles and the small triangle. The full 1,753-rectangle region has exactly 48 maximal points. These numbers concern the specified rectangle proof and central triangle.
 
+The [1,049-row extension](Horizon.md) has fourteen tests. The final step reaches the diagonal at $(0.42,0.42)$. The thirteen tests below retain the original selection.
+
 [Explore the thirteen tests](https://nazeeh111.github.io/research/cqc-2x3/#cutoffs) · [Earlier eleven tests](Budget.md) · [The 734-row verification](Reach.md) · [The geometry in Lean](certificates/CQC/FullStaircase.lean)
 
 ## A test with two local measurements

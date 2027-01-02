@@ -62,8 +62,9 @@ def chains(ticket,values):
                (O,O,O,O,Z,O,O,Z),step_extra,(t,w,r))
 
 
-def units(ns,base,header,ticket,values,goal,size=64,group=2):
-    require(type(size) is int and 1<=size<=128 and type(group) is int and 1<=group<=4,"bounds")
+def units(ns,base,header,ticket,values,goal,size=64,group=2,packed=False):
+    require(type(size) is int and 1<=size<=(256 if packed else 128)
+            and type(group) is int and 1<=group<=4,"bounds")
     kind,order,a,n,k,b=ticket
     parts=[]
     counter=1
@@ -80,12 +81,13 @@ def units(ns,base,header,ticket,values,goal,size=64,group=2):
             name=f"step{tag}{end}"
             cert=f"step{tag}{start}" if start else "(Eq.refl _)"
             data=tag+str(end)
+            ruleproof=(f"CQC.Cover.Grid.Lanes.{ty}.verify" if packed else f"Motion.{ty}.fromKey")
             body.append(f"""noncomputable def {data} : Motion.{ty} :=
   {literal(state)}
 
 theorem {name} : Motion.{at} {args} {end} = {data} :=
   Motion.advance_{rule} (i := {start}) (n := {end-start}) {cert}
-    (Motion.{ty}.fromKey (by decide +kernel))""")
+    ({ruleproof} (by decide +kernel))""")
             names.append(name)
             start=end
             if len(names)==group or end==limit:

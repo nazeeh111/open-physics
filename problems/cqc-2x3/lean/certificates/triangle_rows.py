@@ -18,7 +18,7 @@ import json
 
 # Numerical addresses are assigned only here and in the matching request.
 # The public source adapter and the triangle lemmas come from the physical session.
-BATCHES=("triangle",)
+BATCHES=("triangle","symmetric","triangleb")
 SELECTED=frozenset(i for tag in BATCHES
     for i in json.loads((HERE/"batches"/(tag+".json")).read_bytes())["addresses"])
 

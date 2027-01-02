@@ -24,6 +24,21 @@ MODULE = re.compile(r"(ProofMatrix|ProofDisk|RowDone)(\d{4})(Part\d+)?")
 JOB = re.compile(r"cqc-results-(\d+)-(\d+)-1")
 ARCHIVE = HERE/"row-proofs.json.gz"
 
+# Check the five permitted suffixes literally. Rebuilding a regular
+# expression for each generated name costs more than reading the archive.
+REPORT_SUFFIXES = frozenset([
+    " does not depend on any axioms",
+    " depends on axioms: [propext]",
+    " depends on axioms: [propext, Classical.choice]",
+    " depends on axioms: [propext, Quot.sound]",
+    " depends on axioms: [propext, Classical.choice, Quot.sound]",
+])
+
+
+def exact_report(name, line):
+    prefix = "'" + name + "'"
+    return line.startswith(prefix) and line[len(prefix):] in REPORT_SUFFIXES
+
 
 def inspect(archive=None):
     with gzip.open(ARCHIVE if archive is None else archive, "rt") as stream:
@@ -45,13 +60,11 @@ def inspect(archive=None):
         lines = rec["report"].splitlines()
         check(len(expected) == len(lines) > 0, name)
         for n, line in zip(expected, lines, strict=True):
-            check(line == f"'{n}' does not depend on any axioms" or
-                  re.fullmatch(re.escape("'"+n+"' depends on axioms: ")+
-                               r"\[propext(?:, Classical.choice)?(?:, Quot.sound)?\]", line), n)
+            check(exact_report(n, line), n)
         for imp in re.findall(r"^import CQC\.(\w+)$", body, re.M):
             check(imp in {"RowIntervals", "RowParts", "ActiveMatrix", "SplitBlocks", "ParsedDisk", "ReadChunks",
                           "SeriesCheckpoint", "SingleTail", "ContactCheckpoint", "ProbeSplit", "MovingKeys", "TailPlan",
-                          "FastTrials","GainCheckpoint","ContactPath","Visit","BlockAssembly"} or imp in entries, imp)
+                          "FastTrials","GainCheckpoint","ContactPath","Visit","BlockAssembly","LaneMotion","JetTriangle","LaneCost"} or imp in entries, imp)
         if m[3] or m[1] == "RowDone":
             continue
         side = m[1][5:]
@@ -129,6 +142,14 @@ def readers(data,names):
     """Optional reading lemmas required by the selected numerical proofs."""
     docs=[data["proofs"][n]["source"] for n in names]
     direct={n for text in docs for n in re.findall(r"^import CQC\.(\w+)$",text,re.M)}
+    if "LaneCost" in direct:
+        direct.update(["GainCheckpoint","ContactCheckpoint","LaneDigits","LaneProduct","LaneSigns",
+                       "LaneArithmetic","LaneSizes","LaneJet"])
+    if "LaneMotion" in direct:
+        direct.update(["GainCheckpoint","LaneDigits","LaneProduct","LaneSigns",
+                       "LaneArithmetic","LaneSizes","LaneJet"])
+    if "JetTriangle" in direct:
+        direct.update(["JetReflection","BlockAssembly"])
     if "BlockAssembly" in direct:
         direct.add("BlockAttachment")
     if "GainCheckpoint" in direct:
@@ -150,7 +171,8 @@ def readers(data,names):
         direct.add("MovingCheckpoint")
     return [m for m in ("ParsedDisk","ReadChunks","SeriesCheckpoint","SingleTail","ContactCheckpoint","ProbeSplit",
                          "MovingCheckpoint","MovingKeys","GainCheckpoint","ContactPath","TailPlan","HorizontalDyadic",
-                         "HorizontalSigns","HorizontalRoll","HorizontalProbe","FastTrials","Visit","BlockAttachment","BlockAssembly")
+                         "HorizontalSigns","HorizontalRoll","HorizontalProbe","FastTrials","Visit","BlockAttachment","BlockAssembly",
+                         "LaneDigits","LaneProduct","LaneSigns","LaneSizes","LaneArithmetic","LaneJet","LaneMotion","LaneCost","JetReflection","JetTriangle")
             if m in direct]
 
 
