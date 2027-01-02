@@ -1,0 +1,1509 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,hmargin=1.14in,vmargin=1.1in,headheight=14pt]{geometry}
+\usepackage{lmodern,amssymb,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{Ink}{HTML}{153551}
+\definecolor{Sea}{HTML}{006457}
+\definecolor{Clay}{HTML}{933B22}
+\definecolor{Mint}{HTML}{DDF1EC}
+\definecolor{Sand}{HTML}{F8EADB}
+\definecolor{Mist}{HTML}{DAE4ED}
+\usepackage[colorlinks,linkcolor=Ink,citecolor=Sea,urlcolor=Sea,
+pdftitle={The capacity of codeword-stabilized codes on Pauli channels},
+pdfauthor={Open Physics},
+pdfsubject={A strong converse and a characterization using protected receiver subspaces},
+pdfkeywords={quantum capacity, stabilizer codes, codeword-stabilized codes, approximate duality, Pauli channels}]{hyperref}
+\usepackage{bookmark}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\proj}[1]{\ket{#1}\!\bra{#1}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\Ic}{I_{\mathrm c}}
+\newcommand{\Qs}{Q_{\mathrm{stab}}}
+\newcommand{\M}{\mathsf M}
+\newcommand{\X}{\mathsf X}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\Sh}{\mathrm S}
+\newcommand{\h}{h_2}
+\newcommand{\bmodD}{\bmod D}
+\newcommand{\phD}{\lambda_D}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\lead}[1]{\par\smallskip\noindent\textcolor{Ink}{\textbf{#1}}\enspace}
+\allowdisplaybreaks[1]
+\emergencystretch=1em
+\raggedbottom
+\title[Codeword-stabilized codes on Pauli channels]{The capacity of codeword-stabilized codes\\ on Pauli channels}
+\author{Open Physics}
+\date{1 January 2027\quad$\cdot$\quad Research draft}
+\keywords{Quantum capacity, strong converse, Pauli noise, codeword-stabilized codes, approximate duality}
+\begin{document}
+\begin{abstract}
+In a stabilizer basis, a Pauli error shifts the label of a vector and
+changes its phase. A codeword-stabilized code may use any subset
+of these labels. We prove that such codes have the same capacity
+as stabilizer codes on every memoryless qubit Pauli channel.
+Above that rate the Bell fidelity decays exponentially, even with
+arbitrary recovery. In fact a subexponential Bell score gives
+a reliable stabilizer code on the same sites at a loss of only
+$o(n)$ logical qubits. The proof uses binary approximate duality
+to find a single linear space on which both the shift and the
+phase can be recovered with short lists.
+We also characterize the rate by the probability of reaching
+a protected receiver subspace diagonal in a stabilizer basis.
+A graph of physical errors gives the exact multiplicities of the
+compressed local algebra, including multiplicities that are not
+powers of two.
+\end{abstract}
+\maketitle
+
+\section{Arbitrary subsets of a stabilizer basis}\label{sec:intro}
+
+The five-qubit code of Rains, Hardin, Shor and Sloane
+\cite{RHSS} holds six orthogonal states and corrects the loss
+of any one qubit. No stabilizer code on those five qubits can
+hold as many states with that protection. Does the freedom to
+choose a nonlinear set of basis labels also increase the
+asymptotic rate on a noisy link?
+
+A \emph{stabilizer basis} on $n$ qubits is the joint eigenbasis of
+$n$ independent commuting Pauli operators. A stabilizer code is a
+full joint eigenspace for some number of independent commuting
+Pauli checks. In a basis extending those checks, its labels form an
+affine space. A \emph{codeword-stabilized} (CWS) code uses the span
+of any subset of one stabilizer basis \cite{Cross,YCO}. The basis
+may vary with the block length and include highly entangled states.
+These choices encompass many nonadditive constructions. The
+logical basis within the chosen span is unrestricted.
+
+Consider a channel $N$ applying $I,X,Y,Z$ with any fixed probability
+law, independently at each use. The sender and receiver have no
+additional communication or shared entanglement. Write $\Qs(N)$
+for the highest asymptotically reliable rate of stabilizer codes,
+in qubits per use. For a message of dimension $M$ the Bell
+fidelity is the overlap with
+$\Phi_M=M^{-1/2}\sum_{i=1}^M\ket{i,i}$ after transmitting half of
+this vector and decoding. All logarithms are to base two, except
+$\ln$.
+
+\begin{theorem}[Capacity and strong converse]\label{th:capacity}
+On every memoryless qubit Pauli channel, the capacity of CWS
+codes equals $\Qs(N)$. For every $R>\Qs(N)$ there is $c>0$
+such that, at all sufficiently large $n$, every such code of
+dimension $M\ge 2^{nR}$ has Bell fidelity at most $2^{-cn}$ under
+any decoding channel. Consequently the same capacity holds at every
+fixed allowed Bell error strictly below one.
+\end{theorem}
+
+We prove a stronger assertion for part of a general encoder.
+It gives a necessary condition for transmitting above $\Qs(N)$
+using unrestricted codes. We then recover the same rate from
+a different experiment. Send one state and ask whether the
+receiver lands in a span of stabilizer basis vectors with a
+hidden logical degree of freedom. Only the probability of
+that event and the compressed local observables enter the test.
+
+\subsection{A bound on part of any encoder}
+Let $T$ be a product of $n$ qubit Pauli channels, with possibly
+different laws. Define
+\begin{equation}\label{eq:C}
+ C(T)=\max_{W}\Ic(\Pi_W/\dim W,T),\qquad
+ \Ic(\rho,T)=\Sh(T\rho)-\Sh(T^c\rho).
+\end{equation}
+Here $W$ ranges over stabilizer codes, $\Pi_W$ is the orthogonal
+projector onto $W$, $\Sh$ denotes von Neumann entropy and $T^c$ is
+any complementary channel, obtained by retaining the environment
+of an isometric dilation. Pure stabilizer states give zero, so
+$0\le C(T)\le n$. Hamada's formula \cite{Hamada} gives
+\begin{equation}\label{eq:Hamada}
+ \Qs(N)=\sup_{n\ge1} C(N^{\otimes n})/n .
+\end{equation}
+We recall the coding argument below.
+
+Let $\cE$ encode $M$ dimensions into the $n$ qubits and $\cD$
+decode them. Both are arbitrary channels. For a subset $A$ of
+one stabilizer basis let $P_A$ be the corresponding projector.
+Denote by $F_A$ the Bell overlap of the map
+\begin{equation}\label{eq:piece}
+ \cD\circ T\circ [P_A(\,\cdot\,)P_A]\circ\cE .
+\end{equation}
+The overlap uses the unnormalized state after the projection.
+For the entire basis it equals the usual Bell fidelity $F$.
+Contributions from different subsets can interfere, so $F_A$
+need not be additive in $A$.
+
+\begin{theorem}[Projection before transmission]\label{th:main}
+For each $r>0$ there are $c>0$ and $n_0$ such that for all
+$n\ge n_0$, all product Pauli channels $T$ as above, all
+encoders, decoders, stabilizer bases and subsets $A$,
+\begin{equation}\label{eq:expo}
+ \log M\ge C(T)+rn,\qquad |A|\le M2^{cn}
+ \quad\Longrightarrow\quad F_A\le2^{-cn}.
+\end{equation}
+More precisely, along any sequence of lengths tending to infinity,
+\begin{equation}\label{eq:conversion}
+ |A|\le M2^{o(n)},\qquad -\log F_A=o(n)
+ \quad\Longrightarrow\quad \log M\le C(T)+o(n).
+\end{equation}
+Under the hypotheses on the left of \eqref{eq:conversion} there
+are stabilizer codes on those same channels with at least
+$\log M-o(n)$ logical qubits and Bell error tending to zero.
+\end{theorem}
+
+For a CWS encoder onto $M$ selected letters, $|A|=M$ and
+$F_A=F$. This gives Theorem~\ref{th:capacity} by
+\eqref{eq:Hamada}, since every stabilizer code is a CWS code.
+The replacement stabilizer in Theorem~\ref{th:main} may have
+new checks and a new decoder. There is no requirement that its
+code space lie in the old one.
+
+\begin{corollary}[Spread in every stabilizer basis]\label{cor:spread}
+Suppose $\log M\ge C(T)+rn$ and write
+$w(A)=\tr P_A\cE(I_M/M)$. With $c,n_0$ as above, every
+$A$ of size at most $M2^{cn}$ satisfies
+\begin{equation}\label{eq:spread}
+ \sqrt F\le 2^{-cn/2}+\sqrt{1-w(A)}.
+\end{equation}
+If $F\to1$ and $\log M=O(n)$, measuring the encoded average
+state in any stabilizer basis gives Shannon entropy at least
+$\log M+cn-o(n)$, uniformly over the bases.
+\end{corollary}
+\begin{proof}
+Dilate all three channels isometrically and split the encoded
+Bell vector by $P_A$ and its complement. After projection onto
+the desired Bell vector the first term has norm $\sqrt{F_A}$.
+The other has norm at most $\sqrt{1-w(A)}$. Apply the triangle
+inequality. For the entropy bound take $A$ to consist of the
+outcomes of probability at least $1/(M2^{cn})$. Its mass tends
+to zero, and each remaining outcome contributes at least its
+probability times $\log M+cn$ to the entropy.
+\end{proof}
+
+\subsection{Relation to previous work}
+Hamada \cite{Hamada} developed the conditional logical-error
+entropy formula and the achievable rates for stabilizer codes.
+Tomamichel \cite{Tom} proved an exponential converse for full
+stabilizer eigenspaces at the coherent information of their
+own normalized projectors. In that case an optimal recovery
+can be analyzed using one classical event in the physical
+error space. A nonlinear selection of letters need not have a
+common stabilizer syndrome decoder. Here a Bell overlap with
+arbitrary recovery yields two classical lists for a newly
+chosen stabilizer. Our threshold is the optimized quantity
+\eqref{eq:C}. We make no assertion at the coherent information
+of the individual nonlinear code.
+
+In particular, the low-noise stabilizer formulas of Lyu
+and He \cite{LH} apply to CWS capacity wherever those formulas
+hold. For depolarizing noise of total nonidentity probability $q$
+this gives $1-\h(q)-q\log 3$ throughout their range
+$0\le q\le q_0$, $q_0\simeq0.14639457$. Here $\h$ denotes
+binary entropy. At $q=4873/20000$ the sign of the stabilizer
+capacity and that of unrestricted quantum capacity remain
+undetermined by this result.
+
+The second part of the paper studies projections at the
+\emph{receiver}. For general channels the occupancy criterion
+of \cite{Occ} uses arbitrary projections and the smallest
+multiplicity of the algebra generated by compressed local
+observables. For stabilizer-diagonal projections we compute
+the multiplicity from a finite graph and prove a matching
+capacity formula for $\Qs$. The calculation takes account
+of paths that return to their starting label with a phase.
+
+\section{Shifts, phases and recoverable lists}\label{sec:paulis}
+
+Ignore scalar phases when labeling Pauli operators by the vector
+space $E=\F^{2n}$. Addition of labels represents multiplication.
+The weight $\wt(e)$ is the number of nonidentity sites. The
+symplectic form $[e,f]$ is zero when the Paulis commute and one
+when they anticommute. A subspace $J\subset E$ is isotropic if
+all its elements commute. Write $J^\perp$ for the set of labels
+commuting with $J$. Fixing joint eigenvalues for a basis of
+$J$ specifies a stabilizer code with $\ell=n-\dim J$ logical
+qubits \cite{Gott}. The signs can be fixed arbitrarily on the
+independent generators.
+
+\lead{A stabilizer basis.}
+A maximal isotropic space $\Lambda$ has dimension $n$. Fix
+one simultaneous eigenvector $\ket0$ and set $\X=E/\Lambda$.
+The labels of the other eigenvectors are the elements of
+$\X$, an $n$-dimensional binary space. Write $\pi:E\to\X$
+for the quotient map. Choose a complementary maximal isotropic
+space, giving a linear section $a\mapsto r(a)$ of $\pi$.
+Its Pauli representatives $R_a$ can be chosen with
+$R_aR_b=R_{a+b}$ by taking products of commuting involutions.
+Use $\ket a=R_a\ket0$ as the phase convention. For each
+$e\in E$ there is then a unit scalar $\xi_e$ such that
+\begin{equation}\label{eq:action}
+ P_e\ket a=\xi_e(-1)^{\lambda(e)(a)}\ket{a+s(e)},\qquad
+ s(e)=\pi e,\quad \lambda(e)(a)=[e,r(a)] .
+\end{equation}
+Both $s$ and $\lambda$ are linear. The character $\lambda$
+is a binary linear functional on $\X$, belonging to its dual
+$\X^*$. Given a random physical error $e$, the random shift $s$
+and random phase functional $\lambda$ can be highly dependent.
+We suppress the argument $e$ when convenient.
+
+\lead{Syndromes and logical errors.}
+For checks $J$, the syndrome is the functional
+$j\mapsto[e,j]$ on $J$. Errors with the same syndrome differ
+by $J^\perp$. After a fixed Pauli correction for that syndrome,
+the remaining logical Pauli belongs to $J^\perp/J$, a space
+of dimension $2\ell$. Let $S$ be the syndrome and $L$ the
+logical error. For the normalized code projector $\sigma_J$,
+\begin{equation}\label{eq:entropy}
+ \Ic(\sigma_J,T)=\ell-\HH(L\mid S).
+\end{equation}
+Here $\HH$ denotes Shannon entropy. Indeed the receiver is
+maximally mixed in each syndrome subspace, with entropy
+$\ell+\HH(S)$. Sending half of a maximally entangled code state
+gives orthogonal Bell vectors for distinct logical Paulis in
+each syndrome. Its joint entropy with the reference is
+$\HH(S,L)$ and equals the environment entropy. This calculation
+works for an arbitrary joint Pauli distribution.
+
+For a linear $D\subseteq\X$ of dimension $d$, take the code
+spanned by $\{\ket a:a\in D\}$. Its checks are the elements of
+$\Lambda$ annihilating $D$ under the pairing
+$[j,r(a)]$. Its syndrome is the coset $s\bmodD$.
+Inside a coset, the remaining error is determined by the shift
+and the restriction $\phD=\lambda|_D$. Conversely these two
+coordinates give distinct logical Paulis for that syndrome.
+Thus its normalized projector $\sigma_D$ satisfies
+\begin{equation}\label{eq:shiftphase}
+ \Ic(\sigma_D,T)=d-\HH(s\mid s\bmodD)-\HH(\phD\mid s).
+\end{equation}
+
+\begin{lemma}[Shortening a list]\label{lem:list}
+Suppose that for each syndrome of a stabilizer code on $\ell$
+logical qubits there is a list of at most $B\ge1$ logical
+errors. Let $\epsilon$ be the probability that the true error
+is omitted. Then
+\begin{equation}\label{eq:listed}
+ \Ic(\sigma_J,T)\ge
+ \ell-(1-\epsilon)\log B-2\ell\epsilon-\h(\epsilon).
+\end{equation}
+For every integer $0\le j\le\ell$ there is a stabilizer
+subcode encoding $j$ qubits with Bell error at most
+$\epsilon+(B-1)2^{j-\ell}$.
+\end{lemma}
+\begin{proof}
+Condition on list membership, paying at most $\h(\epsilon)$
+bits. There are at most $4^\ell$ logical errors on a miss.
+This proves \eqref{eq:listed} by \eqref{eq:entropy}.
+
+For $\ell>0$, choose $\ell-j$ extra commuting checks on the
+logical qubits by taking a uniform isotropic subspace of that
+dimension. Any given nonzero difference is missed by the new
+syndrome with probability
+\[
+ \frac{2^{\ell+j}-1}{2^{2\ell}-1}\le 2^{j-\ell}.
+\]
+Indeed the symplectic group acts transitively on nonzero
+vectors, and the orthogonal complement of the additional
+checks has dimension $\ell+j$. Lift the checks to $J^\perp$.
+After the original syndrome correction, measure the new
+syndrome and choose a compatible list entry if one exists.
+For each listed true error a union bound over the other
+entries gives the claim on average and hence for at least
+one choice. For $\ell=0$ the assertion is immediate.
+\end{proof}
+
+\lead{Why the regularized formula holds.}
+For a fixed stabilizer code over a fixed block of $N$, take
+$m$ independent blocks. Conditional on their syndromes, list
+the logical error strings of conditional probability at least
+$2^{-m(\HH(L\mid S)+\eta)}$ for any $\eta>0$. There are at most
+$2^{m(\HH(L\mid S)+\eta)}$ entries. The omitted mass is
+exponentially small by bounded differences applied to the sum
+of the independent negative log conditional probabilities.
+Only the positive-probability atoms of a fixed finite alphabet
+occur, so the summands are bounded. Lemma~\ref{lem:list} gives
+reliable stabilizer codes at all positive rates per block
+below $\ell-\HH(L\mid S)$, with exponentially small error.
+Unused sites may be fixed in a stabilizer state. This proves
+the lower bound in \eqref{eq:Hamada}. Its reverse follows
+already from \eqref{eq:conversion}, which we prove independently
+of \eqref{eq:Hamada}.
+
+\section{How a Bell overlap selects one linear space}\label{sec:proof}
+
+We write $p=2^{-o(n)}$ to mean $-\log p=o(n)$ for a
+probability, including a fixed positive probability.
+Two tools will turn such probabilities into reliable transmission.
+The first extracts a common subspace from a biased binary pairing.
+The second uses independence of the physical errors to turn
+occasional correct guesses into lists that almost always contain
+the answer.
+
+\begin{lemma}[Approximate duality]\label{lem:dual}
+Let $X,Z$ be independent vectors in an $n$-dimensional
+binary space $\X$ and its dual $\X^*$. If
+\[
+ \big|\E(-1)^{Z(X)}\big|=2^{-o(n)},
+\]
+there are a linear space $D\subseteq\X$, a vector $x_0\in\X$
+and a functional $z_0\in\X^*$ with
+\[
+ \Pr\{X\in x_0+D\}=2^{-o(n)},\qquad
+ \Pr\{Z|_D=z_0|_D\}=2^{-o(n)} .
+\]
+\end{lemma}
+\begin{proof}
+We give the reduction to two established additive results,
+following the iteration of Ben-Sasson, Lovett and Zewi
+\cite[Sec.~2]{BLZ} for approximate duality \cite{BZ}. We
+keep track of translates throughout. This matters even for
+doubling constant one, since a coset need not contain zero.
+
+Write $\phi(x)=\E_Z(-1)^{Z(x)}$ and $b=|\E_X\phi(X)|$.
+Choose a sign $\sigma$ so that $\E_X\sigma\phi(X)=b$.
+The set where $\sigma\phi(x)\ge b/2$ has $X$-probability
+at least $b/2$. Discard atoms of probability below $2^{-2n}$,
+at a cost of at most $2^{-n}$. Group the others by the integer
+part of the negative logarithm of their probability. Some
+group $A_0$ has mass at least
+$(b/2-2^{-n})/(2n+1)=2^{-o(n)}$. Its individual probabilities
+differ by a factor at most two.
+
+\lead{Iterating sums.}
+Fix an integer $L\ge1$ and set $\epsilon_0=b/2$,
+$\epsilon_{i+1}=\epsilon_i^2/2$. Given $A_i$ on which
+$\phi$ has constant sign and magnitude at least $\epsilon_i$,
+choose $a,a'$ independently and uniformly from $A_i$. Then
+\[
+ \E_{a,a'}\phi(a+a')
+   =\E_Z\big(\E_a(-1)^{Z(a)}\big)^2
+   \ge (\E_a\phi(a))^2\ge\epsilon_i^2.
+\]
+Hence at least an $\epsilon_{i+1}$ fraction of pairs have
+$\phi(a+a')\ge\epsilon_{i+1}$. Group these sums by the
+integer part of the logarithm of their number of ordered
+representations from $A_i^2$. There are at most $n+1$
+groups, since a sum has at most $|A_i|$ representations.
+Take one group $A_{i+1}$ carrying at least a fraction
+$\rho_i=\epsilon_{i+1}/(n+1)$ of \emph{all} pairs.
+Iterate up to $A_L$. For fixed $L$ all the $\epsilon_i$
+and $\rho_i$ used here are $2^{-o_L(n)}$, where the
+subscript allows the rate of convergence to depend on $L$.
+
+\lead{A coset with many sums.}
+Some $i<L$ satisfies $|A_{i+1}|\le2^{n/L}|A_i|$, by
+multiplying the ratios and using $|A_L|\le2^n$.
+Apply the Balog--Szemer\'edi--Gowers theorem in the form
+of \cite[Thm.~2.2]{BLZ}. The sum of two uniform independent
+points of $A_i$ lies in $A_{i+1}$ with probability at least
+$\rho_i$. The theorem gives $A'\subseteq A_i$ such that
+both $|A_i|/|A'|$ and $|A'+A'|/|A_i|$ are bounded by fixed
+polynomials in $1/\rho_i$ and $2^{n/L}$. In particular
+\[
+ \max\left\{\frac{|A_i|}{|A'|},\
+             \frac{|A'+A'|}{|A'|}\right\}
+       \le 2^{O(n/L)+o_L(n)} .
+\]
+Put $K=|A'+A'|/|A'|$. By the polynomial Freiman--Ruzsa theorem of Gowers, Green,
+Manners and Tao \cite[Thm.~1.2]{GGMT}, $A'$ is covered by
+at most $2K^{12}$ translates of one subspace $D$ with
+$|D|\le |A'|$. Thus some $x+D$ contains at least
+$2^{-O(n/L)-o_L(n)}|A_i|$ points of $A_i$.
+
+For an independent copy $Z'$ of $Z$, character orthogonality
+on $D$ gives
+\begin{align*}
+ \epsilon_i^2|A_i\cap(x+D)|
+ &\le\sum_{a\in x+D}\phi(a)^2\\
+ &=|D|\,\E\!\left[(-1)^{(Z+Z')(x)}
+                   1_{\{Z|_D=Z'|_D\}}\right]\\
+ &\le |D|\max_z\Pr\{Z|_D=z\}.
+\end{align*}
+Since $|D|\le |A_i|$, the required restriction of $Z$ has
+probability at least $2^{-O(n/L)-o_L(n)}$.
+
+\lead{Returning to the original distribution.}
+If a fraction $\alpha$ of $A_{j+1}$ lies in one coset of
+$D$, at least a fraction $\alpha\rho_j/2$ of the pairs in
+$A_j^2$ sum into that coset. This uses the factor-two bound
+on representation counts within the chosen group. Fixing
+one summand by averaging gives the same lower bound on the
+fraction of $A_j$ in a translate of $D$. Repeating down to
+$A_0$, then using its mass and the factor-two bound on its
+point probabilities, gives an $X$-probability of at least
+$2^{-O(n/L)-o_L(n)}$ on one coset of $D$.
+
+The constants in $O(n/L)$ are absolute, since they come
+only from the two fixed polynomial bounds and the covering
+theorem. The losses from the descent are $o_L(n)$ for each
+fixed $L$. At each $n$ choose the subspace and cosets
+minimizing the larger of the two negative log probabilities.
+The limit superior of this minimum divided by $n$ is at most
+an absolute constant times $1/L$ for every $L$. Letting
+$L$ tend to infinity proves the lemma.
+\end{proof}
+
+Stronger quantitative forms of approximate duality are studied
+in the recent preprints of Doron and Goodman \cite{DG} and
+Blackthorn \cite{Blackthorn}. The qualitative version suffices
+for the exponential conclusion at every fixed rate gap.
+
+\begin{lemma}[Enlarging a successful event]\label{lem:blowup}
+Let the physical error law $\mu$ be a product. For any family
+of events $B\subset E$ with a common probability lower bound
+$p=2^{-o(n)}$, one radius $u=o(n)$ suffices to give
+$\mu(B+\mathcal B_u)=1-o(1)$ uniformly over the family, where
+$\mathcal B_u=\{f:\wt(f)\le u\}$. Moreover
+$|\mathcal B_u|=2^{o(n)}$.
+\end{lemma}
+\begin{proof}
+The distance $Y$ to $B$ changes by at most one on changing
+one physical coordinate. Bounded differences \cite{McD} gives
+\[
+ p\le\Pr\{Y=0\}\le e^{-2(\E Y)^2/n},\qquad
+ \Pr\{Y>\E Y+t\}\le e^{-2t^2/n}.
+\]
+Take $u=\ceil{\sqrt{n\ln(1/p)/2}+n^{2/3}}$. For large $n$,
+$\sum_{i\le u}\binom ni 3^i\le2^{n\h(u/n)+u\log 3}=2^{o(n)}$.
+\end{proof}
+
+The uniformity in Lemma~\ref{lem:blowup} concerns the individual
+failure probabilities. We will never need all the events to
+occur on a single common error sample.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\small,
+ b/.style={rounded corners=3pt,minimum height=1.05cm,align=center,text=Ink},
+ arr/.style={-{Stealth[length=2mm]},draw=Ink,line width=.65pt}]
+\node[b,fill=Mist,minimum width=3.15cm] (bias) at (0,1.1)
+ {Bell overlap\\on selected labels};
+\node[b,fill=Mint,minimum width=3.65cm] (dual) at (4.3,1.1)
+ {Biased pairing\\of two differences};
+\node[b,fill=Sand,minimum width=3.0cm] (D) at (8.5,1.1)
+ {One linear\\space $D$};
+\draw[arr] (bias)--(dual);
+\draw[arr] (dual)--(D);
+\node[b,fill=Mist,minimum width=4.1cm] (class) at (1.3,-1.05)
+ {Many letters in $a_0+D$\\recover $U$ from $U+s$};
+\node[b,fill=Mint,minimum width=4.1cm] (phase) at (7.2,-1.05)
+ {An atom of $Z|_D$\\recover $\phD$ from $s$};
+\draw[arr] (D.south) -- ++(0,-.31) -| (class.north);
+\draw[arr] (D.south) -- ++(0,-.31) -| (phase.north);
+\node[b,fill=Sand,minimum width=6cm] (code) at (4.25,-3.1)
+ {Short lists for the stabilizer on $D$\\reduce each list by extra checks};
+\draw[arr] (class.south) -- ++(0,-.30) -| (2.8,-2.565);
+\draw[arr] (phase.south) -- ++(0,-.30) -| (5.7,-2.565);
+\end{tikzpicture}
+\caption{Two prediction problems on the same linear space.
+The letters and phase errors enter the biased pairing through
+independent differences. Each prediction is first allowed to
+succeed rarely. Enlarging the two success events separately
+gives lists that miss with probability tending to zero.}
+\label{fig:lists}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+We prove \eqref{eq:conversion} and the replacement-code claim.
+The uniform statement \eqref{eq:expo} follows. Indeed if a
+fixed $r$ admitted no such constants, we could take $c=1/j$
+and choose counterexamples at strictly increasing lengths
+$n_j$. They would satisfy the hypotheses of
+\eqref{eq:conversion} with a positive linear gap.
+
+\lead{The decoder defines a classical probability distribution.}
+Write $V_i:\C^M\to(\C^2)^{\otimes n}$ for the Kraus operators
+of the encoder. Dilate the decoder to an isometry
+$W:(\C^2)^{\otimes n}\to\C^M\otimes J$. For each basis label
+$a$ put
+\[
+ v_{i,a}=V_i^*\ket a,\qquad
+ u_{a,y}=\sum_i\ket i\otimes
+           (\bra{v_{i,a}}\otimes I_J)W\ket y .
+\]
+For each $y$, $q(a\mid y)=\norm{u_{a,y}}^2$ sums to one over
+\emph{all} labels $a$, since
+$\sum_{i,a}\proj{v_{i,a}}=\sum_i V_i^*V_i=I_M$.
+No measurement in this basis is imposed on the decoder.
+
+Expanding the Bell overlap of \eqref{eq:piece} gives
+\begin{equation}\label{eq:Bell}
+ F_A=\E_{s,\lambda}
+ \left\|\frac{1}{M}\sum_{a\in A}(-1)^{\lambda(a)}
+                        u_{a,a+s}\right\|^2.
+\end{equation}
+In fact, choosing a basis of $J$ writes $W$ as a family of
+decoder Kraus operators $W_j$. The $(i,j)$ coordinate in the
+norm is $\tr(W_jP_eP_AV_i)/M$ up to the common phase $\xi_e$
+in \eqref{eq:action}. This is precisely the Bell matrix element
+of that Kraus product.
+
+\lead{Retain letters that can be recognized.}
+Put $R=\max(1,|A|/M)$ and $t=F_A/(4R^2)=2^{-o(n)}$. Let
+\[
+ A_0=\{a\in A:\E_s q(a\mid a+s)\ge t\}.
+\]
+The removed part of the sum in \eqref{eq:Bell}, including the
+factor $1/M$, has norm at most $R\sqrt t=\sqrt{F_A}/2$ in
+vector-valued $L^2$ of the physical error law, by the triangle
+inequality. Thus $F_{A_0}\ge F_A/4$. Each summand has norm at
+most one before division by $M$, so
+\begin{equation}\label{eq:retained}
+ |A_0|\ge M\sqrt{F_A}/2 .
+\end{equation}
+The individual guarantee for each $a\in A_0$ will still hold
+after we select a subset using the phase information.
+
+\lead{Find a biased pairing.}
+Draw $a,a'$ uniformly and independently from $A_0$,
+independently of the noise. Draw $s$ from its true law and
+then, conditional on $s$, take two independent copies
+$\lambda,\lambda'$ of the phase functional. Set
+$X=a+a'$ and $Z=\lambda+\lambda'$. Then $X$ and $Z$ are
+independent. Expanding the retained squared norm and bounding
+the absolute values of the inner products by one gives
+\begin{align}
+ \frac{F_A}{4R^2}
+ &\le \E_{a,a',s}
+        \left|\E\big[(-1)^{\lambda(X)}\mid s,X\big]\right|
+ \le \left(\E(-1)^{Z(X)}\right)^{1/2} .\label{eq:bias}
+\end{align}
+The first step uses $|A_0|/M\le R$. The last step is
+Cauchy--Schwarz followed by conditional independence of the
+two phase samples. Using a fresh, independent shift for the
+second phase sample would change the quantity on the right.
+
+Apply Lemma~\ref{lem:dual}. We obtain $D$ of dimension $d$,
+a coset $x_0+D$ and a functional $z_0$.
+Averaging the probability that $a+a'\in x_0+D$ over $a'$
+gives a translate $a_0+D$ such that
+\begin{equation}\label{eq:pair}
+ A_1=A_0\cap(a_0+D),\qquad
+ |A_1|\ge M2^{-o(n)},\qquad
+ \Pr\{Z|_D=z_0|_D\}=2^{-o(n)}.
+\end{equation}
+We used \eqref{eq:retained} here. The space $D$ serves both
+parts of Figure~\ref{fig:lists}.
+
+\lead{List the phases.}
+Given $s$, the probability of any particular difference of
+two independent copies of $\phD$ is at most the largest atom
+of the conditional distribution. To see this, average the
+conditional probability of the first value required by the
+second. By \eqref{eq:pair}, a most likely guess $g(s)$ of
+$\phD$ succeeds with probability $2^{-o(n)}$. Define $g$
+arbitrarily on shifts of probability zero. Apply
+Lemma~\ref{lem:blowup} to the event in physical error space
+where the guess succeeds. With probability $1-o(1)$ the
+true restriction lies in
+\begin{equation}\label{eq:phaselist}
+ \mathcal P(s)=
+ \{g(s+s(f))+\lambda(f)|_D:f\in\mathcal B_u\}.
+\end{equation}
+Indeed for some such $f$ the guess is correct on $e+f$.
+The list has size $2^{o(n)}$. Conditioning on membership,
+and bounding the entropy on a miss by $d$, gives
+$\HH(\phD\mid s)=o(n)$.
+
+\lead{List the letters.}
+For each $a\in A_1$ the event $q(a\mid a+s)\ge t/2$ has
+probability at least $t/2$, since the variable is at most
+one and its expectation is at least $t$. At any fixed $y$
+there are at most $2/t$ such labels. Apply
+Lemma~\ref{lem:blowup} to these events, with a common radius
+$u'=o(n)$. Use the list
+\begin{equation}\label{eq:classlist}
+ \mathcal L(y)=
+ \bigcup_{f\in\mathcal B_{u'}}
+       \{a\in A_1:q(a\mid y+s(f))\ge t/2\}.
+\end{equation}
+Its size is at most $2|\mathcal B_{u'}|/t=2^{o(n)}$.
+Uniformly for each sent $a\in A_1$, it contains $a$ at
+$y=a+s$ with probability $1-o(1)$. For $U$ uniform on
+$A_1$ and independent of the noise, this implies
+$\HH(U\mid U+s)=o(n)$, since the full alphabet has size at
+most $2^n$.
+
+The coset of $U+s$ modulo $D$ is a known translate of
+$s\bmodD$. Consequently
+\begin{align*}
+ \log M-o(n)&\le I(U;U+s)=\HH(U+s)-\HH(s)\\
+             &\le d+\HH(s\bmodD)-\HH(s)
+              =d-\HH(s\mid s\bmodD).
+\end{align*}
+Combining this with the phase bound in \eqref{eq:shiftphase}
+proves $\Ic(\sigma_D,T)\ge\log M-o(n)$. This proves
+\eqref{eq:conversion}.
+
+\lead{One reliable stabilizer on the same sites.}
+For each shift $s$ put
+$w(s)=\Pr_U\{U\in\mathcal L(U+s)\}$. Its expectation over
+$s$ is $1-o(1)$. For each coset $b+D$ the sum of these
+success probabilities obeys
+\[
+ \sum_{s\in b+D}w(s)
+   =\frac1{|A_1|}\sum_{y\in b+a_0+D}|A_1\cap\mathcal L(y)|
+   \le \frac{2^d}{|A_1|}\max_y|\mathcal L(y)|.
+\]
+This is a double count of pairs $(U,s)$. Keep shifts with
+$w(s)\ge1/2$, discarding probability $o(1)$, and append the
+phase list \eqref{eq:phaselist} at every retained shift.
+Each syndrome now has at most
+\[
+ B=\max\left(1,\left\lceil
+ \frac{2^{d+1}}{|A_1|}\max_y|\mathcal L(y)|\max_s|\mathcal P(s)|
+ \right\rceil\right)
+ \le 2^{d-\log M+o(n)}
+\]
+logical candidates. The missed mass tends to zero. The two
+\emph{original} success events did not have to intersect.
+Taking $\ceil{\log B}+\ceil{\sqrt n}$ additional checks in
+Lemma~\ref{lem:list} suffices whenever that many fit. Otherwise
+$\log M=o(n)$ along the exceptional lengths and a code of
+dimension one suffices there.
+\end{proof}
+
+\section{A receiver graph and its exact multiplicities}\label{sec:graph}
+
+We now move the projection from the input to the output. The
+projection in this section tests just one receiver state.
+Fix a nonempty subset $S$ of a stabilizer basis and put
+$P=P_S$. On $\ran P$ form the unital complex matrix algebra
+$\cA_k(P)$ generated by
+\begin{equation}\label{eq:operators}
+            PP_uP\big|_{\ran P},\qquad \wt(u)\le k,
+            \qquad 1\le k\le n .
+\end{equation}
+These matrices span the compressions of observables supported
+on at most $k$ sites. Products are taken \emph{after} compression.
+The algebra is closed under adjoints. In a suitable basis
+\begin{equation}\label{eq:algebra}
+ \ran P=\bigoplus_j L_j\otimes J_j,\qquad
+ \cA_k(P)=\bigoplus_j I_{L_j}\otimes\cL(J_j),\qquad
+ m_k(P)=\min_j\dim L_j .
+\end{equation}
+Here $\cL(J_j)$ denotes all matrices on $J_j$. The factor
+$L_j$ is invisible to the local tests within that sector.
+The multiplicity $\dim L_j$ counts equivalent copies of the
+action on $J_j$. It is the size of a full matrix factor of
+the commutant $\cA_k(P)'$, the algebra of matrices commuting
+with all of \eqref{eq:operators}.
+
+\lead{Two graphs.}
+In the graph on $S$ a label $u$ with $\wt(u)\le k$ leads
+from $x$ to $x+\pi u$ if the latter is in $S$. Keep all
+parallel labels and loops. The physical graph has vertices
+$\pi^{-1}S\subset E$. Two vertices are adjacent if they
+differ on at most $k$ physical sites. Each path in the first
+graph lifts from any physical starting point above its first
+vertex, by following the actual Pauli labels.
+
+Take a component $G$ of the physical graph. Its projection
+$C=\pi G$ is consequently a whole component of the first graph.
+We use three linear spaces of physical labels given by
+\begin{align}
+ B&=\{b\in E:G+b=G\},&
+ H&=B\cap\Lambda,& K&=B\cap H^\perp .\label{eq:periods}
+\end{align}
+Thus $B$ consists of periods of $G$, $H$ of periods that
+leave the basis label unchanged, and $K$ of periods commuting
+with all of $H$. Define $2r$ to be the rank of the symplectic
+form restricted to $K$. Finally set
+\begin{equation}\label{eq:copies}
+ z=\#\{C+\pi w:w\in H^\perp,\ C+\pi w
+                \text{ is a component of }S\}.
+\end{equation}
+Count distinct sets, including $C$ itself. All physical
+components projecting onto $C$ differ by translation by some
+element of $\Lambda$ and thus have the same periods.
+
+\begin{theorem}[Two sources of multiplicity]\label{th:graph}
+The components counted in \eqref{eq:copies} form one equivalence
+class under unitary equivalence of the compressed generators.
+Their union gives a sum of sectors of \eqref{eq:algebra}, each
+with multiplicity
+\[
+                       \boxed{\M=z\,2^r.}
+\]
+In particular $m_k(P)$ is the minimum of this number over
+physical components. Let
+$G^+=G+\mathcal B_{\floor{k/2}}$. The same data give the
+following two codes on the original qubits.
+\begin{enumerate}
+\item A CWS code of dimension $\M$ corrects every error in $G^+$
+exactly. For $\M\ge2$, a stabilizer code for one logical
+qubit does so as well.
+\item A stabilizer code for $\ell=n-\dim H-r$ logical qubits
+has at most $2^\ell/\M$ logical error classes per syndrome
+from $G^+$. For any Pauli distribution of mass $1-\epsilon$
+on $G^+$, its normalized projector has coherent information
+at least
+\begin{equation}\label{eq:listbound}
+             (1-\epsilon)\log\M-\epsilon\ell-\h(\epsilon).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+The integer $z$ can be odd. Finding a large linear family of
+translations among the $z$ copies is unnecessary. The list in
+the second conclusion retains the entire $\log z$ contribution
+to the rate.
+
+\subsection{Proof of the multiplicity formula}
+
+Each generator in \eqref{eq:operators} acts by a partial
+permutation of the basis with unit phases on the surviving
+entries. For any word in these generators the product of its
+adjoint and itself is the diagonal projection onto the labels
+from which the word can be followed. We call these the feasible
+starting points.
+
+Suppose an element of the commutant has a nonzero matrix entry
+from $x$ to $x+a$. Commutation with the domain projections of
+all words implies that exactly the same words are feasible at
+these two labels. Following words from $x$ and from $x+a$
+shows that the component at $x+a$ must be the translate by $a$
+of the component at $x$. For $x\in C$ it is therefore $C+a$.
+Commuting with each generator propagates the entry along
+a path by the ratio of the two path phases. The ratio has
+modulus one. In particular all these entries are determined
+by the initial one.
+
+The possible total labels of closed paths at $x\in C$ are
+precisely $H$. In fact the endpoint of a lifted closed path
+differs from its starting point by some $h\in\Lambda$.
+Translation by $h$ permutes the physical components, so one
+common vertex of $G$ and $G+h$ implies equality. Conversely
+if $h\in H$, a path in $G$ joins any $e\in G$ to $e+h$.
+The phase ratio of the closed path on $x$ and $x+a$ is
+$(-1)^{[h,r(a)]}$ by \eqref{eq:action}. Thus propagation is
+consistent precisely when $a\in\pi(H^\perp)$.
+
+Conversely, for any such translation between whole components,
+propagate a unit entry from one label along all paths. Two
+paths to the same endpoint differ by a closed path traversing
+one of them in reverse, so the assigned entries agree.
+The resulting monomial unitary intertwines the restricted
+generators, including their zero columns. Moreover, each
+relative shift of an arbitrary intertwiner separately
+intertwines, since in a commutation equation both sides change
+the relative shift by the same $\pi u$. Hence unrelated
+components have no nonzero intertwiners. This proves the
+equivalence assertion and shows that the algebra of commuting
+matrices on the full class is a $z$ by $z$ matrix algebra
+over the commutant on one component.
+
+\lead{Periods inside one component.}
+If $C+a=C$, a path from $x$ to $x+a$ has total label $b$
+lifting $a$. Translation by $b$ preserves the entire preimage
+of $C$ and takes a point of $G$ into $G$. It follows that
+$b\in B$. The additional consistency condition above is
+$b\in H^\perp$. Thus the allowed internal translations form
+$K/H$, and each has a one-dimensional space of intertwiners.
+
+Let $T_b$ be the intertwiner for $b\in K$, normalized to send
+$\ket x$ to $P_b\ket x$. For a path with total label $u$
+from $x$ it then satisfies
+\[
+                 T_bP_u\ket x=P_uP_b\ket x.
+\]
+The equation follows by commuting with the compressed path
+word. Its common scalar phase cancels, and the translated
+path is feasible. Computing compositions at $x$ and using
+uniqueness of propagation gives
+\begin{equation}\label{eq:sign}
+                  T_bT_c=(-1)^{[b,c]}T_cT_b .
+\end{equation}
+The alternating form on $K$ descends to $K/H$, since $H$
+is orthogonal to $K$. Choose a basis there with $r$ symplectic
+pairs and a basis of the radical, the subspace orthogonal to
+the whole quotient. Each corresponding unitary squares to a
+scalar and may be rescaled to square to the identity. The
+two involutions in a pair anticommute and generate a copy of
+the full two by two matrix algebra. Different pairs commute.
+The remaining involutions commute with everything. Products
+with exponents zero or one are linearly independent since their
+shifts are distinct, and they span by the preceding paragraph.
+The commutant on $C$ is therefore a direct sum of copies of
+the full $2^r$ by $2^r$ algebra. On the full class each such
+factor becomes a $z2^r$ by $z2^r$ algebra. By
+\eqref{eq:algebra} these sizes are the claimed multiplicities.
+\hfill$\square$
+
+\subsection{The two codes}
+
+Choose a nondegenerate subspace $U\subseteq K$ of dimension
+$2r$ and a maximal isotropic $A\subseteq U$, of dimension $r$.
+Here $A$ is a space of physical labels. Since $H$ is in the
+radical of $K$, $U\cap\Lambda=U\cap H=0$.
+
+We need two separation facts. First, $G^+$ is invariant under
+$B$, and the fibers of $\pi$ on $G^+$ are cosets of $H$.
+Indeed, if $b\in\Lambda\setminus H$, then $G+b$ is a distinct
+component and has distance greater than $k$ from $G$.
+Their neighborhoods of radius $\floor{k/2}$ are disjoint.
+Second, take representatives $w_1,\ldots,w_z$ in
+\eqref{eq:copies}. Then the sets
+$\pi G^++\pi w_i$ are pairwise disjoint. An intersection
+would join the two corresponding original components by
+a single allowed Pauli of weight at most $2\floor{k/2}$.
+
+\lead{The stabilizer with a list.}
+Use the check space $J=H+A$. It is isotropic and encodes
+$\ell$ logical qubits. At any fixed $H$-syndrome there are
+$2^{n-\dim H}$ possible labels in $\X$, because $H$ pairs
+with $\X$ with full rank. The $z$ translations preserve
+that syndrome and give disjoint copies. Thus at most
+$2^{n-\dim H}/z$ of the labels belong to $\pi G^+$.
+They occur in entire cosets of $\pi U$, each of size $2^{2r}$.
+
+For fixed $J$-syndrome, any two errors in $G^+$ with labels
+in the same $\pi U$ coset differ by an element of $H+U$,
+by the fiber property and $U$-invariance. This element
+commutes with $A$, hence belongs to $H+A$ by maximal
+isotropy in $U$. The two errors have the same logical action
+up to phase. Thus the list size is at most
+\[
+              \frac{2^{n-\dim H}}{z\,2^{2r}}
+                  =\frac{2^\ell}{\M}.
+\]
+Equation~\eqref{eq:listbound} follows from Lemma~\ref{lem:list}.
+
+\lead{The code with exact correction.}
+Let $W$ be a joint eigenspace for
+\[
+                   J_0=(\Lambda\cap U^\perp)+A.
+\]
+The pairing of $\Lambda$ with $U$ has rank $2r$, so
+$\dim J_0=n-r$ and $\dim W=2^r$. Its support in the original
+basis is contained in one coset of $\pi U$, fixed by the
+$\Lambda\cap U^\perp$ eigenvalues. For each $i$ we may add
+an element of $\Lambda$ to $w_i$ to make it commute with $A$,
+since $\Lambda$ pairs with $A$ with full rank. This preserves
+the translation and membership in $H^\perp$.
+
+The $z$ spaces $P_{w_i}W$ have disjoint supports. Indeed
+$C$ is invariant under $\pi U$, and the translates of $C$
+are disjoint. Each translated space is a joint eigenspace
+of the same checks $J_0$, with possibly different signs.
+Extending these checks to a maximal commuting set gives
+one stabilizer basis for their direct sum. Its dimension
+is $\M$.
+
+For $e,f\in G^+$ put $v=e+f$. A nonzero cross term of $P_v$
+between distinct translates would require
+$\pi v\in\pi(w_i+w_j+U)$, contrary to disjointness of the
+translated $\pi G^+$ and their invariance under $\pi U$.
+Within each translate the compression vanishes unless
+$\pi v\in\pi U$. In that case $v\in H+U$. Either $v$
+anticommutes with some element of $A$, giving zero compression,
+or $v\in H+A\subseteq J_0$. In the latter case it acts by
+the same scalar on all translates, because each $w_i$
+commutes with $H+A$. These are the Knill--Laflamme equations
+\cite{KL} for correcting $G^+$. Any two distinct labels in
+a common stabilizer basis span a stabilizer code, since two
+points over $\F$ form an affine line. This proves the remaining
+assertions of Theorem~\ref{th:graph}. \hfill$\square$
+
+\subsection{Six copies on seven qubits}\label{sec:six}
+
+Take the stabilizer basis given by the following ordered checks.
+Each letter gives the Pauli on one physical site.
+\[
+\begin{array}{ccc}
+  \texttt{XXXXXXI}&\texttt{ZZZZZZI}&\texttt{XXIIIIX}\\
+  \texttt{ZIZIIIZ}&\texttt{ZZIIIII}&\texttt{IIIZZII}\\
+  \texttt{IIIIZZI}&&
+\end{array}
+\]
+Read in row order, using bit zero for eigenvalue $+1$ and
+bit one for $-1$. Retain labels with first two bits zero,
+third and fourth bits arbitrary and final three bits in
+$\{000,100,010\}$. Take $k=1$. Every nonidentity single-site
+Pauli on the first six sites changes at least one of the
+first two bits. Only errors on site seven remain in the
+compression. They generate a full two by two algebra acting
+six times on twelve dimensions. The graph records how
+this happens.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,
+ v/.style={circle,fill=Ink,text=white,inner sep=1.8pt,font=\scriptsize},
+ edge/.style={line width=.9pt,draw=Sea},
+ diag/.style={line width=.8pt,draw=Clay,dashed}]
+\foreach \i/\tag in {0/000,1/100,2/010}{
+ \begin{scope}[xshift=\i*3.8cm]
+ \fill[Mint,rounded corners=4pt] (-.55,-.48) rectangle (2.45,2.2);
+ \draw[edge] (0,0) rectangle (1.9,1.72);
+ \draw[diag] (0,0)--(1.9,1.72) (0,1.72)--(1.9,0);
+ \node[v] at (0,1.72) {00};
+ \node[v] at (1.9,1.72) {10};
+ \node[v] at (0,0) {01};
+ \node[v] at (1.9,0) {11};
+ \node[text=Ink] at (.95,-.85) {suffix $\tag$};
+ \end{scope}}
+\node[Sea] at (.95,1.94) {$Z_7$};
+\node[Sea] at (-.27,.86) {$X_7$};
+\node[Clay,fill=Mint,inner sep=1pt] at (.95,.86) {$Y_7$};
+\end{tikzpicture}
+\caption{The three components have the same action. Labels
+inside the circles are bits three and four. On each component
+$X_7$ and $Z_7$ supply an anticommuting pair of internal
+periods. This gives $z=3$, $r=1$ and multiplicity six.}
+\label{fig:six}
+\end{figure}
+
+Indeed, each physical component is a coset of the four
+labels supported on site seven. Here $H=0$, $U=B$ and
+$\ell=6$. The three allowed suffixes do not form an affine
+space. The two factors in the formula for $\M$ count genuinely
+different features of this presentation of the algebra.
+With the same basis and all $128$ labels retained, the graph
+also has many translations, but now $H=\Lambda$ and
+$K=\Lambda$. The multiplicity drops to one, as it must for
+uncompressed single-site Pauli operators.
+
+\section{A probability test for stabilizer capacity}\label{sec:occupancy}
+
+For a memoryless Pauli channel $N$ and a receiver projection
+$P$ on $n$ qubits let
+\[
+ p_N(P)=\max_\rho\tr P N^{\otimes n}(\rho).
+\]
+If $P=P_S$ is diagonal in a stabilizer basis, the adjoint
+channel preserves diagonality in this basis. Thus a maximizing
+input can be taken from that same basis. Relabel it as
+$\ket0$. In the notation of the graph theorem,
+\begin{equation}\label{eq:hit}
+             p_N(P)=\Pr\{s(e)\in S\}=\mu(\pi^{-1}S).
+\end{equation}
+This maximization is over all inputs, including entangled
+states. There is no requirement to operate a decoder during
+the single-state test.
+
+\begin{theorem}[Receiver characterization]\label{th:occupancy}
+For every memoryless qubit Pauli channel,
+\begin{equation}\label{eq:rate}
+ \Qs(N)=\sup_{\{P_n\}}\limsup_{n\to\infty}
+ \frac{\log m_1(P_n)}{n},\qquad
+ \sqrt n\,\big(1-p_N(P_n)\big)\longrightarrow0,
+\end{equation}
+where the nonzero projections are diagonal in stabilizer bases.
+One may use a limit inferior instead. For every $0<R<\Qs(N)$
+there are $c,\delta>0$ and such projections at all sufficiently
+large lengths with
+\begin{equation}\label{eq:high}
+        p_N(P_n)\ge1-e^{-cn},\qquad
+        \log m_{\floor{\delta n}}(P_n)\ge nR .
+\end{equation}
+In particular $\Qs(N)>0$ if and only if at some length one of
+these projections satisfies
+\begin{equation}\label{eq:one}
+ m_1(P)\ge2,\qquad p_N(P)\ge1-\frac{3}{20\sqrt n}.
+\end{equation}
+\end{theorem}
+
+The factor $\sqrt n$ is useful even when the only objective
+is the sign. We give the product boundary estimate supplying
+it. A vertex outside a set is in its outer boundary if changing
+one coordinate can put it in the set. The estimate allows
+different finite alphabets and zero probability atoms.
+
+\begin{lemma}[A large component]\label{lem:large}
+For a product law $\mu$ on $n$ coordinates and any subset $D$,
+\begin{equation}\label{eq:boundary}
+ \mu(D)(1-\mu(D))\le\sqrt n\,\mu(\partial^+D).
+\end{equation}
+Suppose a set of mass $1-\epsilon$ is partitioned into its
+components for changes on one coordinate. If
+$b=\sqrt n\,\epsilon\le 3/20$, one component has mass at least
+$(1+\sqrt{1-4b})/2$.
+\end{lemma}
+\begin{proof}
+For $0\le f\le1$ let $h(x)=x(1-x)$ and
+$D_i f(x)=\max_y f(x_{-i},y)-f(x)$, where $y$ ranges over
+the $i$th alphabet. In one coordinate,
+\[
+ h(\E f)=\E h(f)+\operatorname{Var}(f)
+ \le \E\big[h(f)+(D_1 f)^2\big]
+ \le \E\sqrt{h(f)^2+(D_1 f)^2}.
+\]
+The variance is bounded by the mean squared distance to
+$\max f$, and $2h(f)+(D_1 f)^2\le1$ since $D_1 f\le1-f$.
+The inequality tensorizes to
+\[
+ h(\E f)\le \E\sqrt{h(f)^2+\sum_{i=1}^n(D_i f)^2}.
+\]
+Indeed apply the $(n-1)$-coordinate inequality to the
+conditional mean $\E_n f$. Bound $h(\E_n f)$ by the
+one-coordinate inequality, and $D_i\E_n f$ by $\E_n D_i f$
+for $i<n$. The Euclidean triangle inequality then bounds the
+norm of these conditional means by the conditional mean of
+the norm. Taking $f=1_D$ proves \eqref{eq:boundary}.
+
+The outer boundary of any union of components is disjoint
+from the entire given set. Thus each union has
+mass at most $\alpha=(1-\sqrt{1-4b})/2$ or at least
+$1-\alpha$. If all components were small, a first partial sum
+exceeding $\alpha$ would be at most $2\alpha<1-\alpha$.
+Such a partial sum exists since $1-\epsilon>\alpha$.
+This contradiction proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:occupancy}]
+For the upper bound in \eqref{eq:rate}, apply
+Lemma~\ref{lem:large} to the physical event in \eqref{eq:hit}.
+There is a component of mass $1-o(1)$. By
+Theorem~\ref{th:graph} its list gives
+$C(N^{\otimes n})\ge\log m_1(P_n)-o(n)$, since both $\ell$
+and $\log\M$ are at most $n$. For \eqref{eq:one}, the component
+has mass at least $(1+\sqrt{2/5})/2>0.816$. The single-qubit
+code from the graph theorem corrects that component. Its
+logical entropy after syndrome recovery is at most
+$\h(0.184)+0.184\log 3<1$ by grouping the three nonidentity
+Paulis. Thus \eqref{eq:entropy} gives strictly positive
+coherent information.
+
+\lead{Constructing the projections.}
+We prove \eqref{eq:high}, which gives the reverse implications.
+Choose $R<R_1<\Qs(N)$ and $0<\tau<1$ with
+$(1-\tau)R_1>R$. Choose $0<\alpha<1/2$ so small that
+$\h(\alpha)+\alpha\log 3<\tau$. For any fixed integer
+$b\ge1$ and all large $m$, there is an outer stabilizer
+code on $m$ blocks of $b$ qubits, encoding
+$\floor{(1-\tau)mb}$ qubits and detecting every operator
+on at most $u=\floor{\alpha m}$ blocks. To see this, take
+random commuting checks of the required rank on $mb$ qubits.
+Each nonzero Pauli of weight at most $\alpha mb$ is missed
+with probability at most $2^{-\tau mb}$ by the count in
+Lemma~\ref{lem:list}. There are at most
+$2^{mb(\h(\alpha)+\alpha\log 3)}$ such Paulis. A union
+bound gives a choice detecting them all. An operator on $u$
+blocks is a linear combination of these Paulis and identity.
+
+Fix an inner stabilizer code of length $n_0$ encoding $b$
+qubits with $b/n_0>R_1$ and a Pauli syndrome recovery of
+failure probability less than $\alpha/8$. This is possible
+by the coding argument following Lemma~\ref{lem:list}.
+Let $\mathcal G$ be the physical errors corrected by this
+recovery. For two such errors their product, with either
+adjointed, compresses to a scalar on the inner code. Use the
+same inner code on the $m$ blocks of the outer code, with
+the usual stabilizer identification of the inner logical
+Paulis. The concatenated code is a stabilizer code, since
+the outer checks lift to commuting logical Pauli operators
+on the inner blocks.
+
+Take the span of all translates of this concatenated code
+by errors which belong to $\mathcal G$ except on at most
+$h=\floor{\alpha m/4}$ blocks. Write $P$ for its projector.
+Every translate is a full syndrome subspace of the same
+concatenated checks. Therefore $P$ is diagonal in a stabilizer
+basis. For any two allowed errors $e,f$ and any test $Y$ on
+at most $u-2h$ blocks, with $V$ the concatenated encoding
+isometry,
+\begin{equation}\label{eq:gram}
+                     V^*P_e^*YP_fV=g_{ef}(Y)I .
+\end{equation}
+Indeed outside the union of the test support and the two
+sets of exceptional blocks, the compression to the inner
+code is scalar by the property of $\mathcal G$. At most $u$
+blocks remain, so outer detection applies.
+
+For clarity, fix a unit logical vector $v_0$ and let $J'$
+be the span of the vectors $P_eVv_0$. The map
+$v\otimes P_eVv_0\mapsto P_eVv$ is well defined and isometric
+by \eqref{eq:gram} with $Y=I$. It is onto $\ran P$. The full
+equation says that the compressed tests act as identity on the
+logical factor tensored with a matrix on $J'$. Every operator
+on $u-2h$ physical sites meets at most that many blocks,
+so $m_{u-2h}(P)\ge2^{\floor{(1-\tau)mb}}$.
+
+On an encoded input the miss probability is bounded by the
+chance of more than $h$ inner failures. Those failures are
+independent, so this probability is exponentially small in
+$m$. For general length $n$, take $m=\floor{n/n_0}$ and
+tensor $P$ with identity on the unused sites. Those sites
+join $J'$ and the same protection holds. Any fixed
+$0<\delta<\alpha/(2n_0)$ works for large lengths. The rate
+tends to $(1-\tau)b/n_0>R$, as required.
+\end{proof}
+
+\section{When the protected fraction stays positive}\label{sec:distance}
+
+The graph can also use a rare hit. The appropriate distance is
+the distance from the \emph{physical error} to the accepted
+event, even though that event was specified at the receiver.
+
+\begin{theorem}[Exponential bound]\label{th:distance}
+Let $k_n/n\to\delta>0$ and $P_n$ be nonzero projections
+diagonal in stabilizer bases. Suppose $\Qs(N)=0$ and
+$m_{k_n}(P_n)\ge2$, or more generally that
+$\liminf_n n^{-1}\log m_{k_n}(P_n)>\Qs(N)$.
+Then
+\begin{equation}\label{eq:exp}
+        \liminf_n -\frac1n\ln p_N(P_n)\ge\delta^2/2 .
+\end{equation}
+For any second Pauli law at total variation distance
+$\gamma<\delta/2$ from that of $N$, the bound
+$2(\delta/2-\gamma)^2$ holds if the capacity hypothesis
+is imposed at that second law.
+\end{theorem}
+\begin{proof}
+Enlarge a receiver projection $P$ to $P^{[a]}$, the span
+projector of all $P_u\ran P$ with $\wt(u)\le a$.
+It stays diagonal in the same basis, and its physical event
+in \eqref{eq:hit} is the radius-$a$ neighborhood of the
+original event on the same input. Whenever $2a<k$,
+\begin{equation}\label{eq:survive}
+                m_{k-2a}(P^{[a]})\ge m_k(P).
+\end{equation}
+Indeed the enlarged sectors in \eqref{eq:algebra} are
+orthogonal since products of two enlarging Paulis have
+weight at most $2a$. Inserting a test of weight at most
+$k-2a$ also gives zero between distinct sectors. Within
+each sector all these compressions act as identity on
+$L_j$ tensored with a gauge matrix. The Gram construction
+of \eqref{eq:gram}, now including the original $J_j$ in
+the second factor, preserves each $L_j$ \cite{Occ}.
+Restricting to the generated algebra can only split the
+second factors or combine equivalent summands. This proves
+\eqref{eq:survive}.
+
+For each $n$ relabel the maximizing basis input as zero.
+Let $Y$ be distance to the original physical event, and
+$p=p_N(P_n)$. As in Lemma~\ref{lem:blowup},
+$p\le e^{-2(\E Y)^2/n}$. A violation of \eqref{eq:exp}
+would give a subsequence on which $\E Y/n$ lies below
+$\delta/2$ by a fixed positive margin. Enlarging by
+$a=\floor{(k_n-1)/2}$ sites would then leave exponentially
+small miss probability by bounded differences. This
+contradicts Theorem~\ref{th:occupancy} by \eqref{eq:survive},
+using \eqref{eq:one} in the zero-capacity case.
+
+For the second assertion couple the two laws on each site
+with disagreement probability $\gamma$. The expected
+distance to the same original event under the second law
+is at most $\E Y+n\gamma$. A violation again leaves a fixed
+positive margin below $\delta n/2$ for this expectation.
+Apply the same argument under the second law.
+\end{proof}
+
+\begin{corollary}\label{cor:distance}
+A memoryless qubit Pauli channel has positive stabilizer
+capacity if and only if, for some $\delta>0$ along an
+unbounded sequence of lengths, there are stabilizer-diagonal
+projections with $m_{\floor{\delta n}}\ge2$ and
+$-\ln p_N=o(n)$. The supremum of the limiting lower
+multiplicity rates under this subexponential hit requirement
+and some positive relative distance equals $\Qs(N)$, with
+rate zero always allowed.
+\end{corollary}
+\begin{proof}
+Use Theorem~\ref{th:distance} and \eqref{eq:high}.
+\end{proof}
+
+\lead{A refinement for a specified law.}
+For the one-site law $\nu$ of $N$ put
+\begin{align*}
+ c_\nu(t)&=\max_{T\subseteq\{I,X,Y,Z\}}
+   \ln\big((1-b)e^{-tb}+be^{t(1-b)}\big),\qquad b=\nu(T),\\
+ I_\nu(u)&=\sup_{t\ge0}\{tu-c_\nu(t)\}.
+\end{align*}
+The right side of \eqref{eq:exp} can be replaced by
+$I_\nu(\delta/2)$, and the shifted bound by
+$I_\nu(\delta/2-\gamma)$. Indeed the martingale exposing the
+symbols of $-Y$ one at a time has each conditional increment
+equal to a centered function of one symbol with range length
+at most one. As a function of the four values on the unit
+cube its centered exponential moment is convex. Its maximum
+therefore occurs at an indicator. Iterating the resulting
+moment bounds gives
+$p\le\exp[-n I_\nu(\E Y/n)]$. For any fixed $t$ the affine
+lower bound $tu-c_\nu(t)$ is continuous in $u$, which
+justifies the strict-margin argument even at endpoints.
+Hoeffding's bound $c_\nu(t)\le t^2/8$ gives
+$I_\nu(u)\ge2u^2$.
+
+For the depolarizing channel of total error $q=4873/20000$
+take the second law to have error $1/4$. It is
+antidegradable by the symmetric qubit cloner \cite{Werner}
+and hence has zero quantum capacity. At any
+$\delta>127/10000$, even one protected logical qubit forces
+an exponential bound with exponent at least
+$2(\delta/2-127/20000)^2$. Smaller positive distances are
+not decided by this comparison.
+
+\section{One stabilizer letter with reliable transmission}\label{sec:letter}
+
+A different argument applies when the code need not be
+supported on few labels in any one basis. If even one
+codeword is a stabilizer state, vanishing error on all
+inputs again forces the stabilizer rate. Here the distinction
+between one letter and an average over letters matters.
+
+\begin{proposition}[Comparison at the environment]\label{pr:letter}
+Let $T$ be any $n$-qubit Pauli channel, allowing correlated
+errors, and $\rho$ any input. Put
+$z=\frac12\norm{T^c(\rho)-T^c(\proj0)}_1$
+for some pure stabilizer state $\ket0$. For
+$0<\eta\le1$ with $2z\le\eta$, some normalized stabilizer
+projector $\sigma_D$ of rank $2^d$ satisfies
+\begin{align}
+ \Ic(\rho,T)\le \Ic(\sigma_D,T)
+  &+d\h(\eta/2)+\h(z/\eta)+(n-d)z/\eta \notag\\
+  &+\h(z)+2nz .\label{eq:letter}
+\end{align}
+\end{proposition}
+\begin{proof}
+Use the basis of \eqref{eq:action} with the indicated origin.
+Write $p_s$ for the law of $s$ and $w_a=\bra a\rho\ket a$.
+In the dilation retaining the physical error $e$ coherently,
+absorb the scalar phases in the environment basis. The
+principal block of the complementary output indexed by errors
+of shift $s$ is
+\[
+ p_s\sum_a w_a\proj{\psi_{s,a}},\qquad
+ \ket{\psi_{s,a}}=\sum_{e:\pi e=s}\sqrt{\mu(e)/p_s}\,
+                      (-1)^{\lambda(e)(a)}\ket e .
+\]
+This follows by tracing the receiver, since two basis letters
+with the same shift agree at the output only if they agree
+at the input. Omit blocks of zero weight. For the pure
+origin the environment state is block diagonal, with the
+single vector $\psi_{s,0}$ in each occupied block. Testing
+its support in the other state gives
+\[
+ \sum_a w_a u_a\le z,\qquad
+ u_a=\sum_s p_s\big(1-|\langle\psi_{s,0},\psi_{s,a}\rangle|^2\big).
+\]
+Take $D=\spn\{a:u_a\le\eta\}$. Its complement has $w$-mass
+at most $z/\eta$. Select a basis for $D$ from these generators.
+For each selected $a$, the bit $\lambda(a)$ can be predicted
+from $s$ with mean error at most $\eta/2$. Indeed at a given
+$s$ with conditional bit probability $b$, its contribution
+inside $u_a$ is $4b(1-b)\ge2\min(b,1-b)$.
+Subadditivity and concavity give $\HH(\phD\mid s)\le d\h(\eta/2)$.
+
+Dephasing $T\rho$ in the same basis gives the law of $Y+s$,
+with $Y\sim w$ independent of $s$. Thus
+\begin{align*}
+ \Sh(T\rho)&\le d+\HH(s\bmodD)+\HH(Y\bmodD)\\
+ &\le d+\HH(s\bmodD)+\h(z/\eta)+(n-d)z/\eta .
+\end{align*}
+The environment has dimension at most $4^n$ and its entropy
+on the pure origin is $\HH(s)$. Entropy continuity
+\cite{Aud} gives $\Sh(T^c\rho)\ge\HH(s)-\h(z)-2nz$.
+Subtract and apply \eqref{eq:shiftphase}.
+\end{proof}
+
+\begin{corollary}\label{cor:letter}
+On a memoryless Pauli channel, consider isometric codes with
+either of the following properties.
+\begin{enumerate}
+\item The code contains one pure stabilizer state, and
+transmission error tends to zero uniformly on pure inputs
+with an arbitrary reference.
+\item Bell error tends to zero, and the normalized code
+projector admits an ensemble with total weight bounded
+below by a positive constant on pure stabilizer states.
+These states may belong to different stabilizer bases.
+\end{enumerate}
+Their asymptotic rates are at most $\Qs(N)$.
+\end{corollary}
+\begin{proof}
+Write $\rho$ for the normalized code projector and $\epsilon$
+for the respective error bound. For a purification of a
+logical input successfully transmitted with overlap at least
+$1-\epsilon$, dilate the decoder and project the global output
+onto the desired pure state of message and reference. The
+normalized result is a product of that state and a vector of
+the discarded systems. Its trace distance from the actual
+pure output is at most $\sqrt\epsilon$. Thus the joint state
+of reference and channel environment is within trace distance
+$\sqrt\epsilon$ of the original reference state times a
+fixed environment state $\theta$.
+
+In the first case apply this to a purification of the equal
+mixture of the distinguished letter and the uniform code
+state, with a reference flag recording the choice.
+Measuring the flag shows that the two environmental outputs
+are on average within $\sqrt\epsilon$ of $\theta$. Hence
+$z\le2\sqrt\epsilon$. In the second case purify the uniform
+code state using orthogonal flags for the stated ensemble.
+This purification differs from the encoded Bell vector by
+a reference isometry, so the same argument applies. At
+least one stabilizer letter has environment within
+$\sqrt\epsilon/w$ of $\theta$, where $w$ is the total
+stabilizer weight. Also $T^c\rho$ is within $\sqrt\epsilon$
+of $\theta$. Thus $z\to0$ in both cases.
+
+In \eqref{eq:letter} take $\eta=\max(\sqrt z,1/n)$ for
+large $n$. The loss is $o(n)$. Meanwhile
+$\Ic(\rho,T)\ge\log M-o(n)$ by data processing through
+the decoder and entropy continuity at the decoded Bell
+state. Indeed the decoded marginal is within trace distance
+$\sqrt\epsilon$ of $I_M/M$ and the joint state within
+$\sqrt\epsilon$ of a pure state, with $\log M\le n$.
+Apply \eqref{eq:Hamada}.
+\end{proof}
+
+The first promise alone gives no fixed lower bound on the
+weight of that letter in the normalized code projector.
+This is why the first assertion uses a uniform error guarantee.
+Neither the strong converse nor the receiver test settles
+whether unrestricted codes can exceed $\Qs$.
+
+\lead{An application to asymmetric Pauli laws.}
+Suppose that on every block the normalized stabilizer
+projectors have nonpositive coherent information. Then
+$C(N^{\otimes n})=0$ at every length. Theorem~\ref{th:main}
+implies exponential decay of Bell fidelity at each positive
+rate for every CWS code. For example, the diagonal-input
+estimate of the companion draft \cite[Thm.~1]{Biased}
+supplies this hypothesis for the two laws below, written
+in the order $I,X,Y,Z$.
+\[
+ \frac{(20199,2,0,19799)}{40000},\qquad
+ \frac{(275137475,49,1,274862475)}{550000000}.
+\]
+Indeed every normalized stabilizer projector is diagonal
+in a stabilizer basis. This application uses the entropy
+estimate in that draft. None of the preceding arguments
+depends on it. The unrestricted capacity of either channel
+is a separate question.
+
+\lead{Reproducibility.}
+The companion program \texttt{numerical.py} compares
+\eqref{eq:Bell} with the Kraus traces, checks the paired
+sampling of \eqref{eq:bias} and tests the list counts.
+It also compares the environment support test with direct
+partial traces for correlated Pauli laws. The program
+\texttt{vectors.py} constructs the two graphs, obtains
+multiplicities from their periods, and compares with spectra
+of compressed Pauli matrices. It tests the proposed codes
+directly against all pairwise error differences in the
+selected neighborhoods. These finite checks include
+Figure~\ref{fig:six}, a case with a nontrivial radical and
+a case where the loops eliminate all candidate copies.
+The rate conclusions use the proofs above.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Aud}
+K.~M.~R. Audenaert,
+\emph{A sharp Fannes-type inequality for the von Neumann entropy},
+\href{https://arxiv.org/abs/quant-ph/0610146}{arXiv:quant-ph/0610146} (2006).
+
+\bibitem{BLZ}
+E.~Ben-Sasson, S.~Lovett and N.~Zewi,
+\emph{An additive combinatorics approach to the log-rank conjecture
+in communication complexity},
+\href{https://arxiv.org/pdf/1111.5884}{arXiv:1111.5884} (2011), Section~2 and Theorem~2.2.
+
+\bibitem{BZ}
+E.~Ben-Sasson and N.~Zewi,
+\href{https://doi.org/10.1145/1993636.1993661}{\emph{From affine to
+two-source extractors via approximate duality}}, STOC (2011), 177--186.
+
+\bibitem{Blackthorn}
+B.~Blackthorn, \emph{Approximate duality from the entropy of
+linear combinations}, \href{https://hexagonmath.org/pdf/2612.03597v1}{Hexagon
+2612.03597v1} (2026), Theorem~1.1.
+
+\bibitem{Cross}
+A.~Cross, G.~Smith, J.~A.~Smolin and B.~Zeng,
+\emph{Codeword stabilized quantum codes},
+\href{https://arxiv.org/abs/0708.1021}{arXiv:0708.1021},
+IEEE Trans.\ Inform.\ Theory \textbf{55} (2009), 433--438.
+
+\bibitem{DG}
+D.~Doron and J.~Goodman, \emph{Low-error extractors},
+\href{https://arxiv.org/abs/2612.49346}{arXiv:2612.49346} (2026).
+
+\bibitem{Gott}
+D.~Gottesman, \emph{Stabilizer codes and quantum error correction},
+\href{https://arxiv.org/abs/quant-ph/9705052}{arXiv:quant-ph/9705052} (1997).
+
+\bibitem{GGMT}
+W.~T.~Gowers, B.~Green, F.~Manners and T.~Tao,
+\emph{On a conjecture of Marton},
+\href{https://arxiv.org/abs/2311.05762}{arXiv:2311.05762},
+Ann.\ of Math.\ \textbf{201} (2025), 515--549.
+
+\bibitem{Hamada}
+M.~Hamada, \emph{Information rates achievable with algebraic
+codes on quantum discrete memoryless channels},
+\href{https://arxiv.org/pdf/quant-ph/0207113}{arXiv:quant-ph/0207113},
+IEEE Trans.\ Inform.\ Theory \textbf{51} (2005), 4263--4277.
+
+\bibitem{KL}
+E.~Knill and R.~Laflamme,
+\emph{A theory of quantum error-correcting codes},
+\href{https://arxiv.org/abs/quant-ph/9604034}{arXiv:quant-ph/9604034} (1996).
+
+\bibitem{LH}
+J.~Lyu and G.~He, \emph{The capacity of CSS and stabilizer
+codes over Pauli channels},
+\href{https://arxiv.org/abs/2612.20408}{arXiv:2612.20408} (2026).
+
+\bibitem{McD}
+C.~McDiarmid,
+\href{https://doi.org/10.1017/CBO9781107359949.008}{\emph{On the method
+of bounded differences}}, Surveys in Combinatorics, 1989,
+London Math.\ Soc.\ Lecture Note Ser.\ \textbf{141}, 148--188.
+
+\bibitem{Biased}
+Open Physics, \emph{Coherent information in every stabilizer
+basis under asymmetric Pauli noise}, research draft (2027),
+\texttt{problems/qubit-capacity/biased/main.tex}, Theorem~1.
+
+\bibitem{Occ}
+Open Physics, \emph{Quantum capacity from the probability of
+reaching a protected subspace}, research draft (2027),
+\texttt{problems/qubit-capacity/occupancy/main.tex},
+especially Theorems~1, 2 and 11.
+
+\bibitem{RHSS}
+E.~M.~Rains, R.~H.~Hardin, P.~W.~Shor and N.~J.~A.~Sloane,
+\emph{A nonadditive quantum code},
+\href{https://arxiv.org/abs/quant-ph/9703002}{arXiv:quant-ph/9703002},
+Phys.\ Rev.\ Lett.\ \textbf{79} (1997), 953--954.
+
+\bibitem{Tom}
+M.~Tomamichel, \emph{A strong converse for stabilizer codes over
+Pauli channels via the blowing-up lemma},
+\href{https://arxiv.org/abs/2607.23450}{arXiv:2607.23450} (2026).
+
+\bibitem{Werner}
+R.~F.~Werner, \emph{Optimal cloning of pure states},
+\href{https://arxiv.org/abs/quant-ph/9804001}{arXiv:quant-ph/9804001} (1998).
+
+\bibitem{YCO}
+S.~Yu, Q.~Chen and C.~H.~Oh, \emph{Graphical quantum
+error-correcting codes},
+\href{https://arxiv.org/abs/0709.1780}{arXiv:0709.1780} (2007).
+\end{thebibliography}
+\end{document}

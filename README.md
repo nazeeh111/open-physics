@@ -91,6 +91,8 @@ At **24.365% total Pauli error**, the depolarizing link can transmit quantum inf
 
 **[Can one input certify quantum capacity?](problems/qubit-capacity/occupancy/)** A single state that reaches a protected receiver subspace with high enough probability yields a code for an unknown qubit. The [23-page proof](problems/qubit-capacity/occupancy/main.pdf) gives a test for every finite-dimensional memoryless channel and a version for one-way distillation.
 
+[Two explicit Pauli channels](problems/qubit-capacity/biased/) have **zero stabilizer capacity** even though their environments cannot reproduce the receiver. The [strong converse](problems/qubit-capacity/graph/) also covers arbitrary subsets of a stabilizer basis. Whether general codes can transmit on either channel remains open.
+
 [Main paper](problems/qubit-capacity/paper/capacity.pdf) · [Two thresholds with a visible loss flag](problems/qubit-capacity/flags/) · [Exact checks](problems/qubit-capacity/checks/README.md) · [Formal coverage](problems/qubit-capacity/lean/README.md) · [Literature audit](problems/qubit-capacity/PRIOR.md)
 
 ---
