@@ -1,0 +1,1267 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,hmargin=1.14in,vmargin=1.1in,headheight=14pt]{geometry}
+\usepackage{lmodern,amssymb,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{Ink}{HTML}{153551}
+\definecolor{Sea}{HTML}{006457}
+\definecolor{Clay}{HTML}{933B22}
+\definecolor{Mint}{HTML}{DDF1EC}
+\definecolor{Sand}{HTML}{F8EADB}
+\definecolor{Mist}{HTML}{DAE4ED}
+\usepackage[colorlinks,linkcolor=Ink,citecolor=Sea,urlcolor=Sea,
+pdftitle={Entanglement depth of noisy W states at zero quantum capacity},
+pdfauthor={Open Physics},
+pdfsubject={Collective spin fluctuations after independent local depolarization},
+pdfkeywords={entanglement depth, W states, depolarization, quantum capacity, Gaussian mixtures}]{hyperref}
+\usepackage{bookmark}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\proj}[1]{\ket{#1}\!\bra{#1}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\D}{\mathcal D}
+\newcommand{\G}{\mathcal G}
+\newcommand{\Pclass}{\mathcal P}
+\newcommand{\Law}{\mathcal L}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\lead}[1]{\par\smallskip\noindent\textcolor{Ink}{\textbf{#1}}\enspace}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\allowdisplaybreaks[1]
+\emergencystretch=1em
+\raggedbottom
+\title[Entanglement depth of noisy W states]{Entanglement depth of noisy W states\\ at zero quantum capacity}
+\author{Open Physics}
+\date{1 January 2027\quad$\cdot$\quad Research draft}
+\keywords{entanglement depth, W states, local depolarization, spin fluctuations,
+quantum capacity, quantum circuits}
+\begin{document}
+\begin{abstract}
+One excitation spread over $m$ qubits can retain entanglement
+depth proportional to $m$ after independent depolarization, even
+when the channel has zero quantum capacity. We find the sharp
+threshold for this statement at fixed trace-distance resolution.
+If the Bloch multiplier $a$ exceeds $1/\sqrt3$, a bounded
+test using only one-qubit measurements separates the noisy W
+state from every mixture of products on groups of at most
+$\eta m$ qubits, with a constant gap. For $0\le a\le1/\sqrt3$
+we construct fully separable states at trace distance
+$O(m^{-1/2})$. Three excitations in two registers give a strict
+improvement over the single-excitation threshold. The proof
+constrains the Gaussian part of the collective spin fluctuations
+of products on small groups. Repeating the test gives an
+exponential fidelity bound and rules out universal approximation
+by mixtures of bounded-depth circuits, even with discarded outputs.
+\end{abstract}
+\maketitle
+
+\section{How much entanglement survives?}\label{sec:main}
+
+Start with a coherent superposition of all possible positions
+of one excitation,
+\[
+  \ket{W_m}=\frac1{\sqrt m}\sum_{j=1}^m
+      \ket{0\cdots 0\,1_j\,0\cdots0}.
+\]
+Apply the qubit channel
+\begin{equation}\label{eq:channel}
+   \D_a(T)=aT+(1-a)(\tr T)I/2,\qquad 0\le a\le1,
+   \qquad \tau_m(a)=\D_a^{\otimes m}(\proj{W_m}).
+\end{equation}
+For fixed $a<1$ the resulting state has order $m$ excitations
+on average. Can one still detect that the original excitation
+was shared by a macroscopic number of qubits?
+
+Write $\Pclass_{n,h}$ for the convex hull of products of states
+on disjoint groups of at most $h$ of the $n$ qubits. The partition
+may vary between terms. These are the \emph{$h$-producible states}.
+The entanglement depth is the least such $h$.
+We use trace distance $D(\rho,\sigma)=\norm{\rho-\sigma}_1/2$
+and squared fidelity $F(\rho,\sigma)=\norm{\sqrt\rho\sqrt\sigma}_1^2$.
+A local test here chooses from finitely many settings at random,
+measures every qubit separately and returns a score in $[-1,1]$
+computed from the classical outcomes. A gap $\gamma$ means that
+the expected score on the specified state exceeds that on
+every comparison state by at least $\gamma$. It implies trace
+distance at least $\gamma/2$.
+
+\begin{theorem}[One excitation]\label{th:single}
+For every fixed $a>1/\sqrt3$ there are $\eta,\gamma>0$ and a
+local test with gap $\gamma$ between $\tau_m(a)$ and
+$\Pclass_{m,\floor{\eta m}}$ for all sufficiently large $m$.
+The test uses a fixed finite list of spin directions and bounded
+continuous functions of the normalized total spins.
+
+For $0\le a\le1/\sqrt3$ there are fully separable states
+$\omega_m$ with
+\begin{equation}\label{eq:approx}
+      D(\tau_m(a),\omega_m)\le
+                \frac{a}{\sqrt{m(1-a^2)}} .
+\end{equation}
+For fixed $a<1/\sqrt3$ the distance can be made exponentially
+small in $m$.
+\end{theorem}
+
+The threshold concerns approximation with a fixed nonzero
+tolerance. The bound \eqref{eq:approx} allows exact entanglement
+at finite size. Nor does the positive gap assert genuine
+$m$-partite entanglement, which would require exclusion of
+$\Pclass_{m,m-1}$.
+
+\lead{Zero quantum capacity.}
+At $a=2/3$ the channel is one output of the universal qubit
+cloner \cite{Werner}. Indeed, writing $S$ for the projection
+onto the symmetric subspace of two qubits, the channel
+\[
+                 T\longmapsto \tfrac23 S(T\otimes I)S
+\]
+has both marginals $\D_{2/3}$ by expansion of $S$ as half the
+sum of the identity and the swap. Further depolarization gives two
+equal outputs for every $a\le2/3$. Any quantum code can be decoded
+on both outputs. If one reference qubit could approach a Bell
+pair with the first decoder, it would decouple from the second,
+which has the same marginal with the reference. This is
+impossible. Combining with Theorem~\ref{th:single}, we obtain
+\[
+  \boxed{\quad 1/\sqrt3<a\le 2/3
+   \quad\Longrightarrow\quad
+   \text{linear depth at zero quantum capacity}.\quad}
+\]
+In terms of the total probability $q$ of a uniformly random
+nonidentity Pauli error, $a=1-4q/3$. Our depth bound also
+applies at $a=10127/15000$, or $q=4873/20000$.
+We do not determine the capacity at that point.
+
+\lead{Two registers.}
+The value $1/\sqrt3$ is specific to the input in
+Theorem~\ref{th:single}. Let $\ket{D_{m,r}}$ be the normalized
+uniform superposition of words of Hamming weight $r$ on $m$
+qubits. In two registers of $m$ qubits each, abbreviate
+$\ket{r,s}=\ket{D_{m,r}}\otimes\ket{D_{m,s}}$ and put
+\begin{equation}\label{eq:three}
+    \ket{T_m}=\frac{\ket{3,0}}{\sqrt2}
+         +\frac{1+i}{\sqrt6}\ket{2,1}
+         +\frac{i}{\sqrt6}\ket{1,2},\qquad m\ge3 .
+\end{equation}
+
+\begin{theorem}[Three excitations]\label{th:three}
+Let $a_0=\sqrt{(1-10^{-9})/3}$. For every
+$a\in[a_0,1]$, a local test separates
+$\D_a^{\otimes 2m}(\proj{T_m})$ from
+$\Pclass_{2m,\floor{2\eta m}}$ with gap $\gamma>0$
+for all sufficiently large $m$. The constants $\eta,\gamma$
+can be chosen independently of $a$ in this interval.
+\end{theorem}
+
+The improvement is small and we do not claim optimality.
+Independent noisy W states on a fixed number of growing
+registers would fail at the boundary by
+\eqref{eq:approx} and the triangle inequality.
+
+\lead{Circuits and fidelity.}
+A circuit starts from a product of qubits, uses layers of disjoint
+unitary gates and may discard arbitrarily many outputs.
+For fixed $\ell,d$, let $\mathcal U_{n,\ell,d}$ be the convex
+hull of its $n$-qubit outputs with arity at most $\ell$ and
+depth at most $d$. The tests in both theorems can also exclude
+these states. Section~\ref{sec:circuits} gives a logarithmic lower
+bound on depth at fixed arity. The following consequences use
+products of the inputs above.
+
+\begin{theorem}[Fidelity]\label{th:fidelity}
+Fix $a\in[a_0,1]$. Write $\rho_n(\psi)=
+\D_a^{\otimes n}(\proj\psi)$. There are $c,C>0$ such that for
+each $n,h\ge1$ some unit vector $\psi$ satisfies
+\begin{equation}\label{eq:rate}
+    \sup_{\omega\in\Pclass_{n,h}} F(\rho_n(\psi),\omega)
+                   \le \exp[-c\floor{n/(Ch)}].
+\end{equation}
+There is also a single family of unit vectors $\psi_n$,
+independent of the comparison bounds, with the following properties.
+\begin{itemize}
+\item For every $h_n=o(n)$ the supremum over $\Pclass_{n,h_n}$
+tends to zero.
+\item For every fixed $h$ and every fixed $\ell,d$ the suprema
+over $\Pclass_{n,h}$ and $\mathcal U_{n,\ell,d}$ are exponentially
+small in $n$, with exponents allowed to depend on the bounds.
+\end{itemize}
+For $a>1/\sqrt3$, products of W states and unused single qubits
+suffice in all assertions.
+\end{theorem}
+
+A necessary condition for positive capacity in \cite[Sec.~10]{OP}
+is the existence of outputs with the two properties in the last
+part of Theorem~\ref{th:fidelity}. They therefore do not
+characterize positive capacity. Also, \eqref{eq:rate} rules out
+a universal $o(1/h)$ upper bound on the worst loss of log fidelity
+per site as $h$ grows. We prove a matching order for products of
+our chosen inputs in Section~\ref{sec:repeat}. The optimal order
+over all inputs remains open.
+
+\lead{Prior work.}
+S\o rensen and M\o lmer \cite{SM} related entanglement depth
+to collective spin variances. McConnell et al.\ \cite{McConnell}
+studied a single collective excitation in a large ensemble,
+including its spin distribution and Wigner function.
+Chen and Jiang \cite{CJ} studied noise tolerance of Dicke states,
+including depolarized multiqubit W states. Sun, Shao and Jin
+\cite{SSJ} determined the exact trace distance of the pure W
+state to the mixed $h$-producible hierarchy. Here independent
+local depolarization has fixed strength as the system grows.
+We use the full distributions of a finite selection of spin
+components, allowing an arbitrary partition in every comparison
+term.
+
+The relation between fluctuations of many qubits and Gaussian
+states is familiar from local asymptotic normality \cite{GK}.
+The problem of excluding convex mixtures of Gaussian states
+also occurs in quantum optics \cite{Genoni}. Our limiting
+argument must accommodate arbitrary entangled states on
+groups of size $o(m)$, including groups larger than $\sqrt m$.
+Their individual contributions need not be infinitesimal.
+We separate a negligible fraction of the sites whose fluctuations
+can have a classical non-Gaussian limit. The remaining sites
+supply a Gaussian part constrained by the spin commutator.
+An upper bound on its variance comes from the tails of the target
+distributions. Together these facts give the lower bound on the
+Gaussian variance that we use below.
+
+\section{A restriction on collective spin laws}\label{sec:gauss}
+
+Use $p$ registers of $m$ qubits each, with $p$ fixed.
+For a vector $u\in\R^{2p}$ let $u_j=(x_j,y_j)$ denote its
+$j$th pair of coordinates. Write $X,Y,Z$ for the Pauli matrices.
+The observables are
+\begin{equation}\label{eq:spin}
+ Q_m(u)=\frac1{\sqrt m}\sum_{j=1}^p\sum_{k=1}^m
+             (x_jX_{jk}+y_jY_{jk}),\qquad
+ Z_{m,j}=\frac1m\sum_{k=1}^m Z_{jk}.
+\end{equation}
+Each is measured in a separate setting. For $Q_m(u)$, measure
+along the indicated transverse direction on each site of the
+register and weight the result by $|u_j|/\sqrt m$.
+Put $J=\diag(J_1,\ldots,J_1)$ with
+$J_1=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$.
+We use the real inner product and the Euclidean length $|u|$.
+
+Assume a sequence of target states has $Z_{m,j}$ converging
+in law to a constant $a\in(0,1]$ for each $j$.
+Assume also that every $Q_m(u)$ converges in law to $U_u$ and
+\begin{equation}\label{eq:tail}
+     \E e^{tU_u^2}<\infty
+           \qquad\left(u\ne0,\quad 0<t<\frac1{2|u|^2}\right).
+\end{equation}
+Set $\phi(u)=\E e^{i U_u}$ and assume it is continuous.
+We require no joint law of the noncommuting spin components.
+
+A graph on sites is a \emph{dependency graph} for a set of
+classical measurement outputs if disjoint sets with no edges
+between them have independent outcome vectors. Fix
+$0<\nu<1/2$. Call a state admissible for the graph bound if
+each measurement in \eqref{eq:spin} on that state has a
+dependency graph of maximum degree at most $m^\nu$. The graph
+may depend on the setting.
+
+\begin{theorem}[Necessary Gaussian mixture]\label{th:gaussian}
+Under the preceding hypotheses, suppose there is no representation
+\begin{equation}\label{eq:mix}
+   \phi(u)=\int e^{i b\cdot u-u^{\mathsf T}Vu/2}\,d\mu(b,V),
+     \qquad V\preceq I,\qquad V+iaJ\succeq0 ,
+\end{equation}
+where $\mu$ is a probability measure on real means $b$ and
+real symmetric matrices $V$. Then there exist
+$\eta,\gamma>0$ and a single randomized test using finitely many
+settings in \eqref{eq:spin} and bounded continuous score functions
+such that, for all large $m$, the gap is at least $\gamma$
+against the convex hull of
+\begin{itemize}
+\item products on groups of at most $\eta pm$ qubits, and
+\item states admissible for the graph bound.
+\end{itemize}
+\end{theorem}
+
+An important implication of the two matrix inequalities in
+\eqref{eq:mix} is
+\begin{equation}\label{eq:lower}
+       a^2 I\preceq V\preceq I .
+\end{equation}
+Indeed, the compression of $V+iaJ$ to $x,Jx$ for a real
+unit vector $x$ gives
+$(x^{\mathsf T}Vx)((Jx)^{\mathsf T}VJx)\ge a^2$.
+In particular if \eqref{eq:mix} holds then
+\begin{equation}\label{eq:g}
+  g(u)=e^{a^2|u|^2/2}\phi(u)
+     =\int e^{i b\cdot u-u^{\mathsf T}(V-a^2 I)u/2}\,d\mu(b,V)
+\end{equation}
+is a classical characteristic function. The covariance in this
+last formula can be singular.
+
+\subsection{Passing from mixtures to individual limits}
+
+It suffices to use $u\in\Q^{2p}$. Compactify $\R$ by the two
+endpoints at infinity and consider the countable tuple of
+individual laws in \eqref{eq:spin}, including the $p$
+polarizations. The space of tuples with coordinatewise weak
+convergence is compact and metrizable. For an integer $L\ge1$,
+take the closed convex hull of tuples with $m\ge L$ from
+products on groups of size at most $m/L$ or from the graph
+class. If the limiting target tuple lies outside one such hull,
+a finite list of continuous outcome functions separates it with
+a strict gap. Indeed, choose a basic open neighborhood disjoint
+from the hull, and separate the corresponding finite-dimensional
+vector of integrals from the compact convex image. Combine terms
+for the same setting and divide the linear functional by the sum
+of the sup norms of its functions. The normalized coefficients
+are implemented by randomizing the setting and scoring in
+$[-1,1]$. Convergence of the target laws gives the required
+gap, with $\eta=1/(pL)$.
+
+Suppose, therefore, that the limiting target belongs to every
+hull. Approximate it by finite convex combinations for increasing
+$L$. The probability measures on tuples giving these combinations
+have a subsequence converging weakly to a measure $\Lambda$.
+Its barycenter, meaning the coordinatewise average of the laws,
+is the target. For $\Lambda$-almost every tuple,
+\begin{enumerate}
+\item there is no mass at infinity, and all polarization laws
+are point masses at $a$,
+\item the directional laws have the exponential square moments
+in \eqref{eq:tail}.
+\end{enumerate}
+For the second assertion integrate the nonnegative functions
+first for rational $t$ and use monotonicity. Countability of
+the directions makes both conclusions simultaneous.
+Fix a tuple in the support of $\Lambda$ satisfying both
+properties. It is approached by a sequence of individual tuples
+with $L\to\infty$, since each open neighborhood has positive
+limiting measure. Pass to a subsequence of one of the two types.
+By the first property its directional laws are tight and converge
+on $\R$.
+
+The next two sections show that for $\Lambda$-almost every
+tuple we have a mixture of the Gaussian laws in \eqref{eq:mix},
+restricted to rational directions and with the given polarizations.
+This suffices even without a measurable choice of decomposition.
+Indeed the closed convex hull of these Gaussian tuples must
+then contain the barycenter. Approximate the latter by finite
+Gaussian mixtures. The mixing laws of the means are tight
+because the coordinate outcomes are tight and the conditional
+variances are bounded by one. The covariances lie in a compact
+set. A weakly convergent subsequence of the mixing laws therefore
+gives \eqref{eq:mix} on rational directions and then by
+continuity everywhere. This proves Theorem~\ref{th:gaussian}
+once the two assertions about individual tuples are established.
+
+\subsection{The phase imposed by the spin commutator}\label{sec:phase}
+
+For a subset $S$ of sites, restrict the sums in \eqref{eq:spin}
+to $S$, retaining the original normalizations. Write $Q_S,Z_{S,j}$
+for these operators. We also allow the subtraction of a real
+scalar linear in $u$ from $Q_S(u)$. For $u_j=(x_j,y_j)$,
+$v_j=(x'_j,y'_j)$ put $u_j\wedge v_j=x_j y'_j-y_jx'_j$.
+The single-site identity $[X,Y]=2i Z$ gives
+\begin{equation}\label{eq:weyl}
+ e^{-iQ_S(u)}e^{iQ_S(v)}
+   =e^{iQ_S(v-u)}
+      \exp\left(i\sum_j (u_j\wedge v_j)Z_{S,j}\right)
+      +O_{u,v}(m^{-1/2}).
+\end{equation}
+This estimate is in operator norm. Expanding each side on one
+site through second order in $m^{-1/2}$ gives the same terms.
+Telescope the products of at most $pm$ unitaries, with error
+$O_{u,v}(m^{-3/2})$ per site. The scalar shifts agree exactly.
+
+If every $Z_{S,j}$ converges in mean square to $z$,
+the last unitary in \eqref{eq:weyl} can be replaced inside
+expectations by $e^{iz u^{\mathsf T}Jv}$, by Cauchy--Schwarz.
+Consequently any limit $f(u)$ of the expectations of
+$e^{iQ_S(u)}$ has the positive semidefinite kernel
+\begin{equation}\label{eq:kernel}
+                     e^{iz u^{\mathsf T}Jv} f(v-u).
+\end{equation}
+Here and below positivity means that every matrix on a finite
+list of rational directions is positive semidefinite. Before
+taking the limit the matrix is the Gram matrix of the unitaries
+in the state.
+
+We record two useful details. First, tightness of the separate
+coordinate laws on $S$ implies tightness in every direction
+and continuity at zero of the limiting characteristic function.
+Indeed for skew-Hermitian $A,B$ the norm of
+$e^{A+B}-e^Ae^B$ is at most $\norm{[A,B]}/2$, by integrating
+the derivative of $e^{(1-s)(A+B)}e^{sA}e^{sB}$ from zero to
+one. Splitting $e^{itQ_S(u)}$ into the $2p$ coordinate factors
+costs at most $t^2|u|^2|S|/(2m)$. For the product minus the
+identity on a purification, the triangle inequality bounds
+its norm by the sum of the corresponding single-factor norms.
+Their squares are $2-2\operatorname{Re} f_j(tu_j')$, where
+$f_j$ denotes the applicable coordinate characteristic function
+and $u_j'$ its scalar coefficient. Tightness makes these norms
+uniformly small near zero. The converse implication from
+uniform continuity at zero to tightness follows by integrating
+$1-\cos(tx)$ over a short interval about zero. The same
+argument shows that if $|S|/m\to0$ and all its coordinate
+laws converge to zero, so do its directional laws.
+
+Second, suppose $z=a$ and the limiting laws on all rational
+lines are Gaussian, possibly degenerate, with the moments
+\eqref{eq:tail}. Then
+\begin{equation}\label{eq:compat}
+       f(u)=e^{i b\cdot u-u^{\mathsf T}Vu/2},
+       \qquad V\preceq I,\quad V+iaJ\succeq0 .
+\end{equation}
+To see compatibility of the lines, multiply \eqref{eq:kernel}
+entrywise by the positive semidefinite kernel
+\[
+       e^{-ia u^{\mathsf T}Jv}e^{-a|v-u|^2/2}.
+\]
+Its positivity follows by expanding
+$\exp(a u^{\mathsf T}(I-iJ)v)$ in powers of a Gram matrix and
+multiplying by diagonal factors. Thus
+$f(u)e^{-a|u|^2/2}$ is positive definite. By continuity at
+zero it extends continuously from rational directions to all
+of $\R^{2p}$, and by Bochner's theorem it is a characteristic
+function. Every rational projection is Gaussian, since its
+characteristic function is known at all rational frequencies.
+Means and variances are therefore the projections of a single
+mean vector and covariance matrix. Subtract the added covariance
+$aI$ to recover $V$. Each projected variance is nonnegative
+and is at most $|u|^2$ by \eqref{eq:tail}. Finally remove the
+mean from \eqref{eq:kernel} by diagonal phases. Take the Gram
+matrix of the increments from zero to $t e_j$ for the
+coordinate vectors $e_j$, divide by $t^2$ and let rational
+$t$ tend to zero. The limiting matrix is $V+iaJ$, proving
+\eqref{eq:compat}.
+
+\section{Products on sublinear groups}\label{sec:small}
+
+Fix an individual sequence selected in Section~\ref{sec:gauss}
+of products on groups of size at most $h=o(m)$. All $p$
+polarizations converge in mean square to $a$, since the
+observables are bounded. A group larger than $\sqrt m$ can
+contribute an order-one fluctuation on its own. We first
+identify enough groups to remove that obstruction.
+
+\subsection{Separating the exceptional groups}
+
+For group $j$ and coordinate $k\le2p$, let $L_{jk}$ be its
+scaled coordinate outcome and $L_{jk}'$ an independent copy. Put
+\[
+             d_j=\sum_{k=1}^{2p}\E\min(1,(L_{jk}-L_{jk}')^2).
+\]
+Then $\sum_j d_j$ stays bounded. For a fixed coordinate the
+characteristic functions of the total outcomes have modulus
+at least $1/2$ on some fixed interval about zero, by tightness.
+They are products of the group characteristic functions
+$f_j(t)$. Hence throughout that interval
+\[
+           \sum_j(1-|f_j(t)|^2)
+               \le -\ln\prod_j |f_j(t)|^2\le \ln 4 .
+\]
+For the symmetrized outcome $L_{jk}-L_{jk}'$ the characteristic
+function is $|f_j(t)|^2$. Integrating proves the claim, since
+the interval average of $1-\cos(tx)$ dominates a positive
+constant times $\min(1,x^2)$.
+
+Let $A$ be the union of the $\floor{\sqrt{m/h}}$ groups with
+largest $d_j$ and $B$ the remaining sites. Then
+\[
+      |A|/m\longrightarrow0,\qquad
+      \max_{j\subset B} d_j\longrightarrow0.
+\]
+In particular $Z_{A,j}\to0$ in norm and $Z_{B,j}\to a$ in
+mean square in each register.
+
+On each axis we can center the sums on $A,B$ by opposite
+translations so both are tight. Indeed if $U,V$ are independent
+and $U+V$ is tight along the sequence, the difference
+$U-U'=(U+V)-(U'+V)$ is tight for an independent copy $U'$.
+Center $U$ at a median, using
+\begin{equation}\label{eq:median}
+ \Pr(|U-\operatorname{med} U|>x)\le 2\Pr(|U-U'|>x),\qquad x>0.
+\end{equation}
+For example, pair $U$ above the median by more than $x$ with
+$U'$ at or below the median, and do the reverse for the lower
+tail. The opposite translation now works for $V$.
+
+By Section~\ref{sec:phase} the translated sums are tight on
+every rational line. Extract simultaneous limiting laws there
+and write $f_A,f_B$ for their characteristic functions at
+frequency one. The total limiting laws are convolutions of
+these two laws on each line. Since the phase in \eqref{eq:kernel}
+vanishes for $A$, $f_A$ is an ordinary characteristic function
+by continuity and Bochner's theorem.
+
+\subsection{Why the rest must be Gaussian}
+
+In $B$, center each group at its coordinate medians and retain
+a deterministic translation of the total to leave its law
+unchanged. The individual groups are now \emph{infinitesimal} on
+each line. This means that the maximum over the groups of the
+probability of exceeding any fixed positive absolute threshold
+tends to zero. On the coordinate axes this follows from
+\eqref{eq:median} and $\max_{j\subset B}d_j\to0$.
+For any other fixed direction use the unitary splitting argument
+of Section~\ref{sec:phase}, whose error for one group is
+$O(h/m)$ at bounded frequencies.
+
+The limiting law on $B$ inherits \eqref{eq:tail} on each
+rational line. Indeed, for an independent sum $U+V$ with
+these moments, restrict $U$ to a bounded interval of positive
+probability. For $t<s<1/(2|u|^2)$ there is a constant $C$
+on this interval with $tV^2\le s(U+V)^2+C$. Apply this to
+the limiting convolution. We need the following consequence
+of infinitesimality, for which we give a direct proof.
+
+\begin{lemma}\label{lem:array}
+Suppose a deterministically translated sum of independent
+infinitesimal real random variables converges in law to $Y$
+and $\E e^{tY^2}<\infty$ for some $t>0$. Then $Y$ is Gaussian,
+possibly degenerate.
+\end{lemma}
+\begin{proof}
+Replace each variable by its difference from an independent
+copy. These independent symmetric differences sum to a variable
+converging in law to $Y-Y'$, which has a finite positive
+exponential square moment as well.
+
+For each $\epsilon>0$ the sum of the probabilities of absolute
+differences larger than $\epsilon$ must tend to zero.
+Otherwise, along a subsequence choose a subset of the variables
+with total exceedance probability tending to a finite
+$\lambda>0$. This is possible because the largest individual
+probability tends to zero. The number of exceedances in the
+subset converges to a Poisson variable of mean $\lambda$,
+as follows by multiplying the Bernoulli generating functions.
+Conditional on exactly $k$ exceedances, all their signs are
+positive with probability $2^{-k}$, and the remaining sum,
+including unselected terms, is symmetric. By the closed-set
+bound for weak convergence,
+\[
+            \Pr(Y-Y'\ge k\epsilon)
+                 \ge \frac{e^{-\lambda}\lambda^k}{2^{k+1} k!}
+                 \qquad(k\ge1).
+\]
+This contradicts the square exponential tail as $k$ grows.
+
+Center each original variable at a median, adjusting the
+translation. By \eqref{eq:median} the sum of the absolute tail
+probabilities again tends to zero. Truncate at a threshold
+$\delta_m$ decreasing to zero slowly enough that the total
+sum changes with probability tending to zero. For the truncated
+variables the total variance is bounded, by the integrated
+characteristic function argument of the preceding subsection.
+Indeed, the squared differences are now bounded by $4\delta_m^2$.
+Tightness and Chebyshev's inequality bound the means of the
+translated sums. Extract convergent means and total variances.
+For the individually centered truncated variables the sum of
+absolute third moments is at most $2\delta_m$ times the total
+variance. Taylor expansion of their characteristic functions
+therefore gives a Gaussian limit.
+\end{proof}
+
+Apply Lemma~\ref{lem:array} in each rational direction on $B$.
+Equation~\eqref{eq:compat} gives a single Gaussian factor for
+$f_B$. Multiplying by $f_A$ amounts to mixing its translates.
+This proves the desired representation of the limiting tuple
+for products, including products whose groups cross registers.
+
+\section{Dependency graphs and circuits}\label{sec:circuits}
+
+Consider instead an individual sequence satisfying the graph
+bound in Theorem~\ref{th:gaussian}. In a fixed direction the
+classical sum $H_m=Q_m(u)$ has cumulants of order $r\ge2$
+bounded by
+\begin{equation}\label{eq:cumulants}
+ |\kappa_r(H_m)|\le C_{p,u,r}m^{1-r/2}(1+m^\nu)^{r-1}.
+\end{equation}
+Cumulants are the derivatives at zero of the logarithm of the
+moment generating function. Expand the cumulant of the sum
+as a sum of joint cumulants. A disconnected tuple has zero
+joint cumulant by independence. Count the remaining ordered
+tuples using a spanning tree on the $r$ slots, allowing a
+repeated vertex or an adjacent one on each edge. There are
+$pm$ choices at the root. Each unscaled joint cumulant is
+bounded in terms of the order and direction since the single-site
+outcomes are bounded. This proves \eqref{eq:cumulants}.
+
+For $\nu<1/2$ the bound tends to zero at every sufficiently
+large fixed order. We explain why this is enough despite
+having assumed only weak convergence of the individual laws.
+Choose any sufficiently large even $r$. If
+$M_m=(\E |H_m|^r)^{1/r}$ diverged along a subsequence, then
+$H_m/M_m$ would converge to zero in probability by tightness.
+All its moments of orders less than $r$ would tend to zero by
+uniform integrability, while its $r$th moment equals one.
+Thus its $r$th cumulant would tend to one, contradicting
+\eqref{eq:cumulants}. Taking arbitrarily high even $r$ gives
+convergence of moments of every fixed order.
+
+The limiting law has only finitely many nonzero cumulants.
+By \eqref{eq:tail} its moment generating function is entire,
+so it equals the exponential of a polynomial, initially near
+zero and then everywhere. On the real line the logarithm
+is bounded below by a linear function by Jensen's inequality
+and above by a quadratic by \eqref{eq:tail}. Thus the
+polynomial has degree at most two. The limiting law is
+Gaussian. Apply \eqref{eq:compat} on all sites to finish
+the graph case and the proof of Theorem~\ref{th:gaussian}.
+
+\begin{corollary}\label{cor:cone}
+For targets excluded by Theorem~\ref{th:gaussian} the same test
+has gap at least $\gamma$ against $\mathcal U_{pm,\ell,d}$
+whenever $\ell^{2d}-1\le m^\nu$.
+\end{corollary}
+\begin{proof}
+Join two retained sites if their backward input cones intersect.
+For sets with no edge between them, all the measurement effects
+pull back to disjoint sets of product inputs, hence their outcomes
+are independent. Each cone contains at most $\ell^d$ inputs,
+each of which can affect at most $\ell^d$ outputs. This bounds
+the degree by $\ell^{2d}-1$. Discarding outputs preserves this
+bound. Take mixtures after applying the test to each circuit.
+\end{proof}
+
+Thus for fixed $\ell\ge2$ and any $\varepsilon\in(0,1/4)$
+one obtains a constant trace-distance gap for
+$d\le(1/4-\varepsilon)\log_\ell m$, by choosing
+$\nu=1/2-2\varepsilon$. The gap may depend on $\varepsilon$.
+
+\section{One excitation and the exact threshold}\label{sec:one}
+
+\subsection{Excluding all small groups}
+
+Take $p=1$ and put $r=|u|$, $c=\cos(r/\sqrt m)$,
+$s=\sin(r/\sqrt m)$. The pullback of the single-site
+exponential under $\D_a$ is $cI+ias(xX+yY)/r$ with the
+continuous convention at zero. For $m\ge2$ this gives
+\begin{align}
+   \tr \tau_m(a)\,e^{iQ_m(u)}
+       &=c^m-(m-1)a^2s^2 c^{m-2}\notag\\
+       &\longrightarrow (1-a^2 r^2)e^{-r^2/2}.
+       \label{eq:wlimit}
+\end{align}
+The first term comes from matching the excitation positions in
+bra and ket. Each ordered pair of distinct positions contributes
+$-a^2s^2 c^{m-2}/m$. On a line the limiting law is $r$ times
+a real variable with density
+\[
+       (1-a^2+a^2 x^2)e^{-x^2/2}/\sqrt{2\pi}.
+\]
+This satisfies \eqref{eq:tail}. The polarization tends to $a$,
+since a computational-basis measurement has the law of a
+uniform word of weight one followed by independent bit flips
+of probability $(1-a)/2$.
+
+If the Gaussian mixture \eqref{eq:mix} existed, \eqref{eq:g}
+would make
+\begin{equation}\label{eq:negative}
+       g(u)=(1-a^2|u|^2)e^{-(1-a^2)|u|^2/2}
+\end{equation}
+a characteristic function. For $0<a<1$ set $s_0=1-a^2$.
+The inverse Fourier transform of \eqref{eq:negative} in two
+dimensions is
+\begin{equation}\label{eq:density}
+  f_a(x)=\frac{e^{-|x|^2/(2s_0)}}{2\pi s_0}
+       \left(1-\frac{2a^2}{s_0}+\frac{a^2|x|^2}{s_0^2}\right).
+\end{equation}
+Indeed the factor $1-a^2|u|^2$ adds $a^2$ times the Laplacian
+of the Gaussian to its density. At zero this expression is
+negative precisely when $a^2>1/3$. For $a=1$ the function
+in \eqref{eq:negative} is unbounded. This proves exclusion
+in Theorem~\ref{th:single} by Theorem~\ref{th:gaussian}.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1.48cm,y=2.85cm,font=\small]
+  \fill[Sand] (-3.66,-.67) rectangle (3.66,0);
+  \foreach \y in {-.5,0,.5}{
+   \draw[Mist] (-3.66,\y) -- (3.66,\y);
+   \node[left,Ink] at (-3.66,\y) {$\y$};
+  }
+  \draw[Ink] (-3.66,0) -- (3.66,0);
+  \foreach \x in {-3,-2,-1,0,1,2,3}{
+    \draw[Mist] (\x,-.67) -- (\x,.72);
+    \node[below,Ink] at (\x,-.67) {$\x$};
+  }
+  \draw[Ink,thick,densely dashed] plot[samples=141,domain=-3.66:3.66]
+                  (\x,{(1/3+\x*\x/3)*exp(-\x*\x/2)});
+  \draw[Sea,very thick] plot[samples=141,domain=-3.66:3.66]
+                  (\x,{(\x*\x/2)*exp(-\x*\x/2)});
+  \draw[Clay,very thick] plot[samples=141,domain=-3.66:3.66]
+                  (\x,{(-.6+.8*\x*\x)*exp(-\x*\x/2)});
+  \fill[Clay] (0,-.6) circle (1.7pt);
+  \node[below,Ink] at (0,-.83) {Coordinate in units of $\sqrt{1-a^2}$};
+  \draw[Ink,thick,densely dashed] (-3.02,.86)--(-2.55,.86);
+  \node[right,Ink] at (-2.55,.86) {$a=1/2$};
+  \draw[Sea,very thick] (-.94,.86)--(-.47,.86);
+  \node[right,Sea] at (-.47,.86) {$a=1/\sqrt3$};
+  \draw[Clay,very thick] (1.47,.86)--(1.94,.86);
+  \node[right,Clay] at (1.94,.86) {$a=2/3$};
+\end{tikzpicture}
+\caption{A slice through the candidate density after removing the
+required Gaussian variance. The vertical scale is
+$2\pi(1-a^2)f_a(x)$ from \eqref{eq:density}.
+At $a=2/3$ it reaches $-3/5$ at the origin.
+The measured spin laws themselves are probability laws.}
+\label{fig:density}
+\end{figure}
+
+\subsection{A fully separable approximation}
+
+For the reverse direction put
+\[
+ \alpha=(1+a)/2,\quad \beta=(1-a)/2,\quad
+ \sigma=\diag(\alpha,\beta),\quad \sigma'=\diag(\beta,\alpha).
+\]
+For a product with default factor $\sigma$ write $[A_i,B_j]_\sigma$
+for replacement of factors $i,j$ by $A,B$ respectively, and
+$[A_i]_\sigma$ for one replacement. In this notation
+\begin{equation}\label{eq:split}
+ \tau_m(a)=D_m+H_m,\quad
+ D_m=\frac1m\sum_i [\sigma'_i]_\sigma,\quad
+ H_m=\frac{a^2}{m}\sum_{i\ne j}
+           [(\ket1\bra0)_i,(\ket0\bra1)_j]_\sigma .
+\end{equation}
+For $a^2\le1/3$ put $\kappa=a^2/(2\alpha\beta)\le1$.
+Draw signs $\epsilon_i\in\{-1,1\}$ with probabilities
+\begin{equation}\label{eq:sign}
+  2^{-m}\left(1-\kappa+
+          \frac{\kappa}{m}\Big(\sum_i\epsilon_i\Big)^2\right).
+\end{equation}
+These weights are nonnegative and sum to one. Independently
+choose $\theta$ uniformly on the circle and average the
+product projections onto
+\[
+       \bigotimes_{i=1}^m
+       \left(\sqrt\alpha\ket0+\epsilon_i e^{i\theta}
+                                      \sqrt\beta\ket1\right).
+\]
+The average is $\omega_m=\sigma^{\otimes m}+H_m$.
+Indeed the product of any nonempty set of distinct signs has
+mean zero unless its size is two, when the mean is
+$2\kappa/m$. This follows by expanding the square in
+\eqref{eq:sign}. The common phase retains only the opposite
+orientations for those two off-diagonal entries. Their
+coefficient is $2\alpha\beta\kappa/m=a^2/m$.
+
+Only the diagonal discrepancy remains. Under the product law
+$\sigma^{\otimes m}$ the likelihood ratio of $D_m$ is the
+average of independent variables taking values
+$\beta/\alpha,\alpha/\beta$ with respective probabilities
+$\alpha,\beta$. Each has mean one and variance
+$a^2/(\alpha\beta)$. Cauchy--Schwarz bounds the total variation
+by $a/(2\sqrt{m\alpha\beta})$, proving \eqref{eq:approx}.
+
+\lead{Exponential accuracy below the threshold.}
+Use \eqref{eq:sign} with parameter one and give the resulting
+product mixture weight $\kappa$. This accounts for all of $H_m$
+and leaves the diagonal remainder $D_m-\kappa\sigma^{\otimes m}$.
+If $L$ denotes the likelihood ratio above, the negative part
+of this remainder has trace $\delta=\E(\kappa-L)_+$.
+Drop that negative part and divide the resulting separable
+operator by $1+\delta$. This changes $\tau_m(a)$ by trace
+distance at most $\delta$, since the new state is the original
+one plus a positive operator of trace $\delta$, all divided by
+$1+\delta$. For $0<a<1/\sqrt3$ we have $\kappa<1$, so
+Hoeffding's bound \cite{Hoeffding} gives
+\[
+ \delta\le \Pr(L<\kappa)
+        \le \exp\left(-\frac{2m(1-\kappa)^2}
+                      {(\alpha/\beta-\beta/\alpha)^2}\right).
+\]
+For $0\le a\le\sqrt2-1$ we even have $\kappa\le\beta/\alpha$,
+hence $\delta=0$. This proves exact full separability in that
+smaller range at every size, without claiming sharpness.
+
+\section{Three excitations in two registers}\label{sec:two}
+
+At the boundary $a=1/\sqrt3$ the density in \eqref{eq:density}
+has a zero. A single zero can be consistent with a mixture
+of singular Gaussian distributions. We arrange three zeros in
+different two-dimensional projections of a four-dimensional law.
+The spin commutator prevents the three projected covariances
+from being singular simultaneously.
+
+\subsection{Computing the limiting law}
+
+Identify $\R^{2p}$ with $\C^p$ by $u_j=x_j+i y_j$, so that
+the real inner product is $\operatorname{Re}(u^*v)$ and
+$u^{\mathsf T}Jv$ in real coordinates equals
+$\operatorname{Im}(u^*v)$ in complex coordinates.
+For finitely many multi-indices $r=(r_1,\ldots,r_p)$, let
+\[
+ \ket{\Psi_m}=\sum_r c_r\bigotimes_{j=1}^p\ket{D_{m,r_j}},
+ \quad \sum_r |c_r|^2=1,\qquad
+ P(z)=\sum_r c_r\,\frac{z^r}{\sqrt{r!}},
+\]
+where $z^r=\prod_j z_j^{r_j}$ and $r!=\prod_j r_j!$.
+Let $G$ be a standard complex Gaussian vector with density
+$\pi^{-p}e^{-|z|^2}$ on $\C^p$.
+
+\begin{lemma}\label{lem:poly}
+For $0<a\le1$ the noisy states $\D_a^{\otimes pm}(\proj{\Psi_m})$
+satisfy the hypotheses on the target laws in
+Theorem~\ref{th:gaussian}. The limit satisfies
+\begin{equation}\label{eq:polylaw}
+ \phi(u)=e^{-(1-2a^2)|u|^2/2}
+       \E\left[ |P(\overline G)|^2
+                    e^{2ia\operatorname{Re}(u^*G)}\right].
+\end{equation}
+\end{lemma}
+\begin{proof}
+In one register put
+$\ket{w;m}=(\ket0+w\ket1/\sqrt m)^{\otimes m}$.
+By direct multiplication the matrix element of the pulled-back
+unitary $e^{iQ_m(u)}$ between $\ket{z;m}$ and $\ket{w;m}$ is
+\[
+ \left[\cos(|u|/\sqrt m)(1+\bar z w/m)
+      +\frac{ia}{m}\operatorname{sinc}(|u|/\sqrt m)
+                    (\bar z u+\bar u w)\right]^m ,
+\]
+where $\operatorname{sinc}(x)=\sin(x)/x$ with value one at zero.
+It converges to
+$\exp(-|u|^2/2+\bar z w+ia(\bar z u+\bar u w))$,
+locally uniformly in the independent complex variables
+$\bar z,w$. The coefficient of $w^k$ in the input vector is
+$\sqrt{\binom mk/m^k}\ket{D_{m,k}}$, with scalar tending
+to $1/\sqrt{k!}$. Thus one may read off limiting matrix elements
+by coefficient extraction, multiplying by the corresponding
+square roots of factorials. The same argument applies register
+by register.
+
+For comparison, the one-coordinate Gaussian identity is
+\[
+ \E\exp\big(\bar z G+\overline G w+
+                      2ia\operatorname{Re}(\bar u G)\big)
+    =\exp\big(\bar z w+ia(\bar z u+\bar u w)-a^2|u|^2\big).
+\]
+Extract coefficients on both sides and combine with the
+amplitudes $c_r$. This gives \eqref{eq:polylaw}, including the
+conjugation on $G$. At $u=0$ the expectation of
+$|P(\overline G)|^2$ is one. The same coefficient formula
+shows that $\phi(u)$ is a polynomial in the real coordinates
+times $e^{-|u|^2/2}$. On each nonzero line Fourier inversion
+therefore gives a polynomial times a Gaussian density of variance
+$|u|^2$, proving \eqref{eq:tail} and continuity. Convergence
+of the characteristic functions implies weak convergence.
+The initial number of excitations in each register is bounded
+independently of $m$, so the bit-flip argument for the
+polarizations still applies.
+\end{proof}
+
+\subsection{Three incompatible null directions}\label{sec:null}
+
+For \eqref{eq:three} the polynomial is
+\begin{equation}\label{eq:polynomial}
+      P(z)=\frac{z_1(z_1+z_2)(z_1+i z_2)}{\sqrt{12}} .
+\end{equation}
+Take $a=1/\sqrt3$. The exponential prefactor in
+\eqref{eq:polylaw} cancels exactly in \eqref{eq:g}. Thus $g$
+is the characteristic function of the classical random vector
+$2aG$ under the probability weight $|P(\overline G)|^2$.
+Define three unit vectors
+\[
+       v_1=(1,0),\qquad v_2=(1,1)/\sqrt2,\qquad
+       v_3=(1,i)/\sqrt2 .
+\]
+The projected laws on the complex lines $v_j^*G$ all have
+continuous densities vanishing at the origin. Indeed the
+weight contains a factor $|v_j^*G|^2$, and integration over
+the other coordinate leaves a polynomial times a Gaussian.
+The assertion is unchanged by the scalar $2a$.
+
+Suppose \eqref{eq:mix} holds. Then \eqref{eq:g} represents
+this law by Gaussian distributions with covariances
+$R=V-a^2 I\succeq0$. In almost every component each of the
+three projected covariances must be singular. To see this, for
+a fixed projection divide the probability of a disk of radius
+$\epsilon$ at the origin by its area. The mixture ratio tends
+to zero, whereas every nonsingular Gaussian component has
+strictly positive limiting ratio. Apply Fatou's lemma and
+intersect the three full-measure sets.
+
+Fix such a component and use real coordinates on each complex
+line. A singular compression of $R$ on that line gives a real
+unit vector $u_j=e^{i\theta_j}v_j$ with $Ru_j=0$, by positivity.
+Then $Vu_j=a^2u_j$. The uncertainty inequality used in
+\eqref{eq:lower} forces
+$(Ju_j)^{\mathsf T}VJu_j=1$, hence $VJu_j=Ju_j$.
+Distinct eigenspaces of $V$ are orthogonal. All
+$\operatorname{Im}(u_j^*u_k)$ vanish. This contradicts
+\[
+       (u_1^*u_2)(u_2^*u_3)(u_3^*u_1)
+       =(v_1^*v_2)(v_2^*v_3)(v_3^*v_1)=\frac{1+i}{4} .
+\]
+Thus Theorem~\ref{th:gaussian} supplies a strict test at the
+boundary, also against circuits as in Corollary~\ref{cor:cone}.
+
+\subsection{A lower bound on one projected variance}
+
+We next quantify the incompatibility using the fact that
+$v_1,v_2,v_3$ are eigenvectors of $Z,X,Y$, respectively, with
+eigenvalue $+1$. For a real covariance $R$ on
+$\R^4=\C^2$ write $R_j$ for its compression to the real
+two-plane $\C v_j$. Equivalently, $R_j$ is the covariance of
+the two real coordinates obtained by applying $v_j^*$.
+
+\begin{lemma}\label{lem:projection}
+Let $a>0$ and $33/100\le z=a^2\le1/3$. If $V\preceq I$ and
+$V+iaJ\succeq0$, then for $R=V-zI$ at least one
+$R_j$ satisfies $R_j\succeq I/21$.
+\end{lemma}
+\begin{proof}
+First find a real symmetric $W$ with $0\prec W\preceq V$ and
+$WJW=zJ$. Put $K=V^{1/2}JV^{1/2}$. The assumed positivity
+and its complex conjugate imply
+$\norm{K^{-1}}=\norm{V^{-1/2}JV^{-1/2}}\le1/a$ in operator
+norm. Thus $|K|=(-K^2)^{1/2}\succeq aI$ and we can take
+\[
+            W=aV^{1/2}|K|^{-1}V^{1/2}.
+\]
+Indeed $|K|^{-1}K|K|^{-1}=-K^{-1}$. If $We=\lambda e$
+then $WJe=(z/\lambda)Je$. We can therefore take an orthonormal
+real eigenbasis $e_1,e_2,Je_1,Je_2$ with eigenvalues
+$\lambda_k\in[a,1]$ on $e_k$ and
+$\nu_k=z/\lambda_k\in[z,a]$ on $Je_k$. In the eigenspace
+of eigenvalue $a$, choose orthonormal pairs $e,Je$ successively.
+
+In complex coordinates $U=(e_1,e_2)$ is unitary. Put
+$\beta=\max_k\nu_k$ and $D=z/\beta-\beta\ge0$.
+For a real unit vector $u=e^{i\theta}v_j$ write
+$U^*u=x+iy$ with $x,y\in\R^2$. Comparing $V$ with $W$ gives
+\begin{align*}
+ u^{\mathsf T}Ru
+ &\ge \sum_{k=1}^2(\nu_k-z)|e_k^*v_j|^2
+                  +\sum_{k=1}^2(\lambda_k-\nu_k)x_k^2\\
+ &\ge \sum_{k=1}^2(\nu_k-z)|e_k^*v_j|^2 + D h_j^2/4,
+ \qquad h_j=v_j^*U Y U^*v_j .
+\end{align*}
+Indeed $h_j=2(x_1y_2-x_2y_1)$, so $h_j^2\le4|x|^2$.
+Both terms of the last bound are independent of $\theta$.
+
+The three $h_j$ are the Pauli coefficients of the traceless
+Hermitian involution $UYU^*$, so $\sum_j h_j^2=1$.
+Also $\sum_j v_jv_j^*=(3I+X+Y+Z)/2$ has smallest eigenvalue
+$(3-\sqrt3)/2>5/8$. Taking minima over the phases and summing
+over the three lines gives
+\[
+ \sum_j\lambda_{\min}(R_j)
+ \ge \tfrac58(\beta-z)+\tfrac14(z/\beta-\beta)
+ \ge \sqrt{3z/8}-5z/8 > 1/7 .
+\]
+The middle inequality applies the arithmetic--geometric mean
+inequality to $3\beta/8$ and $z/(4\beta)$. This proves the claim.
+\end{proof}
+
+\subsection{An explicit interval of noise strengths}
+
+Take $s=10^{-9}$ and $a=a_0=\sqrt{(1-s)/3}$. Write $z=a^2$,
+$q=2z+s$ and $r=s/q$ within this subsection. By
+\eqref{eq:polylaw} the function $g$ in \eqref{eq:g} is the
+characteristic function of
+\[
+               B=2aG+\sqrt{s}\,H ,
+\]
+where $G$ has the complex Gaussian law weighted by
+$|P(\overline G)|^2$ as above and $H$ is an independent standard
+real Gaussian in four dimensions. Homogeneity of degree six
+of the weight implies $|G|^2$ has density $x^4e^{-x}/4!$ on
+$x>0$, by polar coordinates. Conditioning on $G$ and integrating
+the Gaussian in $H$ thus gives
+\begin{equation}\label{eq:radial}
+   \E e^{-t|B|^2/2}
+    =(1+ts)^{-2}\E e^{-2tz|G|^2/(1+ts)}
+    =\frac{(1+ts)^3}{(1+tq)^5},\qquad t>0 .
+\end{equation}
+
+On the other hand, let $f_j$ denote the two-dimensional density
+of $v_j^*B$. We claim
+\begin{equation}\label{eq:central}
+           2\pi f_j(0)\le \frac{r+5r^2}{6q}.
+\end{equation}
+To verify this, write the unweighted Gaussian in coordinates
+$G=v_j w+v_j^\perp w'$ for a complex orthonormal basis.
+The weight is
+$\tfrac13\big|\prod_{k=1}^3 v_k^*G\big|^2$.
+Expand the cubic before taking the squared modulus and
+integrate $w'$ against its Gaussian law. Distinct powers of
+$w'$ are orthogonal. The resulting density of $w$ is a mixture
+of $\pi^{-1}e^{-|w|^2}|w|^{2k}/k!$ for $k=1,2,3$.
+The weight for $k=1$ is $1/6$, since the coefficient of
+$w(w')^2$ in the product has modulus $1/2$ and
+$\E|w'|^4=2$ before weighting. For term $k$, the projected
+density at zero after scaling and adding noise, multiplied
+by $2\pi$, is
+\[
+       \frac1s\int_0^\infty e^{-2zx/s}e^{-x}\frac{x^k}{k!}\,dx
+            =\frac{r^k}{q}.
+\]
+Bounding $r^3$ by $r^2$ gives \eqref{eq:central}.
+
+Suppose \eqref{eq:mix} holds. In each component of \eqref{eq:g}
+choose the first $j$ given by Lemma~\ref{lem:projection}.
+In that projection let $C=R_j$, $u$ be its mean and $f$ its
+Gaussian density. Write $\E_{\rm comp}$ for expectation
+within this component. At $t=84$ we have
+$(C+I/t)^{-1}\succeq(4/5)C^{-1}$, since $C\succeq I/21$.
+It follows that
+\begin{align*}
+ \E_{\rm comp} e^{-t|B|^2/2}
+ &\le \E_{\rm comp} e^{-t|v_j^*B|^2/2}
+   =\frac{\exp(-u^{\mathsf T}(C+I/t)^{-1}u/2)}
+              {\sqrt{\det(I+tC)}}\\
+ &\le \frac{21^{1/5}}{t}\big(2\pi f(0)\big)^{4/5}.
+\end{align*}
+The last step uses $\det(I+tC)\ge t^2\det C$ and
+$(\det C)^{-1/2}\le21$. By the disk argument of
+Section~\ref{sec:null}, the integral of $f(0)$ over the
+components assigned to $j$ is at most $f_j(0)$. Summing
+over $j$ bounds the integral of $2\pi f(0)$ by
+$(r+5r^2)/(2q)$, using \eqref{eq:central}. Jensen's
+inequality now gives
+\[
+ \E e^{-84|B|^2/2}
+ \le \frac{21^{1/5}}{84}\left(\frac{r+5r^2}{2q}\right)^{4/5}
+ < 1.52\cdot10^{-9}.
+\]
+But \eqref{eq:radial} gives more than $1.66\cdot10^{-9}$.
+Both comparisons are rational after raising positive quantities
+to the fifth power. Thus the mixture fails at $a_0$, giving
+the required test by Theorem~\ref{th:gaussian}.
+
+For each $a\ge a_0$, simulate the additional local
+depolarization $\D_{a_0/a}$ by independently flipping each
+measured spin sign with probability $(1-a_0/a)/2$ before
+scoring. This leaves the form of the test local.
+The operation preserves products on the given groups and
+preserves dependency graphs, since the extra randomness is
+independent. The new target statistics are exactly those at
+$a_0$. This proves Theorem~\ref{th:three} with uniform constants.
+
+\section{Repeating local measurements}\label{sec:repeat}
+
+Fix either of the input families and its test. Use $p=1$ or $2$
+registers per copy as appropriate. There exist $\gamma,\eta>0$
+and $m_0$ such that the score gap is at least $\gamma$ against
+groups of size at most $\eta pm$ whenever $m\ge m_0$.
+The first part of the argument needs no independence between
+measurement outcomes of different copies in a comparison state.
+
+\subsection{Products on small groups}
+
+Place $k$ input copies on disjoint sets, allowing register
+sizes $m_j\ge m_0$ to differ. Suppose $h\le\eta p m_j$ for
+each tested set. On the actual noisy output the records of
+the successive tests are independent. For any initial
+$\omega\in\Pclass_{n,h}$, the unmeasured sites after each
+record of positive probability are still in the corresponding
+class with bound $h$. Indeed, for a fixed partition and all
+individual measurement outcomes, each group is updated
+separately. Forgetting information or conditioning on the score
+alone just mixes such states. This uses that all measurements
+on each tested set are individual qubit measurements.
+
+Consequently at each step the next record laws have total
+variation distance at least $\gamma/2$, even after conditioning
+on the previous records. Their classical root fidelity
+$\sum_x\sqrt{p(x)q(x)}$ is at most
+$\sqrt{1-\gamma^2/4}$ by Cauchy--Schwarz. Sum the joint
+root fidelity over the last record first and repeat. Monotonicity
+of fidelity under measurement gives
+\begin{equation}\label{eq:affinity}
+         F(\rho_n,\omega)\le (1-\gamma^2/4)^k .
+\end{equation}
+Take equal register sizes $m=\max(m_0,\ceil{h/(\eta p)})$,
+use $k=\floor{n/(pm)}$ sets and leave any remaining inputs
+in $\ket0$. Since $pm\le Ch$ for some fixed $C$, this proves
+\eqref{eq:rate}.
+
+\lead{Why several copies are useful.}
+One W state always has a fully separable comparison with
+squared fidelity at least $e^{-1}$. Before the noise, take
+the product with excitation probability $1/m$ and equal
+positive amplitudes on all sites. The squared overlap is
+$(1-1/m)^{m-1}\ge e^{-1}$ for $m>1$, and the channel can only
+increase fidelity. For $T_m$ take the second register in
+$\ket0^{\otimes m}$ and excitation probability $3/m$ on each
+site of the first. The squared overlap is half the probability
+of exactly three successes, at least $e^{-3}/2$.
+Indeed $\binom m3(3/m)^3\ge1$ and
+$(1-3/m)^{m-3}\ge e^{-3}$ for $m>3$,
+with the case $m=3$ immediate.
+For any product of such inputs keep the exact noisy states
+on sets of at most $h$ sites and replace the rest by these
+comparisons. There are at most $n/h$ replacements. Thus
+the best squared fidelity for this family is at least
+$\exp[-(3+\ln2)n/h]$. Together with \eqref{eq:rate} this
+gives the order $n/h$ for its worst log loss when $n/h$
+is sufficiently large.
+
+\subsection{Mixtures of circuits}
+
+Conditioning on prior measurement outcomes could spoil the
+circuit bound. We instead use one common event for all circuits.
+Fix $\ell,d$ and a register size $m\ge m_0$ large enough for
+Corollary~\ref{cor:cone}. Test $k$ disjoint copies of that size.
+For one circuit, join two tested sets if any sites in them are
+adjacent in the graph of that corollary. The resulting dependency
+graph for the scores is colorable with
+\[
+                  \chi=1+pm(\ell^{2d}-1)
+\]
+colors. Within each color the scores are independent, including
+the fresh setting choices.
+
+For scores $S_j\in[-1,1]$, H\"older's inequality over the
+colors and the bounded-variable exponential moment bound
+of Hoeffding \cite{Hoeffding} give
+\[
+ \E \exp\left(t\sum_j(S_j-\E S_j)\right)
+      \le \exp(\chi k t^2/2).
+\]
+Indeed apply the independent bound within each color at
+parameter $\chi t$ and take its $1/\chi$ power. Threshold
+the average at the actual target mean minus $\gamma/2$.
+Every circuit passes with probability at most
+$\exp(-k\gamma^2/(8\chi))$. This bound is uniform in the
+circuit, even though the coloring varies. It therefore holds
+for all mixtures. The independent target fails with probability
+at most the same bound. Measuring this event gives
+\begin{equation}\label{eq:circuit}
+             F(\rho_n,\omega)
+                   \le 4\exp(-k\gamma^2/(8\chi)).
+\end{equation}
+
+\subsection{One family for all comparison sizes}
+
+For each $j\ge1$ use one copy of register size
+$\floor{n/(p2^{j+1})}$, omitting sizes below $m_0$.
+These use at most $n/2$ sites. If $h_n=o(n)$, the first $k$
+such sets all eventually satisfy $h_n\le\eta pm_j$ for any
+fixed $k$. Equation~\eqref{eq:affinity} gives convergence to
+zero by letting $k$ grow.
+
+Use the other half of the budget for
+$\floor{n/(pt2^{t+1})}$ copies of each register size $t\ge m_0$.
+Put unused inputs in $\ket0$. Every sufficiently large fixed
+size now occurs linearly often. For a fixed $h$ or fixed
+$\ell,d$, choose one such size for which the corresponding
+bound applies. Equations~\eqref{eq:affinity} and
+\eqref{eq:circuit} give exponential decay with that size
+held fixed. This proves Theorem~\ref{th:fidelity}.
+
+\section{Checks and scope}\label{sec:checks}
+
+At the two noise levels of interest one can replace the Fourier
+inversion in Section~\ref{sec:one} by a finite test of positive
+definiteness. For $S=\{0,2,4\}^2$ form
+\[
+          B_a=\frac19\sum_{u,v\in S}g(v-u)
+\]
+with $g$ from \eqref{eq:negative}. A characteristic function
+would give the expectation of an absolute square divided by
+nine, hence a nonnegative value. The following intervals
+are certified by rational arithmetic.
+\begin{center}
+\begin{tabular}{@{}cc@{}}
+\toprule
+Bloch multiplier & Interval containing $B_a$\\
+\midrule
+$1/2$ & $(0.897,0.898)$\\
+$2/3$ & $(-0.326,-0.325)$\\
+$10127/15000$ & $(-0.445,-0.444)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The positive entry is a control. A single positive quadratic
+form cannot certify positive definiteness.
+
+The program \texttt{exact.py} bounds the exponentials using
+Taylor sums with rational remainder bounds. It also checks
+the sign distribution \eqref{eq:sign}, the diagonal estimate,
+the complex phase and both radial bounds at $a_0$.
+The independent \texttt{numerical.py} uses finite qubit states,
+tests the separable approximation by direct averaging and
+compares the collective measurements to their limiting laws.
+It also exercises Lemma~\ref{lem:projection} on 500 covariance
+matrices and checks the radial comparison by Gaussian quadrature.
+
+The nine-point test concerns the characteristic function
+\emph{after} the limiting Gaussian constraint has been proved.
+It does not specify the settings, gap or minimum size for the
+finite local tests. These constants are existential. The proof
+does not claim an exact entanglement depth at finite noise,
+a sharp cutoff for the two-register family, or a converse from
+large entanglement depth to reliable communication.
+
+\clearpage
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{CJ}
+X.-y.~Chen and L.-z.~Jiang,
+\emph{Noise tolerance of Dicke states},
+\href{https://doi.org/10.1103/PhysRevA.101.012308}
+{Phys.\ Rev.\ A \textbf{101} (2020), 012308}.
+
+\bibitem{Genoni}
+M.~G.~Genoni, M.~L.~Palma, T.~Tufarelli, S.~Olivares,
+M.~S.~Kim and M.~G.~A.~Paris,
+\emph{Detecting quantum non-Gaussianity via the Wigner function},
+\href{https://arxiv.org/abs/1304.3340}{arXiv:1304.3340}.
+
+\bibitem{GK}
+M.~Gu\c{t}\u{a} and J.~Kahn,
+\emph{Local asymptotic normality for qubit states},
+\href{https://arxiv.org/abs/quant-ph/0512075}{arXiv:quant-ph/0512075}.
+
+\bibitem{Hoeffding}
+W.~Hoeffding, \emph{Probability inequalities for sums of
+bounded random variables},
+\href{https://doi.org/10.1080/01621459.1963.10500830}
+{J.\ Amer.\ Statist.\ Assoc.\ \textbf{58} (1963), 13--30}.
+
+\bibitem{McConnell}
+R.~McConnell, H.~Zhang, J.~Hu, S.~\'Cuk and V.~Vuleti\'c,
+\emph{Entanglement with negative Wigner function of three
+thousand atoms heralded by one photon},
+\href{https://arxiv.org/abs/1508.03056}{arXiv:1508.03056}.
+
+\bibitem{OP}
+Open Physics, \emph{Quantum capacity from the probability of
+reaching a protected subspace},
+\href{https://github.com/nazeeh111/open-physics/tree/main/problems/qubit-capacity/occupancy}
+{research draft} (2027), Section~10.
+
+\bibitem{SM}
+A.~S.~S\o rensen and K.~M\o lmer,
+\emph{Entanglement and extreme spin squeezing},
+\href{https://arxiv.org/abs/quant-ph/0011035}{arXiv:quant-ph/0011035}.
+
+\bibitem{SSJ}
+W.~Sun, X.~Shao and Y.~Jin,
+\emph{Finite-resolution entanglement depth of W states:
+exact trace distance to the mixed $k$-producible hierarchy},
+\href{https://doi.org/10.1007/s11128-026-05353-4}
+{Quantum Inf.\ Process.\ \textbf{25} (2026), 325}.
+
+\bibitem{Werner}
+R.~F.~Werner, \emph{Optimal cloning of pure states},
+\href{https://arxiv.org/abs/quant-ph/9804001}{arXiv:quant-ph/9804001}.
+\end{thebibliography}
+\end{document}
