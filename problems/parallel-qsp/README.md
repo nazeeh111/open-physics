@@ -4,9 +4,13 @@
 
 **Can the extra factor be bounded by a constant?** This remains open. The [lower examples](paper/endpoints.pdf) reach $(3.68343057\ldots+o(1))\sqrt D$. That coefficient is [sharp](paper/packets.pdf) when at most five amplitude roots lie outside $|\Re z|\le 1/\sqrt2$. A factor such as $\log D$ over the square root is still compatible with the unrestricted theorem.
 
+**A sharp limit for a large class.** Write $\mathcal L$ for the natural log of the product of all linear-factor norms divided by the full norm, after making the amplitude monic. For $\mathcal L\le D^\delta$ with any fixed $0<\delta<2/3$, the [worst minimum divided by $\sqrt D$](paper/loss.pdf) tends to the same finite constant through even and odd degrees. It is an attained maximum over two finite lists of roots. The proof allows every root to be distinct. It gives neither an effective cutoff nor the numerical value of this maximum.
+
 The [angular proof](paper/angles.pdf) and [varying-height proof](paper/lift.pdf) are earlier steps. The new proof detects where a split must choose a whole number of roots before rounding. It uses circles around isolated maxima. See [the proof guide](paper/circles.pdf#page=3) for how the pieces fit together.
 
 ## Where to start
+
+- **Move a cluster of roots.** [Thirty examples](limits/) have exact optimal splits through amplitude degree 65,537. [Figure 8](paper/loss.pdf#page=28) shows how a shift of order $1/D$ can change the leading coefficient even when the loss curves look the same.
 
 - **Prove a split at two interior peaks.** The [five-remainder test](probes/) certifies 14 exact minima through response degree 10,220. [Figure 1](paper/probes.pdf#page=1) shows why the peaks separate. Even with the best probes, a single count question cannot prove any loss on these inputs.
 
@@ -29,6 +33,8 @@ The [angular proof](paper/angles.pdf) and [varying-height proof](paper/lift.pdf)
 - **Compare the same two strategies on different targets.** The [Gaussian filter](combs/) is cheap as a single product. A mixture using a serial term is cheaper still. For the [cosine filter](tones/), two identical factors beat every such mixture at a specified trace tolerance. The comparison includes products of arbitrary degree, cancellation and both serial parities.
 
 ## Papers and source packages
+
+[When balanced polynomial factors cost a square root](paper/loss.pdf) · [LaTeX](paper/loss.tex) · [arXiv package](paper/arxiv/loss.tar.gz) · [Data](limits/limits.csv) · [Lean](lean/PQSP/Cluster.lean)
 
 [Certifying optimal polynomial factors with two interior probes](paper/probes.pdf) · [LaTeX](paper/probes.tex) · [arXiv package](paper/arxiv/probes.tar.gz) · [Benchmarks](probes/windows.csv) · [Lean](lean/PQSP/Probes.lean)
 
@@ -93,6 +99,8 @@ The [two-location study](tradeoffs/twosites/README.md) optimizes the multiplicit
 The [companion on approximation and measurement](tradeoffs/README.md) makes the endpoint construction quantitative uniformly in the number of bins. It treats the loss from reoptimizing subsets, degree slack, precision, scoring all outcomes and statistical estimation. Its [factorizer and verifier](tradeoffs/software/README.md) include a matching solver for quadratic factors and separate proofs of optimality on higher-degree examples. The [Gaussian analysis](tradeoffs/paper/gausslaw.tex) classifies the cost at each fixed cap under near-best polynomial accuracy. For one walk model the [budget calculation](tradeoffs/software/gauss_budget.py) proves a minimum of 61,820 calls for the specified sufficient rule.
 
 ## What is proved
+
+- **Necessary scales.** In the class covered by the [loss theorem](paper/loss.pdf), keeping a positive fraction of $\sqrt D$ forces $\mathcal L=O(\log D)$. For $\mathcal L=D^{\eta+o(1)}$ with $0<\eta<1$, retaining the exponent one half requires $\eta=2/3,4/5,6/7,\ldots$. The [spacing test](lean/PQSP/Spacing.lean) checks the arithmetic step. Existence at these values remains open.
 
 - **Unrestricted roots.** The [one-half exponent](paper/circles.pdf) also holds as an upper bound with $1+\sum_z(1+|z|)^{-2}$ replacing $D$, counting amplitude roots with multiplicity. At $D=kq$ the same proof gives a joint upper coefficient $1/2$ in units of $k\log q$ by recursion. The [simultaneous estimate](tradeoffs/frontier/frontier.pdf) improves this to $1/3$ as $k,q$ both grow. The [lower construction](tradeoffs/PROOF.md) gives $1/4$. The optimal coefficient in this limit is unknown.
 
@@ -161,6 +169,8 @@ Theorem 9.2 of the first paper gives a growing-width separation even for a large
 
 | Material | What to check |
 | --- | --- |
+| [Leading constant](limits/) · [all 30 rows](limits/limits.csv) | Two exact readers for the growing cluster, including the repeated case, plus finite arithmetic checks |
+
 | [22 benchmark rows](results/costs.csv) · [spectra](results/states.csv) · [exchanges](exchanges/exchange.csv) | Exact direct winners, 1,024 seeded shuffles per row, the Appendix E and cap-respecting decompositions, 88 dictionary optimizations, rational gate lists and 66 ideal-state tests |
 | [Approximation examples](approximations/) · [multiplicities](profiles/) | Five general sweeps, the degree-188 endpoint input and five count-based examples including a 30-thread certificate |
 | [Larger entropy filters](entropy/costs.csv) | Six separately designed powers, degrees 1,152 through 5,760, with spectral promises, continuous error certificates and ideal controlled-walk implementations |

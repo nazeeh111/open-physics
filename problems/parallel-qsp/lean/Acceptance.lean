@@ -619,3 +619,124 @@ example (p : Pair) (l u v : List (Column p)) (X : ℤ → ℝ → Prop)
 
 example : (-3:ℤ) % 5 = 2 ∧ (-3:ℤ) / 5 = -1 := by decide
 end
+
+#check PQSP.Spacing.next_step
+#print axioms PQSP.Spacing.next_step
+#check PQSP.Spacing.width
+#print axioms PQSP.Spacing.width
+#check PQSP.Spacing.endpoint
+#print axioms PQSP.Spacing.endpoint
+#check PQSP.Spacing.same
+#print axioms PQSP.Spacing.same
+#check PQSP.Spacing.shift
+#print axioms PQSP.Spacing.shift
+#check PQSP.Spacing.restriction
+#print axioms PQSP.Spacing.restriction
+#check PQSP.Spacing.first
+#print axioms PQSP.Spacing.first
+#check PQSP.Spacing.strict
+#print axioms PQSP.Spacing.strict
+#check PQSP.Spacing.missed
+#print axioms PQSP.Spacing.missed
+#check PQSP.Spacing.boundary
+#print axioms PQSP.Spacing.boundary
+#check PQSP.Spacing.distance
+#print axioms PQSP.Spacing.distance
+#check PQSP.Spacing.distance_right
+#print axioms PQSP.Spacing.distance_right
+#check PQSP.Spacing.root_loss
+#print axioms PQSP.Spacing.root_loss
+#check PQSP.Spacing.price_bound
+#print axioms PQSP.Spacing.price_bound
+
+-- Independent checks on spacing in the four local prices
+section
+open PQSP.Spacing
+example (x : ℝ)
+    (hl : Miss (1/5) 1 x (4/5)) (hr : Miss (1/5) 1 (x+3/5) (4/5)) :
+    False := by
+  have hw : 3/5 + 3/5 - (1:ℝ) = 1/5 := by norm_num
+  have hd : 2*(1-3/5:ℝ) = 4/5 := by norm_num
+  rw [← hw, ← hd] at hl hr
+  have hp : 0 ≤ (3/5:ℝ) := by norm_num
+  have hq : (3/5:ℝ) < 1 := by norm_num
+  have he := first (x := x) hp hq hp hq (by norm_num) (fun _ => hl)
+    (fun _ => hl) (fun _ => hr)
+  linarith [he.1]
+
+example : Miss (1/3) 1 1 (2/3) := boundary.2
+
+example (x : ℝ) (h : Miss (1/5) 1 x (3/5)) : False := by
+  have k := width (by norm_num) h
+  linarith
+end
+
+#check PQSP.Cluster.split
+#print axioms PQSP.Cluster.split
+#check PQSP.Cluster.identity
+#print axioms PQSP.Cluster.identity
+#check PQSP.Cluster.nonneg
+#print axioms PQSP.Cluster.nonneg
+#check PQSP.Cluster.unit
+#print axioms PQSP.Cluster.unit
+#check PQSP.Cluster.site_tail
+#print axioms PQSP.Cluster.site_tail
+#check PQSP.Cluster.left
+#print axioms PQSP.Cluster.left
+#check PQSP.Cluster.all_bound
+#print axioms PQSP.Cluster.all_bound
+#check PQSP.Cluster.right_bound
+#print axioms PQSP.Cluster.right_bound
+#check PQSP.Cluster.tangent
+#print axioms PQSP.Cluster.tangent
+#check PQSP.Cluster.taper
+#print axioms PQSP.Cluster.taper
+#check PQSP.Cluster.cap_bound
+#print axioms PQSP.Cluster.cap_bound
+#check PQSP.Cluster.disc_le
+#print axioms PQSP.Cluster.disc_le
+#check PQSP.Cluster.disc_exact
+#print axioms PQSP.Cluster.disc_exact
+#check PQSP.Cluster.disc_one
+#print axioms PQSP.Cluster.disc_one
+#check PQSP.Cluster.least
+#print axioms PQSP.Cluster.least
+#check PQSP.Cluster.optimal
+#print axioms PQSP.Cluster.optimal
+
+-- Independent checks for the midpoint cluster certificate.
+section
+open PQSP.Cluster
+
+example : Sites ([2,2] : List ℝ) := by
+  intro r h
+  simp at h
+  rw [h]
+  norm_num
+
+example : Cap ([2,2] : List ℝ) := by
+  have h := Real.add_one_le_exp (1:ℝ)
+  unfold Cap
+  norm_num [rate]
+  linarith
+
+example (x : ℝ) (hx : 0 ≤ x) (hy : x ≤ 1) : x * value [2] x ≤ 1 := by
+  apply cap_bound _ _ hx hy
+  · intro r h
+    simp at h
+    rw [h]
+    norm_num
+  · have h := Real.add_one_le_exp (1:ℝ)
+    unfold Cap
+    norm_num [rate]
+    linarith
+
+example (a b u v : List ℝ) (c : ℝ)
+    (h : Sites (a++b)) (hc : 1 ≤ c)
+    (hl : ∀ r ∈ a, r ≤ c) (hr : ∀ r ∈ b, c ≤ r)
+    (hfull : Cap (a++b)) (hb : Cap b) (ha : a.length=b.length)
+    (he : (a++b).Perm (u++v)) (hu : u.length ≤ v.length+2)
+    (hv : v.length ≤ u.length) :
+    a.prod ≤ value u 0 * (1 * value v 1) :=
+  (optimal h hc hl hr hfull hb (by omega) (by omega)).2.2.2.2.2 u v he hu hv
+end

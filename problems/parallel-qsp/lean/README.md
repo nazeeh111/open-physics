@@ -8,9 +8,13 @@ lake build
 lake env lean -DwarningAsError=true Acceptance.lean
 ~~~
 
-The first line is an optional download of precompiled mathlib files. The other two build the library and report the theorem types and axioms. The public interface is [PQSP.lean](PQSP.lean). The dependency check is [Acceptance.lean](Acceptance.lean). All 260 reported declarations use only `propext`, `Classical.choice` and `Quot.sound` in the kernel axiom report.
+The first line is an optional download of precompiled mathlib files. The other two build the library and report the theorem types and axioms. The public interface is [PQSP.lean](PQSP.lean). The dependency check is [Acceptance.lean](Acceptance.lean). All 290 reported declarations use only `propext`, `Classical.choice` and `Quot.sound` in the kernel axiom report.
 
 ## What the proofs cover
+
+- [Cluster](PQSP/Cluster.lean) proves the finite midpoint criterion in the [leading constant paper](../paper/loss.pdf#page=26). In the normalized list model `optimal` proves an interval bound for the full amplitude, equalities at the two winning peaks, a bound at arbitrary pairs of tests and a matching lower bound for every balanced split. Repetitions and odd degrees are allowed. The site and product inequalities are hypotheses.
+
+- [Spacing](PQSP/Spacing.lean) proves the arithmetic restriction on two step sizes, the first exceptional value, an equality case at the boundary of the open interval, and auxiliary price and distance estimates. The analytic argument producing the step sizes, the leading constant and the [arithmetic checks](../limits/) are outside the formalization.
 
 - [Probes](PQSP/Probes.lean) proves two lower certificates at arbitrary probes and two resulting optimality tests. The list model uses odd scores of sum zero, odd equal row lengths and nonnegative columns positive at the probes. The remainder proof checks skip and inclusion inequalities and the final price at each reachable remainder. Both optimality theorems require bounds on the two winning factors throughout the interval. The gate inequality and its extension to a list of gates are also proved here. These proofs do not check the JSON files, certify general asymmetric score lattices, or establish the analytic asymptotic results.
 

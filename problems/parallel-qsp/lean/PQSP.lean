@@ -1,3 +1,5 @@
+import PQSP.Cluster
+import PQSP.Spacing
 import PQSP.Probes
 import PQSP.Ratio
 import PQSP.Circles
