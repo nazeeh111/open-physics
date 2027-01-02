@@ -30,6 +30,23 @@ def test(i,entry):
         if n==f"ProofMatrix{i:04d}":
             break
     require(new==verified,"different driver source")
+    import matrix_schedule
+    tasks=[(0,n,s) for n,s in verified.items()]
+    groups=matrix_schedule.groups(i,entry[1]["leaves"],iter(tasks))
+    flat=[(n,s) for group in groups for n,s in group]
+    require(len(flat)==len(verified) and dict(flat)==verified,"incomplete parallel proof")
+    require(all(len(g)==1 for g in groups if any(n.endswith("0011") for n,s in g)),
+            "low pivot needs its own worker")
+    # Omit one guard, then force a dependency on an unfinished proof.
+    root=tasks[-1][1]
+    bad=tasks.copy()
+    bad[0]=(0,tasks[0][1],"import CQC."+root+"\n"+tasks[0][2])
+    for candidate in [tasks[1:],tasks[:-1],bad]:
+        try:
+            matrix_schedule.groups(i,entry[1]["leaves"],iter(candidate))
+        except (RuntimeError,ValueError):
+            continue
+        raise ValueError("accepted damaged schedule")
     stubs=dict(proofs={n:dict(source=v) for n,v in new.items()})
     deps=row_snapshot.readers(stubs,new)
     require(set(deps)==set(fast.LANES+fast.EXTRA+[
@@ -48,7 +65,7 @@ def main():
     data=typed_frontier.decoded()
     records={k:r for g in matrix_archive.load().values()
              for k,r in g["entries"].items() if k.startswith("rB")}
-    for i in [576,591]:
+    for i in ([598,599] if sys.argv[1:]==["--groups"] else [576,591]):
         t,ds=data[i]
         label="r"+t
         entry=(label,records[label],ds[1][1],ds[0][1])

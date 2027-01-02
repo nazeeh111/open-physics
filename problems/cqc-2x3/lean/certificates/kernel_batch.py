@@ -388,7 +388,7 @@ def ready_groups(stream, row_pairs):
         yield [pending]
 
 
-def run_one(root, dest, i, entry, trace, timeout, subset="MD", previous=None, row_pairs=False, width=1, prepared=None):
+def run_one(root, dest, i, entry, trace, timeout, subset="MD", previous=None, row_pairs=False, width=1, prepared=None, matrix_groups=False):
     env = dict(os.environ, LEAN_NUM_THREADS="1", LEAN_PATH=os.pathsep.join([str(dest), str(root)]))
     def prove(n, body):
         file = dest/"CQC"/(n+".lean")
@@ -431,6 +431,13 @@ def run_one(root, dest, i, entry, trace, timeout, subset="MD", previous=None, ro
             trace.flush()
         return True
 
+    if matrix_groups:
+        import matrix_schedule
+        import packed_rows
+        require(subset=="M" and not previous and i in packed_rows.ASSIGNED and width==1,
+                "only fresh packed matrices")
+        return matrix_schedule.run(i,entry[1]["leaves"],stages(i,entry,single_step=True),
+                                   prove,limits,END)
     if width!=1:
         import mixed_disk
         import disk_schedule
@@ -604,7 +611,8 @@ def main():
             work = {executor.submit(run_one, lib, out, i, rows[i], trace, 4200,
                                     only.get(str(i), "MD"), previous,
                                     config.get("assembly",False) and not config.get("triangle")
-                                    and config["parallel"]==1,width,prepared.get(i)):i for i in group}
+                                    and config["parallel"]==1,width,prepared.get(i),
+                                    config.get("matrix_groups",False)):i for i in group}
             for f in as_completed(work):
                 if not f.result():
                     failed.append(work[f])
