@@ -58,9 +58,75 @@ def parameters(rows,ids):
                 purity=f"{10**16+cutoff}/{2*10**16}")
 
 
+def shorter_rows(ids,source):
+    """Use bounded proofs and strict increase for a large numerical table.
+
+    The explicit list and the arithmetic facts are unchanged. Each
+    short proof consumes exactly the matrix and disk facts it lists.
+    Concatenation and lack of repeats are proved inside Lean.
+    """
+    require(ids==sorted(set(ids)) and ids,"nonempty finite selection")
+    parts=[]
+    blocks=[]
+    lines=[]
+    for start in range(0,len(ids),32):
+        block=ids[start:start+32]
+        name="block"+str(start//32)
+        parts.append(name)
+        content=",".join(map(str,block))
+        proof="\n".join(f"  apply step {i} Checked.matrix{i} Checked.disk{i}" for i in block)
+        lines.extend(proof.splitlines())
+        blocks.append(f"""private theorem {name} : Good [{content}] := by
+{proof}
+  intro i hi
+  cases hi
+""")
+    term=parts[-1]
+    for part in reversed(parts[:-1]):
+        term="concat "+part+" ("+term+")"
+    a=source.index("theorem checked : Good ids")
+    b=source.index("theorem size : ids.length",a)
+    require([l for l in source[a:b].splitlines() if "apply step" in l]==lines,"changed row order")
+    join="""theorem concat {l m : List Address} (a : Good l) (b : Good m) : Good (l ++ m) := by
+  intro i hi
+  exact (List.mem_append.mp hi).elim (a i) (b i)
+
+"""+"\n".join(blocks)+f"""
+theorem checked : Good ids :=
+  {term}
+
+"""
+    old="theorem distinct : ids.Nodup := by decide +kernel"
+    new="""/-- A linear check of strict increase from a running lower bound. -/
+noncomputable def asc : List Address → Nat → Bool :=
+  List.rec (motive := fun _ => Nat → Bool)
+    (fun _ => true) (fun i _ recCheck k => decide (k ≤ i.val) && recCheck (i.val+1))
+
+theorem asc_sound {l : List Address} {k : Nat} (h : asc l k = true) :
+    l.Nodup ∧ ∀ i ∈ l, k ≤ i.val := by
+  induction l generalizing k with
+  | nil => exact ⟨List.nodup_nil, fun i hi => by cases hi⟩
+  | cons a l ih =>
+    change (decide (k ≤ a.val) && asc l (a.val+1)) = true at h
+    rw [Bool.and_eq_true, decide_eq_true_eq] at h
+    obtain ⟨nd,bd⟩ := ih h.2
+    have no : a ∉ l := fun ha => Nat.not_succ_le_self _ (bd a ha)
+    refine ⟨List.nodup_cons.mpr ⟨no,nd⟩, ?_⟩
+    intro i hi
+    rcases List.mem_cons.mp hi with same|belongs
+    · subst i
+      exact h.1
+    · exact Nat.le_trans h.1 (Nat.le_trans (Nat.le_succ _) (bd i belongs))
+
+theorem distinct : ids.Nodup := (asc_sound (l := ids) (k := 0) (by decide +kernel)).1"""
+    require(source.count(old)==1,"unexpected distinctness check")
+    return (source[:a]+join+source[b:]).replace(old,new)
+
+
 def aggregate(ids):
-    return (base.ledger.joined(ids,PAIR).replace("def ids :","noncomputable def ids :")
+    body=(base.ledger.joined(ids,PAIR).replace("def ids :","noncomputable def ids :")
             .replace("maxHeartbeats 300000000","maxHeartbeats 1300000000"))
+    return shorter_rows(ids,body) if PAIR=="CurrentRows" else body
 
 
 def endpoint(p):
@@ -254,6 +320,8 @@ def join(temp,pin):
     for n in HELPERS:
         base.common.build(n,(HERE/"CQC"/(n+".lean")).read_text(),work,lib)
     for n in [PAIR,FINAL]:
+        if PAIR=="CurrentRows":
+            print("Compiling",n,"host MiB",k.limits(),flush=True)
         base.common.build(n,(FOLDER/"CQC"/(n+".lean")).read_text(),work,lib)
     base.imports.audit(work,lib,HELPERS+[PAIR,FINAL])
     print("Accepted",len(p["ids"]),"distinct rows together.")
