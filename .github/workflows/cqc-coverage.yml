@@ -1,0 +1,44 @@
+name: CQC verify the article and source checks for 1049 rectangles
+on:
+  push:
+    branches: [codex/cqc-row-kernel]
+    paths:
+      - .github/workflows/cqc-coverage.yml
+permissions:
+  contents: read
+
+jobs:
+  restore:
+    if: github.repository == 'nazeeh111/open-physics'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/cqc-2x3/lean
+            problems/cqc-2x3/checks/cover
+            problems/cqc-2x3/paper
+      - name: Check the article against the pinned proof sources
+        run: |
+          set -euo pipefail
+          cd problems/cqc-2x3
+          echo '03be00126dd78ef8edbe9b5abc52d12c7c1c5df7d95e694f7dd47515fe3dceb1  paper/coverage.pdf' | sha256sum -c -
+          echo 'a50259e28fdb4846256a2753a280682f6703f9bea91c40f17a0d25595854df77  paper/arxiv/coverage.tar.gz' | sha256sum -c -
+          echo '5ff52efeeb38eb23c2e64a21626518044d75869288e6299aa02bc65dab9e17d8  lean/certificates/current/CQC/CurrentRows.lean' | sha256sum -c -
+          echo '1fd998e4c4289d39d968c06922ffa26501f25436c2779a7264519faa1e8414f5  lean/certificates/current/CQC/CurrentRelease.lean' | sha256sum -c -
+          echo '73b6367ccd80a15b1809fdfd79f68be62ea40facafb4c5114810b06332d2936d  lean/certificates/current/radial-proofs.json.gz' | sha256sum -c -
+          bundle="$RUNNER_TEMP/article"
+          mkdir "$bundle"
+          tar -xzf paper/arxiv/coverage.tar.gz -C "$bundle"
+          test "$(find "$bundle" -type f | wc -l)" = 5
+          for f in coverage.tex coverage-map.tex; do cmp "paper/$f" "$bundle/$f"; done
+          for f in example.py geometry.py coverage.csv; do
+            cmp "lean/certificates/coverage/$f" "$bundle/anc/$f"
+          done
+          python3 -IB "$bundle/anc/example.py"
+          python3 -IB "$bundle/anc/geometry.py"
+          python3 -IB lean/certificates/coverage/match.py
+          cd lean
+          python3 -IBu certificates/expanded_project.py --current --check
