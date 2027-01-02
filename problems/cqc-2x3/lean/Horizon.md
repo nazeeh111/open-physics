@@ -2,7 +2,7 @@
 
 Suppose the more frequent qubit outcome occurs 71% of the time in both settings. Scoring the two outcomes $+1$ and $-1$ gives two absolute means of $0.42$. The [purity test](Current.md) by itself cannot explain why these measurements work. A qubit with these projections must have purity at least $(1+2(0.42)^2)/2=0.6764$, above the cutoff $0.6721$. **The last row below certifies this pair and every smaller pair.**
 
-[Purity theorem](../paper/coverage.pdf) · [Exact statement in Lean](certificates/CQC/AnchorHorizon.lean) · [The earlier thirteen bounds](Lower.md) · [Full proof status](Cover.md)
+[Illustrated proof on pages 10–12](../paper/selection.pdf#page=10) · [LaTeX and exact checks](../paper/arxiv/selection.tar.gz) · [Purity theorem](../paper/coverage.pdf) · [Exact statement in Lean](certificates/CQC/AnchorHorizon.lean) · [The earlier thirteen bounds](Lower.md) · [Full proof status](Cover.md)
 
 ## Fourteen tests for the measured biases
 

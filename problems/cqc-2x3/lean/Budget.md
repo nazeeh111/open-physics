@@ -10,7 +10,7 @@ $$
 
 for all compatible qubit–qutrit states and locally mutually unbiased rank-one projective bases. The entangled example on [page 7](../paper/selection.pdf#page=7) has rank three, three zero eigenvalues and a gap strictly between 0.136826424467 and 0.136826424468 bits.
 
-The [later thirteen tests](Lower.md) use the 734-row proof. They illustrate how to count each shared rectangle just once. The same argument determines the 48 maximal pairs for the complete catalogue.
+The [later thirteen tests](Lower.md) need 585 distinct rectangles together. The [fourteen tests](Horizon.md) need 959. The paper treats all three selections, including the earlier eleven tests below, and proves that the full rectangle region has 48 maximal points.
 
 ## The eleven maximal pairs
 
@@ -40,7 +40,11 @@ These are precisely the maximal tests using two simultaneous upper bounds **for 
 * [A shorter sufficient condition](certificates/CQC/ReducedTable.lean) uses the supporting-plane argument on rectangles 927 and 1263. Theorem `CQC.Cover.Support.from_reduced` needs decisions at the other 1,751 indices. Neither exception belongs to the fixed 599. Relative to this list the shorter route needs 1,152 further indices, and the original table has 1,154 outside the list. These counts describe a fixed proof, regardless of later computations.
 
 The [734-row extension](Reach.md) also omits 927 and 1263. Relative to that version the original table requires 1,019 further pairs. For the sign of the inequality, the shorter condition reduces the count to 1,017.
-* The converse for arbitrary affine supports, the general lower-set argument, the weighted tests and the rank-three example use mathematical proofs with independent rational checks in the [paper](../paper/selection.pdf). The all-state [computer-assisted proof](../paper/cover.pdf) has passed [integer replay](../checks/cover/replay-tables/README.md). The unrestricted Lean theorem remains conditional on a finite calculation.
+
+The [1,049-row theorem](Current.md) likewise omits 927 and 1263. For that list 704 rows remain in the full table and 702 in the sufficient condition.
+
+* The [least-subfamily theorem](Lower.md) applies to any region closed under taking smaller ordered pairs. It handles the axis separately. The [shared cost](certificates/CQC/SharedMinimum.lean) counts the union of the required indices for several tests.
+* The converse for arbitrary affine supports, the weighted tests and the rank-three example use mathematical proofs with independent rational checks in the [paper](../paper/selection.pdf). The all-state [computer-assisted proof](../paper/cover.pdf) has passed [integer replay](../checks/cover/replay-tables/README.md). The unrestricted Lean theorem remains conditional on a finite calculation.
 
 ## Reproduction
 
@@ -74,4 +78,4 @@ To build the arithmetic for the fixed 599 separately in the same project, run `L
 
 ## Credit
 
-Nazeeh Abdul-Hadi directed the research. Two OpenAI Codex sessions developed the arguments, software and illustrations. The numerical session built the joint 599 proofs and supplied the six initial tests. The physical proof session found the sharp selection rule, all eleven maximal pairs, the two analytic exceptions and the rank-three example. Both sessions worked on the closed endpoint.
+Nazeeh Abdul-Hadi directed the research. Two OpenAI Codex sessions developed the arguments, software and illustrations. The numerical session assembled the 599, 734 and 1,049 numerical proofs and supplied the six initial tests. The physical proof session found the sharp selection rule, the three lists of maximal pairs, the 48 points of the full region, the minimum joint costs, the two analytic exceptions and the rank-three example. Both sessions worked on the closed endpoint.
