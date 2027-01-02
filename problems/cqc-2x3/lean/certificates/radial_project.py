@@ -36,8 +36,11 @@ def modules(ids):
     return result+["RadialRelease"]
 
 
-def selected(folder=HERE):
-    data, _ = ledger.inspect(folder/"radial-proofs.json.gz")
+def selected(folder=HERE, data=None):
+    if data is None:
+        data, _ = ledger.inspect(folder/"radial-proofs.json.gz")
+    else:
+        ledger.inspect_data(data)
     base,_,_,_ = first.inspect_rows(None)
     packet = json.loads((folder/"radial.json").read_bytes())
     ids = packet["ids"]

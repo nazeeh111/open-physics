@@ -43,6 +43,10 @@ def exact_report(name, line):
 def inspect(archive=None):
     with gzip.open(ARCHIVE if archive is None else archive, "rt") as stream:
         data = json.load(stream)
+    return inspect_data(data)
+
+
+def inspect_data(data):
     workers = {}
     for c in data["caches"]:
         check(JOB.fullmatch(c["key"]) and c["job"] not in workers, c)

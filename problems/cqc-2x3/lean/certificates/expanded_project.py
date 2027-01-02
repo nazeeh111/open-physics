@@ -126,7 +126,7 @@ theorem distinct : ids.Nodup := (asc_sound (l := ids) (k := 0) (by decide +kerne
 def aggregate(ids):
     body=(base.ledger.joined(ids,PAIR).replace("def ids :","noncomputable def ids :")
             .replace("maxHeartbeats 300000000","maxHeartbeats 1300000000"))
-    return shorter_rows(ids,body) if PAIR=="CurrentRows" else body
+    return shorter_rows(ids,body) if PAIR in ("CurrentRows","MoreRows") else body
 
 
 def endpoint(p):
@@ -251,8 +251,8 @@ def make(rows,ids,dest):
     print("Prepared",len(ids),"paired addresses, purity",p["purity"],flush=True)
 
 
-def selected():
-    packet,data,add,files,caches=base.selected(FOLDER)
+def selected(data=None):
+    packet,data,add,files,caches=base.selected(FOLDER,data)
     require(set(packet["ids"])==set(data["earlier"])|set(data["pairs"]),"all completed addresses")
     previous=HERE if FOLDER==HERE/"extended" else HERE/"extended"
     prior=json.loads((previous/"radial.json").read_bytes())
@@ -271,8 +271,12 @@ def prepare(dest):
     p,data,add,files,_=selected()
     base.regional_sources.prepare(dest)
     base.regional_sources.report(dest)
-    src=dest/"CQC"
     base.rebuild_rows.check(dest,data)
+    write_source(dest,p,data,files)
+
+
+def write_source(dest,p,data,files):
+    src=dest/"CQC"
     q=parameters(k.archive(dest),p["ids"])
     require(q=={n:v for n,v in p.items() if n!="sources"},"geometry regeneration")
     for n in files:
@@ -292,8 +296,8 @@ def prepare(dest):
     print("Prepared",len(record),f"modules. Build CQC.{FINAL} with Lake.")
 
 
-def join(temp,pin):
-    p,data,add,files,caches=selected()
+def join(temp,pin,data=None):
+    p,data,add,files,caches=selected(data)
     base.imports.install(temp,pin)
     work,lib=temp/"integration",temp/"library"
     base.link(data,files,caches,temp/"cached",work/"CQC")
@@ -312,7 +316,7 @@ def join(temp,pin):
     # For the growing selection, isolate every reader. This lets us
     # replay definitions that two unrelated readers generate independently
     # without treating a repeated declaration as an implicit success.
-    groups=[[m] for m in heads] if PAIR=="CurrentRows" else [first,rest]
+    groups=[[m] for m in heads] if PAIR in ("CurrentRows","MoreRows") else [first,rest]
     require(sorted(n for group in groups for n in group)==sorted(heads),"missing replay")
     for group in groups:
         if group:
@@ -320,7 +324,7 @@ def join(temp,pin):
     for n in HELPERS:
         base.common.build(n,(HERE/"CQC"/(n+".lean")).read_text(),work,lib)
     for n in [PAIR,FINAL]:
-        if PAIR=="CurrentRows":
+        if PAIR in ("CurrentRows","MoreRows"):
             print("Compiling",n,"host MiB",k.limits(),flush=True)
         base.common.build(n,(FOLDER/"CQC"/(n+".lean")).read_text(),work,lib)
     base.imports.audit(work,lib,HELPERS+[PAIR,FINAL])
